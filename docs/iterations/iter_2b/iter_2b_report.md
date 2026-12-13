@@ -3,7 +3,7 @@
 **Итерация:** `2B`  
 **Дата:** 2026-12-14  
 **Ветка:** `main`  
-**Commit:** `feat(iter-2b): implement C++20 Pole A DSP (DI Sculpt, CLANK, PUSH, Amp Interface)` (полный hash — `git log -1 --format=%H`)  
+**Commit:** `4c7c7689e79cb4cb1ea6160be499e3f9165ed74d` — `feat(iter-2b): implement C++20 Pole A DSP (DI Sculpt, CLANK, PUSH, Amp Interface)`  
 **Статус:** все `19/19` гейтов `PASS`, `60/60` NAM-кейсов; Windows VST3 build/deploy отложен по указанию Заказчика.
 
 ## 1. Executive Summary
