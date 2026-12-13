@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Numeric audit of Customer inputs in ``user/`` (Iteration 1A, read-only).
 
-Verifies the two new Customer folders without modifying them:
+Verifies the Customer folders without modifying them:
 
-* ``user/gtr audio/``      — DI captures;
-* ``user/nam profiles/``   — NAM profiles.
+* ``user/gtr audio/``      — DI captures (recursive);
+* ``user/nam profiles/``   — NAM amp profiles and cab IRs (recursive).
 
 The WAV check is byte-level (RIFF chunk walk) and does not trust file
 extensions, ``soundfile`` metadata or the OS. It proves the real container,
@@ -21,13 +21,14 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import struct
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 from scipy import signal
-from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[2]
 AUDIO_DIR = ROOT / "user" / "gtr audio"
@@ -38,7 +39,20 @@ TARGET_SR = 48_000
 TARGET_BITS = 24
 TARGET_CHANNELS = 2
 FULL_SCALE_24 = 0x7FFFFF
-NAM_EXPECTED = ("5150", "Diezel", "Marshall")
+
+# Preferred amp-only bench trio (no baked cab), matched by relative path.
+RECOMMENDED = {
+    "5150": "Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+    "Diezel": "Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+    "Marshall": "Amp/Marshall JCM800 2203/Marshall JCM800 2203 ~ P5 B5 M5 T5 MV5 G5 ~ arthm ~ t1071.nam",
+}
+VENDOR_PATTERNS = {
+    "Peavey 5150": re.compile(r"5150", re.I),
+    "Peavey 6505": re.compile(r"6505", re.I),
+    "Marshall": re.compile(r"marshall|jcm\s*800|jvm", re.I),
+    "Diezel": re.compile(r"diezel|herbert|vh4", re.I),
+    "Friedman": re.compile(r"friedman|be-?100", re.I),
+}
 
 
 def sha256(path: Path) -> str:
@@ -71,10 +85,8 @@ def parse_wav_header(path: Path) -> dict:
 
     tag, channels, sample_rate, byte_rate, block_align, bits = struct.unpack("<HHIIHH", fmt[:16])
     valid_bits = None
-    subformat = None
     if tag == 0xFFFE and len(fmt) >= 40:
         valid_bits = struct.unpack("<H", fmt[18:20])[0]
-        subformat = struct.unpack("<H", fmt[24:26])[0]
 
     frames = len(data) // block_align if block_align else 0
     return {
@@ -90,7 +102,6 @@ def parse_wav_header(path: Path) -> dict:
         "block_align": block_align,
         "bits_per_sample": bits,
         "valid_bits": valid_bits,
-        "subformat": subformat,
         "frames": frames,
         "duration_s": frames / sample_rate if sample_rate else None,
         "data_bytes": len(data),
@@ -133,7 +144,6 @@ def audio_metrics(path: Path) -> dict:
     centroid = float((freqs * power).sum() / total) if total > 0 else 0.0
     low_120 = float(power[freqs < 120.0].sum() / total * 100.0) if total > 0 else 0.0
 
-    # Lowest confident period in a 4 s steady segment (30..200 Hz).
     sr = header["sample_rate"]
     segment = mono[2 * sr : 6 * sr]
     segment = segment - segment.mean()
@@ -169,29 +179,46 @@ def audio_metrics(path: Path) -> dict:
     }
 
 
-def nam_metrics(path: Path) -> dict:
+def scope_of(rel: Path) -> str:
+    head = rel.parts[0]
+    return "_trash" if head == "_trash" else head
+
+
+def vendor_of(rel: Path) -> str:
+    text = str(rel)
+    for vendor, pattern in VENDOR_PATTERNS.items():
+        if pattern.search(text):
+            return vendor
+    return "Other"
+
+
+def nam_entry(path: Path) -> dict:
+    rel = path.relative_to(NAM_DIR)
     raw = path.read_bytes()
+    entry = {
+        "relative_path": str(rel),
+        "scope": scope_of(rel),
+        "vendor": vendor_of(rel),
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+    }
     try:
         config = json.loads(raw)
     except json.JSONDecodeError as exc:
-        return {"filename": path.name, "bytes": len(raw), "sha256": sha256(path), "valid_json": False, "error": str(exc)}
+        entry.update({"valid_json": False, "error": str(exc)})
+        return entry
 
     metadata = config.get("metadata") or {}
     submodels = (config.get("config") or {}).get("submodels")
-    return {
-        "filename": path.name,
-        "bytes": len(raw),
-        "sha256": sha256(path),
-        "valid_json": True,
-        "version": config.get("version"),
-        "architecture": config.get("architecture"),
-        "sample_rate": config.get("sample_rate"),
-        "weights_count": len(config.get("weights") or []),
-        "submodels_count": len(submodels) if isinstance(submodels, list) else None,
-        "metadata": {
+    entry.update(
+        {
+            "valid_json": True,
+            "version": config.get("version"),
+            "architecture": config.get("architecture"),
+            "sample_rate": config.get("sample_rate"),
+            "weights_count": len(config.get("weights") or []),
+            "submodels_count": len(submodels) if isinstance(submodels, list) else None,
             "name": metadata.get("name"),
-            "modeled_by": metadata.get("modeled_by"),
-            "gear_type": metadata.get("gear_type"),
             "gear_make": metadata.get("gear_make"),
             "gear_model": metadata.get("gear_model"),
             "tone_type": metadata.get("tone_type"),
@@ -201,7 +228,19 @@ def nam_metrics(path: Path) -> dict:
             "output_level_dbu": metadata.get("output_level_dbu"),
             "has_input_level_dbu": "input_level_dbu" in metadata,
             "has_output_level_dbu": "output_level_dbu" in metadata,
-        },
+        }
+    )
+    return entry
+
+
+def ir_entry(path: Path) -> dict:
+    header = parse_wav_header(path)
+    rel = path.relative_to(NAM_DIR)
+    return {
+        "relative_path": str(rel),
+        "bytes": header["file_size"],
+        "sha256": sha256(path),
+        "header": header,
     }
 
 
@@ -212,16 +251,56 @@ def gate(name: str, passed: bool, detail: object) -> dict:
 def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
 
-    audio_files = sorted(AUDIO_DIR.glob("*.wav"))
-    nam_files = sorted(NAM_DIR.glob("*.nam"))
+    audio_files = sorted(AUDIO_DIR.rglob("*.wav"))
+    nam_files = sorted(NAM_DIR.rglob("*.nam"))
+    ir_files = sorted(NAM_DIR.rglob("*.wav"))
 
     audio_entries = []
     for path in audio_files:
-        entry = {"filename": path.name, **audio_metrics(path)}
+        entry = {"relative_path": str(path.relative_to(AUDIO_DIR)), **audio_metrics(path)}
         entry["sha256"] = sha256(path)
         audio_entries.append(entry)
 
-    nam_entries = [nam_metrics(path) for path in nam_files]
+    nam_entries = [nam_entry(path) for path in nam_files]
+    ir_entries = [ir_entry(path) for path in ir_files]
+
+    active = [e for e in nam_entries if e["scope"] != "_trash"]
+    trash = [e for e in nam_entries if e["scope"] == "_trash"]
+    vendors = Counter(e["vendor"] for e in active)
+    formats = {
+        "sample_rates": dict(Counter(e.get("sample_rate") for e in nam_entries)),
+        "versions": dict(Counter(e.get("version") for e in nam_entries)),
+        "architectures": dict(Counter(e.get("architecture") for e in nam_entries)),
+    }
+    calibration = {
+        "input_level_present": sum(bool(e.get("has_input_level_dbu")) for e in nam_entries),
+        "output_level_present": sum(bool(e.get("has_output_level_dbu")) for e in nam_entries),
+        "total": len(nam_entries),
+        "active_input_level_present": sum(bool(e.get("has_input_level_dbu")) for e in active),
+        "active_total": len(active),
+    }
+    by_hash: dict[str, list[str]] = defaultdict(list)
+    for entry in nam_entries:
+        by_hash[entry["sha256"]].append(entry["relative_path"])
+    duplicates = {digest: paths for digest, paths in by_hash.items() if len(paths) > 1}
+
+    by_path = {e["relative_path"]: e for e in nam_entries}
+    recommended = []
+    for vendor, rel in RECOMMENDED.items():
+        entry = by_path.get(rel)
+        recommended.append(
+            {
+                "vendor": vendor,
+                "relative_path": rel,
+                "available": entry is not None,
+                "sha256": entry["sha256"] if entry else None,
+                "name": entry.get("name") if entry else None,
+                "sample_rate": entry.get("sample_rate") if entry else None,
+                "input_level_dbu": entry.get("input_level_dbu") if entry else None,
+                "output_level_dbu": entry.get("output_level_dbu") if entry else None,
+                "has_input_level_dbu": entry.get("has_input_level_dbu") if entry else None,
+            }
+        )
 
     all_48k = all(e["header"]["sample_rate"] == TARGET_SR for e in audio_entries)
     all_24bit = all(
@@ -240,49 +319,65 @@ def main() -> int:
     )
     genuine_24bit = all(e["audio"]["low_byte_nonzero_pct"] > 90.0 for e in audio_entries)
 
-    nam_names = " ".join(str(e.get("metadata", {}).get("name", "")) for e in nam_entries).lower()
-    profiles_found = {target: target.lower() in nam_names for target in NAM_EXPECTED}
+    vendors_ok = {vendor: vendors.get(vendor, 0) > 0 for vendor in ("Peavey 5150", "Diezel", "Marshall")}
+    recommended_available = all(item["available"] for item in recommended)
+    recommended_calibrated = all(item["has_input_level_dbu"] for item in recommended)
+
+    ir_sr = Counter(e["header"]["sample_rate"] for e in ir_entries)
+    ir_pcm = all(e["header"]["audio_format"] in (1, 3) for e in ir_entries)
+    ir_mono = all(e["header"]["channels"] == 1 for e in ir_entries)
+    ir_4x12 = any("4x12" in e["relative_path"] or "1960" in e["relative_path"] for e in ir_entries)
 
     gates = [
         gate("audio_files_present", len(audio_files) >= 1, len(audio_files)),
-        gate("all_wav_48k", all_48k, [e["header"]["sample_rate"] for e in audio_entries]),
-        gate("all_wav_24bit", all_24bit, [e["header"]["bits_per_sample"] for e in audio_entries]),
-        gate("all_wav_stereo", all_stereo, [e["header"]["channels"] for e in audio_entries]),
-        gate("all_wav_pcm", all_pcm, [e["header"]["format_name"] for e in audio_entries]),
-        gate("all_wav_riff_aligned", all_aligned, len(audio_entries)),
+        gate("all_di_48k", all_48k, sorted({e["header"]["sample_rate"] for e in audio_entries})),
+        gate("all_di_24bit", all_24bit, sorted({e["header"]["bits_per_sample"] for e in audio_entries})),
+        gate("all_di_stereo", all_stereo, sorted({e["header"]["channels"] for e in audio_entries})),
+        gate("all_di_pcm", all_pcm, sorted({e["header"]["format_name"] for e in audio_entries})),
+        gate("all_di_riff_aligned", all_aligned, len(audio_entries)),
         gate("true_24bit_not_16bit_padded", genuine_24bit,
-             [e["audio"]["low_byte_nonzero_pct"] for e in audio_entries]),
+             sorted({e["audio"]["low_byte_nonzero_pct"] for e in audio_entries})),
         gate("nam_files_present", len(nam_files) >= 1, len(nam_files)),
-        gate("nam_48k", all(e.get("sample_rate") == TARGET_SR for e in nam_entries),
-             [e.get("sample_rate") for e in nam_entries]),
-        gate("nam_version_0_7", all(e.get("version") == "0.7.0" for e in nam_entries),
-             [e.get("version") for e in nam_entries]),
-        gate("nam_input_level_dbu_present",
-             all(e.get("metadata", {}).get("has_input_level_dbu") for e in nam_entries),
-             [e.get("metadata", {}).get("input_level_dbu") for e in nam_entries]),
-        gate("three_nam_profiles_present", all(profiles_found.values()), profiles_found),
+        gate("nam_all_48k", all(e.get("sample_rate") == TARGET_SR for e in nam_entries), formats["sample_rates"]),
+        gate("nam_all_version_0_7", all(e.get("version") == "0.7.0" for e in nam_entries), formats["versions"]),
+        gate("nam_three_vendor_families_active", all(vendors_ok.values()), vendors_ok),
+        gate("nam_recommended_trio_available", recommended_available,
+             [item["available"] for item in recommended]),
+        gate("nam_recommended_trio_calibrated", recommended_calibrated,
+             [item["input_level_dbu"] for item in recommended]),
+        gate("nam_duplicate_free", len(duplicates) == 0, len(duplicates)),
+        gate("ir_files_present", len(ir_files) >= 1, len(ir_files)),
+        gate("ir_all_mono", ir_mono, sorted({e["header"]["channels"] for e in ir_entries})),
+        gate("ir_all_pcm_or_float", ir_pcm, sorted({e["header"]["format_name"] for e in ir_entries})),
+        gate("ir_4x12_present", ir_4x12, True),
+        gate("ir_48k_present", 48000 in ir_sr, dict(ir_sr)),
     ]
 
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generator": "src/scripts/eda_user_inputs.py",
         "read_only": True,
         "vision_used": False,
         "directories": [str(AUDIO_DIR.relative_to(ROOT)), str(NAM_DIR.relative_to(ROOT))],
-        "audio": audio_entries,
-        "nam": nam_entries,
-        "summary": {
-            "audio_files": len(audio_entries),
-            "audio_total_bytes": sum(e["header"]["file_size"] for e in audio_entries),
-            "audio_total_duration_s": round(sum(e["header"]["duration_s"] for e in audio_entries), 2),
-            "audio_all_48k_24bit_stereo_pcm": all_48k and all_24bit and all_stereo and all_pcm,
-            "audio_total_clipped_samples": sum(e["audio"]["clipped_samples_at_full_scale"] for e in audio_entries),
-            "audio_channels_bit_identical": all(e["audio"]["channels_bit_identical"] for e in audio_entries),
-            "nam_files": len(nam_entries),
-            "nam_profiles_found": profiles_found,
+        "di": audio_entries,
+        "nam": {
+            "summary": {
+                "total": len(nam_entries),
+                "active": len(active),
+                "trash": len(trash),
+                "active_by_scope": dict(Counter(e["scope"] for e in active)),
+                "active_by_vendor": dict(vendors),
+                "formats": formats,
+                "calibration": calibration,
+                "duplicate_groups": {digest: paths for digest, paths in duplicates.items()},
+            },
+            "recommended_bench_trio": recommended,
+            "files": nam_entries,
         },
+        "irs": {"summary": {"count": len(ir_entries), "sample_rates": dict(ir_sr)}, "files": ir_entries},
         "gates": gates,
         "all_pass": all(g["status"] == "PASS" for g in gates),
+        "open_blockers": [g["name"] for g in gates if g["status"] != "PASS"],
     }
     OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
 
@@ -290,16 +385,17 @@ def main() -> int:
     for entry in audio_entries:
         h, a = entry["header"], entry["audio"]
         print(f"[{'PASS' if h['sample_rate'] == TARGET_SR and h['bits_per_sample'] == TARGET_BITS else 'FAIL'}] "
-              f"{entry['filename'][:58]:58s} {h['format_name']} {h['sample_rate']} Hz "
+              f"{entry['relative_path'][:58]:58s} {h['format_name']} {h['sample_rate']} Hz "
               f"{h['bits_per_sample']}-bit {h['channels']}ch {h['duration_s']:.2f}s "
               f"clip={a['clipped_samples_at_full_scale']}")
-    for entry in nam_entries:
-        print(f"[{'PASS' if entry.get('sample_rate') == TARGET_SR else 'FAIL'}] {entry['filename']} "
-              f"{entry.get('architecture')} {entry.get('sample_rate')} Hz "
-              f"input_level_dbu={entry.get('metadata', {}).get('input_level_dbu')}")
+    print(f"NAM: total={len(nam_entries)} active={len(active)} trash={len(trash)} vendors={dict(vendors)}")
+    for item in recommended:
+        print(f"  [{ 'PASS' if item['available'] else 'FAIL'}] {item['vendor']}: {item['relative_path']} "
+              f"input_level_dbu={item['input_level_dbu']}")
+    print(f"IR: count={len(ir_entries)} sample_rates={dict(ir_sr)}")
     for item in gates:
         print(f"[{item['status']}] {item['name']}: {item['detail']}")
-    return 0 if all(g["status"] == "PASS" for g in gates if g["name"].startswith(("audio", "all_", "true_"))) else 1
+    return 0 if all(g["status"] == "PASS" for g in gates if g["name"].startswith(("audio", "all_di", "true_"))) else 1
 
 
 if __name__ == "__main__":

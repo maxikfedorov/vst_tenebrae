@@ -34,7 +34,7 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 | `installer/` | Пусто; NSIS не реализован. |
 | `data/test_inputs/` | Локальные DI/IR и шесть синтетических WAV; WAV игнорируются Git. |
 | `user/gtr audio/` | `8` DI-записей Заказчика; read-only, игнорируются Git. |
-| `user/nam profiles/` | `1` NAM-профиль Заказчика; read-only, игнорируется Git. |
+| `user/nam profiles/` | `527` `.nam` и `10` cab IR (`169` активных профилей, `358` в `_trash`); read-only, игнорируется Git. |
 | `external/NeuralAmpModelerCore/` | Локальный shallow clone NAM v0.7.0; Git игнорирует каталог. |
 | `user/` | Read-only исходники Заказчика. |
 
@@ -53,7 +53,7 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 
 - Синтетические WAV: RIFF/WAVE, `48 kHz`, mono, IEEE float32, без timestamped `PEAK` chunk.
 - Мигрированные DI/IR: `44.1 kHz`, stereo, `22.0 s`.
-- Входы Заказчика: `8` WAV, RIFF/PCM `48 kHz`, `24 bit`, stereo, `25.0 s` каждый (`200.0 s`, `57 600 352` байт); `1` `.nam` v0.7.0, `48 kHz`, `SlimmableContainer`.
+- Входы Заказчика: `8` DI WAV (`48 kHz`, `24 bit`, stereo, `25.0 s`) и `527` `.nam` (`48 kHz`, v0.7.0, `SlimmableContainer`) + `10` mono cab IR.
 - `nam_reamp_cli`, `tenebrae_cli`, `tenebrae_ui_snapshot` и plugin entry points не реализованы.
 - `deploy_vst3.sh` по умолчанию использует `C:\Program Files\Common Files\VST3\Tenebrae.vst3`.
 
@@ -83,8 +83,15 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 - Младший байт `24`-битных сэмплов ненулевой в `99.37–99.61%` случаев — это истинные `24 bit`, а не `16 bit` с padding.
 - Пики: `-6.09…0.00 dBFS`; RMS `-28.70…-22.31 dBFS`; DC `|offset| < 5e-5`; центроид `230–672 Hz`.
 - Нижняя отслеженная периодичность: `34.51–99.17 Hz`; энергия `<120 Hz`: `0.16–16.37%`.
-- `.nam`: version `0.7.0`, architecture `SlimmableContainer`, `48 000 Hz`, `2` submodels, `weights` пуст на верхнем уровне.
-- `.nam` metadata: `name=Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]`, `loudness=-22.259529 dB`, `gain=0.211141`; `input_level_dbu`/`output_level_dbu` отсутствуют.
+NAM-библиотека:
+
+- `527` файлов: `358` в `_trash`, `169` активных (`45` Amp, `123` Amp+Cab, `1` корневой `_t.nam`).
+- Активные семейства: `Diezel 57`, `Peavey 6505 51`, `Friedman 32`, `Marshall 16`, `Peavey 5150 12`, `Other 1`.
+- Все: version `0.7.0`, architecture `SlimmableContainer`, `48 000 Hz`; JSON валиден у 527 из 527.
+- `input_level_dbu` присутствует у 147 из 527 (111 из 169 активных); `output_level_dbu` — у 111 из 527.
+- `_t.nam` побайтово дублирует `user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam`.
+- Рекомендуемая amp-only тройка: `Peavey 5150 ~ Green`, `Diezel Herbert ~ (Ch 2-) EOB bal`, `Marshall JCM800 2203 ~ P5 B5 M5 T5 MV5 G5`; у всех трёх `input_level_dbu` отсутствует.
+- IR: `10` mono WAV (`5` файлов `44.1 kHz`, `5` файлов `48 kHz`); `9` PCM `24 bit`, `1` IEEE float32; есть Mesa Oversized 4x12.
 
 ## 5. Конфигурация и внешние интеграции
 
@@ -96,9 +103,10 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 | NAM | v0.7.0, commit `a17870c3b0dfc0a3a49dc053d6f34d6bd2e7a018`, MIT; submodules не инициализированы. |
 | JUCE | Не подключён. |
 | HIIR | Не подключён. |
-| NAM profiles | `1` файл `_t.nam` (`Diezel Herbert MK3`), `296 833` байт, submodels `2`; `input_level_dbu` и `output_level_dbu` отсутствуют. |
+| NAM profiles | `527` `.nam`; активных `169`; покрытие `Diezel`, `Peavey 5150`, `Peavey 6505`, `Marshall`, `Friedman`. |
+| NAM calibration | `input_level_dbu` у 147 из 527; у рекомендуемой тройки отсутствует. |
+| Cab IR | `10` mono WAV, `44.1` и `48 kHz`; есть Mesa Oversized 4x12. |
 | Customer DI | `8` WAV в `user/gtr audio/`; 48 kHz / 24 bit / stereo; `66` сэмплов на полной шкале. |
-| Profile coverage | `Diezel` есть; `5150` и `Marshall` отсутствуют. |
 | Windows target | Bundle не собран; deploy-скрипт проверен только синтаксически и через `--help`. |
 
 - `.gitignore` исключает зависимости, окружения, сборки, временные данные и все WAV/NAM/AIFF/FLAC внутри `user/`.
