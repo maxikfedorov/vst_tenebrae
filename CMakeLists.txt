@@ -44,8 +44,7 @@ add_library(tenebrae_dsp STATIC
     src/dsp/tenebrae_engine.cpp
 )
 target_include_directories(tenebrae_dsp
-    PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/dsp"
-    PRIVATE "${HIIR_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/external"
+    PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/dsp" "${HIIR_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/external"
 )
 target_compile_options(tenebrae_dsp PRIVATE ${TENEBRAE_ARCH_FLAGS})
 target_compile_features(tenebrae_dsp PUBLIC cxx_std_20)

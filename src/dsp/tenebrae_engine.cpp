@@ -1,9 +1,5 @@
 #include "tenebrae_engine.h"
 
-#include "PolyphaseIir2Designer.h"
-#include "Downsampler2xSse.h"
-#include "Upsampler2xSse.h"
-
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -13,70 +9,11 @@ namespace tenebrae
 
 namespace
 {
-constexpr int kHiirCoefs = 12;
-constexpr double kHiirTransition = 0.10;
 constexpr double kSilenceDbfs = -96.0;
 constexpr double kSilenceLinear = 1.5848931924611136e-05; // 10^(-96/20)
 constexpr double kLimiterKnee = 0.80;
 constexpr double kLimiterCeiling = 0.9885530946569389; // -0.1 dBFS
 } // namespace
-
-struct TenebraeEngine::HiirStage
-{
-    using Up = hiir::Upsampler2xSse<kHiirCoefs>;
-    using Down = hiir::Downsampler2xSse<kHiirCoefs>;
-
-    bool isUp = true;
-    std::vector<std::unique_ptr<Up>> ups;
-    std::vector<std::unique_ptr<Down>> downs;
-
-    void init(bool upKind, int channels)
-    {
-        isUp = upKind;
-        double coefs[kHiirCoefs];
-        hiir::PolyphaseIir2Designer::compute_coefs_spec_order_tbw(coefs, kHiirCoefs, kHiirTransition);
-        ups.clear();
-        downs.clear();
-        ups.reserve(static_cast<std::size_t>(channels));
-        downs.reserve(static_cast<std::size_t>(channels));
-        for (int ch = 0; ch < channels; ++ch)
-        {
-            if (isUp)
-            {
-                auto stage = std::make_unique<Up>();
-                stage->set_coefs(coefs);
-                stage->clear_buffers();
-                ups.push_back(std::move(stage));
-            }
-            else
-            {
-                auto stage = std::make_unique<Down>();
-                stage->set_coefs(coefs);
-                stage->clear_buffers();
-                downs.push_back(std::move(stage));
-            }
-        }
-        reset();
-    }
-
-    void reset()
-    {
-        for (auto& s : ups)
-            s->clear_buffers();
-        for (auto& s : downs)
-            s->clear_buffers();
-    }
-
-    void up(int channel, float* out, const float* in, int numSamples) noexcept
-    {
-        ups[static_cast<std::size_t>(channel)]->process_block(out, in, numSamples);
-    }
-
-    void down(int channel, float* out, const float* in, int numSamples) noexcept
-    {
-        downs[static_cast<std::size_t>(channel)]->process_block(out, in, numSamples);
-    }
-};
 
 TenebraeEngine::TenebraeEngine() = default;
 TenebraeEngine::~TenebraeEngine() = default;
@@ -95,36 +32,25 @@ void TenebraeEngine::prepare(double sampleRate, int maxBlockSize, int numChannel
 void TenebraeEngine::prepareBuffers()
 {
     const auto size = static_cast<std::size_t>(maxBlockSize_);
-    buffer2x_.assign(size * 2u, 0.0f);
-    buffer4x_.assign(size * 4u, 0.0f);
-    wet4x_.assign(size * 4u, 0.0f);
-    mixed4x_.assign(size * 4u, 0.0f);
+    stageBuf_.assign(size, 0.0f);
+    monoIn_.assign(size, 0.0f);
+    monoOut_.assign(size, 0.0f);
     fadeInScratch_.assign(size, 0.0f);
 
-    up2_ = std::make_unique<HiirStage>();
-    up2_->init(true, numChannels_);
-    up4_ = std::make_unique<HiirStage>();
-    up4_->init(true, numChannels_);
-    down4_ = std::make_unique<HiirStage>();
-    down4_->init(false, numChannels_);
-    down2_ = std::make_unique<HiirStage>();
-    down2_->init(false, numChannels_);
+    diSculpt_.prepare(sampleRate_, numChannels_);
+    clank_.prepare(sampleRate_, maxBlockSize_, numChannels_);
+    amp_.prepare(sampleRate_, numChannels_);
+    amp_.setProfileImmediate(0);
 }
 
 void TenebraeEngine::resetDspState()
 {
-    if (up2_)
-        up2_->reset();
-    if (up4_)
-        up4_->reset();
-    if (down4_)
-        down4_->reset();
-    if (down2_)
-        down2_->reset();
-    std::fill(buffer2x_.begin(), buffer2x_.end(), 0.0f);
-    std::fill(buffer4x_.begin(), buffer4x_.end(), 0.0f);
-    std::fill(wet4x_.begin(), wet4x_.end(), 0.0f);
-    std::fill(mixed4x_.begin(), mixed4x_.end(), 0.0f);
+    diSculpt_.reset();
+    clank_.reset();
+    amp_.reset();
+    std::fill(stageBuf_.begin(), stageBuf_.end(), 0.0f);
+    std::fill(monoIn_.begin(), monoIn_.end(), 0.0f);
+    std::fill(monoOut_.begin(), monoOut_.end(), 0.0f);
 }
 
 void TenebraeEngine::reset()
@@ -162,16 +88,15 @@ void TenebraeEngine::process(const float* const* inputs, float* const* outputs, 
         return;
     }
 
-    // Hibernation gate (active path only). Block-level wake is sample-accurate
-    // because any non-silent block is fully processed.
-    bool blockSilent = true;
+    // Hibernation gate (active path only). Wake is sample-accurate because any
+    // non-silent block is fully processed.
     float blockPeak = 0.0f;
     for (int ch = 0; ch < channels; ++ch)
     {
         for (int i = 0; i < numSamples; ++i)
             blockPeak = std::max(blockPeak, std::fabs(inputs[ch][i]));
     }
-    blockSilent = blockPeak < static_cast<float>(kSilenceLinear);
+    const bool blockSilent = blockPeak < static_cast<float>(kSilenceLinear);
 
     if (sleeping_)
     {
@@ -230,12 +155,27 @@ void TenebraeEngine::process(const float* const* inputs, float* const* outputs, 
     }
     wetGain_ = gain;
 
-    const float mix = std::clamp(snapshot[Param::SYS_MIX] / 100.0f, 0.0f, 1.0f);
-    const float pushGain = std::pow(10.0f, snapshot[Param::CORE_PUSH] / 20.0f);
+    // Configure the calibrated Pole A chain once per block.
+    diSculpt_.configure(snapshot);
+    clank_.configure(snapshot);
+    amp_.setProfile(snapshot.choice(Param::ADV_AMP_PROFILE));
+    const bool clankOn = snapshot.flag(Param::CORE_CLANK_ON);
     const float outputGain = std::pow(10.0f, snapshot[Param::SYS_OUTPUT] / 20.0f);
 
-    for (int ch = 0; ch < channels; ++ch)
-        processChannel(ch, inputs[ch], outputs[ch], numSamples, snapshot, active, mix, pushGain, outputGain);
+    const bool monoSum = (channels == 2 && snapshot.choice(Param::ADV_STEREO_MODE) == 0);
+    if (active && monoSum)
+    {
+        for (int i = 0; i < numSamples; ++i)
+            monoIn_[static_cast<std::size_t>(i)] = 0.5f * (inputs[0][i] + inputs[1][i]);
+        processChannel(0, monoIn_.data(), monoOut_.data(), numSamples, clankOn, outputGain);
+        for (int ch = 0; ch < 2; ++ch)
+            std::memcpy(outputs[ch], monoOut_.data(), sizeof(float) * static_cast<std::size_t>(numSamples));
+    }
+    else
+    {
+        for (int ch = 0; ch < channels; ++ch)
+            processChannel(ch, inputs[ch], outputs[ch], numSamples, clankOn, outputGain);
+    }
 
     if (enteringBypass && wetGain_ <= 0.0)
     {
@@ -248,41 +188,29 @@ void TenebraeEngine::process(const float* const* inputs, float* const* outputs, 
     updatePeaks(inputs[0], outputs[0], numSamples);
 }
 
-void TenebraeEngine::processChannel(int channel, const float* in, float* out, int numSamples,
-                                    const ParameterSnapshot& snapshot, bool active, float mix, float pushGain,
+void TenebraeEngine::processChannel(int channel, const float* in, float* out, int numSamples, bool clankOn,
                                     float outputGain) noexcept
 {
-    (void)snapshot;
-    (void)active;
+    // Stage 0 at base rate.
+    diSculpt_.process(channel, in, stageBuf_.data(), numSamples);
 
-    // 2x stage, then 4x stage. Both dry and wet stay inside the same HIIR
-    // domain, so a 50/50 blend cannot create a comb filter.
-    up2_->up(channel, buffer2x_.data(), in, numSamples);
-    up4_->up(channel, buffer4x_.data(), buffer2x_.data(), numSamples * 2);
+    // CLANK owns its own HIIR domain (2x/4x) plus SYS_MIX and PUSH.
+    if (clankOn)
+        clank_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
 
-    const int osSamples = numSamples * 4;
-    for (int i = 0; i < osSamples; ++i)
-        wet4x_[static_cast<std::size_t>(i)] = buffer4x_[static_cast<std::size_t>(i)];
-
-    for (int i = 0; i < osSamples; ++i)
-    {
-        const auto dry = buffer4x_[static_cast<std::size_t>(i)];
-        const auto wet = wet4x_[static_cast<std::size_t>(i)];
-        mixed4x_[static_cast<std::size_t>(i)] = (1.0f - mix) * dry + mix * wet;
-    }
-
-    down4_->down(channel, buffer2x_.data(), mixed4x_.data(), numSamples * 2);
-    down2_->down(channel, out, buffer2x_.data(), numSamples);
+    // Amp Interface is linear and lives at base rate.
+    amp_.process(channel, stageBuf_.data(), numSamples);
 
     for (int i = 0; i < numSamples; ++i)
     {
-        float x = out[i] * pushGain * outputGain;
+        float x = stageBuf_[static_cast<std::size_t>(i)] * outputGain;
         const float ax = std::fabs(x);
         if (ax > static_cast<float>(kLimiterKnee))
         {
             const auto sign = (x < 0.0f) ? -1.0f : 1.0f;
             const auto range = static_cast<float>(kLimiterCeiling - kLimiterKnee);
-            x = sign * (static_cast<float>(kLimiterKnee) + range * std::tanh((ax - static_cast<float>(kLimiterKnee)) / range));
+            x = sign * (static_cast<float>(kLimiterKnee) +
+                        range * std::tanh((ax - static_cast<float>(kLimiterKnee)) / range));
         }
         if (!std::isfinite(x))
         {

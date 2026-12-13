@@ -1,0 +1,5268 @@
+{
+  "schema": "tenebrae.validation.2b",
+  "generated_by": "src/scripts/validate_iter_2b.py",
+  "post_ir_trim_db": -6.0,
+  "gates": [
+    {
+      "id": "native_build_artifacts",
+      "pass": true,
+      "detail": {
+        "tenebrae_cli": true,
+        "nam_reamp_cli": true
+      }
+    },
+    {
+      "id": "apvts_registry_parity",
+      "pass": true,
+      "detail": {
+        "registry": 48,
+        "cpp": 48,
+        "missing": []
+      }
+    },
+    {
+      "id": "null_test",
+      "pass": true,
+      "detail": {
+        "cases": [
+          {
+            "file": "synth_chord_add9_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_impulse_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_lead_B4_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_riff_A1_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_twotone_asr_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_ultralow_E1_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "silence_sweep",
+      "pass": true,
+      "detail": {
+        "mode": "silence-test",
+        "worst_peak_db": -1000,
+        "pass": true,
+        "non_finite": 0
+      }
+    },
+    {
+      "id": "zdf_python_parity",
+      "pass": true,
+      "detail": {
+        "max_abs_db": {
+          "dc20": 0.00119,
+          "dehum_p90": 0.0,
+          "dehum_single": 0.0,
+          "dehum_bassvi": 0.0,
+          "guard8k": 0.0,
+          "prehpf_tight65": 0.00122,
+          "tightdip_85": 0.0,
+          "midbell_clank50": 0.0,
+          "fizz_5k8_os": 0.0,
+          "amp_0": 0.00495,
+          "amp_1": 0.0048,
+          "amp_2": 0.0049,
+          "amp_3": 0.0
+        }
+      }
+    },
+    {
+      "id": "dehum_fr_audit_cpp",
+      "pass": true,
+      "detail": {
+        "dehum_p90": {
+          "peak_hz": 3745.6,
+          "peak_db": 5.373,
+          "gain_2100_db": 2.208,
+          "suppression_db": 3.165,
+          "gain_12000_db": -22.782,
+          "pass": true
+        },
+        "dehum_single": {
+          "peak_hz": 3745.6,
+          "peak_db": 5.708,
+          "gain_2100_db": 1.551,
+          "suppression_db": 4.156,
+          "gain_12000_db": -18.595,
+          "pass": true
+        },
+        "dehum_bassvi": {
+          "peak_hz": 2642.6,
+          "peak_db": 3.397,
+          "gain_2100_db": 2.471,
+          "suppression_db": 0.926,
+          "gain_12000_db": -25.998,
+          "pass": true
+        }
+      }
+    },
+    {
+      "id": "phase_comb",
+      "pass": true,
+      "detail": {
+        "mode": "hiir-phase-test",
+        "cases": [
+          {
+            "oversampling": 2,
+            "clank": 0,
+            "ripple_db": 1.35211238e-06,
+            "min_db": -3.12715322e-07,
+            "max_db": 1.03939706e-06,
+            "pass": true
+          },
+          {
+            "oversampling": 2,
+            "clank": 50,
+            "ripple_db": 0.94529031,
+            "min_db": -5.51484275,
+            "max_db": -4.56955244,
+            "pass": true
+          },
+          {
+            "oversampling": 4,
+            "clank": 0,
+            "ripple_db": 2.11198751e-06,
+            "min_db": -1.29439381e-07,
+            "max_db": 1.98254813e-06,
+            "pass": true
+          },
+          {
+            "oversampling": 4,
+            "clank": 50,
+            "ripple_db": 0.229889386,
+            "min_db": -4.79949659,
+            "max_db": -4.5696072,
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "tight_sweep",
+      "pass": true,
+      "detail": {
+        "mode": "tight-sweep-test",
+        "cases": [
+          {
+            "tight": 0,
+            "designed_hz": 50,
+            "measured_hz": 50.0034192,
+            "tight_dip_db": 0
+          },
+          {
+            "tight": 25,
+            "designed_hz": 119.830446,
+            "measured_hz": 119.835812,
+            "tight_dip_db": 0
+          },
+          {
+            "tight": 50,
+            "designed_hz": 236.856156,
+            "measured_hz": 236.857527,
+            "tight_dip_db": 0
+          },
+          {
+            "tight": 65,
+            "designed_hz": 321.210794,
+            "measured_hz": 321.207355,
+            "tight_dip_db": 0
+          },
+          {
+            "tight": 85,
+            "designed_hz": 446.958293,
+            "measured_hz": 446.951191,
+            "tight_dip_db": -1.14285714
+          },
+          {
+            "tight": 100,
+            "designed_hz": 550,
+            "measured_hz": 549.971834,
+            "tight_dip_db": -2
+          }
+        ],
+        "monotonic": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "a1_cpp_vs_python",
+      "pass": true,
+      "detail": {
+        "correlation": 0.99073,
+        "band_delta_db": {
+          "63-125": 0.177,
+          "125-250": 0.042,
+          "250-500": -0.006,
+          "500-1000": -0.008,
+          "1000-2000": -0.012,
+          "2000-4000": -0.016,
+          "4000-8000": 0.064,
+          "8000-16000": 7.347
+        },
+        "max_delta_63_8k_db": 0.177
+      }
+    },
+    {
+      "id": "aliasing_asr",
+      "pass": true,
+      "detail": {
+        "asr_1x_db": -47.469,
+        "asr_4x_db": -49.588,
+        "asr_4x_adaa_db": -49.752,
+        "asr_4x_adaa_lpf_db": -70.62,
+        "uhf_4x_adaa_pct": 0.1382,
+        "uhf_4x_adaa_lpf_pct": 0.0127,
+        "hf_asr_1x_db": -21.337,
+        "hf_asr_4x_adaa_db": -44.129,
+        "hf_improvement_db": 22.793
+      }
+    },
+    {
+      "id": "dead_control_pole_a",
+      "pass": true,
+      "detail": {
+        "mode": "dead-control-pole-a",
+        "cases": [
+          {
+            "id": "CORE_TIGHT",
+            "max_abs_diff": 0.145504072,
+            "pass": true
+          },
+          {
+            "id": "CORE_CLANK",
+            "max_abs_diff": 0.278806306,
+            "pass": true
+          },
+          {
+            "id": "CORE_PUSH",
+            "max_abs_diff": 0.449087352,
+            "pass": true
+          },
+          {
+            "id": "CORE_CLANK_ON",
+            "max_abs_diff": 0.700034648,
+            "pass": true
+          },
+          {
+            "id": "SYS_MIX",
+            "max_abs_diff": 0.247570813,
+            "pass": true
+          },
+          {
+            "id": "SYS_OUTPUT",
+            "max_abs_diff": 0.378870592,
+            "pass": true
+          },
+          {
+            "id": "ADV_INPUT_TRIM",
+            "max_abs_diff": 0.197996825,
+            "pass": true
+          },
+          {
+            "id": "ADV_GATE_ENABLE",
+            "max_abs_diff": 0.0342840366,
+            "pass": true
+          },
+          {
+            "id": "ADV_GATE_THRESH",
+            "max_abs_diff": 0.189685881,
+            "pass": true
+          },
+          {
+            "id": "ADV_GATE_RELEASE",
+            "max_abs_diff": 0.163740449,
+            "pass": true
+          },
+          {
+            "id": "ADV_DEHUM_MIX",
+            "max_abs_diff": 0.42807053,
+            "pass": true
+          },
+          {
+            "id": "ADV_DEHUM_VOICE",
+            "max_abs_diff": 0.16246563,
+            "pass": true
+          },
+          {
+            "id": "ADV_PICK_ATTACK",
+            "max_abs_diff": 0.160456978,
+            "pass": true
+          },
+          {
+            "id": "ADV_MUD_CUT",
+            "max_abs_diff": 0.0078324629,
+            "pass": true
+          },
+          {
+            "id": "ADV_TIGHT_FREQ_LINK",
+            "max_abs_diff": 0.146679696,
+            "pass": true
+          },
+          {
+            "id": "ADV_HPF_MANUAL",
+            "max_abs_diff": 0.239599317,
+            "pass": true
+          },
+          {
+            "id": "ADV_CLANK_FREQ",
+            "max_abs_diff": 0.266443383,
+            "pass": true
+          },
+          {
+            "id": "ADV_CLANK_ASYM",
+            "max_abs_diff": 0.216568053,
+            "pass": true
+          },
+          {
+            "id": "ADV_CLANK_KNEE",
+            "max_abs_diff": 0.0558472574,
+            "pass": true
+          },
+          {
+            "id": "ADV_FIZZ_LPF",
+            "max_abs_diff": 0.146325976,
+            "pass": true
+          },
+          {
+            "id": "ADV_CLANK_SAG",
+            "max_abs_diff": 0.0174173862,
+            "pass": true
+          },
+          {
+            "id": "ADV_AMP_PROFILE",
+            "max_abs_diff": 0.234291248,
+            "pass": true
+          },
+          {
+            "id": "ADV_OVERSAMPLING",
+            "max_abs_diff": 0.403456531,
+            "pass": true
+          },
+          {
+            "id": "ADV_STEREO_MODE",
+            "max_abs_diff": 0.0771460831,
+            "pass": true
+          }
+        ],
+        "passed": 24,
+        "total": 24,
+        "pass": true
+      }
+    },
+    {
+      "id": "multi_sr_block",
+      "pass": true,
+      "detail": {
+        "mode": "multi-sr-test",
+        "cases": [
+          {
+            "sample_rate": 44100,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -15.7318866
+          },
+          {
+            "sample_rate": 44100,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -15.7318866
+          },
+          {
+            "sample_rate": 44100,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -15.3738701
+          },
+          {
+            "sample_rate": 44100,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -15.373702
+          },
+          {
+            "sample_rate": 48000,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -15.7321596
+          },
+          {
+            "sample_rate": 48000,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -15.7321596
+          },
+          {
+            "sample_rate": 48000,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -15.3737009
+          },
+          {
+            "sample_rate": 48000,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -15.3733051
+          },
+          {
+            "sample_rate": 96000,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -16.0408735
+          },
+          {
+            "sample_rate": 96000,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -15.7318676
+          },
+          {
+            "sample_rate": 96000,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -15.375936
+          },
+          {
+            "sample_rate": 96000,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -15.3754556
+          },
+          {
+            "sample_rate": 192000,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -17.5916839
+          },
+          {
+            "sample_rate": 192000,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -15.75948
+          },
+          {
+            "sample_rate": 192000,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -15.7318616
+          },
+          {
+            "sample_rate": 192000,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -15.375309
+          }
+        ],
+        "all_finite": true,
+        "non_finite": 0,
+        "rtf_96k_4x_block512": 0.0222640995,
+        "pass": true,
+        "rtf_pass": true
+      }
+    },
+    {
+      "id": "hibernation",
+      "pass": true,
+      "detail": {
+        "mode": "hibernation-test",
+        "sleep_transitions": 3,
+        "wake_transitions": 3,
+        "pass": true
+      }
+    },
+    {
+      "id": "nam_matrix_complete",
+      "pass": true,
+      "detail": {
+        "ok": 60,
+        "total": 60
+      }
+    },
+    {
+      "id": "sub_mud_5150",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "variant": "A1",
+            "baseline": 31.84,
+            "value": 12.17,
+            "pass": true
+          },
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "variant": "A2",
+            "baseline": 31.84,
+            "value": 16.0,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "variant": "A1",
+            "baseline": 26.0,
+            "value": 6.28,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "variant": "A2",
+            "baseline": 26.0,
+            "value": 6.83,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "variant": "A1",
+            "baseline": 16.91,
+            "value": 8.89,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "variant": "A2",
+            "baseline": 16.91,
+            "value": 9.7,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "variant": "A1",
+            "baseline": 3.2,
+            "value": 1.25,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "variant": "A2",
+            "baseline": 3.2,
+            "value": 1.37,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "clank_band_growth",
+      "pass": true,
+      "detail": {
+        "mean_growth_pp": 18.59,
+        "per_amp_pp": {
+          "5150_6505": 14.94,
+          "Diezel": 24.82,
+          "Marshall": 16.02
+        }
+      }
+    },
+    {
+      "id": "presence_clank_control",
+      "pass": true,
+      "detail": {
+        "rows": [
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "amp": "5150_6505",
+            "variant": "A1",
+            "presence_clank": 0.1691,
+            "delta": 0.0009,
+            "pass": true
+          },
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "amp": "5150_6505",
+            "variant": "A2",
+            "presence_clank": 0.1774,
+            "delta": 0.0092,
+            "pass": true
+          },
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "amp": "Diezel",
+            "variant": "A1",
+            "presence_clank": 0.14,
+            "delta": 0.0524,
+            "pass": true
+          },
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "amp": "Diezel",
+            "variant": "A2",
+            "presence_clank": 0.1818,
+            "delta": 0.0942,
+            "pass": true
+          },
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "amp": "Marshall",
+            "variant": "A1",
+            "presence_clank": 0.1497,
+            "delta": -0.0174,
+            "pass": true
+          },
+          {
+            "di": "Fast Riff dop F  - Telecaste",
+            "amp": "Marshall",
+            "variant": "A2",
+            "presence_clank": 0.1465,
+            "delta": -0.0206,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "amp": "5150_6505",
+            "variant": "A1",
+            "presence_clank": 0.1447,
+            "delta": 0.0005,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "amp": "5150_6505",
+            "variant": "A2",
+            "presence_clank": 0.1542,
+            "delta": 0.01,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "amp": "Diezel",
+            "variant": "A1",
+            "presence_clank": 0.1099,
+            "delta": -0.0716,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "amp": "Diezel",
+            "variant": "A2",
+            "presence_clank": 0.1439,
+            "delta": -0.0376,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "amp": "Marshall",
+            "variant": "A1",
+            "presence_clank": 0.1263,
+            "delta": -0.0423,
+            "pass": true
+          },
+          {
+            "di": "Riff C# open strings + high ",
+            "amp": "Marshall",
+            "variant": "A2",
+            "presence_clank": 0.1271,
+            "delta": -0.0415,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "amp": "5150_6505",
+            "variant": "A1",
+            "presence_clank": 0.1826,
+            "delta": 0.0098,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "amp": "5150_6505",
+            "variant": "A2",
+            "presence_clank": 0.1894,
+            "delta": 0.0166,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "amp": "Diezel",
+            "variant": "A1",
+            "presence_clank": 0.1291,
+            "delta": 0.0603,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "amp": "Diezel",
+            "variant": "A2",
+            "presence_clank": 0.1788,
+            "delta": 0.1099,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "amp": "Marshall",
+            "variant": "A1",
+            "presence_clank": 0.1672,
+            "delta": -0.0109,
+            "pass": true
+          },
+          {
+            "di": "Two Chords Play Open Strings",
+            "amp": "Marshall",
+            "variant": "A2",
+            "presence_clank": 0.1673,
+            "delta": -0.0108,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "amp": "5150_6505",
+            "variant": "A1",
+            "presence_clank": 0.1508,
+            "delta": 0.0035,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "amp": "5150_6505",
+            "variant": "A2",
+            "presence_clank": 0.1612,
+            "delta": 0.0138,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "amp": "Diezel",
+            "variant": "A1",
+            "presence_clank": 0.1561,
+            "delta": 0.0355,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "amp": "Diezel",
+            "variant": "A2",
+            "presence_clank": 0.1755,
+            "delta": 0.0549,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "amp": "Marshall",
+            "variant": "A1",
+            "presence_clank": 0.1628,
+            "delta": 0.0151,
+            "pass": true
+          },
+          {
+            "di": "High SOLO Open Strings - Min",
+            "amp": "Marshall",
+            "variant": "A2",
+            "presence_clank": 0.1439,
+            "delta": -0.0038,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "amp_interface_convergence",
+      "pass": true,
+      "detail": {
+        "A1": {
+          "centroid_cv": 0.21142551244178437,
+          "clank_cv": 0.24498403931953353,
+          "per_di": {
+            "Fast Riff dop F  - Telecaster Rail Humbucker.wav": {
+              "centroid_cv": 0.24929214302664815,
+              "clank_cv": 0.29818971671272543,
+              "presence_cv": 0.07907759260377342
+            },
+            "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
+              "centroid_cv": 0.05346141783754213,
+              "clank_cv": 0.04728038551040014,
+              "presence_cv": 0.03126736031391234
+            },
+            "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav": {
+              "centroid_cv": 0.28426536256132684,
+              "clank_cv": 0.30878102094110343,
+              "presence_cv": 0.11194122741539442
+            },
+            "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
+              "centroid_cv": 0.25868312634162033,
+              "clank_cv": 0.3256850341139051,
+              "presence_cv": 0.14070710956909144
+            }
+          }
+        },
+        "A1_flat": {
+          "centroid_cv": 0.23057854989259655,
+          "clank_cv": 0.26714002665321895,
+          "per_di": {
+            "Fast Riff dop F  - Telecaster Rail Humbucker.wav": {
+              "centroid_cv": 0.2927988652117269,
+              "clank_cv": 0.3435651795758411,
+              "presence_cv": 0.08520511330289568
+            },
+            "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
+              "centroid_cv": 0.05584719974875125,
+              "clank_cv": 0.05578892930149484,
+              "presence_cv": 0.044739561073234034
+            },
+            "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav": {
+              "centroid_cv": 0.2920826639807903,
+              "clank_cv": 0.32259218737637363,
+              "presence_cv": 0.13031206021296812
+            },
+            "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
+              "centroid_cv": 0.2815854706291177,
+              "clank_cv": 0.3466138103591662,
+              "presence_cv": 0.14266099110320912
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nam_non_finite_and_a3",
+      "pass": true,
+      "detail": {
+        "non_finite": 0,
+        "a3_max_ood": 0.0
+      }
+    }
+  ],
+  "pass": true,
+  "gate_count": 19,
+  "gates_passed": 19,
+  "a1_parity": {
+    "correlation": 0.99073,
+    "band_delta_db": {
+      "63-125": 0.177,
+      "125-250": 0.042,
+      "250-500": -0.006,
+      "500-1000": -0.008,
+      "1000-2000": -0.012,
+      "2000-4000": -0.016,
+      "4000-8000": 0.064,
+      "8000-16000": 7.347
+    },
+    "max_delta_63_8k_db": 0.177
+  },
+  "alias": {
+    "asr_1x_db": -47.469,
+    "asr_4x_db": -49.588,
+    "asr_4x_adaa_db": -49.752,
+    "asr_4x_adaa_lpf_db": -70.62,
+    "uhf_4x_adaa_pct": 0.1382,
+    "uhf_4x_adaa_lpf_pct": 0.0127,
+    "hf_asr_1x_db": -21.337,
+    "hf_asr_4x_adaa_db": -44.129,
+    "hf_improvement_db": 22.793
+  },
+  "cpu": {
+    "rtf": 0.0222640995
+  },
+  "twotone_probe": {
+    "wet_di": {
+      "ultra_hf_percent": 0.01329538048890078,
+      "dc_offset": -2.0169206575360478e-06,
+      "two_tone_asr_db": -62.24420327054232,
+      "ood_fraction": null,
+      "peak_dbfs": -6.241429241775659
+    },
+    "baseline_amp_di": {
+      "ultra_hf_percent": 5.488483492828454,
+      "dc_offset": -4.933526529857583e-05,
+      "two_tone_asr_db": -21.342508861858086,
+      "ood_fraction": 0,
+      "peak_dbfs": -12.424153320431042
+    },
+    "amp_di": {
+      "ultra_hf_percent": 7.403816347997902,
+      "dc_offset": 4.16955859027136e-05,
+      "two_tone_asr_db": -21.141147293701763,
+      "ood_fraction": 0,
+      "peak_dbfs": -12.18056684369476
+    }
+  },
+  "cases": [
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -6.602525461970069,
+        "rms_dbfs": -18.77125375746093,
+        "crest_db": 12.16872829549086,
+        "dc_offset": -4.161788914930875e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 410.91457171705815,
+        "sfm": 1.4078703196532246e-05,
+        "sub_mud_percent": 31.836744106277497,
+        "fizz_percent": 0.0010300081508050345,
+        "clank_band_percent": 7.108916720382756,
+        "post_cab_fizz_percent": 1.196025896751397,
+        "presence_clank_ratio": 0.1682430592163416,
+        "roughness_vassilakis": 0.3298060231174349
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.032950670467163184,
+          "dc_offset": 2.0172620564699172e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.0
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.011864934755599,
+          "dc_offset": 0.00013731866714202052,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.270083476626674
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": 0,
+        "dc_offset": 0.000137318669,
+        "max_abs_out": 0.306546137,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.557193539483665,
+        "rms_dbfs": -20.92974392318119,
+        "crest_db": 12.372550383697524,
+        "dc_offset": -2.1645872407125447e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 947.3683103292915,
+        "sfm": 5.831692063770893e-05,
+        "sub_mud_percent": 12.168067479247432,
+        "fizz_percent": 0.0046383101222852,
+        "clank_band_percent": 22.52443758896093,
+        "post_cab_fizz_percent": 3.808876061591128,
+        "presence_clank_ratio": 0.16909971876313715,
+        "roughness_vassilakis": 0.35663049762904897
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.004152653102589531,
+          "dc_offset": 9.55424807471535e-09,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -3.1510473419497815
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.083716220002608,
+          "dc_offset": 0.0003254320976628138,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.499245497616915
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -3.15104734,
+        "dc_offset": 0.000325432095,
+        "max_abs_out": 0.298564192,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.083334496568467,
+        "rms_dbfs": -20.92505346714087,
+        "crest_db": 12.841718970572403,
+        "dc_offset": -2.4453086489388265e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 908.9948091993057,
+        "sfm": 5.981910721126599e-05,
+        "sub_mud_percent": 15.995111903412434,
+        "fizz_percent": 0.004668041313046254,
+        "clank_band_percent": 20.853670812068426,
+        "post_cab_fizz_percent": 3.699472944415406,
+        "presence_clank_ratio": 0.17740152214709598,
+        "roughness_vassilakis": 0.3522366384249299
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.022908921057338265,
+          "dc_offset": 0.0006078220549502954,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.215964931732716,
+          "dc_offset": 0.00015784573009677857,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.47287541878384
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.0999998934,
+        "dc_offset": 0.000157845732,
+        "max_abs_out": 0.299472018,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.047928841226463,
+        "rms_dbfs": -19.800153200528793,
+        "crest_db": 12.75222435930233,
+        "dc_offset": -2.0161585671102528e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 684.0843193789001,
+        "sfm": 4.143861892346702e-05,
+        "sub_mud_percent": 25.290940913386816,
+        "fizz_percent": 0.003010541100207983,
+        "clank_band_percent": 15.213225924621291,
+        "post_cab_fizz_percent": 2.564840561000726,
+        "presence_clank_ratio": 0.16859281349721844,
+        "roughness_vassilakis": 0.3069522842040863
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.03187593231736633,
+          "dc_offset": 0.00030723505867431177,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10001036773043223
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.8247909015530355,
+          "dc_offset": 0.0004162466959592757,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.639392687866883
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100010368,
+        "dc_offset": 0.000416246695,
+        "max_abs_out": 0.329632757,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.229858715557327,
+        "rms_dbfs": -20.514160042738926,
+        "crest_db": 12.284301327181598,
+        "dc_offset": -2.4281424061523355e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 827.4361977624784,
+        "sfm": 4.9885398107641506e-05,
+        "sub_mud_percent": 19.835169388831066,
+        "fizz_percent": 0.0038995493391051745,
+        "clank_band_percent": 19.081412265890176,
+        "post_cab_fizz_percent": 3.25871926229674,
+        "presence_clank_ratio": 0.17077977336729985,
+        "roughness_vassilakis": 0.34508722652108015
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0040368393934586055,
+          "dc_offset": -9.461896133259806e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.863952214786414
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.45504607334012,
+          "dc_offset": 0.00037017313708734257,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.878165562590262
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.86395221,
+        "dc_offset": 0.000370173136,
+        "max_abs_out": 0.320694645,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.131247000313488,
+        "rms_dbfs": -20.17744242826418,
+        "crest_db": 15.04619542795069,
+        "dc_offset": 6.435208083521123e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 702.1735319468428,
+        "sfm": 1.185752703566209e-05,
+        "sub_mud_percent": 5.636889036224881,
+        "fizz_percent": 0.0006929423041982651,
+        "clank_band_percent": 16.123097884795133,
+        "post_cab_fizz_percent": 1.4118186173918257,
+        "presence_clank_ratio": 0.08756497215856014,
+        "roughness_vassilakis": 0.3916600326919918
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.032950670467163184,
+          "dc_offset": 2.0172620564699172e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.0
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.7033084458623585,
+          "dc_offset": -4.065993481146955e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.0120552685272104
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": 0,
+        "dc_offset": -4.06599329e-05,
+        "max_abs_out": 0.793226553,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.6196232399912462,
+        "rms_dbfs": -18.02388245135477,
+        "crest_db": 14.404259211363524,
+        "dc_offset": 2.102736934038732e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1679.266024945252,
+        "sfm": 6.851916641380345e-05,
+        "sub_mud_percent": 1.7238597166271223,
+        "fizz_percent": 0.005527712881509713,
+        "clank_band_percent": 44.35865876133514,
+        "post_cab_fizz_percent": 6.210413065934576,
+        "presence_clank_ratio": 0.14000452762444276,
+        "roughness_vassilakis": 0.3941822280471577
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0015499431396938208,
+          "dc_offset": -4.269863514297493e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -4.3865307378013725
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.9761563549696657,
+          "dc_offset": 7.933525176737618e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.4950548523171574
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -4.38653074,
+        "dc_offset": 7.93352509e-05,
+        "max_abs_out": 0.750321253,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.4828942164615717,
+        "rms_dbfs": -17.483204528619204,
+        "crest_db": 14.000310312157632,
+        "dc_offset": 7.049813787346518e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1800.6131471022645,
+        "sfm": 0.0001009030303718604,
+        "sub_mud_percent": 3.030272213410984,
+        "fizz_percent": 0.008947735866770737,
+        "clank_band_percent": 43.552371300797965,
+        "post_cab_fizz_percent": 7.916214040199426,
+        "presence_clank_ratio": 0.181763100464162,
+        "roughness_vassilakis": 0.38300501318449015
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.01752342135729161,
+          "dc_offset": 0.0005957496308711011,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10000198829608566
+        },
+        "amp_di": {
+          "ultra_hf_percent": 6.222612536406876,
+          "dc_offset": -0.0009574510341317554,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.189239762350225
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100001988,
+        "dc_offset": -0.00095745103,
+        "max_abs_out": 0.777209322,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.7030462219222278,
+        "rms_dbfs": -18.015008789153786,
+        "crest_db": 14.311962567231557,
+        "dc_offset": 6.719363199264213e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1784.8539299708398,
+        "sfm": 0.00010606997666047937,
+        "sub_mud_percent": 3.8292237999805288,
+        "fizz_percent": 0.009155594073826545,
+        "clank_band_percent": 44.813257548043126,
+        "post_cab_fizz_percent": 7.191102783335496,
+        "presence_clank_ratio": 0.1604682001888861,
+        "roughness_vassilakis": 0.3839723585126004
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.01622190097136773,
+          "dc_offset": 0.00022685407284818456,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10011039785218545
+        },
+        "amp_di": {
+          "ultra_hf_percent": 6.495483554653387,
+          "dc_offset": -0.0016840532024636633,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.115791710371821
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100110398,
+        "dc_offset": -0.0016840532,
+        "max_abs_out": 0.783809322,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.706083401124431,
+        "rms_dbfs": -18.202213854028,
+        "crest_db": 14.496130452903568,
+        "dc_offset": 1.6700265372261533e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1620.9396164826176,
+        "sfm": 6.555367626021571e-05,
+        "sub_mud_percent": 1.6157135160469016,
+        "fizz_percent": 0.005205020524004633,
+        "clank_band_percent": 42.96250471603284,
+        "post_cab_fizz_percent": 6.01552301970448,
+        "presence_clank_ratio": 0.1400179775240058,
+        "roughness_vassilakis": 0.3944522123903368
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0040368393934586055,
+          "dc_offset": -9.461896133259806e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.863952214786414
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.775709532409114,
+          "dc_offset": 6.178564958809636e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.0936609037546376
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.86395221,
+        "dc_offset": 6.1785649e-05,
+        "max_abs_out": 0.785808914,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.230702875685651,
+        "rms_dbfs": -22.392803674419895,
+        "crest_db": 13.162100798734244,
+        "dc_offset": -4.826224170348022e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1310.228516008387,
+        "sfm": 4.901210332092761e-05,
+        "sub_mud_percent": 2.6895120386326035,
+        "fizz_percent": 0.004427903705323143,
+        "clank_band_percent": 30.80247221953915,
+        "post_cab_fizz_percent": 5.146919124887655,
+        "presence_clank_ratio": 0.16709435165476016,
+        "roughness_vassilakis": 0.391593708901949
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.032950670467163184,
+          "dc_offset": 2.0172620564699172e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.0
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.2964418744302857,
+          "dc_offset": -6.864535004692412e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.959265963937046
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1,
+        "dc_offset": -6.86453514e-05,
+        "max_abs_out": 0.252369414,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.448100716167549,
+        "rms_dbfs": -22.620106936486014,
+        "crest_db": 12.172006220318465,
+        "dc_offset": -1.0161892670410763e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1754.5543668111263,
+        "sfm": 7.651538061478701e-05,
+        "sub_mud_percent": 1.545684948814675,
+        "fizz_percent": 0.007205469105852071,
+        "clank_band_percent": 48.875022620901554,
+        "post_cab_fizz_percent": 7.317682489250813,
+        "presence_clank_ratio": 0.14972233457588996,
+        "roughness_vassilakis": 0.4041769338935163
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0005609872206146777,
+          "dc_offset": 1.6260868360914933e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.1768160378709277
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.482121246583285,
+          "dc_offset": -0.0002272795662301585,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.264902528483054
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.17681604,
+        "dc_offset": -0.000227279566,
+        "max_abs_out": 0.273372534,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.134116541712896,
+        "rms_dbfs": -22.36116858615123,
+        "crest_db": 12.227052044438334,
+        "dc_offset": -1.9771666868513053e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1761.3472130896605,
+        "sfm": 7.187975263605636e-05,
+        "sub_mud_percent": 2.1255153816476335,
+        "fizz_percent": 0.006654641595685992,
+        "clank_band_percent": 48.22247272083749,
+        "post_cab_fizz_percent": 7.065502275728436,
+        "presence_clank_ratio": 0.14651887132854038,
+        "roughness_vassilakis": 0.40052547390620374
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.029230081594319682,
+          "dc_offset": 0.0027715955073899273,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.20014937066324,
+          "dc_offset": -0.0006475013938946087,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.007036338059702
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.000647501392,
+        "max_abs_out": 0.281610067,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.466845897664788,
+        "rms_dbfs": -22.250135362077962,
+        "crest_db": 12.783289464413174,
+        "dc_offset": -2.5217617741170034e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1845.379499710616,
+        "sfm": 7.483770235392159e-05,
+        "sub_mud_percent": 3.5228924034987745,
+        "fizz_percent": 0.006944265810936929,
+        "clank_band_percent": 52.5831835912132,
+        "post_cab_fizz_percent": 7.966898356018394,
+        "presence_clank_ratio": 0.15151038434557024,
+        "roughness_vassilakis": 0.3970516636313293
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.049260401044796995,
+          "dc_offset": 0.006671672408571918,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.130039304634454,
+          "dc_offset": -0.0005967373759100148,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.138309290431884
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.000596737376,
+        "max_abs_out": 0.311232209,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.760693846820395,
+        "rms_dbfs": -22.557949283025145,
+        "crest_db": 11.79725543620475,
+        "dc_offset": -9.320590384467634e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1759.77133456638,
+        "sfm": 7.440766448704696e-05,
+        "sub_mud_percent": 1.4077755511460277,
+        "fizz_percent": 0.007050656111975783,
+        "clank_band_percent": 47.9383300934954,
+        "post_cab_fizz_percent": 7.095853786318679,
+        "presence_clank_ratio": 0.14802046238322122,
+        "roughness_vassilakis": 0.40341021690999584
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0040368393934586055,
+          "dc_offset": -9.461896133259806e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.863952214786414
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.479921041350671,
+          "dc_offset": -0.00018117743229933224,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.040842679771128
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -7.86395221,
+        "dc_offset": -0.000181177432,
+        "max_abs_out": 0.280516145,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.2351872889814475,
+        "rms_dbfs": -18.788749461917952,
+        "crest_db": 11.553562172936505,
+        "dc_offset": 1.5440658242114877e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 427.07838201352547,
+        "sfm": 1.1752210906888557e-05,
+        "sub_mud_percent": 26.00192821316015,
+        "fizz_percent": 0.0007867148420357431,
+        "clank_band_percent": 7.57320072231176,
+        "post_cab_fizz_percent": 1.0921151124652826,
+        "presence_clank_ratio": 0.14420786567134702,
+        "roughness_vassilakis": 0.34621495323401286
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.5208175479775076,
+          "dc_offset": 2.5993466178576153e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -2.9999995180030155
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.5869018942760618,
+          "dc_offset": -0.00034677459888333035,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.256580534313018
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -2.99999952,
+        "dc_offset": -0.000346774601,
+        "max_abs_out": 0.344485519,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.116873815975396,
+        "rms_dbfs": -20.160928822184026,
+        "crest_db": 12.04405500620863,
+        "dc_offset": -5.83631437647412e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1030.022773319099,
+        "sfm": 5.1906817225698775e-05,
+        "sub_mud_percent": 6.276671282340875,
+        "fizz_percent": 0.00409416647264239,
+        "clank_band_percent": 25.61469193652267,
+        "post_cab_fizz_percent": 3.705378335621396,
+        "presence_clank_ratio": 0.14465832127920647,
+        "roughness_vassilakis": 0.31947204639251753
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.010047902786294787,
+          "dc_offset": 2.7887191622309275e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -4.325976022358021
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.6853252445658415,
+          "dc_offset": -0.00012099669847479656,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.59074762985695
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -4.32597602,
+        "dc_offset": -0.000120996696,
+        "max_abs_out": 0.295435462,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.096087332087489,
+        "rms_dbfs": -20.19111088415051,
+        "crest_db": 12.095023552063022,
+        "dc_offset": -4.313153149330185e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1100.0557678595565,
+        "sfm": 6.391596903347426e-05,
+        "sub_mud_percent": 6.8344908746163755,
+        "fizz_percent": 0.005043452255620318,
+        "clank_band_percent": 26.60712192603255,
+        "post_cab_fizz_percent": 4.103450915098657,
+        "presence_clank_ratio": 0.1542237798776657,
+        "roughness_vassilakis": 0.3191884119739327
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0693057857037552,
+          "dc_offset": 0.00016803296782402584,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10000198829608566
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.627891889779739,
+          "dc_offset": 0.00017218056951036567,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.895411212899766
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100001988,
+        "dc_offset": 0.00017218057,
+        "max_abs_out": 0.320058544,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.293356278445746,
+        "rms_dbfs": -19.700206700551185,
+        "crest_db": 12.406850422105439,
+        "dc_offset": -5.265699280410395e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 725.5277330821401,
+        "sfm": 3.3135286224428836e-05,
+        "sub_mud_percent": 9.493305385648377,
+        "fizz_percent": 0.0023540367985952285,
+        "clank_band_percent": 16.872516297617732,
+        "post_cab_fizz_percent": 2.2958560578882445,
+        "presence_clank_ratio": 0.13607075657188142,
+        "roughness_vassilakis": 0.2807713655386475
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.07679250989625583,
+          "dc_offset": 0.00032897033861489664,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.1001742920407263
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.368158194348889,
+          "dc_offset": 0.0002278402474772173,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.697465147137322
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100174292,
+        "dc_offset": 0.000227840245,
+        "max_abs_out": 0.327436236,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.569882956484135,
+        "rms_dbfs": -20.2334655464537,
+        "crest_db": 12.663582589969565,
+        "dc_offset": 4.686457951386258e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 982.2067196889664,
+        "sfm": 4.93640652267076e-05,
+        "sub_mud_percent": 11.891660013500793,
+        "fizz_percent": 0.003871768279290685,
+        "clank_band_percent": 23.819854753796356,
+        "post_cab_fizz_percent": 3.55788527202652,
+        "presence_clank_ratio": 0.14936637140742734,
+        "roughness_vassilakis": 0.34243300797463566
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.010438033008570572,
+          "dc_offset": 2.850937995575157e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.6919238785710435
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.6505573072173565,
+          "dc_offset": -0.0003343306968259702,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.03276511643267
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.69192388,
+        "dc_offset": -0.000334330698,
+        "max_abs_out": 0.315037116,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.566052616282289,
+        "rms_dbfs": -21.715964995757666,
+        "crest_db": 17.149912379475378,
+        "dc_offset": 2.4004133721905686e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1062.3227058401271,
+        "sfm": 2.1339254776952326e-05,
+        "sub_mud_percent": 2.6872103422029907,
+        "fizz_percent": 0.001434776907119863,
+        "clank_band_percent": 19.346099981140725,
+        "post_cab_fizz_percent": 3.5110251879905046,
+        "presence_clank_ratio": 0.18148490865927389,
+        "roughness_vassilakis": 0.34096921582392886
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.5208175479775076,
+          "dc_offset": 2.5993466178576153e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -2.9999995180030155
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.4090938381745866,
+          "dc_offset": 6.723626379770489e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.574414729794186
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -2.99999952,
+        "dc_offset": 6.72362626e-05,
+        "max_abs_out": 0.743497048,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.9610720440635068,
+        "rms_dbfs": -18.423648530749507,
+        "crest_db": 14.462576486686,
+        "dc_offset": -5.897266482841928e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2068.0271340270374,
+        "sfm": 6.336042135687314e-05,
+        "sub_mud_percent": 0.6249611927326837,
+        "fizz_percent": 0.0050340863024933985,
+        "clank_band_percent": 52.80783448927748,
+        "post_cab_fizz_percent": 5.801985050626849,
+        "presence_clank_ratio": 0.10986977797404152,
+        "roughness_vassilakis": 0.3539197359010923
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.003808603471934887,
+          "dc_offset": -1.3116668412880136e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.10789905278494
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.872464608341017,
+          "dc_offset": 0.00013504577413632338,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.415666844398589
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -5.10789905,
+        "dc_offset": 0.000135045779,
+        "max_abs_out": 0.757210523,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -2.8512242755693036,
+        "rms_dbfs": -16.959982035463423,
+        "crest_db": 14.108757759894118,
+        "dc_offset": -1.7384257746167432e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2191.7239102148105,
+        "sfm": 8.810217409408528e-05,
+        "sub_mud_percent": 0.8938351289079792,
+        "fizz_percent": 0.0076725485734031465,
+        "clank_band_percent": 50.67641770794455,
+        "post_cab_fizz_percent": 7.291220433639771,
+        "presence_clank_ratio": 0.14387797645169234,
+        "roughness_vassilakis": 0.3521563693001427
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.06410272605167772,
+          "dc_offset": 0.00012697600432302043,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10000879658587648
+        },
+        "amp_di": {
+          "ultra_hf_percent": 5.774413768277978,
+          "dc_offset": -0.00020615780399123215,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -1.5985986674450958
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100008797,
+        "dc_offset": -0.000206157808,
+        "max_abs_out": 0.831897951,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.603477169227837,
+        "rms_dbfs": -19.25001067729985,
+        "crest_db": 15.646533508072014,
+        "dc_offset": -1.9977353809025936e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2100.797235552771,
+        "sfm": 8.846042607498343e-05,
+        "sub_mud_percent": 1.8947965620522156,
+        "fizz_percent": 0.007372326523771613,
+        "clank_band_percent": 48.58975613300462,
+        "post_cab_fizz_percent": 6.7322672345889805,
+        "presence_clank_ratio": 0.13855322130369951,
+        "roughness_vassilakis": 0.3577170424710575
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.04750494975965746,
+          "dc_offset": 0.0003975554560260799,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10010935041038738
+        },
+        "amp_di": {
+          "ultra_hf_percent": 5.673660999052308,
+          "dc_offset": -0.000730297472433826,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.2464568510941403
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.10010935,
+        "dc_offset": -0.000730297471,
+        "max_abs_out": 0.77210639,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.106885466299296,
+        "rms_dbfs": -18.759010493275188,
+        "crest_db": 14.652125026975892,
+        "dc_offset": -5.154681345901243e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1950.3545365159289,
+        "sfm": 6.002813881893842e-05,
+        "sub_mud_percent": 0.5632523854555207,
+        "fizz_percent": 0.004606798514573728,
+        "clank_band_percent": 50.69521755987163,
+        "post_cab_fizz_percent": 5.570756221038325,
+        "presence_clank_ratio": 0.10988721400513171,
+        "roughness_vassilakis": 0.3575062694404632
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.010438033008570572,
+          "dc_offset": 2.850937995575157e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.6919238785710435
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.590982926419727,
+          "dc_offset": 0.00012025124202368588,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.350795022562607
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.69192388,
+        "dc_offset": 0.00012025124,
+        "max_abs_out": 0.762887035,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.437030520067001,
+        "rms_dbfs": -22.008130029411426,
+        "crest_db": 12.571099509344425,
+        "dc_offset": 1.0140895414694147e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1692.3131137464047,
+        "sfm": 5.352381916366615e-05,
+        "sub_mud_percent": 1.8763277569147407,
+        "fizz_percent": 0.0049529776546088,
+        "clank_band_percent": 36.14375221706228,
+        "post_cab_fizz_percent": 6.094289220604613,
+        "presence_clank_ratio": 0.16861252213121633,
+        "roughness_vassilakis": 0.36404863424936984
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.5208175479775076,
+          "dc_offset": 2.5993466178576153e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -2.9999995180030155
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.7233706968515996,
+          "dc_offset": -9.498143653247672e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.798450291508964
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -3.99999952,
+        "dc_offset": -9.49814366e-05,
+        "max_abs_out": 0.257085429,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.253237395311881,
+        "rms_dbfs": -22.027284308658686,
+        "crest_db": 11.774046913346805,
+        "dc_offset": 6.844436992964151e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2069.389278554732,
+        "sfm": 8.080756958975782e-05,
+        "sub_mud_percent": 0.6706487574715346,
+        "fizz_percent": 0.007593452938347462,
+        "clank_band_percent": 57.142343653967785,
+        "post_cab_fizz_percent": 7.216545254322364,
+        "presence_clank_ratio": 0.12629067680568032,
+        "roughness_vassilakis": 0.4169342450129609
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0012344082918477914,
+          "dc_offset": 8.260854072132921e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.5198374169457836
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.997434877185395,
+          "dc_offset": -0.00011585458719142617,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.837949077773455
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.51983742,
+        "dc_offset": -0.000115854588,
+        "max_abs_out": 0.255919022,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.33698723431931,
+        "rms_dbfs": -21.847247128839385,
+        "crest_db": 11.510259894520075,
+        "dc_offset": 1.2002212377751027e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2125.944767428522,
+        "sfm": 8.114350107540864e-05,
+        "sub_mud_percent": 0.7326780818487911,
+        "fizz_percent": 0.007632082930867056,
+        "clank_band_percent": 56.23475692920318,
+        "post_cab_fizz_percent": 7.147149108958091,
+        "presence_clank_ratio": 0.12709486977877407,
+        "roughness_vassilakis": 0.40793370561646114
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0740321352648618,
+          "dc_offset": 0.0011557553678343776,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 5.106893484842071,
+          "dc_offset": -0.000286459297212012,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.739741391797498
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.000286459299,
+        "max_abs_out": 0.258828991,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.083598105832765,
+        "rms_dbfs": -21.951192301136114,
+        "crest_db": 11.867594195303349,
+        "dc_offset": 7.853053119375415e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2149.7560356146264,
+        "sfm": 7.890617967332962e-05,
+        "sub_mud_percent": 1.3653577265004295,
+        "fizz_percent": 0.007451973174430781,
+        "clank_band_percent": 58.72649621839074,
+        "post_cab_fizz_percent": 7.737559103021359,
+        "presence_clank_ratio": 0.13175584448707958,
+        "roughness_vassilakis": 0.42732791600812264
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.11229714157053154,
+          "dc_offset": 0.0052884447483602225,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.656736253285933,
+          "dc_offset": -0.0002962713273969108,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.068432889796247
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.000296271328,
+        "max_abs_out": 0.279626532,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.091034125209752,
+        "rms_dbfs": -21.807683634120355,
+        "crest_db": 12.716649508910603,
+        "dc_offset": 1.0490533471594316e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2070.046905044924,
+        "sfm": 7.609227207731497e-05,
+        "sub_mud_percent": 0.7256491142707677,
+        "fizz_percent": 0.0071494176891423915,
+        "clank_band_percent": 55.71837290784385,
+        "post_cab_fizz_percent": 6.779880604019589,
+        "presence_clank_ratio": 0.1216812381659684,
+        "roughness_vassilakis": 0.3899228280286446
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.010438033008570572,
+          "dc_offset": 2.850937995575157e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.6919238785710435
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.910966380295921,
+          "dc_offset": -1.2476037788606634e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -12.068607597682634
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -7.69192388,
+        "dc_offset": -1.24760386e-05,
+        "max_abs_out": 0.249212388,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.620155174995267,
+        "rms_dbfs": -18.983974772127496,
+        "crest_db": 11.36381959713223,
+        "dc_offset": 1.585232873117311e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 415.35821784784065,
+        "sfm": 1.3505050109646391e-05,
+        "sub_mud_percent": 16.9111876072185,
+        "fizz_percent": 0.0009912084722846313,
+        "clank_band_percent": 6.579124381320331,
+        "post_cab_fizz_percent": 1.1365465898602682,
+        "presence_clank_ratio": 0.17275043364238396,
+        "roughness_vassilakis": 0.3698097715126645
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00012095964368303316,
+          "dc_offset": 8.086621016263962e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.093770031193463
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.0172696809262376,
+          "dc_offset": 0.00019622886903627649,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.689827559592498
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.09377003,
+        "dc_offset": 0.000196228869,
+        "max_abs_out": 0.292084584,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.191403900645017,
+        "rms_dbfs": -21.230635293720113,
+        "crest_db": 12.039231393075095,
+        "dc_offset": 1.549282241473725e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 843.6270448527383,
+        "sfm": 4.935759988413947e-05,
+        "sub_mud_percent": 8.891704110560127,
+        "fizz_percent": 0.0038398550018489347,
+        "clank_band_percent": 17.909693096430022,
+        "post_cab_fizz_percent": 3.269731117065275,
+        "presence_clank_ratio": 0.18256767994070416,
+        "roughness_vassilakis": 0.41558415686524247
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.000303551752762364,
+          "dc_offset": -1.20271357261712e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -4.923201015787412
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.552746607039542,
+          "dc_offset": 0.00040373813190737245,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.228890746327785
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -4.92320102,
+        "dc_offset": 0.000403738131,
+        "max_abs_out": 0.308003353,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.189659893928264,
+        "rms_dbfs": -21.47692391229186,
+        "crest_db": 12.287264018363595,
+        "dc_offset": 1.5664964005689474e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 858.7768660872827,
+        "sfm": 5.482708875950055e-05,
+        "sub_mud_percent": 9.703445618968201,
+        "fizz_percent": 0.004261903051491459,
+        "clank_band_percent": 17.975446010940434,
+        "post_cab_fizz_percent": 3.4041547621900814,
+        "presence_clank_ratio": 0.18937804158618393,
+        "roughness_vassilakis": 0.420934417524738
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0003550707053855133,
+          "dc_offset": 8.561408768316631e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10075355096577363
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.953873507840756,
+          "dc_offset": 0.00011868037449101926,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.707954301992507
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100753551,
+        "dc_offset": 0.000118680372,
+        "max_abs_out": 0.291475663,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.343891949380824,
+        "rms_dbfs": -20.20356085934217,
+        "crest_db": 11.859668909961345,
+        "dc_offset": 4.185557711750242e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 592.3462546307865,
+        "sfm": 3.2612298514583494e-05,
+        "sub_mud_percent": 15.549711019831625,
+        "fizz_percent": 0.002298204941083817,
+        "clank_band_percent": 11.744512138585819,
+        "post_cab_fizz_percent": 2.0490905455658455,
+        "presence_clank_ratio": 0.17447217231218093,
+        "roughness_vassilakis": 0.36908829185257325
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.006224884169048726,
+          "dc_offset": 7.567444527466284e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10031150901776753
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.444364545614789,
+          "dc_offset": 0.000653822794585013,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.981545006231695
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100311509,
+        "dc_offset": 0.000653822794,
+        "max_abs_out": 0.316900377,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.901255488513346,
+        "rms_dbfs": -20.955174721544843,
+        "crest_db": 12.053919233031497,
+        "dc_offset": 1.9170046162019287e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 780.3804652402094,
+        "sfm": 4.5233185648140875e-05,
+        "sub_mud_percent": 10.207034765036523,
+        "fizz_percent": 0.00350202252510598,
+        "clank_band_percent": 16.166457050055953,
+        "post_cab_fizz_percent": 3.0234025353565497,
+        "presence_clank_ratio": 0.18701701467397802,
+        "roughness_vassilakis": 0.41310956820010863
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00028892242825220344,
+          "dc_offset": -2.401892940179258e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -7.1845389744235035
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.142402074764811,
+          "dc_offset": 0.00037768909982010185,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.749756378637532
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -7.18453897,
+        "dc_offset": 0.0003776891,
+        "max_abs_out": 0.29007626,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.7264163672910104,
+        "rms_dbfs": -20.18968540866965,
+        "crest_db": 14.46326904137864,
+        "dc_offset": 1.997208624677158e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 481.36858831581947,
+        "sfm": 3.980875972027009e-06,
+        "sub_mud_percent": 3.4426272916291114,
+        "fizz_percent": 0.00021835348416132604,
+        "clank_band_percent": 9.221880682260277,
+        "post_cab_fizz_percent": 0.6349065131508174,
+        "presence_clank_ratio": 0.06884783430045445,
+        "roughness_vassilakis": 0.42993384999278017
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00012095964368303316,
+          "dc_offset": 8.086621016263962e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.093770031193463
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.22413361057177722,
+          "dc_offset": 6.15870112219831e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -3.565538874509885
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.09377003,
+        "dc_offset": 6.15870114e-05,
+        "max_abs_out": 0.663319938,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.1742274395263586,
+        "rms_dbfs": -19.244935672983242,
+        "crest_db": 15.070708233456884,
+        "dc_offset": -1.7136084537870713e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1322.3051457265128,
+        "sfm": 4.258906405537466e-05,
+        "sub_mud_percent": 1.258882283538289,
+        "fizz_percent": 0.0031697957696618256,
+        "clank_band_percent": 34.59742250184433,
+        "post_cab_fizz_percent": 4.467744687006547,
+        "presence_clank_ratio": 0.129135188806865,
+        "roughness_vassilakis": 0.439790207266103
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00011236754110285224,
+          "dc_offset": -6.213442251428732e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.135430432199746
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.464417008007314,
+          "dc_offset": 0.00011662738258337399,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.5537353841551873
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.13543043,
+        "dc_offset": 0.00011662738,
+        "max_abs_out": 0.745269273,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.051068394108764,
+        "rms_dbfs": -18.66144843268644,
+        "crest_db": 14.610380038577677,
+        "dc_offset": -2.876199829756221e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1532.3725364176241,
+        "sfm": 7.398728773507e-05,
+        "sub_mud_percent": 1.7217623083024245,
+        "fizz_percent": 0.005964368596582381,
+        "clank_band_percent": 36.68444569984223,
+        "post_cab_fizz_percent": 6.558400656349791,
+        "presence_clank_ratio": 0.1787787857014832,
+        "roughness_vassilakis": 0.4283280880298875
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0001793862808662948,
+          "dc_offset": 2.3306883814723515e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10174508469126142
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.43092760313274,
+          "dc_offset": -0.0005102466021437913,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.419982184126586
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.101745085,
+        "dc_offset": -0.000510246605,
+        "max_abs_out": 0.756834432,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.394877979027533,
+        "rms_dbfs": -19.442026056350382,
+        "crest_db": 15.047148077322849,
+        "dc_offset": -4.644811828972329e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1441.6954503807958,
+        "sfm": 8.126111926265325e-05,
+        "sub_mud_percent": 2.6665795525761213,
+        "fizz_percent": 0.0063956116717953735,
+        "clank_band_percent": 36.78433365252789,
+        "post_cab_fizz_percent": 5.754473963065579,
+        "presence_clank_ratio": 0.15643817331104815,
+        "roughness_vassilakis": 0.4310695057294004
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0026556404437316234,
+          "dc_offset": 0.00014047970552466866,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10157641644853549
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.9870868836718065,
+          "dc_offset": -0.0013315693917890041,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -1.9918693048978326
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.101576416,
+        "dc_offset": -0.00133156939,
+        "max_abs_out": 0.795072166,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.256872526396541,
+        "rms_dbfs": -19.260769002219128,
+        "crest_db": 15.003896475822586,
+        "dc_offset": -4.7276916872010153e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1271.4107415717663,
+        "sfm": 4.106607388404961e-05,
+        "sub_mud_percent": 1.2125242747956697,
+        "fizz_percent": 0.00305022566485186,
+        "clank_band_percent": 32.66801540685123,
+        "post_cab_fizz_percent": 4.287639926033564,
+        "presence_clank_ratio": 0.13124886445150713,
+        "roughness_vassilakis": 0.4417488594314423
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00028892242825220344,
+          "dc_offset": -2.401892940179258e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -7.1845389744235035
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.3885968484799154,
+          "dc_offset": 9.449411415275145e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.5796798842394315
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -7.18453897,
+        "dc_offset": 9.44941148e-05,
+        "max_abs_out": 0.743046546,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.91156658678081,
+        "rms_dbfs": -22.84160631391558,
+        "crest_db": 12.930039727134771,
+        "dc_offset": -1.2650278995964836e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1125.3539158546505,
+        "sfm": 4.027074874925304e-05,
+        "sub_mud_percent": 2.1625005209548163,
+        "fizz_percent": 0.00354037975878661,
+        "clank_band_percent": 24.60296335428843,
+        "post_cab_fizz_percent": 4.383242941896115,
+        "presence_clank_ratio": 0.17815914606612182,
+        "roughness_vassilakis": 0.4506694408959644
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00012095964368303316,
+          "dc_offset": 8.086621016263962e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.093770031193463
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.7648814752962454,
+          "dc_offset": -0.00013033670391665066,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.926848219459568
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -7.09377003,
+        "dc_offset": -0.000130336703,
+        "max_abs_out": 0.253313067,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.495637773755071,
+        "rms_dbfs": -23.23020053855123,
+        "crest_db": 12.73456276479616,
+        "dc_offset": 8.012905221962688e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1642.915523596831,
+        "sfm": 7.234968965870813e-05,
+        "sub_mud_percent": 1.341933680824544,
+        "fizz_percent": 0.006618347456067318,
+        "clank_band_percent": 42.76073271561547,
+        "post_cab_fizz_percent": 7.150590731975058,
+        "presence_clank_ratio": 0.16722329758778404,
+        "roughness_vassilakis": 0.45232095116189125
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 3.7298006629665364e-05,
+          "dc_offset": -4.050989515969524e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.6242762996182232
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.267977254401602,
+          "dc_offset": -0.00024400562590478454,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.873186954825371
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.6242763,
+        "dc_offset": -0.000244005625,
+        "max_abs_out": 0.254882859,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.515662225505105,
+        "rms_dbfs": -23.082934503391968,
+        "crest_db": 12.567272277886863,
+        "dc_offset": 4.2049015897003014e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1662.930496134315,
+        "sfm": 6.937200109002369e-05,
+        "sub_mud_percent": 1.6650926805173156,
+        "fizz_percent": 0.006252951518209528,
+        "clank_band_percent": 42.369693583830674,
+        "post_cab_fizz_percent": 7.088997912298746,
+        "presence_clank_ratio": 0.16731293792042157,
+        "roughness_vassilakis": 0.45454844609707246
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0014770032311060154,
+          "dc_offset": 0.00020736985280267093,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.999136604398987,
+          "dc_offset": -0.0005705516920558522,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.246480969212058
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.000570551693,
+        "max_abs_out": 0.27395292,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.772358184756694,
+        "rms_dbfs": -22.876534352311474,
+        "crest_db": 13.10417616755478,
+        "dc_offset": 7.054805722220462e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1760.981327623749,
+        "sfm": 7.063388006050902e-05,
+        "sub_mud_percent": 2.8534516638613847,
+        "fizz_percent": 0.006496767884531332,
+        "clank_band_percent": 47.620609298696145,
+        "post_cab_fizz_percent": 7.899797752579382,
+        "presence_clank_ratio": 0.16589031238614746,
+        "roughness_vassilakis": 0.4417025298030613
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.013762665967281523,
+          "dc_offset": 0.007152072981537484,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.852742926146089,
+          "dc_offset": -0.0003374808189390079,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.62623943390186
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.000337480819,
+        "max_abs_out": 0.294230731,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.98037204062663,
+        "rms_dbfs": -23.194378220144817,
+        "crest_db": 12.214006179518186,
+        "dc_offset": -1.4458653581969663e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1620.78562988319,
+        "sfm": 6.90572817575007e-05,
+        "sub_mud_percent": 1.4771677215622634,
+        "fizz_percent": 0.006263866195982996,
+        "clank_band_percent": 41.246382880573066,
+        "post_cab_fizz_percent": 6.900464568144884,
+        "presence_clank_ratio": 0.16729865957276424,
+        "roughness_vassilakis": 0.4533350709313875
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00028892242825220344,
+          "dc_offset": -2.401892940179258e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -7.1845389744235035
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.1273445739213255,
+          "dc_offset": -0.00022100425313053762,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.95492006108575
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -8.18453897,
+        "dc_offset": -0.000221004252,
+        "max_abs_out": 0.252495716,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.495254979914346,
+        "rms_dbfs": -26.093452216033924,
+        "crest_db": 16.598197236119578,
+        "dc_offset": 6.721868401273329e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1597.6247570426144,
+        "sfm": 5.2811885927042135e-05,
+        "sub_mud_percent": 3.2046170834260286,
+        "fizz_percent": 0.006374557544868136,
+        "clank_band_percent": 42.5301574486907,
+        "post_cab_fizz_percent": 6.26768727574141,
+        "presence_clank_ratio": 0.14737042258314897,
+        "roughness_vassilakis": 0.2878519417480989
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0006656182796991762,
+          "dc_offset": 9.679790486892064e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.290448682480946
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.1685564768107346,
+          "dc_offset": 0.00032906244486136473,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.993578986466323
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -5.29044868,
+        "dc_offset": 0.000329062442,
+        "max_abs_out": 0.316461636,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -11.707162572247963,
+        "rms_dbfs": -24.84863102209995,
+        "crest_db": 13.141468449851988,
+        "dc_offset": 3.940384076967835e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1979.6343613833587,
+        "sfm": 8.978670398646855e-05,
+        "sub_mud_percent": 1.253845181987594,
+        "fizz_percent": 0.010950637613401457,
+        "clank_band_percent": 57.498160903464765,
+        "post_cab_fizz_percent": 8.672699487471695,
+        "presence_clank_ratio": 0.1508343806340611,
+        "roughness_vassilakis": 0.3535835548964558
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0025583756059840966,
+          "dc_offset": 6.925723578022136e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -3.74153326870821
+        },
+        "amp_di": {
+          "ultra_hf_percent": 5.886600974969518,
+          "dc_offset": 0.0001921009593286773,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.990025584753068
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -3.74153327,
+        "dc_offset": 0.000192100959,
+        "max_abs_out": 0.316591113,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -11.294139080666676,
+        "rms_dbfs": -24.90987393980209,
+        "crest_db": 13.615734859135413,
+        "dc_offset": 7.316274563262764e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1974.6300183702563,
+        "sfm": 9.609830501639415e-05,
+        "sub_mud_percent": 1.3719844397261651,
+        "fizz_percent": 0.011305427668882054,
+        "clank_band_percent": 55.51856753971458,
+        "post_cab_fizz_percent": 8.948490926248697,
+        "presence_clank_ratio": 0.16118014788201254,
+        "roughness_vassilakis": 0.36287416473060163
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.004118965164453604,
+          "dc_offset": 0.0015869270959471284,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10000041715304564
+        },
+        "amp_di": {
+          "ultra_hf_percent": 6.130050845435303,
+          "dc_offset": 0.00035691236838385773,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.212150948853353
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100000417,
+        "dc_offset": 0.000356912369,
+        "max_abs_out": 0.308597536,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.089055693863358,
+        "rms_dbfs": -25.04447233780262,
+        "crest_db": 14.955416643939262,
+        "dc_offset": 1.1905557177744018e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1956.1751453426705,
+        "sfm": 9.59677624940217e-05,
+        "sub_mud_percent": 1.5801222875992949,
+        "fizz_percent": 0.011192306672899065,
+        "clank_band_percent": 56.78769886404944,
+        "post_cab_fizz_percent": 8.71686632960354,
+        "presence_clank_ratio": 0.15349919972055642,
+        "roughness_vassilakis": 0.3348830933878884
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.035396859804109414,
+          "dc_offset": 0.0031431419563751808,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10002136575027991
+        },
+        "amp_di": {
+          "ultra_hf_percent": 6.128860737301251,
+          "dc_offset": 0.0005809617376734605,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.067462382967493
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100021366,
+        "dc_offset": 0.000580961737,
+        "max_abs_out": 0.313781176,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.893114890445903,
+        "rms_dbfs": -24.994321248874847,
+        "crest_db": 14.101206358428945,
+        "dc_offset": 4.92696526978506e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1948.063674394572,
+        "sfm": 8.699548089880307e-05,
+        "sub_mud_percent": 1.6343067384962786,
+        "fizz_percent": 0.010870964424941072,
+        "clank_band_percent": 55.885671735299155,
+        "post_cab_fizz_percent": 8.72752960814695,
+        "presence_clank_ratio": 0.15616757099180337,
+        "roughness_vassilakis": 0.3473447083525751
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00280162759655039,
+          "dc_offset": 6.924736789784846e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.269590253887919
+        },
+        "amp_di": {
+          "ultra_hf_percent": 5.662528927687407,
+          "dc_offset": 0.00024026598043811668,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.736787399005202
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.26959025,
+        "dc_offset": 0.000240265979,
+        "max_abs_out": 0.32595724,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -6.435223127728759,
+        "rms_dbfs": -23.803864318605072,
+        "crest_db": 17.368641190876314,
+        "dc_offset": -5.7358304784868816e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1786.7606000078063,
+        "sfm": 2.679254999293792e-05,
+        "sub_mud_percent": 0.03953165445896069,
+        "fizz_percent": 0.003351541632763616,
+        "clank_band_percent": 52.382928200899684,
+        "post_cab_fizz_percent": 6.31809534945646,
+        "presence_clank_ratio": 0.12061363437387881,
+        "roughness_vassilakis": 0.24562904080783168
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0006656182796991762,
+          "dc_offset": 9.679790486892064e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.290448682480946
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.6438236038592797,
+          "dc_offset": -2.8091297584159455e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.47062333395549
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -5.29044868,
+        "dc_offset": -2.80912996e-05,
+        "max_abs_out": 0.752434724,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.3198329910314275,
+        "rms_dbfs": -20.591228977781473,
+        "crest_db": 16.271395986750044,
+        "dc_offset": -1.2713710327274822e-09,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2255.2490422004103,
+        "sfm": 7.521177632126003e-05,
+        "sub_mud_percent": 0.03734343515133066,
+        "fizz_percent": 0.011031064914574416,
+        "clank_band_percent": 64.5706532462305,
+        "post_cab_fizz_percent": 10.07807807685294,
+        "presence_clank_ratio": 0.15607830446474963,
+        "roughness_vassilakis": 0.30852326300066363
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.001003006233893081,
+          "dc_offset": 6.92552820888867e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -4.573372720432539
+        },
+        "amp_di": {
+          "ultra_hf_percent": 6.331933592261452,
+          "dc_offset": -7.250173658047033e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.3142665449772974
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -4.57337272,
+        "dc_offset": -7.25020555e-07,
+        "max_abs_out": 0.766102161,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.00580880339577,
+        "rms_dbfs": -20.120931703908,
+        "crest_db": 15.11512290051223,
+        "dc_offset": -1.3885611676076445e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2255.409888296486,
+        "sfm": 0.00010215941531643343,
+        "sub_mud_percent": 0.1605031316022856,
+        "fizz_percent": 0.015500196691852448,
+        "clank_band_percent": 61.08787804658874,
+        "post_cab_fizz_percent": 10.723526345042693,
+        "presence_clank_ratio": 0.17554262298756526,
+        "roughness_vassilakis": 0.3322439510362813
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0026138375174019728,
+          "dc_offset": 0.0009137179763258541,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10000774915633054
+        },
+        "amp_di": {
+          "ultra_hf_percent": 8.639300006369183,
+          "dc_offset": -0.0006780016857577791,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.2551827971577003
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.100007749,
+        "dc_offset": -0.000678001686,
+        "max_abs_out": 0.771331139,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.4943827780476795,
+        "rms_dbfs": -20.708947053319505,
+        "crest_db": 15.214564275271826,
+        "dc_offset": -2.309085034613995e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2341.317884282093,
+        "sfm": 0.00012265059541749436,
+        "sub_mud_percent": 0.1460302749406361,
+        "fizz_percent": 0.01954622507546686,
+        "clank_band_percent": 67.79380480606993,
+        "post_cab_fizz_percent": 11.371346362632313,
+        "presence_clank_ratio": 0.16773429954493685,
+        "roughness_vassilakis": 0.3178462657115873
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0193498983143612,
+          "dc_offset": 0.0020318630201527892,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.10007687977729746
+        },
+        "amp_di": {
+          "ultra_hf_percent": 10.66537268056986,
+          "dc_offset": -0.001127402625172572,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.497144414320657
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.10007688,
+        "dc_offset": -0.00112740263,
+        "max_abs_out": 0.750140799,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.370789651418869,
+        "rms_dbfs": -20.711571059473872,
+        "crest_db": 16.340781408055,
+        "dc_offset": -3.375106307855252e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2234.0912685306757,
+        "sfm": 7.788040895903144e-05,
+        "sub_mud_percent": 0.03503145477155415,
+        "fizz_percent": 0.011283425525988903,
+        "clank_band_percent": 63.49199902422811,
+        "post_cab_fizz_percent": 10.056642554718247,
+        "presence_clank_ratio": 0.15839228106333053,
+        "roughness_vassilakis": 0.3105357857788577
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00280162759655039,
+          "dc_offset": 6.924736789784846e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.269590253887919
+        },
+        "amp_di": {
+          "ultra_hf_percent": 6.451050256776411,
+          "dc_offset": -1.6581644923709278e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.5086425441097497
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.26959025,
+        "dc_offset": -1.65816437e-05,
+        "max_abs_out": 0.749148399,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -12.315201126356799,
+        "rms_dbfs": -25.626127184941364,
+        "crest_db": 13.310926058584565,
+        "dc_offset": -6.322876393165575e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1949.6380654844686,
+        "sfm": 5.5630212923431004e-05,
+        "sub_mud_percent": 0.21966124795186898,
+        "fizz_percent": 0.007085173450320358,
+        "clank_band_percent": 54.416907600120915,
+        "post_cab_fizz_percent": 8.035899102606265,
+        "presence_clank_ratio": 0.14767283656869193,
+        "roughness_vassilakis": 0.3570611633834368
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0006656182796991762,
+          "dc_offset": 9.679790486892064e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.290448682480946
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.6296552479259767,
+          "dc_offset": -0.00030847634519289984,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.504860767092245
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.29044868,
+        "dc_offset": -0.000308476344,
+        "max_abs_out": 0.26592364,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -11.793325190893285,
+        "rms_dbfs": -24.841440841205483,
+        "crest_db": 13.048115650312198,
+        "dc_offset": -6.6260860072305e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2098.665216092829,
+        "sfm": 6.736738992277825e-05,
+        "sub_mud_percent": 0.1280195839873922,
+        "fizz_percent": 0.00859889183823435,
+        "clank_band_percent": 61.25655752661295,
+        "post_cab_fizz_percent": 9.972302808925276,
+        "presence_clank_ratio": 0.16279567790914146,
+        "roughness_vassilakis": 0.3919503257321674
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00031974293417590143,
+          "dc_offset": 2.6689915313995277e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.2577007847680869
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.325160131167439,
+          "dc_offset": -0.00032305292661452745,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -12.353895914216022
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.25770078,
+        "dc_offset": -0.000323052926,
+        "max_abs_out": 0.241159964,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -11.615726042236442,
+        "rms_dbfs": -24.295045655397804,
+        "crest_db": 12.679319613161361,
+        "dc_offset": -2.7882743084396067e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2082.2423235265546,
+        "sfm": 6.247211742873027e-05,
+        "sub_mud_percent": 0.13650749652813396,
+        "fizz_percent": 0.007844386326475364,
+        "clank_band_percent": 61.05721969285831,
+        "post_cab_fizz_percent": 8.785002953049249,
+        "presence_clank_ratio": 0.14388147703484122,
+        "roughness_vassilakis": 0.38938617201879794
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.014875374766044145,
+          "dc_offset": 0.010858124843252215,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.9108432992478734,
+          "dc_offset": -0.0013608056673841237,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.337949647047804
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.00136080567,
+        "max_abs_out": 0.271083135,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.946533939276566,
+        "rms_dbfs": -24.031620369282145,
+        "crest_db": 13.085086430005578,
+        "dc_offset": -3.030928281964914e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2130.747527334625,
+        "sfm": 6.0903385724417775e-05,
+        "sub_mud_percent": 0.1368794494706712,
+        "fizz_percent": 0.007669342517085156,
+        "clank_band_percent": 65.97095040812478,
+        "post_cab_fizz_percent": 10.115936159787648,
+        "presence_clank_ratio": 0.1533392515524803,
+        "roughness_vassilakis": 0.40046342683973335
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.06514686055717443,
+          "dc_offset": 0.024192642619042977,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.09999989343876212
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.75188013499711,
+          "dc_offset": -0.00147926965030035,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.550857619290895
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1.09999989,
+        "dc_offset": -0.00147926965,
+        "max_abs_out": 0.296795365,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "A1_flat",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -11.725460962431304,
+        "rms_dbfs": -24.934046750491795,
+        "crest_db": 13.20858578806049,
+        "dc_offset": -8.856538734483282e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2090.526534957811,
+        "sfm": 6.354105295001596e-05,
+        "sub_mud_percent": 0.14737084877299353,
+        "fizz_percent": 0.0083825122969821,
+        "clank_band_percent": 62.5360483154354,
+        "post_cab_fizz_percent": 8.938625888804564,
+        "presence_clank_ratio": 0.1429355728350091,
+        "roughness_vassilakis": 0.3860630677935952
+      },
+      "pre": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00280162759655039,
+          "dc_offset": 6.924736789784846e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.269590253887919
+        },
+        "amp_di": {
+          "ultra_hf_percent": 4.197136304336106,
+          "dc_offset": -0.00043194391650352906,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.890037917131384
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -7.26959025,
+        "dc_offset": -0.000431943915,
+        "max_abs_out": 0.25438888,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    }
+  ],
+  "audition": [
+    "data/iter_2b/audition/fast_riff__5150__bypass.wav",
+    "data/iter_2b/audition/fast_riff__5150__A1.wav",
+    "data/iter_2b/audition/fast_riff__5150__A2.wav",
+    "data/iter_2b/audition/fast_riff__Diezel__bypass.wav",
+    "data/iter_2b/audition/fast_riff__Diezel__A1.wav",
+    "data/iter_2b/audition/fast_riff__Diezel__A2.wav",
+    "data/iter_2b/audition/fast_riff__Marshall__bypass.wav",
+    "data/iter_2b/audition/fast_riff__Marshall__A1.wav",
+    "data/iter_2b/audition/fast_riff__Marshall__A2.wav",
+    "data/iter_2b/audition/riff_cs__5150__bypass.wav",
+    "data/iter_2b/audition/riff_cs__5150__A1.wav",
+    "data/iter_2b/audition/riff_cs__5150__A2.wav",
+    "data/iter_2b/audition/riff_cs__Diezel__bypass.wav",
+    "data/iter_2b/audition/riff_cs__Diezel__A1.wav",
+    "data/iter_2b/audition/riff_cs__Diezel__A2.wav",
+    "data/iter_2b/audition/riff_cs__Marshall__bypass.wav",
+    "data/iter_2b/audition/riff_cs__Marshall__A1.wav",
+    "data/iter_2b/audition/riff_cs__Marshall__A2.wav"
+  ],
+  "plots": [
+    "docs/iterations/iter_2b/plots/tight_sweep_and_dehum_2b.png",
+    "docs/iterations/iter_2b/plots/nam_cpp_comparison_2b.png",
+    "docs/iterations/iter_2b/plots/phase_and_asr_2b.png"
+  ]
+}

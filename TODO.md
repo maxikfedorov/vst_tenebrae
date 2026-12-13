@@ -2,15 +2,11 @@
 
 > Здесь находятся только незавершённые задачи. Выполненные пункты удаляются и фиксируются в `CHANGELOG.md` и `docs/SPEC.md`.
 
-## Итерация 2B — C++20 Полюс A (`DI Sculpt` + `CLANK` + `PUSH` + `Amp Interface`)
+## Итерация 2B — остаток после базовой реализации
 
-- [ ] Перенести `zdf_svf.h`: Cytomic TPT/ZDF SVF (LP/HP/Bell/Shelf), `double`, по-сэмпловая модуляция.
-- [ ] Перенести Stage 0: DC blocker, Input Trim, Gate с гистерезисом, De-Humbucker morph, guard LPF, dynamic Mud Cut и in-line Pick Attack.
-- [ ] Перенести CLANK: Pre-HPF `60..360 Hz`, Mid-Clank bell, HIIR 4x, ADAA1 с исправленной первообразной, dynamic bias, Anti-Fizz LPF, DC blocker и drive compensation.
-- [ ] Подключить `CORE_PUSH` и 4 профиля `Amp Interface` с `20 ms` кроссфейдом.
-- [ ] Встроить Полюс A в `tenebrae_engine` вместо линейного wet passthrough, сохранив hard-bypass и нулевые аллокации.
-- [ ] Прогнать `tenebrae_cli` (null/silence/phase/ASR/Dead-Control/Multi-SR), NAM-матрицу `Baseline vs A1/A2/A3`, собрать Windows VST3 и задеплоить.
-- [ ] Обновить `docs/SPEC.md`, `README`/`src/README`, отчёт `docs/iterations/iter_2b/iter_2b_report.md`, `CHANGELOG.md` и закоммитить.
+- [ ] Собрать Windows x64 `Tenebrae_VST3`/`Tenebrae_Standalone` и задеплоить (отложено по указанию Заказчика; Linux DSP и NAM-валидация уже зелёные).
+- [ ] Прослушать боевой C++ `A1`/`A2`/`A3` в Ableton Live и подтвердить сохранение характера A1.
+- [ ] Подтвердить у Архитектора калибровочное отклонение A2: `DEHUM_MIX = 50%` и `CLANK = 30%` вместо `100%/15%` — без этого `Presence/Clank` на Diezel превышает `0.20`.
 
 ## Итерация 3A / 3B — DSP Полюс B (`BOIL / SUB / FOLD` + `CORE`) и `REGISTER BRAIN`
 

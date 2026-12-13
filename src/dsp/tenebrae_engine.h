@@ -1,19 +1,19 @@
-// TENEBRAE - clean C++20 DSP skeleton (no JUCE, no APVTS, no NAM).
+// TENEBRAE - clean C++20 DSP core (no JUCE, no APVTS, no NAM).
 //
-// Iteration 1B provides:
-//   * one phase-matched HIIR SSE2 2x/4x domain,
-//   * a bit-exact hard-bypass after an 8 ms complementary crossfade,
-//   * SYS_MIX / CORE_PUSH / SYS_OUTPUT / SafetyLimiter wiring,
-//   * zero-idle hibernation counters.
-// The nonlinear CLANK/BOIL/CORE blocks are implemented in later iterations;
-// the wet branch is an honest linear passthrough inside the shared OS domain.
+// Iteration 2B adds the calibrated Pole A chain:
+//   DI Sculpt & Gate -> CLANK (4x ADAA1) -> PUSH -> Amp Interface,
+// inside the same hard-bypass / hibernation / safety-limiter shell from 1B.
 #pragma once
 
+#include "amp_interface.h"
+#include "clank_stage.h"
+#include "di_sculpt_stage.h"
 #include "parameter_registry.h"
+#include "param_smoother.h"
 
+#include <array>
 #include <atomic>
 #include <cstdint>
-#include <memory>
 #include <vector>
 
 namespace tenebrae
@@ -50,13 +50,15 @@ public:
     float outputPeakDb() const noexcept { return outPeakDb_.load(std::memory_order_relaxed); }
     EngineDiagnostics diagnostics() const noexcept { return diagnostics_; }
 
-private:
-    struct HiirStage;
+    // Test-only access to the calibrated components (phase/parity probes).
+    DiSculptStage& diSculptForTest() noexcept { return diSculpt_; }
+    ClankStage& clankForTest() noexcept { return clank_; }
+    AmpInterface& ampForTest() noexcept { return amp_; }
 
+private:
     void prepareBuffers();
     void resetDspState();
-    void processChannel(int channel, const float* in, float* out, int numSamples, const ParameterSnapshot& snapshot,
-                        bool active, float mix, float pushGain, float outputGain) noexcept;
+    void processChannel(int channel, const float* in, float* out, int numSamples, bool clankOn, float outputGain) noexcept;
     void updatePeaks(const float* in, const float* out, int numSamples) noexcept;
 
     double sampleRate_ = 48000.0;
@@ -65,15 +67,13 @@ private:
     int latencySamples_ = 0;
     bool prepared_ = false;
 
-    std::unique_ptr<HiirStage> up2_;
-    std::unique_ptr<HiirStage> up4_;
-    std::unique_ptr<HiirStage> down4_;
-    std::unique_ptr<HiirStage> down2_;
+    DiSculptStage diSculpt_;
+    ClankStage clank_;
+    AmpInterface amp_;
 
-    std::vector<float> buffer2x_;
-    std::vector<float> buffer4x_;
-    std::vector<float> wet4x_;
-    std::vector<float> mixed4x_;
+    std::vector<float> stageBuf_;
+    std::vector<float> monoIn_;
+    std::vector<float> monoOut_;
     std::vector<float> fadeInScratch_;
 
     double wetGain_ = 0.0; // 0 = hard bypass, 1 = fully processed
@@ -85,7 +85,6 @@ private:
     EngineDiagnostics diagnostics_{};
     alignas(64) std::atomic<float> inPeakDb_{-160.0f};
     alignas(64) std::atomic<float> outPeakDb_{-160.0f};
-    alignas(64) mutable std::atomic<long> nonFiniteScratch_{0};
 };
 
 } // namespace tenebrae

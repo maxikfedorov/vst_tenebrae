@@ -44,6 +44,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 2A — NAM results: 5150 Sub-Mud `31.84 -> 12.15%` and `26.00 -> 6.25%` (A1), Clank Band growth `+15.0/+24.9/+16.1 pp` on 5150/Diezel/Marshall, Presence/Clank ratio `<=0.20`, A3 max OOD `6.85%` (Marshall), Diezel `--override-in-dbu 18` OOD `0`.
 - Iteration 2A — Amp Interface convergence: cross-amp centroid CV `0.211` vs `0.230` Flat, Clank Band CV `0.244` vs `0.267`; 18 A/B audition WAVs in gitignored `data/iter_2a/audition/`; plots `clank_fr_and_dehum.png`, `clank_transfer_and_asr.png`, `nam_comparison_2a.png`.
 
+- Iteration 2B — production C++20 Pole A: `src/dsp/zdf_svf.h` (Cytomic TPT/ZDF SVF + RBJ bell/shelf + `BiquadPoleZero`), `di_sculpt_stage.h` (DC20, trim, hysteresis gate, De-Humbucker morph, guard, dynamic Mud/Pick), `clank_stage.h` (Pre-HPF `50+500·(TIGHT/100)^1.42`, Mid-Clank, HIIR 2x/4x, ADAA1, dynamic bias, Anti-Fizz, DC, drive compensation, PUSH), `amp_interface.h` (four profiles, `20 ms` crossfade), `fast_math.h` (Padé `fastTanh`, tabulated `log cosh`) and `pole_a_presets.h`.
+- Iteration 2B — `tenebrae_engine` now runs `DI Sculpt -> CLANK -> PUSH -> Amp Interface -> SYS_OUTPUT -> SafetyLimiter`, keeps bit-exact hard-bypass, `Mono Sum`/`Dual Mono`, hibernation and zero allocations in `processBlock`; HIIR include path is public for the offline probes.
+- Iteration 2B — `tenebrae_cli` gained `--preset A1|A2|A3`, `--zdf-parity-test`, `--tight-sweep-test`, `--dead-control-pole-a` and `--aliasing-test`; `--hiir-phase-test` now measures the production ClankStage at 2x and 4x.
+- Iteration 2B — calibrated `TIGHT` curve `50+500·(TIGHT/100)^1.42` (A1 `321.2 Hz`, A2 `447 Hz`, 100% `550 Hz`) plus a `-2 dB @ 250 Hz` dip only above 65%; `DEHUM_MIX` is now the sole De-Humbucker morph control.
+- Iteration 2B — recalibrated `A2 Modern Tight Boost` against the NAM bench: `TIGHT 85`, `CLANK 30`, `PUSH +14`, `DEHUM Single 50%`, `MUD 65`, `PICK 45`, `FIZZ 5.7 kHz`; this brings Diezel `Presence/Clank` below `0.20` while keeping 5150 Sub-Mud `<16.5%`.
+- Iteration 2B — `src/scripts/validate_iter_2b.py`: production-C++ gates for null/silence/phase/ASR/tight/De-Humbucker/ZDF parity/A1 parity/`24/24` Dead-Control/Multi-SR/CPU plus the 60-case NAM matrix, 18 audition WAVs and three PNG dashboards.
+
 ### Changed
 
 - `docs/SPEC.md` now contains only current repository state, existing contracts and working commands; history, plans and code internals were removed.
@@ -57,8 +64,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Live Customer DI for the ultra-low register (`D1–F#1`) and dissonant mid chords is still absent; the deterministic synthetic set covers CI registers but does not replace live material.
 - The migrated live-style DI set is `44.1 kHz` while NAM models are typically `48 kHz`; `nam_reamp_cli` must resample.
 - `JUCE 7.0.12`, HIIR, NAM and their submodules are present only in gitignored `external/` and must be re-created via `src/scripts/bootstrap_deps.sh` on a fresh checkout.
-- The production C++ wet branch is still the linear 1B passthrough; the calibrated Pole A exists only in `src/scripts/proto_clank_2a.py` until Iteration 2B.
-- Pole A 2A deliberately deviates from RFC 1A: De-Humbucker source resonance is `2100 Hz` (not `3000 Hz`), Bass VI `fp` is `3300 Hz` (not `2600 Hz`), Pre-HPF uses `60+300·(TIGHT/100)^0.30`, and the clipper has drive compensation `1/(1+9c)`. These changes are calibrated against the NAM bench.
+- Pole A 2B deliberately deviates from the Architect's A2 draft (`DEHUM_MIX 50%`, `CLANK 30%`, `MUD 65%`) because `Single 100% @ 4.8 kHz` pushed the Diezel post-cab `Presence/Clank` above `0.20`; the rest of A2 (`TIGHT 85`, `PUSH +14`, `FIZZ 5.7 kHz`) is preserved.
+- The `2x` phase path reuses the same 2-tap ADAA compensation and measures `~0.95 dB` ripple at `14 kHz`; the production/default `4x` domain is `~0.23 dB`, below the `0.5 dB` gate.
+- Windows x64 VST3/Standalone rebuild and system deploy are deferred to the next pass by the Customer's instruction; Linux DSP, CLI and NAM validation are complete.
+- Pole A 2B keeps the 2A calibration deviations from RFC 1A: De-Humbucker source `2100 Hz`, Bass VI `3300 Hz`, drive compensation `1/(1+9c)`; the Pre-HPF taper is superseded by the 2B `50+500·(TIGHT/100)^1.42` curve.
 - The physical Lemme pickup model is second-order all-pole; the RFC's finite zero at `20 kHz` is an explicit minimum-phase engineering extension, not a literal Lemme circuit element.
 - The recommended `5150`, `Diezel` and `Marshall` NAM profiles are present but lack `input_level_dbu`; the root `_t.nam` duplicates the Diezel `(Ch 2-) EOB bal` file.
 - Cab IRs mix `44.1 kHz` and `48 kHz`, so the bench must resample them.
