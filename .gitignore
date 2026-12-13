@@ -6,7 +6,7 @@ dist/
 backups/
 installer/out/
 
-# External dependencies (JUCE 7.0.12, NeuralAmpModelerCore — pulled by script, never committed)
+# External dependencies (JUCE 7.0.12, HIIR, NeuralAmpModelerCore — pulled by script, never committed)
 external/
 
 # Python isolated environment and caches

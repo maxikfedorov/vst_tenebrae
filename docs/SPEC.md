@@ -1,86 +1,127 @@
+# TENEBRAE — текущая системная спецификация (As-Is)
 
-# TENEBRAE — Текущая системная спецификация (As-Is / SDD)
+**Область:** фактическое содержимое репозитория и рабочие контракты.
 
-> **Правило SDD:** этот файл описывает **исключительно то, что реально существует и проверено в репозитории прямо сейчас**. Обновляется на каждой завершённой фазе `0`, `1B`, `2B`, `3B`, `4B`, `5B`, `6`. Целевой образ см. в `docs/MANIFEST.md`.
+**Ветка:** `main`.
 
-**Версия:** `0.0.1-iter0`
-**Текущая итерация:** `0` (Bootstrap / EDA / NAM-разведка — завершена)
-**Дата обновления:** `2026-12-13`
-**Git:** ветка `main`, первый коммит `chore(iter-0): ...`
+**C++ runtime:** не реализован.
 
----
+## 1. Назначение и границы системы
 
-## 1. Статус подсистем (As-Is)
+TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарного DI перед хайгейн-усилителем. Репозиторий содержит SDD-контур, числовой аудит ассетов, контракты параметров/DSP и детерминированные тестовые входы. Боевые C++ DSP, processor, UI, CLI и сборочный граф отсутствуют. Внешние NAM-исходники присутствуют только как локальная Linux-разведка и не входят в продукт.
 
-| Подсистема                          | Статус  | Детали реализации                                                                                                       |
-| :-------------------------------------------- | :------------ | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Репозиторий и SDD-контур    | `DONE`      | `AGENTS.md`, `docs/MANIFEST.md`, `docs/SPEC.md`, `TODO.md`, `CHANGELOG.md`, `docs/runbooks/`, строгий `.gitignore`, ветка `main` |
-| Тулчейн WSL2 / MinGW / JUCE            | `PARTIAL` | MinGW toolchain + case-shim перенесены; `cmake 3.22.1`, `ninja 1.10.1`, `g++ 11.4`, `mingw-g++-posix 10`, `makensis 3.08` подтверждены; JUCE 7.0.12 ещё не подключён |
-| Python `.venv` и EDA-скрипты        | `DONE`      | `.venv` (Python 3.10.12) развёрнут, `src/scripts/eda_pedal_assets.py` воспроизводит `iter_0_eda.json` + `assets_inspection_sheet.png` |
-| NAM Amp-in-the-Loop стенд                | `RECON`     | `NeuralAmpModelerCore` v0.7.0 (commit `a17870c`) склонирован в `external/`; сабмодули `eigen`/`AudioDSPTools` не инициализированы; `nam_reamp_cli` не написан |
-| Реестр параметров (`APVTS`) | `PENDING`   | Будет зафиксирован в `docs/PARAMETER_REGISTRY.md` в Итерации 1A/1B                                         |
-| DSP-ядро (`tenebrae_dsp`)               | `NONE`      | Боевого C++ кода пока нет                                                                                             |
-| UI (`tenebrae_ui`)                          | `NONE`      | Боевого C++ UI пока нет                                                                                                   |
-| Windows VST3 / Standalone                     | `NONE`      | Целевой путь деплоя: `C:\Program Files\Common Files\VST3\Tenebrae.vst3`; `src/scripts/deploy_vst3.sh` адаптирован и проверен на синтаксис |
+## 2. Карта модулей
 
-## 2. Инвентарь пользовательских исходников (`user/`, read-only)
+| Путь | Ответственность |
+| :--- | :--- |
+| `AGENTS.md` | Операционный регламент, SDD-правила, запреты, формат итераций. |
+| `docs/MANIFEST.md` | Целевой продукт и UX. |
+| `docs/SPEC.md` | Текущее состояние репозитория. |
+| `docs/PARAMETER_REGISTRY.md` | Контракт `48` APVTS ID; runtime-реализации нет. |
+| `docs/iterations/` | RFC DSP, каркаса 1B и NAM-стенда. |
+| `docs/reports/` | Отчёты и строгие JSON-артефакты проверок. |
+| `docs/runbooks/` | Toolchain, DSP/NAM и JUCE UI инварианты. |
+| `TODO.md` | Только незавершённые задачи. |
+| `CHANGELOG.md` | Только выполненные изменения. |
+| `assets/` | `4` шрифта и `11` PNG-спрайтов. |
+| `cmake/` | MinGW toolchain и `Windows.h` case-shim. |
+| `requirements.txt` | Python-зависимости. |
+| `src/scripts/` | Bootstrap, EDA, synth-генератор, font subsets, Windows deploy. |
+| `src/dsp/` | Пусто; C++ DSP не реализован. |
+| `src/processor/` | Пусто; processor/APVTS не реализованы. |
+| `src/ui/` | Пусто; UI не реализован. |
+| `src/cli/` | Пусто; CLI не реализованы. |
+| `installer/` | Пусто; NSIS не реализован. |
+| `data/test_inputs/` | Локальные DI/IR и шесть синтетических WAV; WAV игнорируются Git. |
+| `external/NeuralAmpModelerCore/` | Локальный shallow clone NAM v0.7.0; Git игнорирует каталог. |
+| `user/` | Read-only исходники Заказчика. |
 
-| Файл | Реальный формат | Размер | MD5 |
-| :--- | :--- | :--- | :--- |
-| `user/pedal/pedal_frame_v1.png` | PNG RGBA (альфа-канал реальный) | `2048×2048` | `e7609cf96d0e97e5eccb250d3a4a78aa` |
-| `user/pedal/pedal_reference.jpeg` | **PNG** RGBA (расширение не совпадает) | `2048×2048` | `2eebbfd049cd4dde16b9e955e4045489` |
-| `user/pedal/background_v1.jpeg` | **PNG** RGBA (альфа полностью непрозрачна) | `2336×1752` (ровно `4:3`) | `ec4bce59a13b5ab555e19c573c7e60c2` |
-| `user/pinterest/*.jpg` (6 файлов) | JPEG RGB | `600×572` … `736×1308` | см. `iter_0_eda.json` |
+## 3. Внешние контракты и точки входа
 
-- `user/samples/` — **пусто**: эталонные DI не положены Заказчиком; рабочие копии лежат в `data/test_inputs/` (см. §4).
-- `user/nam/` — **пусто**: 3 профиля (`5150`, `Diezel`, `Marshall`) ожидаются от Заказчика.
+| Точка | Вход | Выход |
+| :--- | :--- | :--- |
+| `src/scripts/bootstrap_env.sh` | `requirements.txt` | Локальный `.venv` и проверка импортов. |
+| `src/scripts/eda_pedal_assets.py` | `user/pedal/`, `user/pinterest/`, `assets/`, WAV | `iter_0_eda.json`, `iter_0_env.json`, контактный лист. |
+| `src/scripts/make_test_inputs.py` | Константы генератора | Шесть WAV и `iter_1a_synth_inputs.json`. |
+| `src/scripts/make_font_subsets.py` | Системные EB Garamond/Liberation Sans | Четыре TTF в `assets/`. |
+| `src/scripts/deploy_vst3.sh` | `Tenebrae.vst3` bundle | Системный Windows VST3 или debug per-user путь. |
+| `docs/PARAMETER_REGISTRY.md` | Архитектурный контракт | Стабильные ID, диапазоны, defaults и роли. |
+| `docs/iterations/iter_1A_skeleton_nam_spec.md` | Контракт 1B | CLI synopsis, калибровка, телеметрия, target graph. |
 
-## 3. Числовой CV-аудит ассетов (As-Is, `docs/reports/iter_0_plots/iter_0_eda.json`)
+- Синтетические WAV: RIFF/WAVE, `48 kHz`, mono, IEEE float32, без timestamped `PEAK` chunk.
+- Мигрированные DI/IR: `44.1 kHz`, stereo, `22.0 s`.
+- `nam_reamp_cli`, `tenebrae_cli`, `tenebrae_ui_snapshot` и plugin entry points не реализованы.
+- `deploy_vst3.sh` по умолчанию использует `C:\Program Files\Common Files\VST3\Tenebrae.vst3`.
 
-### 3.1 `pedal_frame_v1.png` — чистая плата
+## 4. Ключевые сущности и схемы данных
 
-- Силуэт (альфа `>= 250`): `x 367..1680`, `y 419..1630` → `1314×1212 px`. Плата без джеков: `y 475..1630` → `1314×1156 px` (`W/H = 1.137`), центр платы смещён от центра холста на `(-0.5, +28.5) px`.
-- Джековая полоса выступает над верхней кромкой платы на `56 px` (запечена в ассет): 5 непрозрачных групп над кромкой — `x 533–667`, `735–869`, `1177–1311`, `1380–1516` (высота `56 px`) и центральная `x 959–1089` (высота `16 px`).
-- **Ручек на плате нет:** 6 чёрных сокетов (`Ø 71.3 px`, центры `y ≈ 712.4`, `x = 508.7 / 705.7 / 903.5 / 1142.4 / 1340.5 / 1537.6`), внутри `lum mean 3–6`, `std < 8`, `alpha = 255` — то есть вырезанные глухие гнёзда, а не запечённые крутилки.
-- Прочие сокеты: `REGISTER` (`507.6, 1024.2`, `37×42 px`), `FUZZ MODE` (`1537.8, 1025.2`, `71×73 px`), 2 футсвича (`701.3, 1446.6` и `1344.8, 1449.2`, `109×108 px`).
-- Эталонные размеры железа в `pedal_reference.jpeg` (по радиальному профилю `|frame − ref|`): крутилка `Ø ≈ 168 px` (медиана), футсвичи `Ø ≈ 132–144 px`, тумблер и галетник `Ø ≈ 120 px`. **Сокеты (`71 px`) заметно меньше эталонного железа (`168 px`)** — спрайт должен перекрывать сокет с запасом.
-- **Подписи запечены:** 6 групп в полосе `y 813..839` (по числу букв совпадает с `TIGHT / CLANK / PUSH / BOIL / WEIGHT / CORE`), IoU маски чернил с референсом `0.908`. Нижняя граница подписей верхнего ряда: `y = 839` (фрейм).
-- **LED запечены негорящими:** янтарный `(702.5, 1288.0)` `rgb(95,68,31)` и рубиновый `(1343.8, 1287.7)` `rgb(69,30,32)`; в референсе те же точки горят `rgb(233,171,69)` и `rgb(229,70,64)`.
-- `frame` vs `reference`: обе картинки пиксельно совмещены (`2048×2048`, без ресемплинга); `mean |Δ| = 11.27`, `median = 4.67`, `p95 = 46.0`, корреляция яркости на плате `0.799`. Различия локализованы в следах железа.
+| Сущность | Схема |
+| :--- | :--- |
+| Parameter registry | `ID`, `Display Name`, `Type`, `Range`, `Taper`, `Default`, `Unit`, `Smoothing`, `UI Location`, `Physical Role`. |
+| APVTS contract | `10 CORE_*` + `3 SYS_*` + `35 ADV_*`; `SYS_MIDI_CHANNEL` имеет один экземпляр. |
+| Non-APVTS state | `UI_SCALE`, `TOOLTIPS`, `MIX_LOCK`, `MIDI_CC_MAP`, `A/B`. |
+| EDA JSON | `schema`, `generated_by`, `vision_used`, `inventory`, `frame`, `reference`, `hardware_sockets`, `labels`, `leds_and_diff`, `background`, `migrated_sprites`, `test_inputs`, `gates`. |
+| Synth JSON | `schema_version`, `generator`, `deterministic`, `format`, `environment`, `files`, `gate_summary`, `all_pass`. |
+| C++ data schemas | Не реализованы. |
 
-### 3.2 Ловушки альфа-канала
+Факты ассетов:
 
-- `alpha = 253`: `667 px`; диапазон `250..254`: `3175 px` (1-px сглаживание контура). **Порог альфы в UI — `128`, никогда не `253`.**
-- Матовый шум вне силуэта: `37 591 px` с `alpha <= 9` (из них `37 200 px` ровно `alpha = 2`) по всему холсту `2048×2048` — перед использованием ассет обязан быть очищен (`alpha < 8 -> 0`).
+- `pedal_frame_v1.png`: RGBA `2048×2048`; `6` чистых сокетов `Ø71.3 px`; эталонная крутилка `Ø168 px`.
+- Подписи верхнего ряда запечены в `y 813..839`; LED-линзы запечены негорящими.
+- Матовый остаток вне силуэта: `37 591 px`; `alpha=253`: `667 px`.
+- Холст: `960×720`; Top Bar `48 px`; плата `702.5×648.0 px`; масштаб `0.534653`.
+- Контракт UI: крутилка `~89.8 px`; золотая линия и тень под Top Bar; аддитивное свечение LED.
+- `background_v1.jpeg` — PNG `2336×1752`, ровно `4:3`.
 
-### 3.3 `background_v1.jpeg`
+## 5. Конфигурация и внешние интеграции
 
-- Ровно `4:3` (`2336×1752`), средняя яркость `36.9`, медиана `27.7`, `p5 = 3.0`, `p95 = 99.0`, средняя насыщенность `0.455`.
-- Верхняя полоса (эквивалент `48 px` Top Bar = `117 px`): `rgb(48, 50, 53)` против `#171512` → контраст **`1.42:1`** — требуется разделитель/тень под системным баром.
+| Компонент | Фактическое состояние |
+| :--- | :--- |
+| Python | `.venv`, Python `3.10.12`. |
+| Python packages | numpy `2.0.2`, scipy `1.14.1`, matplotlib `3.9.4`, soundfile `0.13.1`, Pillow `11.3.0`, fontTools `4.65.0`. |
+| Host toolchain | cmake `3.22.1`, ninja `1.10.1`, g++ `11.4.0`, MinGW-w64 posix GCC `10`, binutils `2.38`, makensis `3.08-2`. |
+| NAM | v0.7.0, commit `a17870c3b0dfc0a3a49dc053d6f34d6bd2e7a018`, MIT; submodules не инициализированы. |
+| JUCE | Не подключён. |
+| HIIR | Не подключён. |
+| NAM profiles | В репозитории отсутствуют. |
+| Live DI | В репозитории отсутствуют. |
+| Windows target | Bundle не собран; deploy-скрипт проверен только синтаксически и через `--help`. |
 
-### 3.4 Геометрия на холсте `960×720` (Top Bar `48 px`, поля `16/12 px`)
+- `.gitignore` исключает зависимости, окружения, сборки, временные данные и бинарные тестовые входы.
+- `user/pedal/` и `user/pinterest/` версионируются; пользовательские NAM/DI-бинарники исключены.
+- `pedal_reference.jpeg` и `background_v1.jpeg` являются PNG-контейнерами.
 
-- Масштаб `0.534653` (ограничение по высоте), плата на холсте `702.5×648.0 px`, начало `(128.7, 60.0)`.
-- Центр ряда крутилок: `y = 216.9`; диаметр крутилки `89.8 px`, сокета `38.1 px`.
-- Нижняя граница подписей верхнего ряда: **`y = 284.6`** → максимальная высота шторки `Advanced` ≈ **`435 px`** (Top Bar + 6 крутилок + подписи остаются видимыми).
+## 6. Инварианты и жёсткие ограничения
 
-## 4. Перенесённые активы и входные данные
+- Vision-анализ изображений запрещён; инспекция выполняется только численно.
+- `user/` не изменяется.
+- Python используется только через `.venv`.
+- Боевой C++ и сборочный граф в текущем состоянии отсутствуют.
+- NAM не является зависимостью plugin; Linux-only контракт зафиксирован документально.
+- Контракт hard-bypass: оба канала выключены → после `8 ms` `out[n]=in[n]` побитово и `Null Test == 0.0`; runtime не реализован.
+- Контракт DSP: один HIIR-домен, ADAA1 в `double`, Zero-Point Law, ZDF SVF, `RTF < 0.025 @ 96 kHz`; runtime не реализован.
+- Шрифты `EBGaramond12` неполны по части математических символов; числовые readouts используют `UISans`.
+- Плата требует очистки `alpha<8→0` и порога непрозрачности `128` до UI-использования.
+- Top Bar без разделителя имеет контраст `1.42:1`; разделитель включён в UI-контракт.
+- Синтетический генератор не добавляет время генерации в WAV или JSON.
 
-- `assets/` (всё в `snake_case`, MD5 совпадают с донором): `EBGaramond12-Regular/Bold.ttf`, `UISans-Regular/Bold.ttf`, `fs_base.png`, `fs_button.png`, `sw_base.png`, `sw_lever_up/center/down.png`, `knob_black.png`, `icon_undo.png`, `icon_redo.png`, `icon_lock_closed.png`, `icon_lock_open.png`.
-- Калибровка спрайтов в координатах фрейма: `knob_black` (`Ø 459.5 px` непрозрачной части) → `×0.3656` до эталонной крутилки `168 px`; до сокета `×0.1552`.
-- `data/test_inputs/` (в `.gitignore`, воспроизводимо): `di_chug_dropE.wav`, `di_clean_arpeggio.wav`, `di_lead_plus24.wav`, `di_scrapes_dead.wav`, `ir_4x12_synthetic.wav` — все `44.1 кГц`, стерео, `22.0 с`.
-- Покрытие регистров: ультраниз `D1–F#1` — **нет**; низ `G1–D2` — частично; аккорды середины — **нет**; лид `> E4` — есть.
+## 7. Команды запуска и проверки
 
-## 5. Актуальные контракты и метрики
+```bash
+bash src/scripts/bootstrap_env.sh
+.venv/bin/python src/scripts/eda_pedal_assets.py
+.venv/bin/python src/scripts/make_test_inputs.py
+.venv/bin/python -m py_compile src/scripts/eda_pedal_assets.py src/scripts/make_test_inputs.py
+bash -n src/scripts/bootstrap_env.sh src/scripts/deploy_vst3.sh
+bash src/scripts/deploy_vst3.sh --help
+git -C external/NeuralAmpModelerCore rev-parse HEAD
+wc -l docs/SPEC.md
+git status --short
+```
 
-- *Число параметров APVTS:* `0` (черновик формируется в Итерации 1A).
-- *CPU RTF / Null Test / Dead-Control:* ещё не измерялись.
-- *NAM:* `NeuralAmpModelerCore` v0.7.0, `tools/render.cpp` (CLI `render <model.nam> <input.wav> [output.wav]`) читает только моно-WAV и требует совпадения частоты дискретизации с моделью; `metadata.input_level_dbu` парсится в `nam::ModelMetadata`, но **не применяется** к сигналу — это обязано делать наше `nam_reamp_cli`.
+Ожидаемые проверки:
 
-## 6. Известные отклонения и ограничения
-
-- `pedal_reference.jpeg` и `background_v1.jpeg` — на самом деле PNG (расширение не соответствует контейнеру).
-- Матовый шум и `alpha = 253` в `pedal_frame_v1.png` (см. §3.2) — боевой ассет платы ещё не подготовлен.
-- Контраст Top Bar `1.42:1` — требуется разделитель.
-- `EBGaramond12-Bold.ttf` не содержит `—`, `×`, `→`, `≤`, `≥`, `≠`, `≈`, `−`, `∞`; `EBGaramond12-Regular.ttf` не содержит `≈` (только display-шрифт, все значения — на `UISans`).
-- DI-набор не покрывает ультраниз и аккорды; частота `44.1 кГц` против типичных `48 кГц` у `.nam`.
+- `make_test_inputs.py`: `58/58 PASS`, шесть идентичных SHA256 при повторном запуске.
+- `eda_pedal_assets.py`: JSON и контактный лист создаются; известные `FAIL` описаны в отчёте.
+- `docs/SPEC.md`: не более `250` строк и ровно семь разделов.
+- `git status --short`: пусто после коммита.

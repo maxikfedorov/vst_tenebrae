@@ -1,11 +1,11 @@
 # `src/` — карта исходников TENEBRAE
 
-| Каталог | Назначение | Статус (Итерация 0) |
+| Каталог | Ответственность | Текущее состояние |
 | :--- | :--- | :--- |
-| `src/dsp/` | Чистое C++20 DSP-ядро `tenebrae_dsp` (без GUI и APVTS, плоский POD `ParameterSnapshot`, ноль аллокаций в `processBlock`) | пусто |
-| `src/processor/` | `AudioProcessor`, `Editor`, `ParameterLayout`, `Snapshot`, пресеты, `MidiCcRouter` | пусто |
-| `src/ui/` | `LookAndFeel`, `SpriteMipCache`, кастомные контролы, `AdvancedDrawer` | пусто |
-| `src/cli/` | `tenebrae_cli`, `tenebrae_ui_snapshot`, `nam_reamp_cli` | пусто |
-| `src/scripts/` | Python-утилиты и EDA/валидация (строго в локальном `.venv`) | `bootstrap_env.sh`, `deploy_vst3.sh`, `make_font_subsets.py`, `eda_pedal_assets.py` |
+| `src/dsp/` | C++20 DSP-ядро без GUI/APVTS | Не реализовано |
+| `src/processor/` | Processor, Editor, APVTS adapter, presets, MIDI routing | Не реализовано |
+| `src/ui/` | LookAndFeel, sprite cache, controls, Advanced drawer | Не реализовано |
+| `src/cli/` | `tenebrae_cli`, `tenebrae_ui_snapshot`, `nam_reamp_cli` | Не реализовано |
+| `src/scripts/` | Python/bootstrap/deploy и числовая валидация | `bootstrap_env.sh`, `deploy_vst3.sh`, `make_font_subsets.py`, `eda_pedal_assets.py`, `make_test_inputs.py` |
 
-Правила: см. `AGENTS.md` и `docs/runbooks/`. Боевой C++ код DSP/UI в Итерации 0 не пишется.
+Правила: `AGENTS.md` и `docs/runbooks/`. Python запускается только из `.venv`; `user/` не изменяется.

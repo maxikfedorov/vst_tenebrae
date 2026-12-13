@@ -1,43 +1,55 @@
-
 # TODO — Открытые задачи TENEBRAE
 
-> **Правило:** здесь находятся **только незавершённые задачи**. После выполнения задача удаляется из `TODO.md` и переносится в `CHANGELOG.md` + `docs/SPEC.md`.
+> Здесь находятся только незавершённые задачи. Выполненные пункты удаляются и фиксируются в `CHANGELOG.md` и `docs/SPEC.md`.
 
-## Итерация 1A / 1B — Каркас, реестр APVTS, `tenebrae_cli` и NAM Amp-in-the-Loop стенд
+## Итерация 1B — каркас, APVTS, Linux-валидаторы и NAM-стенд
 
-- [ ] Спроектировать финальный реестр `APVTS` (`docs/PARAMETER_REGISTRY.md`) без дублей и UI-мусора.
-- [ ] Подключить `JUCE 7.0.12` и собрать сквозной каркас (`tenebrae_dsp`, `TenebraeAssets`, `tenebrae_ui`, `Tenebrae_VST3/Standalone`, `tenebrae_cli`, `tenebrae_ui_snapshot`).
-- [ ] Инициализировать сабмодули `NeuralAmpModelerCore` (`Dependencies/eigen`, `Dependencies/AudioDSPTools`) и собрать `nam_reamp_cli` (обёртка над `tools/render.cpp`: калибровка `input_level_dbu`, ресемплинг `44.1 -> 48 кГц`, fallback на физический 4x waveshaper).
-- [ ] Собрать Python-стенд `reamp_bench.py` (3 `.nam` усилителя + IR + fallback waveshaper + психоакустические метрики).
-- [ ] Пройти `Null Test == 0.0`, `Silence Sweep < -120 dBFS`, `Multi-SR x Block`, проверить деплой пустого `Tenebrae.vst3` в Ableton Live.
+- [ ] Подключить `external/JUCE` tag `7.0.12` (`4f43011b96eb0636104cb3e433894cda98243626`) и проверить лицензионный режим проекта.
+- [ ] Подключить header-only HIIR v1.50 (`51ec3c01a1762a42f37539f60d95f5ef515b0f4d`), оставить только SSE2-путь, `alignas(16)`, без AVX/AVX2/AVX-512.
+- [ ] Инициализировать `NeuralAmpModelerCore` v0.7.0 (`a17870c3b0dfc0a3a49dc053d6f34d6bd2e7a018`) и submodules Eigen (`bc3b39870ecb690a623a3f49149a358b95c5781d`) / AudioDSPTools (`0827c6c2fc0deced568536142ea86f189e0b98a1`) только для Linux.
+- [ ] Создать `CMakeLists.txt` с изолированным графом `tenebrae_dsp`, `TenebraeAssets`, `tenebrae_ui`, `TenebraePlugin`, `Tenebrae_VST3`, `Tenebrae_Standalone`, `tenebrae_cli`, `tenebrae_ui_snapshot`, `nam_reamp_cli`.
+- [ ] Реализовать APVTS ровно по `docs/PARAMETER_REGISTRY.md`: `48` уникальных ID, один `SYS_MIDI_CHANNEL`, без UI-state и без дублей.
+- [ ] Реализовать non-APVTS state: `UI_SCALE`, `TOOLTIPS`, `MIX_LOCK`, `MIDI_CC_MAP`, `A/B`.
+- [ ] Собрать минимальный `tenebrae_dsp`: плоский POD `ParameterSnapshot`, HIIR 2x/4x, hard-bypass и нулевые аллокации в processing.
+- [ ] Собрать сквозной каркас `Tenebrae_VST3` и `Tenebrae_Standalone`; проверить Windows static link, strip и три VST3-экспорта.
+- [ ] Реализовать `tenebrae_cli` с режимами `null`, `silence`, `phase-mix`, `dead-control`, `multi-sr-block`, `hibernation`.
+- [ ] Реализовать `tenebrae_ui_snapshot` с offscreen-рендером `960×720` и числовым layout-отчётом без vision.
+- [ ] Реализовать `nam_reamp_cli` по `docs/iterations/iter_1A_skeleton_nam_spec.md`: stereo→mono, Lanczos A12, `validate_nam_file`, `Reset()`/`prewarm()`, калибровка, strict/fallback и OOD JSON.
+- [ ] Реализовать `src/scripts/reamp_bench.py`: три NAM-профиля, 4x12 IR, физический 4x waveshaper fallback, метрики и `PASS/FAIL/BLOCKED`.
+- [ ] Подтвердить `Null Test == 0.0` при `CORE_CLANK_ON=false && CORE_BOIL_ON=false` после `8 ms`.
+- [ ] Подтвердить `Silence Sweep < -120 dBFS`, 50/50 phase ripple `< 0.5 dB`, `Dead-Control 100%`, `Multi-SR × Block` и `Hibernation >= 3x`.
+- [ ] Собрать Windows x64 VST3/Standalone, проверить `objdump`, выполнить системный deploy `Tenebrae.vst3` и тест загрузки в Ableton Live.
+- [ ] Оформить отчёт `docs/reports/iter_1B_report.md`, обновить `docs/SPEC.md`, `TODO.md`, `CHANGELOG.md` и сделать атомарный коммит.
 
 ## Итерация 2A / 2B — DSP Полюс A (`CLANK` + `DI Sculpt` + `Amp Interface` + `Safety`)
 
-- [ ] Спроектировать и откалибровать через NAM-стенд: Stage 0 (DC/Trim/Gate), De-Humbucker RLC, асимметричный Clank-шейпер (2x/4x phase-matched oversampling), Post-Clip Fizz LPF, in-line Pick-Attack, `PUSH`, `Amp Interface`, `Zero-Idle Hibernation` и `SafetyLimiter`.
+- [ ] Спроектировать и откалибровать через NAM-стенд: Stage 0 (DC/Trim/Gate), De-Humbucker RLC, асимметричный Clank-шейпер, Post-Clip Fizz LPF, in-line Pick-Attack, `PUSH`, `Amp Interface`, `Zero-Idle Hibernation` и `SafetyLimiter`.
 - [ ] Перенести в боевой C++20, прогнать валидацию и послушать в Ableton Live.
 
 ## Итерация 3A / 3B — DSP Полюс B (`BOIL / SUB / FOLD` + `CORE`) и `REGISTER BRAIN`
 
-- [ ] Спроектировать и откалибровать через NAM-стенд: Starved Voltage-Sag Fuzz (`BOIL`), Analog Sub-Octave Fuzz (`SUB`), Soft Wavefolder (`FOLD`), фазово-согласованный `CORE` кроссовер, порядок стека (`Clank->Boil` / `Boil->Clank` / `Parallel`).
-- [ ] Реализовать и откалибровать `Register Brain` (`RAW / SMART / CHORD` на `BACF + Spectral Tilt + SPL-DET`) на 4 регистрах (ультраниз, низ, аккорды, лид).
-- [ ] Перенести в C++20, пройти 100% `Dead-Control Audit`, проверить звук на 6 Benchmark Scenarios через 5150 / Diezel / Marshall.
+- [ ] Спроектировать и откалибровать через NAM-стенд: Starved Voltage-Sag Fuzz (`BOIL`), Analog Sub-Octave Fuzz (`SUB`), Lockhart Wavefolder (`FOLD`), фазово-согласованный `CORE` и порядок стека.
+- [ ] Провести CPU-бенчмарк Lockhart+ADAA1 против `sin(k·pi·tanh(g·x))` по `ns/sample`, RMS error, THD и aliasing.
+- [ ] Реализовать и откалибровать `Register Brain` на 4 регистрах: ультраниз, низ, аккорды, лид.
+- [ ] Перенести в C++20, пройти 100% `Dead-Control Audit`, проверить 6 Benchmark Scenarios через 5150 / Diezel / Marshall.
 
-## Итерация 4A / 4B — Лицевой UI (`1590DD`, `3+3` крутилки, `REGISTER`, `FUZZ MODE`, `Top System Bar`)
+## Итерация 4A / 4B — лицевой UI (`1590DD`, `3+3`, `REGISTER`, `FUZZ MODE`, Top Bar)
 
-- [ ] Подготовить боевой ассет платы из `user/pedal/pedal_frame_v1.png`: обнулить матовый шум (`alpha < 8 -> 0`), порог альфы `128` (не `253`), проверить сокеты и запечённые подписи (см. `docs/reports/iter_0_report.md`).
-- [ ] Откалибровать `pedal_body`, 6 чёрных ручек (диаметр референса `~168 px` в координатах фрейма против сокета `71 px`), `REGISTER` (база + 3 рычага + пружина), дискретный `FUZZ MODE`, 2 футсвича, LED и `Top System Bar` (`960×720`, воздух и читаемость из 6A).
-- [ ] Реализовать боевой лицевой UI + Undo/Redo + A>B + Mix Lock + заводские пресеты + Windows VST3.
+- [ ] Подготовить боевой ассет платы: `alpha<8→0`, порог альфы `128`, проверить сокеты и запечённые подписи.
+- [ ] Откалибровать плату `702.5×648.0 px`, крутилки `Ø168 px` в координатах фрейма, тумблер, галетник, футсвичи, аддитивные LED и Top Bar с золотой линией/тенью.
+- [ ] Реализовать боевой лицевой UI, Undo/Redo, A>B, Mix Lock, заводские пресеты и Windows VST3.
 
-## Итерация 5A / 5B — Выдвижная шторка `Advanced` (5 вкладок), Codex-иллюстрации и MIDI CC Learn
+## Итерация 5A / 5B — `Advanced`, Codex-иллюстрации и MIDI CC Learn
 
-- [ ] Спроектировать и реализовать 5 вкладок `Advanced` (макс. высота шторки `~435 px` при `960×720`), even-odd spotlight на верхний ряд `3+3`, `MidiCcRouter`, `Codex Miniature` (1:1 иллюстрации) и расширенный пресет-пак.
+- [ ] Реализовать 5 вкладок `Advanced` при высоте шторки не более `~435 px`, spotlight верхнего ряда, `MidiCcRouter`, `Codex Miniature` и расширенный пресет-пак.
 
-## Итерация 6 — Финальный QA, медиа-витрина, NSIS-инсталлятор и релиз `v1.0.0`
+## Итерация 6 — финальный QA, медиа-витрина, NSIS и релиз `v1.0.0`
 
-- [ ] Полный Multi-SR × Block Fuzz (`44.1..192 kHz` × `16..4096`), CPU/Hibernation аудит, 0 MinGW DLL.
-- [ ] Подготовить `README.md`, `LICENSE` (GPLv3), UI-скриншоты, NSIS `Setup.exe`, `Portable.zip`, `SHA256SUMS.txt` и тег `v1.0.0`.
+- [ ] Пройти `44.1..192 kHz × 16..4096`, CPU/Hibernation аудит и подтвердить `0` MinGW DLL.
+- [ ] Подготовить `README.md`, `LICENSE`, UI-скриншоты, NSIS `Setup.exe`, `Portable.zip`, `SHA256SUMS.txt` и тег `v1.0.0`.
 
-## Блокер Заказчика (входные данные)
+## Блокер Заказчика — входные данные
 
-- [ ] Положить в `user/nam/` 3 калиброванных профиля: `5150`, `Diezel`, `Marshall` (`.nam`, желательно `48 кГц`, с заполненным `metadata.input_level_dbu`) + опциональный эталонный 4x12 IR.
-- [ ] Положить в `user/samples/` недостающие эталонные DI для 4-регистрового теста: ультраниз `D1–F#1` (`36–46 Гц`, Drop E / D) и широкие диссонансные аккорды в середине (`E2–E4`, `maj7` / `add9` / `sus2`).
+- [ ] Положить три калиброванных `.nam`: `5150`, `Diezel`, `Marshall`; желательно `48 kHz`, непустой `metadata.input_level_dbu`, запас под горячий буст.
+- [ ] Положить живые эталонные DI для ультраниза `D1–F#1` и диссонансных аккордов `E2–E4`; синтетические входы 1A не заменяют живой материал.
+- [ ] При наличии положить эталонный 4x12 IR для финальной калибровки.

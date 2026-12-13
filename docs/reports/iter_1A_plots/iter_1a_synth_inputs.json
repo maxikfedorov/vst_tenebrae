@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "generator": "src/scripts/make_test_inputs.py",
+  "deterministic": true,
+  "format": {
+    "sample_rate": 48000,
+    "channels": 1,
+    "subtype": "FLOAT",
+    "dtype": "float32"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "2.0.2",
+    "soundfile": "0.13.1",
+    "scipy": "1.14.1"
+  },
+  "files": [
+    {
+      "filename": "synth_ultralow_E1_48k.wav",
+      "relative_path": "data/test_inputs/synth_ultralow_E1_48k.wav",
+      "sha256": "ea2d50a91d1d701acec007eda436b9d0d2698c0547083d05223184c6e38cb017",
+      "bytes": 2304044,
+      "contract": {
+        "expected_fundamental_hz": 41.203,
+        "note_starts_s": [
+          0.25,
+          4.25,
+          8.25
+        ],
+        "pause_windows_s": [
+          [
+            2.9,
+            4.2
+          ],
+          [
+            6.9,
+            8.2
+          ]
+        ]
+      },
+      "metrics": {
+        "frames": 576000,
+        "duration_s": 12.0,
+        "peak": 0.699999988079071,
+        "rms": 0.12961288150414652,
+        "dc_offset": 0.00028367126918278954,
+        "non_finite_count": 0,
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sample_rate": 48000
+      },
+      "validation": {
+        "measured_fundamental_hz": 41.25
+      },
+      "gates": [
+        {
+          "name": "sample_rate_48k",
+          "status": "PASS",
+          "detail": 48000
+        },
+        {
+          "name": "mono",
+          "status": "PASS",
+          "detail": 1
+        },
+        {
+          "name": "float32_wav",
+          "status": "PASS",
+          "detail": "FLOAT"
+        },
+        {
+          "name": "dtype_float32",
+          "status": "PASS",
+          "detail": "float32"
+        },
+        {
+          "name": "finite",
+          "status": "PASS",
+          "detail": 0
+        },
+        {
+          "name": "peak_le_1",
+          "status": "PASS",
+          "detail": 0.699999988079071
+        },
+        {
+          "name": "fundamental_near_e1",
+          "status": "PASS",
+          "detail": 41.25
+        },
+        {
+          "name": "pauses_present",
+          "status": "PASS",
+          "detail": 0.0
+        }
+      ],
+      "valid": true
+    },
+    {
+      "filename": "synth_riff_A1_48k.wav",
+      "relative_path": "data/test_inputs/synth_riff_A1_48k.wav",
+      "sha256": "5529ee30036c0cae0454a35b6610893499cb55ec146c6dfa24a54238b4b91904",
+      "bytes": 1920044,
+      "contract": {
+        "expected_fundamentals_hz": [
+          55.0,
+          61.735,
+          65.406,
+          73.416,
+          82.407
+        ],
+        "step_s": 0.5,
+        "note_duration_s": 0.4
+      },
+      "metrics": {
+        "frames": 480000,
+        "duration_s": 10.0,
+        "peak": 0.800000011920929,
+        "rms": 0.17175898123560757,
+        "dc_offset": 0.0006736659387283855,
+        "non_finite_count": 0,
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sample_rate": 48000
+      },
+      "validation": {
+        "measured_fundamentals_hz": {
+          "55.000": 54.931640625,
+          "61.735": 61.70654296875,
+          "65.406": 65.36865234375,
+          "73.416": 73.42529296875,
+          "82.407": 82.3974609375
+        }
+      },
+      "gates": [
+        {
+          "name": "sample_rate_48k",
+          "status": "PASS",
+          "detail": 48000
+        },
+        {
+          "name": "mono",
+          "status": "PASS",
+          "detail": 1
+        },
+        {
+          "name": "float32_wav",
+          "status": "PASS",
+          "detail": "FLOAT"
+        },
+        {
+          "name": "dtype_float32",
+          "status": "PASS",
+          "detail": "float32"
+        },
+        {
+          "name": "finite",
+          "status": "PASS",
+          "detail": 0
+        },
+        {
+          "name": "peak_le_1",
+          "status": "PASS",
+          "detail": 0.800000011920929
+        },
+        {
+          "name": "riff_55.000_present",
+          "status": "PASS",
+          "detail": {
+            "median_peak_hz": 54.931640625,
+            "note_occurrences": 11
+          }
+        },
+        {
+          "name": "riff_61.735_present",
+          "status": "PASS",
+          "detail": {
+            "median_peak_hz": 61.70654296875,
+            "note_occurrences": 2
+          }
+        },
+        {
+          "name": "riff_65.406_present",
+          "status": "PASS",
+          "detail": {
+            "median_peak_hz": 65.36865234375,
+            "note_occurrences": 3
+          }
+        },
+        {
+          "name": "riff_73.416_present",
+          "status": "PASS",
+          "detail": {
+            "median_peak_hz": 73.42529296875,
+            "note_occurrences": 2
+          }
+        },
+        {
+          "name": "riff_82.407_present",
+          "status": "PASS",
+          "detail": {
+            "median_peak_hz": 82.3974609375,
+            "note_occurrences": 2
+          }
+        }
+      ],
+      "valid": true
+    },
+    {
+      "filename": "synth_chord_add9_48k.wav",
+      "relative_path": "data/test_inputs/synth_chord_add9_48k.wav",
+      "sha256": "5f6baf5a4422fe60628a3661961786ae9ff5e54475293dcbee124de747c5a307",
+      "bytes": 2304044,
+      "contract": {
+        "expected_fundamentals_hz": [
+          82.407,
+          123.471,
+          164.814,
+          185.0,
+          195.998,
+          246.942,
+          311.127
+        ],
+        "chord_name": "Em(add9)/maj7",
+        "chord_starts_s": [
+          0.25,
+          4.25,
+          8.25
+        ],
+        "strum_step_s": 0.012
+      },
+      "metrics": {
+        "frames": 576000,
+        "duration_s": 12.0,
+        "peak": 0.800000011920929,
+        "rms": 0.10516415971767973,
+        "dc_offset": 6.190839957965894e-05,
+        "non_finite_count": 0,
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sample_rate": 48000
+      },
+      "validation": {
+        "measured_fundamentals_hz": {
+          "82.407": 82.5,
+          "123.471": 123.5,
+          "164.814": 164.75,
+          "185.000": 185.0,
+          "195.998": 196.0,
+          "246.942": 247.0,
+          "311.127": 311.0
+        }
+      },
+      "gates": [
+        {
+          "name": "sample_rate_48k",
+          "status": "PASS",
+          "detail": 48000
+        },
+        {
+          "name": "mono",
+          "status": "PASS",
+          "detail": 1
+        },
+        {
+          "name": "float32_wav",
+          "status": "PASS",
+          "detail": "FLOAT"
+        },
+        {
+          "name": "dtype_float32",
+          "status": "PASS",
+          "detail": "float32"
+        },
+        {
+          "name": "finite",
+          "status": "PASS",
+          "detail": 0
+        },
+        {
+          "name": "peak_le_1",
+          "status": "PASS",
+          "detail": 0.800000011920929
+        },
+        {
+          "name": "chord_82.407_present",
+          "status": "PASS",
+          "detail": {
+            "peak_hz": 82.5,
+            "relative_db": 0.0
+          }
+        },
+        {
+          "name": "chord_123.471_present",
+          "status": "PASS",
+          "detail": {
+            "peak_hz": 123.5,
+            "relative_db": 1.107597243611325
+          }
+        },
+        {
+          "name": "chord_164.814_present",
+          "status": "PASS",
+          "detail": {
+            "peak_hz": 164.75,
+            "relative_db": 3.209617663755479
+          }
+        },
+        {
+          "name": "chord_185.000_present",
+          "status": "PASS",
+          "detail": {
+            "peak_hz": 185.0,
+            "relative_db": 1.3689767142376499
+          }
+        },
+        {
+          "name": "chord_195.998_present",
+          "status": "PASS",
+          "detail": {
+            "peak_hz": 196.0,
+            "relative_db": 1.2939836590733167
+          }
+        },
+        {
+          "name": "chord_246.942_present",
+          "status": "PASS",
+          "detail": {
+            "peak_hz": 247.0,
+            "relative_db": 3.486905946226704
+          }
+        },
+        {
+          "name": "chord_311.127_present",
+          "status": "PASS",
+          "detail": {
+            "peak_hz": 311.0,
+            "relative_db": -0.7299238946824547
+          }
+        }
+      ],
+      "valid": true
+    },
+    {
+      "filename": "synth_lead_B4_48k.wav",
+      "relative_path": "data/test_inputs/synth_lead_B4_48k.wav",
+      "sha256": "2f80f4152b03f4ebb4b90d8a606790cab2220c0c44a9dd7700b7048ccae003c9",
+      "bytes": 2304044,
+      "contract": {
+        "expected_fundamental_range_hz": [
+          493.883,
+          880.0
+        ],
+        "vibrato_rate_hz": 5.5,
+        "vibrato_depth": 0.012
+      },
+      "metrics": {
+        "frames": 576000,
+        "duration_s": 12.0,
+        "peak": 0.699999988079071,
+        "rms": 0.4098438500612919,
+        "dc_offset": -2.0642244173638443e-07,
+        "non_finite_count": 0,
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sample_rate": 48000
+      },
+      "validation": {
+        "tracked_fundamental_min_hz": 493.65234375,
+        "tracked_fundamental_max_hz": 889.16015625
+      },
+      "gates": [
+        {
+          "name": "sample_rate_48k",
+          "status": "PASS",
+          "detail": 48000
+        },
+        {
+          "name": "mono",
+          "status": "PASS",
+          "detail": 1
+        },
+        {
+          "name": "float32_wav",
+          "status": "PASS",
+          "detail": "FLOAT"
+        },
+        {
+          "name": "dtype_float32",
+          "status": "PASS",
+          "detail": "float32"
+        },
+        {
+          "name": "finite",
+          "status": "PASS",
+          "detail": 0
+        },
+        {
+          "name": "peak_le_1",
+          "status": "PASS",
+          "detail": 0.699999988079071
+        },
+        {
+          "name": "lead_starts_near_b4",
+          "status": "PASS",
+          "detail": 493.65234375
+        },
+        {
+          "name": "lead_reaches_a5_with_vibrato",
+          "status": "PASS",
+          "detail": 889.16015625
+        },
+        {
+          "name": "lead_range_ordered",
+          "status": "PASS",
+          "detail": [
+            493.65234375,
+            889.16015625
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "filename": "synth_twotone_asr_48k.wav",
+      "relative_path": "data/test_inputs/synth_twotone_asr_48k.wav",
+      "sha256": "ea878910f85f6c5f48dfee9c6aada10c8a48c8490582d400eebe99e1c26fd604",
+      "bytes": 1920044,
+      "contract": {
+        "expected_tones_hz": [
+          1000.0,
+          1100.0
+        ],
+        "expected_peak": 0.5
+      },
+      "metrics": {
+        "frames": 480000,
+        "duration_s": 10.0,
+        "peak": 0.4978398084640503,
+        "rms": 0.24984589250786235,
+        "dc_offset": -5.993174780523821e-12,
+        "non_finite_count": 0,
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sample_rate": 48000
+      },
+      "validation": {
+        "top_tones_hz": [
+          1000.0000000000001,
+          1100.0000000000002
+        ],
+        "residual_db": -163.53667034313946
+      },
+      "gates": [
+        {
+          "name": "sample_rate_48k",
+          "status": "PASS",
+          "detail": 48000
+        },
+        {
+          "name": "mono",
+          "status": "PASS",
+          "detail": 1
+        },
+        {
+          "name": "float32_wav",
+          "status": "PASS",
+          "detail": "FLOAT"
+        },
+        {
+          "name": "dtype_float32",
+          "status": "PASS",
+          "detail": "float32"
+        },
+        {
+          "name": "finite",
+          "status": "PASS",
+          "detail": 0
+        },
+        {
+          "name": "peak_le_1",
+          "status": "PASS",
+          "detail": 0.4978398084640503
+        },
+        {
+          "name": "two_expected_tones",
+          "status": "PASS",
+          "detail": [
+            1000.0000000000001,
+            1100.0000000000002
+          ]
+        },
+        {
+          "name": "no_unexpected_tone",
+          "status": "PASS",
+          "detail": -163.53667034313946
+        }
+      ],
+      "valid": true
+    },
+    {
+      "filename": "synth_impulse_48k.wav",
+      "relative_path": "data/test_inputs/synth_impulse_48k.wav",
+      "sha256": "d68b110496ac00cc38cc900ccafee9e6d8f5450364ef6333bce3aed424ba1bd8",
+      "bytes": 1920044,
+      "contract": {
+        "impulse_index": 24000,
+        "impulse_value": 1.0,
+        "sweep_start_index": 48000,
+        "sweep_duration_s": 8.0,
+        "sweep_range_hz": [
+          20.0,
+          20000.0
+        ]
+      },
+      "metrics": {
+        "frames": 480000,
+        "duration_s": 10.0,
+        "peak": 1.0,
+        "rms": 0.31615504109441034,
+        "dc_offset": 0.00037423867961138625,
+        "non_finite_count": 0,
+        "container": "WAV",
+        "subtype": "FLOAT",
+        "channels": 1,
+        "sample_rate": 48000
+      },
+      "validation": {
+        "impulse_index": 24000,
+        "sweep_first_hz": 20.5078125,
+        "sweep_last_hz": 19272.94921875
+      },
+      "gates": [
+        {
+          "name": "sample_rate_48k",
+          "status": "PASS",
+          "detail": 48000
+        },
+        {
+          "name": "mono",
+          "status": "PASS",
+          "detail": 1
+        },
+        {
+          "name": "float32_wav",
+          "status": "PASS",
+          "detail": "FLOAT"
+        },
+        {
+          "name": "dtype_float32",
+          "status": "PASS",
+          "detail": "float32"
+        },
+        {
+          "name": "finite",
+          "status": "PASS",
+          "detail": 0
+        },
+        {
+          "name": "peak_le_1",
+          "status": "PASS",
+          "detail": 1.0
+        },
+        {
+          "name": "unit_impulse_exact",
+          "status": "PASS",
+          "detail": {
+            "index": 24000,
+            "value": 1.0
+          }
+        },
+        {
+          "name": "sweep_starts_near_20hz",
+          "status": "PASS",
+          "detail": 20.5078125
+        },
+        {
+          "name": "sweep_ends_near_20khz",
+          "status": "PASS",
+          "detail": 19272.94921875
+        }
+      ],
+      "valid": true
+    }
+  ],
+  "gate_summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0
+  },
+  "all_pass": true
+}
