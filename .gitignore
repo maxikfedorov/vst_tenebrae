@@ -37,5 +37,13 @@ data/iter_*/
 data/test_inputs/*.wav
 
 # User-supplied binary captures that must not leak into the repo
+# (folder names are the Customer's, including spaces and non-snake_case files)
 user/nam/*.nam
 user/samples/*.wav
+user/nam profiles/
+user/gtr audio/
+user/**/*.nam
+user/**/*.wav
+user/**/*.aif
+user/**/*.aiff
+user/**/*.flac

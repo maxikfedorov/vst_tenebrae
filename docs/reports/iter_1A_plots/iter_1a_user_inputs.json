@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "generator": "src/scripts/eda_user_inputs.py",
+  "read_only": true,
+  "vision_used": false,
+  "directories": [
+    "user/gtr audio",
+    "user/nam profiles"
+  ],
+  "audio": [
+    {
+      "filename": "1-Riff drop G(open strings + palm mutes).wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": -1.0354387945871882e-06,
+        "rms_dbfs": -22.313170766504946,
+        "dc_offset": -1.6139306128025055e-06,
+        "low_byte_nonzero_pct": 99.607,
+        "clipped_samples_at_full_scale": 4,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 2,
+        "spectral_centroid_hz": 300.8,
+        "energy_below_120hz_pct": 11.74,
+        "lowest_tracked_period_hz": 99.17
+      },
+      "sha256": "ce96a8d548e8a850b97a05c4f92b1ddfde409d6559cd07149d1093d30038d249"
+    },
+    {
+      "filename": "2-Riff Drop D Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": -1.0354387945871882e-06,
+        "rms_dbfs": -22.83932056875313,
+        "dc_offset": -4.2788115888834e-05,
+        "low_byte_nonzero_pct": 99.614,
+        "clipped_samples_at_full_scale": 2,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 3,
+        "spectral_centroid_hz": 230.2,
+        "energy_below_120hz_pct": 16.37,
+        "lowest_tracked_period_hz": 72.95
+      },
+      "sha256": "e1a6a9cec0947a14a80e60c68dc07e2df0ad1953a8d6ae1554c394148e897ebd"
+    },
+    {
+      "filename": "Drop G - Fast Palm Mute + Open string riff - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": -3.163454835516138,
+        "rms_dbfs": -24.179352332395915,
+        "dc_offset": 8.254298269748688e-06,
+        "low_byte_nonzero_pct": 99.613,
+        "clipped_samples_at_full_scale": 0,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 2,
+        "spectral_centroid_hz": 270.8,
+        "energy_below_120hz_pct": 12.29,
+        "lowest_tracked_period_hz": 49.03
+      },
+      "sha256": "049d68f3063d3dcc6a1d609d6d5e10aa15ef8f38007c3e35ea1ee5eef7a588ed"
+    },
+    {
+      "filename": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": 0.0,
+        "rms_dbfs": -22.39475542058134,
+        "dc_offset": 2.0172620564699172e-05,
+        "low_byte_nonzero_pct": 99.606,
+        "clipped_samples_at_full_scale": 60,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 2,
+        "spectral_centroid_hz": 341.8,
+        "energy_below_120hz_pct": 10.95,
+        "lowest_tracked_period_hz": 43.68
+      },
+      "sha256": "edd5df640e523f071cf3c5902868d635ea9700fd32ee96ffe0831fa54b2e0581"
+    },
+    {
+      "filename": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": -5.290448682480946,
+        "rms_dbfs": -26.5866094867351,
+        "dc_offset": 9.679790486892064e-06,
+        "low_byte_nonzero_pct": 99.373,
+        "clipped_samples_at_full_scale": 0,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 2,
+        "spectral_centroid_hz": 672.4,
+        "energy_below_120hz_pct": 0.16,
+        "lowest_tracked_period_hz": 78.43
+      },
+      "sha256": "f00538b520d934f9682405096c4c0177ef0d7ef27660ee7204e54d89293de37e"
+    },
+    {
+      "filename": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": -2.9999995180030155,
+        "rms_dbfs": -28.701802740847985,
+        "dc_offset": 2.5993466178576153e-05,
+        "low_byte_nonzero_pct": 99.6,
+        "clipped_samples_at_full_scale": 0,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 2,
+        "spectral_centroid_hz": 537.7,
+        "energy_below_120hz_pct": 16.22,
+        "lowest_tracked_period_hz": 34.51
+      },
+      "sha256": "df1f5102223053ec1cc13f005e6fe938f70015cef0ac3d5fbd4514dec9abbc1f"
+    },
+    {
+      "filename": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": -6.093768986995391,
+        "rms_dbfs": -24.445999375962344,
+        "dc_offset": 8.086621016263962e-06,
+        "low_byte_nonzero_pct": 99.609,
+        "clipped_samples_at_full_scale": 0,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 2,
+        "spectral_centroid_hz": 308.4,
+        "energy_below_120hz_pct": 10.3,
+        "lowest_tracked_period_hz": 69.26
+      },
+      "sha256": "05ae7f8e981a98fec4dfd91af6f23e113afdbc2afb10d28e954d934a82bfb848"
+    },
+    {
+      "filename": "chords + arpedgio - Mini Humbucker Bridge - Gretsch Baritone.wav",
+      "header": {
+        "riff_size": 7200036,
+        "file_size": 7200044,
+        "riff_consistent": true,
+        "chunks": [
+          "fmt ",
+          "data"
+        ],
+        "audio_format": 1,
+        "format_name": "PCM",
+        "channels": 2,
+        "sample_rate": 48000,
+        "byte_rate": 288000,
+        "block_align": 6,
+        "bits_per_sample": 24,
+        "valid_bits": null,
+        "subformat": null,
+        "frames": 1200000,
+        "duration_s": 25.0,
+        "data_bytes": 7200000,
+        "data_aligned": true
+      },
+      "audio": {
+        "peak_dbfs": -4.1329383012496965,
+        "rms_dbfs": -24.302348734845467,
+        "dc_offset": 7.314352889855703e-06,
+        "low_byte_nonzero_pct": 99.604,
+        "clipped_samples_at_full_scale": 0,
+        "channels_bit_identical": false,
+        "channel_correlation": 1.0,
+        "channel_max_delta_lsb24": 2,
+        "spectral_centroid_hz": 288.8,
+        "energy_below_120hz_pct": 12.2,
+        "lowest_tracked_period_hz": 86.64
+      },
+      "sha256": "87f5ade042064a76ae18ac08bfc623850990e467350d6ee12c3918a6dd1c0576"
+    }
+  ],
+  "nam": [
+    {
+      "filename": "_t.nam",
+      "bytes": 296833,
+      "sha256": "66e2dc34fc25b32a522a47729b9adb12a04337852d02d8eca9feea2ebb9d06fd",
+      "valid_json": true,
+      "version": "0.7.0",
+      "architecture": "SlimmableContainer",
+      "sample_rate": 48000,
+      "weights_count": 0,
+      "submodels_count": 2,
+      "metadata": {
+        "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+        "modeled_by": "kenazmusic",
+        "gear_type": "amp",
+        "gear_make": "Boss SD-1 Super Overdrive",
+        "gear_model": "Boss SD-1 Super Overdrive",
+        "tone_type": "metal",
+        "loudness_db": -22.259529,
+        "gain": 0.211141,
+        "input_level_dbu": null,
+        "output_level_dbu": null,
+        "has_input_level_dbu": false,
+        "has_output_level_dbu": false
+      }
+    }
+  ],
+  "summary": {
+    "audio_files": 8,
+    "audio_total_bytes": 57600352,
+    "audio_total_duration_s": 200.0,
+    "audio_all_48k_24bit_stereo_pcm": true,
+    "audio_total_clipped_samples": 66,
+    "audio_channels_bit_identical": false,
+    "nam_files": 1,
+    "nam_profiles_found": {
+      "5150": false,
+      "Diezel": true,
+      "Marshall": false
+    }
+  },
+  "gates": [
+    {
+      "name": "audio_files_present",
+      "status": "PASS",
+      "detail": 8
+    },
+    {
+      "name": "all_wav_48k",
+      "status": "PASS",
+      "detail": [
+        48000,
+        48000,
+        48000,
+        48000,
+        48000,
+        48000,
+        48000,
+        48000
+      ]
+    },
+    {
+      "name": "all_wav_24bit",
+      "status": "PASS",
+      "detail": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "name": "all_wav_stereo",
+      "status": "PASS",
+      "detail": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "all_wav_pcm",
+      "status": "PASS",
+      "detail": [
+        "PCM",
+        "PCM",
+        "PCM",
+        "PCM",
+        "PCM",
+        "PCM",
+        "PCM",
+        "PCM"
+      ]
+    },
+    {
+      "name": "all_wav_riff_aligned",
+      "status": "PASS",
+      "detail": 8
+    },
+    {
+      "name": "true_24bit_not_16bit_padded",
+      "status": "PASS",
+      "detail": [
+        99.607,
+        99.614,
+        99.613,
+        99.606,
+        99.373,
+        99.6,
+        99.609,
+        99.604
+      ]
+    },
+    {
+      "name": "nam_files_present",
+      "status": "PASS",
+      "detail": 1
+    },
+    {
+      "name": "nam_48k",
+      "status": "PASS",
+      "detail": [
+        48000
+      ]
+    },
+    {
+      "name": "nam_version_0_7",
+      "status": "PASS",
+      "detail": [
+        "0.7.0"
+      ]
+    },
+    {
+      "name": "nam_input_level_dbu_present",
+      "status": "FAIL",
+      "detail": [
+        null
+      ]
+    },
+    {
+      "name": "three_nam_profiles_present",
+      "status": "FAIL",
+      "detail": {
+        "5150": false,
+        "Diezel": true,
+        "Marshall": false
+      }
+    }
+  ],
+  "all_pass": false
+}

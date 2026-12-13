@@ -26,13 +26,15 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 | `assets/` | `4` шрифта и `11` PNG-спрайтов. |
 | `cmake/` | MinGW toolchain и `Windows.h` case-shim. |
 | `requirements.txt` | Python-зависимости. |
-| `src/scripts/` | Bootstrap, EDA, synth-генератор, font subsets, Windows deploy. |
+| `src/scripts/` | Bootstrap, EDA ассетов и входов, synth-генератор, font subsets, Windows deploy. |
 | `src/dsp/` | Пусто; C++ DSP не реализован. |
 | `src/processor/` | Пусто; processor/APVTS не реализованы. |
 | `src/ui/` | Пусто; UI не реализован. |
 | `src/cli/` | Пусто; CLI не реализованы. |
 | `installer/` | Пусто; NSIS не реализован. |
 | `data/test_inputs/` | Локальные DI/IR и шесть синтетических WAV; WAV игнорируются Git. |
+| `user/gtr audio/` | `8` DI-записей Заказчика; read-only, игнорируются Git. |
+| `user/nam profiles/` | `1` NAM-профиль Заказчика; read-only, игнорируется Git. |
 | `external/NeuralAmpModelerCore/` | Локальный shallow clone NAM v0.7.0; Git игнорирует каталог. |
 | `user/` | Read-only исходники Заказчика. |
 
@@ -43,6 +45,7 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 | `src/scripts/bootstrap_env.sh` | `requirements.txt` | Локальный `.venv` и проверка импортов. |
 | `src/scripts/eda_pedal_assets.py` | `user/pedal/`, `user/pinterest/`, `assets/`, WAV | `iter_0_eda.json`, `iter_0_env.json`, контактный лист. |
 | `src/scripts/make_test_inputs.py` | Константы генератора | Шесть WAV и `iter_1a_synth_inputs.json`. |
+| `src/scripts/eda_user_inputs.py` | `user/gtr audio/`, `user/nam profiles/` | `iter_1a_user_inputs.json`; файлы `user/` не изменяются. |
 | `src/scripts/make_font_subsets.py` | Системные EB Garamond/Liberation Sans | Четыре TTF в `assets/`. |
 | `src/scripts/deploy_vst3.sh` | `Tenebrae.vst3` bundle | Системный Windows VST3 или debug per-user путь. |
 | `docs/PARAMETER_REGISTRY.md` | Архитектурный контракт | Стабильные ID, диапазоны, defaults и роли. |
@@ -50,6 +53,7 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 
 - Синтетические WAV: RIFF/WAVE, `48 kHz`, mono, IEEE float32, без timestamped `PEAK` chunk.
 - Мигрированные DI/IR: `44.1 kHz`, stereo, `22.0 s`.
+- Входы Заказчика: `8` WAV, RIFF/PCM `48 kHz`, `24 bit`, stereo, `25.0 s` каждый (`200.0 s`, `57 600 352` байт); `1` `.nam` v0.7.0, `48 kHz`, `SlimmableContainer`.
 - `nam_reamp_cli`, `tenebrae_cli`, `tenebrae_ui_snapshot` и plugin entry points не реализованы.
 - `deploy_vst3.sh` по умолчанию использует `C:\Program Files\Common Files\VST3\Tenebrae.vst3`.
 
@@ -73,6 +77,15 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 - Контракт UI: крутилка `~89.8 px`; золотая линия и тень под Top Bar; аддитивное свечение LED.
 - `background_v1.jpeg` — PNG `2336×1752`, ровно `4:3`.
 
+Факты входов Заказчика (`iter_1a_user_inputs.json`):
+
+- Все `8` WAV: RIFF, PCM tag `1`, `2` канала, `48 000 Hz`, `24 bit`, block align `6`, `1 200 000` кадров, RIFF/data-размеры согласованы.
+- Младший байт `24`-битных сэмплов ненулевой в `99.37–99.61%` случаев — это истинные `24 bit`, а не `16 bit` с padding.
+- Пики: `-6.09…0.00 dBFS`; RMS `-28.70…-22.31 dBFS`; DC `|offset| < 5e-5`; центроид `230–672 Hz`.
+- Нижняя отслеженная периодичность: `34.51–99.17 Hz`; энергия `<120 Hz`: `0.16–16.37%`.
+- `.nam`: version `0.7.0`, architecture `SlimmableContainer`, `48 000 Hz`, `2` submodels, `weights` пуст на верхнем уровне.
+- `.nam` metadata: `name=Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]`, `loudness=-22.259529 dB`, `gain=0.211141`; `input_level_dbu`/`output_level_dbu` отсутствуют.
+
 ## 5. Конфигурация и внешние интеграции
 
 | Компонент | Фактическое состояние |
@@ -83,12 +96,16 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 | NAM | v0.7.0, commit `a17870c3b0dfc0a3a49dc053d6f34d6bd2e7a018`, MIT; submodules не инициализированы. |
 | JUCE | Не подключён. |
 | HIIR | Не подключён. |
-| NAM profiles | В репозитории отсутствуют. |
-| Live DI | В репозитории отсутствуют. |
+| NAM profiles | `1` файл `_t.nam` (`Diezel Herbert MK3`), `296 833` байт, submodels `2`; `input_level_dbu` и `output_level_dbu` отсутствуют. |
+| Customer DI | `8` WAV в `user/gtr audio/`; 48 kHz / 24 bit / stereo; `66` сэмплов на полной шкале. |
+| Profile coverage | `Diezel` есть; `5150` и `Marshall` отсутствуют. |
 | Windows target | Bundle не собран; deploy-скрипт проверен только синтаксически и через `--help`. |
 
-- `.gitignore` исключает зависимости, окружения, сборки, временные данные и бинарные тестовые входы.
-- `user/pedal/` и `user/pinterest/` версионируются; пользовательские NAM/DI-бинарники исключены.
+- `.gitignore` исключает зависимости, окружения, сборки, временные данные и все WAV/NAM/AIFF/FLAC внутри `user/`.
+- `user/pedal/` и `user/pinterest/` версионируются; `user/gtr audio/` и `user/nam profiles/` не версионируются.
+- Имена файлов и каталогов Заказчика не `snake_case`; переименование запрещено из-за read-only правила.
+- DI-каналы не побитово идентичны, но коррелируют `1.000000` с максимальной разницей `2–3 LSB`.
+- `66` сэмплов DI достигают полной шкалы; это локальная особенность входов, а не ошибка чтения.
 - `pedal_reference.jpeg` и `background_v1.jpeg` являются PNG-контейнерами.
 
 ## 6. Инварианты и жёсткие ограничения
@@ -110,8 +127,9 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 ```bash
 bash src/scripts/bootstrap_env.sh
 .venv/bin/python src/scripts/eda_pedal_assets.py
+.venv/bin/python src/scripts/eda_user_inputs.py
 .venv/bin/python src/scripts/make_test_inputs.py
-.venv/bin/python -m py_compile src/scripts/eda_pedal_assets.py src/scripts/make_test_inputs.py
+.venv/bin/python -m py_compile src/scripts/eda_pedal_assets.py src/scripts/eda_user_inputs.py src/scripts/make_test_inputs.py
 bash -n src/scripts/bootstrap_env.sh src/scripts/deploy_vst3.sh
 bash src/scripts/deploy_vst3.sh --help
 git -C external/NeuralAmpModelerCore rev-parse HEAD

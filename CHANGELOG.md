@@ -24,6 +24,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 1A — 1B/NAM specification `docs/iterations/iter_1A_skeleton_nam_spec.md` with pinned dependencies, isolated CMake target graph, calibrated `nam_reamp_cli`, strict/fallback behavior and OOD telemetry.
 - Iteration 1A — deterministic `src/scripts/make_test_inputs.py`; six 48 kHz mono float32 synthetic WAV contracts and `iter_1a_synth_inputs.json` pass 58/58 gates with stable SHA256.
 - Iteration 1A — resolved Iteration 0 decisions: `main`; plate `702.5×648.0 px`; reference knob `Ø168 px`; gold Top Bar separator/shadow; additive LED glow.
+- Iteration 1A — added `src/scripts/eda_user_inputs.py` and recorded Customer inputs: 8 DI WAV verified at byte level as RIFF/PCM 48 kHz / 24-bit / stereo / 25 s, and 1 NAM profile (`Diezel Herbert MK3`, v0.7.0, 48 kHz). JSON: `docs/reports/iter_1A_plots/iter_1a_user_inputs.json`.
+- Iteration 1A — `.gitignore` now excludes the Customer's `user/gtr audio/` and `user/nam profiles/` folders plus all `user/**/*.wav|.nam|.aif*|.flac`; `user/pedal/` and `user/pinterest/` remain tracked.
 
 ### Changed
 
