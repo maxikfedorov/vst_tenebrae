@@ -3,7 +3,7 @@
 **Итерация:** `2A`  
 **Дата:** 2026-12-14  
 **Ветка:** `main`  
-**Commit:** одиночный атомарный коммит `feat(iter-2a): prototype and NAM-calibrate Pole A (DI Sculpt, CLANK, Amp Interface)` (полный hash — `git log -1 --format=%H`)  
+**Commit:** `dec6b9a5ce29e2fc67e2bda0fb0dcbc5f6d45127` — `feat(iter-2a): prototype and NAM-calibrate Pole A (DI Sculpt, CLANK, Amp Interface)`  
 **Статус:** все обязательные гейты `PASS`, боевой C++ не изменялся.
 
 ## 1. Executive Summary
