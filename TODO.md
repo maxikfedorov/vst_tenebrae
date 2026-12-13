@@ -2,25 +2,6 @@
 
 > Здесь находятся только незавершённые задачи. Выполненные пункты удаляются и фиксируются в `CHANGELOG.md` и `docs/SPEC.md`.
 
-## Итерация 1B — каркас, APVTS, Linux-валидаторы и NAM-стенд
-
-- [ ] Подключить `external/JUCE` tag `7.0.12` (`4f43011b96eb0636104cb3e433894cda98243626`) и проверить лицензионный режим проекта.
-- [ ] Подключить header-only HIIR v1.50 (`51ec3c01a1762a42f37539f60d95f5ef515b0f4d`), оставить только SSE2-путь, `alignas(16)`, без AVX/AVX2/AVX-512.
-- [ ] Инициализировать `NeuralAmpModelerCore` v0.7.0 (`a17870c3b0dfc0a3a49dc053d6f34d6bd2e7a018`) и submodules Eigen (`bc3b39870ecb690a623a3f49149a358b95c5781d`) / AudioDSPTools (`0827c6c2fc0deced568536142ea86f189e0b98a1`) только для Linux.
-- [ ] Создать `CMakeLists.txt` с изолированным графом `tenebrae_dsp`, `TenebraeAssets`, `tenebrae_ui`, `TenebraePlugin`, `Tenebrae_VST3`, `Tenebrae_Standalone`, `tenebrae_cli`, `tenebrae_ui_snapshot`, `nam_reamp_cli`.
-- [ ] Реализовать APVTS ровно по `docs/PARAMETER_REGISTRY.md`: `48` уникальных ID, один `SYS_MIDI_CHANNEL`, без UI-state и без дублей.
-- [ ] Реализовать non-APVTS state: `UI_SCALE`, `TOOLTIPS`, `MIX_LOCK`, `MIDI_CC_MAP`, `A/B`.
-- [ ] Собрать минимальный `tenebrae_dsp`: плоский POD `ParameterSnapshot`, HIIR 2x/4x, hard-bypass и нулевые аллокации в processing.
-- [ ] Собрать сквозной каркас `Tenebrae_VST3` и `Tenebrae_Standalone`; проверить Windows static link, strip и три VST3-экспорта.
-- [ ] Реализовать `tenebrae_cli` с режимами `null`, `silence`, `phase-mix`, `dead-control`, `multi-sr-block`, `hibernation`.
-- [ ] Реализовать `tenebrae_ui_snapshot` с offscreen-рендером `960×720` и числовым layout-отчётом без vision.
-- [ ] Реализовать `nam_reamp_cli` по `docs/iterations/iter_1a/iter_1a_skeleton_and_nam_spec.md`: stereo→mono, Lanczos A12, `validate_nam_file`, `Reset()`/`prewarm()`, калибровка, strict/fallback и OOD JSON.
-- [ ] Реализовать `src/scripts/reamp_bench.py`: три NAM-профиля, 4x12 IR, физический 4x waveshaper fallback, метрики и `PASS/FAIL/BLOCKED`.
-- [ ] Подтвердить `Null Test == 0.0` при `CORE_CLANK_ON=false && CORE_BOIL_ON=false` после `8 ms`.
-- [ ] Подтвердить `Silence Sweep < -120 dBFS`, 50/50 phase ripple `< 0.5 dB`, `Dead-Control 100%`, `Multi-SR × Block` и `Hibernation >= 3x`.
-- [ ] Собрать Windows x64 VST3/Standalone, проверить `objdump`, выполнить системный deploy `Tenebrae.vst3` и тест загрузки в Ableton Live.
-- [ ] Оформить отчёт `docs/iterations/iter_1b/iter_1b_report.md`, обновить `docs/SPEC.md`, `TODO.md`, `CHANGELOG.md` и сделать атомарный коммит.
-
 ## Итерация 2A / 2B — DSP Полюс A (`CLANK` + `DI Sculpt` + `Amp Interface` + `Safety`)
 
 - [ ] Спроектировать и откалибровать через NAM-стенд: Stage 0 (DC/Trim/Gate), De-Humbucker RLC, асимметричный Clank-шейпер, Post-Clip Fizz LPF, in-line Pick-Attack, `PUSH`, `Amp Interface`, `Zero-Idle Hibernation` и `SafetyLimiter`.

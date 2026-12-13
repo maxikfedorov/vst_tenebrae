@@ -1,0 +1,351 @@
+{
+  "schema": "tenebrae.validation.1b",
+  "generated_by": "src/scripts/validate_iter_1b.py",
+  "gates": [
+    {
+      "id": "native_build_artifacts",
+      "pass": true,
+      "detail": {
+        "tenebrae_cli": true,
+        "tenebrae_ui_snapshot": true,
+        "nam_reamp_cli": true
+      }
+    },
+    {
+      "id": "apvts_registry_parity",
+      "pass": true,
+      "detail": {
+        "registry_count": 48,
+        "cpp_count": 48,
+        "missing": [],
+        "extra": [],
+        "duplicates": []
+      }
+    },
+    {
+      "id": "null_test",
+      "pass": true,
+      "detail": {
+        "cases": [
+          {
+            "file": "synth_chord_add9_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_impulse_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_lead_B4_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_riff_A1_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_twotone_asr_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "synth_ultralow_E1_48k.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "Fast Riff dop F  - Telecaster Rail Humbucker.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          },
+          {
+            "file": "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav",
+            "pass": true,
+            "max_abs_diff": 0
+          }
+        ],
+        "synthetic": 6,
+        "live": 4
+      }
+    },
+    {
+      "id": "silence_sweep",
+      "pass": true,
+      "detail": {
+        "mode": "silence-test",
+        "worst_peak_db": -1000,
+        "pass": true,
+        "non_finite": 0
+      }
+    },
+    {
+      "id": "hiir_phase_comb",
+      "pass": true,
+      "detail": {
+        "mode": "hiir-phase-test",
+        "min_db": -3.26111958e-07,
+        "max_db": 8.47687295e-07,
+        "ripple_db": 1.17379925e-06,
+        "max_abs_deviation_db": 8.47687295e-07,
+        "pass": true
+      }
+    },
+    {
+      "id": "multi_sr_block",
+      "pass": true,
+      "detail": {
+        "mode": "multi-sr-test",
+        "cases": [
+          {
+            "sample_rate": 44100,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -14.3591881
+          },
+          {
+            "sample_rate": 44100,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -10.458312
+          },
+          {
+            "sample_rate": 44100,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -10.4575801
+          },
+          {
+            "sample_rate": 44100,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -10.4575801
+          },
+          {
+            "sample_rate": 48000,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -14.9838257
+          },
+          {
+            "sample_rate": 48000,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -10.4581308
+          },
+          {
+            "sample_rate": 48000,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -10.4576087
+          },
+          {
+            "sample_rate": 48000,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -10.4575777
+          },
+          {
+            "sample_rate": 96000,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -20.5578947
+          },
+          {
+            "sample_rate": 96000,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -12.3544741
+          },
+          {
+            "sample_rate": 96000,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -10.457654
+          },
+          {
+            "sample_rate": 96000,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -10.4575765
+          },
+          {
+            "sample_rate": 192000,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -26.4682961
+          },
+          {
+            "sample_rate": 192000,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -17.3920619
+          },
+          {
+            "sample_rate": 192000,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -10.4575765
+          },
+          {
+            "sample_rate": 192000,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -10.4575765
+          }
+        ],
+        "all_finite": true,
+        "non_finite": 0,
+        "rtf_96k_4x_block512": 0.006274393,
+        "pass": true
+      }
+    },
+    {
+      "id": "hibernation",
+      "pass": true,
+      "detail": {
+        "mode": "hibernation-test",
+        "sleep_transitions": 3,
+        "wake_transitions": 3,
+        "pass": true
+      }
+    },
+    {
+      "id": "nam_calibration_sign",
+      "pass": true,
+      "detail": {
+        "di_dbu_a": 12,
+        "model_in_dbu_a": 18,
+        "gain_in_db_a": -6,
+        "di_dbu_b": 18,
+        "model_in_dbu_b": 12,
+        "gain_in_db_b": 6,
+        "pass": true
+      }
+    },
+    {
+      "id": "ui_snapshot",
+      "pass": true,
+      "detail": {
+        "tool": "tenebrae_ui_snapshot",
+        "width": 960,
+        "height": 720,
+        "resizable": false,
+        "pixel_mean": 19.291387,
+        "pixel_std": 15.381068,
+        "min_luminance": 0.0,
+        "max_luminance": 255.0,
+        "title": "TENEBRAE",
+        "status_utf8": "TENEBRAE v0.1.0 · Skeleton",
+        "fonts": [
+          "EBGaramond12-Bold",
+          "UISans-Regular"
+        ],
+        "pass": true,
+        "png": "docs/iterations/iter_1b/plots/ui_snapshot_1b.png",
+        "png_bytes": 31493
+      }
+    },
+    {
+      "id": "utf8_source_audit",
+      "pass": true,
+      "detail": {
+        "offenders": []
+      }
+    },
+    {
+      "id": "nam_baseline",
+      "pass": true,
+      "detail": {
+        "cases_ok": 16,
+        "cases_total": 16,
+        "report": "docs/iterations/iter_1b/plots/nam_baseline_1b.json",
+        "selector": {
+          "families": {
+            "5150_6505": {
+              "status": "OK",
+              "mode": "fallback_no_input_level",
+              "path": "user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+              "basename": "Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+              "input_level_dbu": null,
+              "output_level_dbu": 20,
+              "loudness": -20.242424,
+              "candidates_total": 8,
+              "candidates_with_input_level": 0,
+              "calibration_fallback": true
+            },
+            "Diezel": {
+              "status": "OK",
+              "mode": "fallback_no_input_level",
+              "path": "user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+              "basename": "Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+              "input_level_dbu": null,
+              "output_level_dbu": null,
+              "loudness": -22.259529,
+              "candidates_total": 16,
+              "candidates_with_input_level": 0,
+              "calibration_fallback": true
+            },
+            "Marshall": {
+              "status": "OK",
+              "mode": "calibrated_input",
+              "path": "user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+              "basename": "Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+              "input_level_dbu": 13,
+              "output_level_dbu": null,
+              "loudness": -9.450909,
+              "candidates_total": 14,
+              "candidates_with_input_level": 4,
+              "calibration_fallback": false
+            }
+          },
+          "candidate_pool": 38
+        },
+        "ir": {
+          "status": "OK",
+          "path": "user/nam profiles/Cab/Mesa Oversized 4x12 V30/Mesa Oversized 4x12 V30 ~ Mesa_OS_4x12_57_m160 ~ scottcorgan ~ t1612.wav",
+          "basename": "Mesa Oversized 4x12 V30 ~ Mesa_OS_4x12_57_m160 ~ scottcorgan ~ t1612.wav",
+          "sample_rate": 48000,
+          "resample_to": 48000,
+          "normalization": "unit_energy"
+        }
+      }
+    },
+    {
+      "id": "windows_build",
+      "pass": true,
+      "detail": {
+        "vst3": "build_win/Tenebrae_artefacts/Release/VST3/Tenebrae.vst3/Contents/x86_64-win/Tenebrae.vst3",
+        "vst3_bytes": 7304682,
+        "vst3_md5": "02fedd733a5cdf63ca0daca6a2c4b61f",
+        "standalone": "build_win/Tenebrae_artefacts/Release/Standalone/Tenebrae.exe",
+        "standalone_bytes": 8514648,
+        "bad_mingw_dlls": [],
+        "exports": {
+          "GetPluginFactory": true,
+          "InitDll": true,
+          "ExitDll": true
+        },
+        "deployed": true,
+        "system_dest": "/mnt/c/Program Files/Common Files/VST3/Tenebrae.vst3/Contents/x86_64-win/Tenebrae.vst3",
+        "system_dest_md5": "02fedd733a5cdf63ca0daca6a2c4b61f"
+      }
+    }
+  ],
+  "pass": true,
+  "gate_count": 12,
+  "gates_passed": 12
+}

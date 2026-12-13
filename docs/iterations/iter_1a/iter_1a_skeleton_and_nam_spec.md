@@ -101,10 +101,12 @@ nam_reamp_cli
 `metadata.input_level_dbu` и `output_level_dbu` трактуются как dBu RMS, соответствующие `0 dBFS peak` синусоиде `1 kHz`.
 
 ```text
-gain_in_db = metadata.input_level_dbu - di_dbu
-gain_out_db = metadata.output_level_dbu - out_dbu
+gain_in_db = gain_db + (di_dbu - input_level_dbu)
+gain_out_db = output_level_dbu - out_dbu          # calibrated
+gain_out_db = -18.0 - loudness                    # normalized
 ```
 
+- Физическая проверка знака: DI `+12 dBu`, модель снята при `+18 dBu` → вход ослабляется на `-6 dB` (`12 - 18 = -6`), а не усиливается. `validate_iter_1b.py` содержит unit-тест этого знака.
 - `--di-dbu` — уровень dBu, который представляет `0 dBFS` синусоида на входном интерфейсе.
 - `--out-dbu` — аналогичный уровень выходного интерфейса; если не задан, используется `--di-dbu`.
 - `--gain-db` — явный override входного gain; в телеметрии `calibration_source="manual"`.

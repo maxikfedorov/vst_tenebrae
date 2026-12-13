@@ -93,7 +93,7 @@
 - `tenebrae_dsp` не зависит от JUCE/APVTS/NAM; NAM изолирован в Linux-only `nam_reamp_cli`.
 - `nam_reamp_cli` выполняет `validate_nam_file`, отключает автоматический prewarm, вызывает `Reset(expectedRate,4096)` и один явный `prewarm()`.
 - Вход ресемплируется Lanczos A12; stereo приводится к mono.
-- Калибровка: `gain_in_db=input_level_dbu-di_dbu`; calibrated output использует `output_level_dbu-out_dbu`.
+- Калибровка (исправлено в 1B): `G_in,dB = G_user + (L_DI − L_in,model)`; вход `+12 dBu` в модель `+18 dBu` даёт `−6 dB`. Calibrated output использует `output_level_dbu-out_dbu`; normalized — `−18−loudness`.
 - Non-strict режим имеет документированный `0 dB` fallback и `calibration_fallback=true`; strict-режим отклоняет любой fallback и manual gain.
 - OOD JSON включает `ood_fraction`, `peak_in_dbfs`, `dc_offset`, `max_abs_out`, `non_finite_count`, metadata и processing.
 

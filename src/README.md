@@ -2,10 +2,10 @@
 
 | Каталог | Ответственность | Текущее состояние |
 | :--- | :--- | :--- |
-| `src/dsp/` | C++20 DSP-ядро без GUI/APVTS | Не реализовано |
-| `src/processor/` | Processor, Editor, APVTS adapter, presets, MIDI routing | Не реализовано |
-| `src/ui/` | LookAndFeel, sprite cache, controls, Advanced drawer | Не реализовано |
-| `src/cli/` | `tenebrae_cli`, `tenebrae_ui_snapshot`, `nam_reamp_cli` | Не реализовано |
-| `src/scripts/` | Python/bootstrap/deploy и числовая валидация | `bootstrap_env.sh`, `deploy_vst3.sh`, `make_font_subsets.py`, `eda_pedal_assets.py`, `make_test_inputs.py` |
+| `src/dsp/` | C++20 DSP-ядро без GUI/APVTS/NAM | Реестр `48` параметров, HIIR 2x/4x, hard-bypass, лимитер, гибернация |
+| `src/processor/` | Processor, Editor, APVTS adapter | `48` APVTS ID, `TenebraeAudioProcessor`, скелет редактора `960×720` |
+| `src/ui/` | LookAndFeel и вшитые шрифты | Палитра и `EBGaramond12`/`UISans` через `BinaryData` |
+| `src/cli/` | `tenebrae_cli`, `tenebrae_ui_snapshot`, `nam_reamp_cli`, WAV I/O | Реализованы |
+| `src/scripts/` | Bootstrap, EDA, synth, NAM bench, валидация, deploy | `bootstrap_deps.sh`, `reamp_bench.py`, `validate_iter_1b.py` и прежние скрипты |
 
-Правила: `AGENTS.md` и `docs/runbooks/`. Python запускается только из `.venv`; `user/` не изменяется.
+Правила: `AGENTS.md` и `docs/runbooks/`. Python запускается только из `.venv`; `user/` не изменяется; NAM никогда не линкуется в plugin.

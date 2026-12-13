@@ -26,6 +26,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 1A — resolved Iteration 0 decisions: `main`; plate `702.5×648.0 px`; reference knob `Ø168 px`; gold Top Bar separator/shadow; additive LED glow.
 - Iteration 1A — added `src/scripts/eda_user_inputs.py` and recorded Customer inputs: 8 DI WAV verified at byte level as RIFF/PCM 48 kHz / 24-bit / stereo / 25 s, 527 NAM profiles (169 active: Peavey 5150/6505, Diezel, Marshall, Friedman; all v0.7.0 / 48 kHz) and 10 mono cab IRs (44.1/48 kHz). JSON: `docs/iterations/iter_1a/plots/iter_1a_user_inputs.json`.
 - Iteration 1A — `.gitignore` now excludes the Customer's `user/gtr audio/` and `user/nam profiles/` folders plus all `user/**/*.wav|.nam|.aif*|.flac`; `user/pedal/` and `user/pinterest/` remain tracked.
+- Iteration 1B — pinned `external/JUCE` 7.0.12 (`4f43011b`), header-only HIIR v1.50 (`51ec3c01`) SSE2-only, and `NeuralAmpModelerCore` v0.7.0 (`a17870c`) with Eigen (`bc3b398`) / AudioDSPTools (`0827c6c`) initialized; added `src/scripts/bootstrap_deps.sh` with commit verification.
+- Iteration 1B — `CMakeLists.txt` target graph: `tenebrae_dsp`, `tenebrae_wavio`, `TenebraeAssets`, `tenebrae_ui`, `TenebraePlugin`, `Tenebrae_VST3`, `Tenebrae_Standalone`, `tenebrae_cli`, `tenebrae_ui_snapshot`, Linux-only `nam_reamp_cli`.
+- Iteration 1B — pure C++20 `tenebrae_dsp`: single HIIR SSE2 2x/4x domain, bit-exact hard-bypass with 8 ms complementary crossfade, `SYS_MIX` inside the OS domain, `CORE_PUSH`, `SYS_OUTPUT`, SafetyLimiter, non-finite reset and zero-idle hibernation counters.
+- Iteration 1B — `ParameterSnapshot` and the C++ registry define exactly 48 unique APVTS IDs; `parameter_layout.cpp` registers them all from the same table.
+- Iteration 1B — JUCE processor/editor skeleton: `960×720` fixed window, dark palette, embedded `EBGaramond12`/`UISans`, APVTS state save/restore, `Tenebrae v0.1.0` status.
+- Iteration 1B — `tenebrae_cli` modes: `--dump-params`, file processing, `--null-test`, `--silence-test`, `--hiir-phase-test`, `--multi-sr-test`, `--hibernation-test`, `--bench`.
+- Iteration 1B — `tenebrae_ui_snapshot` offscreen `960×720` PNG renderer with numeric luminance/font JSON.
+- Iteration 1B — Linux-only `nam_reamp_cli`: stereo→mono, Lanczos A12 resampling, `validate_nam_file`, `Reset()`/single `prewarm()`, corrected calibration sign `G_in = G_user + (L_DI − L_in,model)`, strict/fallback modes and strict OOD telemetry.
+- Iteration 1B — `src/scripts/reamp_bench.py`: smart Amp-only selection per family, Mesa Oversized 4x12 V30 IR resampling/energy normalization, 4x waveshaper proxy, Vassilakis roughness/SFM/Sub-Mud/Fizz/crest metrics, `nam_baseline_1b.json`.
+- Iteration 1B — `src/scripts/validate_iter_1b.py` orchestration; current result: all gates `PASS` (APVTS parity 48/48, null `0.0`, phase ripple `1.17e-6 dB`, RTF `0.0067` at 96 kHz, hibernation 3/3, NAM 16/16, Windows build/deploy).
+- Iteration 1B — Windows x64 `Tenebrae.vst3` and `Tenebrae.exe` built with MinGW-w64 posix, statically linked (0 MinGW DLLs), stripped, 3 VST3 exports verified and deployed to `C:\Program Files\Common Files\VST3\Tenebrae.vst3` with matching MD5.
 
 ### Changed
 
@@ -39,7 +50,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - `background_v1.jpeg` top band vs Top System Bar `#171512` gives only `1.42:1` contrast — a separator/shadow under the bar is required.
 - Live Customer DI for the ultra-low register (`D1–F#1`) and dissonant mid chords is still absent; the deterministic synthetic set covers CI registers but does not replace live material.
 - The migrated live-style DI set is `44.1 kHz` while NAM models are typically `48 kHz`; `nam_reamp_cli` must resample.
-- `JUCE 7.0.12`, HIIR and the NAM submodules are not present in the repository runtime yet; only their pins and contracts are documented.
+- `JUCE 7.0.12`, HIIR, NAM and their submodules are present only in gitignored `external/` and must be re-created via `src/scripts/bootstrap_deps.sh` on a fresh checkout.
+- The 1B wet branch is a linear passthrough; `CLANK`, `BOIL`, `SUB`, `FOLD`, `CORE`, `RegisterBrain` and the Amp Interface remain unimplemented.
 - The physical Lemme pickup model is second-order all-pole; the RFC's finite zero at `20 kHz` is an explicit minimum-phase engineering extension, not a literal Lemme circuit element.
 - The recommended `5150`, `Diezel` and `Marshall` NAM profiles are present but lack `input_level_dbu`; the root `_t.nam` duplicates the Diezel `(Ch 2-) EOB bal` file.
 - Cab IRs mix `44.1 kHz` and `48 kHz`, so the bench must resample them.
