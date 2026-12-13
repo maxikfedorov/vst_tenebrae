@@ -1,0 +1,42 @@
+{
+  "schema": "tenebrae.iter0.env/1",
+  "host": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "cpus": 6
+  },
+  "tools": {
+    "cmake": "cmake version 3.22.1",
+    "ninja": "1.10.1",
+    "g++": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "x86_64-w64-mingw32-gcc-posix": "x86_64-w64-mingw32-gcc-posix (GCC) 10-posix 20220113",
+    "x86_64-w64-mingw32-g++-posix": "x86_64-w64-mingw32-g++-posix (GCC) 10-posix 20220113",
+    "x86_64-w64-mingw32-strip": "GNU strip (GNU Binutils) 2.38",
+    "x86_64-w64-mingw32-objdump": "GNU objdump (GNU Binutils) 2.38",
+    "x86_64-w64-mingw32-windres": "GNU windres (GNU Binutils) 2.38",
+    "objdump": "GNU objdump (GNU Binutils for Ubuntu) 2.38",
+    "git": "git version 2.34.1",
+    "python3": "Python 3.10.12",
+    "makensis": "v3.08-2",
+    "wslpath": "present",
+    "powershell.exe": "present"
+  },
+  "python_venv": {
+    "numpy": "2.0.2",
+    "scipy": "1.14.1",
+    "matplotlib": "3.9.4",
+    "soundfile": "0.13.1",
+    "Pillow": "11.3.0",
+    "fontTools": "4.65.0"
+  },
+  "external": {
+    "NeuralAmpModelerCore": {
+      "path": "external/NeuralAmpModelerCore",
+      "commit": "a17870c3b0dfc0a3a49dc053d6f34d6bd2e7a018",
+      "version": "0.7.0",
+      "cloned": true,
+      "submodules_initialized": false
+    }
+  }
+}

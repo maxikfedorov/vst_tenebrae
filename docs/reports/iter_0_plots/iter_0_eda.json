@@ -1,0 +1,1797 @@
+{
+  "schema": "tenebrae.iter0.eda/1",
+  "generated_by": "src/scripts/eda_pedal_assets.py",
+  "vision_used": false,
+  "inventory": {
+    "files": [
+      {
+        "filename": "background_v1.jpeg",
+        "relative_path": "user/pedal/background_v1.jpeg",
+        "snake_case_valid": true,
+        "real_format": "PNG",
+        "declared_extension": ".jpeg",
+        "extension_matches_format": false,
+        "mode": "RGBA",
+        "width": 2336,
+        "height": 1752,
+        "aspect": 1.333333,
+        "bytes": 7330575,
+        "md5": "ec4bce59a13b5ab555e19c573c7e60c2"
+      },
+      {
+        "filename": "pedal_frame_v1.png",
+        "relative_path": "user/pedal/pedal_frame_v1.png",
+        "snake_case_valid": true,
+        "real_format": "PNG",
+        "declared_extension": ".png",
+        "extension_matches_format": true,
+        "mode": "RGBA",
+        "width": 2048,
+        "height": 2048,
+        "aspect": 1.0,
+        "bytes": 3544535,
+        "md5": "e7609cf96d0e97e5eccb250d3a4a78aa"
+      },
+      {
+        "filename": "pedal_reference.jpeg",
+        "relative_path": "user/pedal/pedal_reference.jpeg",
+        "snake_case_valid": true,
+        "real_format": "PNG",
+        "declared_extension": ".jpeg",
+        "extension_matches_format": false,
+        "mode": "RGBA",
+        "width": 2048,
+        "height": 2048,
+        "aspect": 1.0,
+        "bytes": 4001552,
+        "md5": "2eebbfd049cd4dde16b9e955e4045489"
+      },
+      {
+        "filename": "0d1b16522468962aed963d0adf51614a.jpg",
+        "relative_path": "user/pinterest/0d1b16522468962aed963d0adf51614a.jpg",
+        "snake_case_valid": true,
+        "real_format": "JPEG",
+        "declared_extension": ".jpg",
+        "extension_matches_format": false,
+        "mode": "RGB",
+        "width": 736,
+        "height": 1104,
+        "aspect": 0.666667,
+        "bytes": 91836,
+        "md5": "8c1cff6506ca6d9d29d462c07dc16268"
+      },
+      {
+        "filename": "2b9c328a06835fe4b70b6867e361f36c.jpg",
+        "relative_path": "user/pinterest/2b9c328a06835fe4b70b6867e361f36c.jpg",
+        "snake_case_valid": true,
+        "real_format": "JPEG",
+        "declared_extension": ".jpg",
+        "extension_matches_format": false,
+        "mode": "RGB",
+        "width": 681,
+        "height": 832,
+        "aspect": 0.81851,
+        "bytes": 161690,
+        "md5": "b0c13edb299aa74e56a7ddcc7668b8b0"
+      },
+      {
+        "filename": "8a36676edb5e3ceff42676c165a04f01.jpg",
+        "relative_path": "user/pinterest/8a36676edb5e3ceff42676c165a04f01.jpg",
+        "snake_case_valid": true,
+        "real_format": "JPEG",
+        "declared_extension": ".jpg",
+        "extension_matches_format": false,
+        "mode": "RGB",
+        "width": 736,
+        "height": 1308,
+        "aspect": 0.562691,
+        "bytes": 133901,
+        "md5": "b1cb62a78a8341c7bc5048139ce86945"
+      },
+      {
+        "filename": "d43ed9307791e05093713f4f27da4e62.jpg",
+        "relative_path": "user/pinterest/d43ed9307791e05093713f4f27da4e62.jpg",
+        "snake_case_valid": true,
+        "real_format": "JPEG",
+        "declared_extension": ".jpg",
+        "extension_matches_format": false,
+        "mode": "RGB",
+        "width": 600,
+        "height": 572,
+        "aspect": 1.048951,
+        "bytes": 63467,
+        "md5": "0aac4be57bdafa5dbdc4412d0644890f"
+      },
+      {
+        "filename": "f3e4616dfd4c8f225d84d6c549df62ce.jpg",
+        "relative_path": "user/pinterest/f3e4616dfd4c8f225d84d6c549df62ce.jpg",
+        "snake_case_valid": true,
+        "real_format": "JPEG",
+        "declared_extension": ".jpg",
+        "extension_matches_format": false,
+        "mode": "RGB",
+        "width": 736,
+        "height": 890,
+        "aspect": 0.826966,
+        "bytes": 147262,
+        "md5": "a6d6cec28ddc948f1b6a191c74eacbb1"
+      },
+      {
+        "filename": "fca2bec624fe6246962f20caae8725c0.jpg",
+        "relative_path": "user/pinterest/fca2bec624fe6246962f20caae8725c0.jpg",
+        "snake_case_valid": true,
+        "real_format": "JPEG",
+        "declared_extension": ".jpg",
+        "extension_matches_format": false,
+        "mode": "RGB",
+        "width": 735,
+        "height": 1105,
+        "aspect": 0.665158,
+        "bytes": 72721,
+        "md5": "749624f8f471b8b089eb35f37dbc40bb"
+      }
+    ],
+    "counts": {
+      "pedal": 3,
+      "pinterest": 6
+    },
+    "notes": [
+      "Extension is not trusted: real container format comes from PIL.Image.open()."
+    ]
+  },
+  "frame": {
+    "meta": {
+      "filename": "pedal_frame_v1.png",
+      "relative_path": "user/pedal/pedal_frame_v1.png",
+      "snake_case_valid": true,
+      "real_format": "PNG",
+      "declared_extension": ".png",
+      "extension_matches_format": true,
+      "mode": "RGBA",
+      "width": 2048,
+      "height": 2048,
+      "aspect": 1.0,
+      "bytes": 3544535,
+      "md5": "e7609cf96d0e97e5eccb250d3a4a78aa"
+    },
+    "alpha_and_geometry": {
+      "alpha_histogram_full": {
+        "0": 2602925,
+        "2": 37918,
+        "3": 470,
+        "4": 121,
+        "5": 110,
+        "6": 126,
+        "7": 166,
+        "8": 168,
+        "9": 165,
+        "10": 127,
+        "11": 125,
+        "12": 154,
+        "13": 171,
+        "14": 163,
+        "15": 174,
+        "16": 170,
+        "17": 161,
+        "18": 154,
+        "19": 115,
+        "20": 61,
+        "21": 57,
+        "22": 58,
+        "23": 50,
+        "24": 39,
+        "25": 21,
+        "26": 43,
+        "27": 26,
+        "28": 19,
+        "29": 27,
+        "30": 24,
+        "31": 29,
+        "32": 12,
+        "33": 21,
+        "34": 16,
+        "35": 17,
+        "36": 26,
+        "37": 23,
+        "38": 27,
+        "39": 27,
+        "40": 32,
+        "41": 36,
+        "42": 45,
+        "43": 60,
+        "44": 54,
+        "45": 50,
+        "46": 56,
+        "47": 42,
+        "48": 55,
+        "49": 42,
+        "50": 50,
+        "51": 41,
+        "52": 21,
+        "53": 25,
+        "54": 23,
+        "55": 37,
+        "56": 47,
+        "57": 45,
+        "58": 49,
+        "59": 39,
+        "60": 36,
+        "61": 58,
+        "62": 40,
+        "63": 2,
+        "64": 27,
+        "65": 36,
+        "66": 57,
+        "67": 49,
+        "68": 32,
+        "69": 17,
+        "70": 24,
+        "71": 20,
+        "72": 18,
+        "73": 54,
+        "74": 53,
+        "75": 30,
+        "76": 36,
+        "77": 40,
+        "78": 37,
+        "79": 23,
+        "80": 22,
+        "81": 34,
+        "82": 43,
+        "83": 38,
+        "84": 32,
+        "85": 31,
+        "86": 11,
+        "87": 12,
+        "88": 24,
+        "89": 36,
+        "90": 26,
+        "91": 37,
+        "92": 42,
+        "93": 28,
+        "94": 40,
+        "95": 44,
+        "96": 19,
+        "97": 23,
+        "98": 15,
+        "99": 14,
+        "100": 11,
+        "101": 14,
+        "102": 26,
+        "103": 31,
+        "104": 17,
+        "105": 16,
+        "106": 19,
+        "107": 15,
+        "108": 12,
+        "109": 12,
+        "110": 18,
+        "111": 11,
+        "112": 9,
+        "113": 9,
+        "114": 10,
+        "115": 17,
+        "116": 27,
+        "117": 31,
+        "118": 20,
+        "119": 29,
+        "120": 44,
+        "121": 60,
+        "122": 51,
+        "123": 62,
+        "124": 56,
+        "125": 71,
+        "126": 54,
+        "127": 47,
+        "128": 67,
+        "129": 74,
+        "130": 48,
+        "131": 51,
+        "132": 49,
+        "133": 52,
+        "134": 46,
+        "135": 38,
+        "136": 50,
+        "137": 41,
+        "138": 33,
+        "139": 42,
+        "140": 38,
+        "141": 25,
+        "142": 31,
+        "143": 23,
+        "144": 39,
+        "145": 24,
+        "146": 27,
+        "147": 34,
+        "148": 22,
+        "149": 32,
+        "150": 25,
+        "151": 29,
+        "152": 27,
+        "153": 32,
+        "154": 33,
+        "155": 29,
+        "156": 46,
+        "157": 53,
+        "158": 55,
+        "159": 74,
+        "160": 108,
+        "161": 94,
+        "162": 74,
+        "163": 111,
+        "164": 112,
+        "165": 100,
+        "166": 81,
+        "167": 81,
+        "168": 89,
+        "169": 81,
+        "170": 53,
+        "171": 50,
+        "172": 53,
+        "173": 44,
+        "174": 40,
+        "175": 36,
+        "176": 36,
+        "177": 22,
+        "178": 35,
+        "179": 31,
+        "180": 20,
+        "181": 22,
+        "182": 18,
+        "183": 17,
+        "184": 18,
+        "185": 11,
+        "186": 4,
+        "187": 9,
+        "188": 24,
+        "189": 17,
+        "190": 19,
+        "191": 20,
+        "192": 19,
+        "193": 26,
+        "194": 23,
+        "195": 19,
+        "196": 23,
+        "197": 23,
+        "198": 28,
+        "199": 34,
+        "200": 43,
+        "201": 46,
+        "202": 62,
+        "203": 40,
+        "204": 46,
+        "205": 41,
+        "206": 37,
+        "207": 38,
+        "208": 28,
+        "209": 25,
+        "210": 24,
+        "211": 25,
+        "212": 25,
+        "213": 32,
+        "214": 41,
+        "215": 54,
+        "216": 45,
+        "217": 41,
+        "218": 49,
+        "219": 59,
+        "220": 46,
+        "221": 49,
+        "222": 57,
+        "223": 61,
+        "224": 61,
+        "225": 73,
+        "226": 98,
+        "227": 99,
+        "228": 101,
+        "229": 116,
+        "230": 118,
+        "231": 118,
+        "232": 175,
+        "233": 140,
+        "234": 134,
+        "235": 115,
+        "236": 117,
+        "237": 107,
+        "238": 89,
+        "239": 116,
+        "240": 97,
+        "241": 116,
+        "242": 106,
+        "243": 97,
+        "244": 84,
+        "245": 80,
+        "246": 67,
+        "247": 84,
+        "248": 99,
+        "249": 82,
+        "250": 122,
+        "251": 158,
+        "252": 286,
+        "253": 667,
+        "254": 1942,
+        "255": 1537198
+      },
+      "alpha_summary": {
+        "transparent_px": 2602925,
+        "opaque_px": 1537198,
+        "semi_transparent_px": 54181,
+        "alpha_250_254_px": 3175,
+        "alpha_253_px": 667,
+        "alpha_254_px": 1942,
+        "alpha_2_px": 37918
+      },
+      "alpha_253_trap": {
+        "present": true,
+        "interpretation": "alpha in [250,254] is 1px antialiasing on the plate outline; treating alpha>=253 as opaque dilates the silhouette by 1px and leaves a hard fringe — threshold at 128 and never at 253."
+      },
+      "solid_bbox_alpha_ge_250": {
+        "x0": 367,
+        "x1": 1680,
+        "y0": 419,
+        "y1": 1630,
+        "w": 1314,
+        "h": 1212,
+        "cx": 1023.5,
+        "cy": 1024.5
+      },
+      "plate_bbox_without_jacks": {
+        "x0": 367,
+        "x1": 1680,
+        "y0": 475,
+        "y1": 1630,
+        "w": 1314,
+        "h": 1156,
+        "aspect_w_over_h": 1.136678,
+        "center_x": 1023.5,
+        "center_y": 1052.5,
+        "canvas_center": [
+          1024.0,
+          1024.0
+        ],
+        "offset_from_canvas_center": [
+          -0.5,
+          28.5
+        ]
+      },
+      "jack_protrusion": {
+        "protrusion_px": 56,
+        "top_y": 419,
+        "opaque_column_groups": [
+          {
+            "x0": 533,
+            "x1": 667,
+            "w": 135,
+            "top_y": 419,
+            "height_px": 56,
+            "opaque_fraction": 0.777
+          },
+          {
+            "x0": 735,
+            "x1": 869,
+            "w": 135,
+            "top_y": 419,
+            "height_px": 56,
+            "opaque_fraction": 0.773
+          },
+          {
+            "x0": 959,
+            "x1": 1089,
+            "w": 131,
+            "top_y": 459,
+            "height_px": 16,
+            "opaque_fraction": 0.263
+          },
+          {
+            "x0": 1177,
+            "x1": 1311,
+            "w": 135,
+            "top_y": 419,
+            "height_px": 56,
+            "opaque_fraction": 0.774
+          },
+          {
+            "x0": 1380,
+            "x1": 1516,
+            "w": 137,
+            "top_y": 419,
+            "height_px": 56,
+            "opaque_fraction": 0.766
+          }
+        ],
+        "note": "jack bodies are baked into the asset and protrude above the plate top edge; they are part of the 1314x1212 silhouette used for the canvas fit"
+      },
+      "stray_matte_noise": {
+        "px_outside_silhouette": 37591,
+        "levels": {
+          "2": 37200,
+          "3": 362,
+          "4": 16,
+          "5": 4,
+          "6": 2,
+          "7": 2,
+          "8": 1,
+          "9": 4
+        },
+        "max_alpha": 9,
+        "interpretation": "faint matte residue (alpha<=9) spread over the whole 2048x2048 canvas; it must be zeroed (alpha<8 -> 0) or the plate will show as a dirty square over the background in the UI."
+      },
+      "edge_transition_px": {
+        "top_x900": 2,
+        "bottom_x900": 3,
+        "left_y1000": 3,
+        "right_y1000": 3
+      }
+    }
+  },
+  "reference": {
+    "meta": {
+      "filename": "pedal_reference.jpeg",
+      "relative_path": "user/pedal/pedal_reference.jpeg",
+      "snake_case_valid": true,
+      "real_format": "PNG",
+      "declared_extension": ".jpeg",
+      "extension_matches_format": false,
+      "mode": "RGBA",
+      "width": 2048,
+      "height": 2048,
+      "aspect": 1.0,
+      "bytes": 4001552,
+      "md5": "2eebbfd049cd4dde16b9e955e4045489"
+    }
+  },
+  "hardware_sockets": {
+    "thresholds": {
+      "socket_lum_max": 12.0,
+      "socket_alpha_min": 250,
+      "socket_min_area_px": 900,
+      "socket_min_fill": 0.6,
+      "clean_plate_std_max": 8.0,
+      "clean_plate_mean_max": 15.0
+    },
+    "knob_sockets": [
+      {
+        "socket_center": [
+          508.7,
+          712.4
+        ],
+        "socket_diameter_px": 71.4,
+        "socket_interior": {
+          "lum_mean": 3.32,
+          "lum_std": 2.46,
+          "grad_mean": 1.95,
+          "alpha_min": 255
+        },
+        "reference_lum_in_socket": 78.12,
+        "reference_knob_outer_radius_px": 90.0,
+        "reference_knob_diameter_px": 180.0,
+        "reference_knob_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          112.5,
+          101.4,
+          80.9,
+          71.8,
+          69.5,
+          66.1,
+          46.8,
+          33.7,
+          31.7,
+          35.2,
+          42.5,
+          44.2,
+          41.5,
+          40.0,
+          29.0,
+          18.0,
+          16.0,
+          15.3,
+          14.8,
+          13.0,
+          12.8
+        ],
+        "clean_plate_no_baked_knob": true
+      },
+      {
+        "socket_center": [
+          705.7,
+          712.6
+        ],
+        "socket_diameter_px": 71.6,
+        "socket_interior": {
+          "lum_mean": 3.48,
+          "lum_std": 2.62,
+          "grad_mean": 2.25,
+          "alpha_min": 255
+        },
+        "reference_lum_in_socket": 66.91,
+        "reference_knob_outer_radius_px": 84.0,
+        "reference_knob_diameter_px": 168.0,
+        "reference_knob_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          93.3,
+          84.0,
+          64.0,
+          59.0,
+          60.1,
+          59.8,
+          48.4,
+          37.1,
+          31.5,
+          31.5,
+          37.0,
+          40.2,
+          38.4,
+          40.1,
+          28.1,
+          18.0,
+          17.2,
+          18.2,
+          19.0,
+          19.9,
+          20.8
+        ],
+        "clean_plate_no_baked_knob": true
+      },
+      {
+        "socket_center": [
+          903.5,
+          712.3
+        ],
+        "socket_diameter_px": 71.2,
+        "socket_interior": {
+          "lum_mean": 4.41,
+          "lum_std": 2.82,
+          "grad_mean": 2.22,
+          "alpha_min": 255
+        },
+        "reference_lum_in_socket": 62.0,
+        "reference_knob_outer_radius_px": 90.0,
+        "reference_knob_diameter_px": 180.0,
+        "reference_knob_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          88.3,
+          77.4,
+          61.0,
+          54.8,
+          53.7,
+          52.1,
+          51.9,
+          33.4,
+          26.4,
+          21.8,
+          24.8,
+          29.1,
+          29.2,
+          33.9,
+          24.0,
+          12.1,
+          11.7,
+          13.2,
+          13.4,
+          13.6,
+          13.3
+        ],
+        "clean_plate_no_baked_knob": true
+      },
+      {
+        "socket_center": [
+          1142.4,
+          712.6
+        ],
+        "socket_diameter_px": 71.2,
+        "socket_interior": {
+          "lum_mean": 5.63,
+          "lum_std": 2.36,
+          "grad_mean": 2.27,
+          "alpha_min": 255
+        },
+        "reference_lum_in_socket": 48.12,
+        "reference_knob_outer_radius_px": 84.0,
+        "reference_knob_diameter_px": 168.0,
+        "reference_knob_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          20.7,
+          27.8,
+          43.3,
+          46.2,
+          45.0,
+          43.3,
+          55.2,
+          31.8,
+          31.4,
+          28.0,
+          27.3,
+          29.1,
+          30.7,
+          27.0,
+          13.7,
+          8.2,
+          7.8,
+          9.5,
+          8.6,
+          8.2,
+          7.7
+        ],
+        "clean_plate_no_baked_knob": true
+      },
+      {
+        "socket_center": [
+          1340.5,
+          712.5
+        ],
+        "socket_diameter_px": 71.4,
+        "socket_interior": {
+          "lum_mean": 3.7,
+          "lum_std": 2.7,
+          "grad_mean": 2.22,
+          "alpha_min": 255
+        },
+        "reference_lum_in_socket": 40.97,
+        "reference_knob_outer_radius_px": 84.0,
+        "reference_knob_diameter_px": 168.0,
+        "reference_knob_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          16.7,
+          22.0,
+          37.1,
+          42.0,
+          39.4,
+          38.4,
+          54.8,
+          28.9,
+          27.1,
+          25.6,
+          24.9,
+          29.0,
+          30.2,
+          25.3,
+          13.4,
+          9.4,
+          9.1,
+          11.6,
+          11.3,
+          13.0,
+          12.8
+        ],
+        "clean_plate_no_baked_knob": true
+      },
+      {
+        "socket_center": [
+          1537.6,
+          712.4
+        ],
+        "socket_diameter_px": 71.0,
+        "socket_interior": {
+          "lum_mean": 2.97,
+          "lum_std": 2.52,
+          "grad_mean": 2.01,
+          "alpha_min": 255
+        },
+        "reference_lum_in_socket": 37.77,
+        "reference_knob_outer_radius_px": 84.0,
+        "reference_knob_diameter_px": 168.0,
+        "reference_knob_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          17.6,
+          18.8,
+          30.9,
+          38.6,
+          38.1,
+          36.1,
+          54.7,
+          28.7,
+          26.4,
+          25.7,
+          27.6,
+          32.4,
+          30.2,
+          22.6,
+          11.8,
+          9.0,
+          9.0,
+          11.2,
+          10.9,
+          10.1,
+          9.6
+        ],
+        "clean_plate_no_baked_knob": true
+      }
+    ],
+    "other_sockets": [
+      {
+        "cx": 507.6,
+        "cy": 1024.2,
+        "w": 37,
+        "h": 42,
+        "r_eq": 19.3,
+        "fill": 0.757,
+        "frame_lum_mean": 6.08,
+        "frame_lum_std": 2.81,
+        "frame_grad_mean": 3.17,
+        "alpha_min": 255,
+        "ref_lum_mean": 43.58,
+        "reference_footprint_radius_px": 60.0,
+        "reference_footprint_diameter_px": 120.0,
+        "reference_footprint_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          39.2,
+          32.5,
+          38.6,
+          30.1,
+          25.3,
+          16.6,
+          12.0,
+          44.5,
+          102.7,
+          32.0,
+          5.1,
+          3.8,
+          4.3,
+          4.5,
+          5.1,
+          5.4,
+          5.5,
+          5.3,
+          5.4,
+          6.0,
+          5.8
+        ]
+      },
+      {
+        "cx": 1537.8,
+        "cy": 1025.2,
+        "w": 71,
+        "h": 73,
+        "r_eq": 35.7,
+        "fill": 0.772,
+        "frame_lum_mean": 4.69,
+        "frame_lum_std": 2.58,
+        "frame_grad_mean": 2.4,
+        "alpha_min": 255,
+        "ref_lum_mean": 30.87,
+        "reference_footprint_radius_px": 60.0,
+        "reference_footprint_diameter_px": 120.0,
+        "reference_footprint_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          19.8,
+          18.6,
+          20.0,
+          27.1,
+          29.9,
+          27.5,
+          65.5,
+          23.8,
+          29.6,
+          27.4,
+          10.6,
+          6.6,
+          5.6,
+          5.6,
+          5.3,
+          5.3,
+          6.8,
+          7.8,
+          7.9,
+          7.5,
+          7.1
+        ]
+      },
+      {
+        "cx": 701.3,
+        "cy": 1446.6,
+        "w": 109,
+        "h": 108,
+        "r_eq": 52.4,
+        "fill": 0.732,
+        "frame_lum_mean": 6.09,
+        "frame_lum_std": 3.4,
+        "frame_grad_mean": 1.85,
+        "alpha_min": 255,
+        "ref_lum_mean": 110.52,
+        "reference_footprint_radius_px": 72.0,
+        "reference_footprint_diameter_px": 144.0,
+        "reference_footprint_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          97.5,
+          98.9,
+          99.3,
+          100.8,
+          102.9,
+          107.9,
+          109.8,
+          110.7,
+          91.3,
+          67.4,
+          59.0,
+          13.9,
+          8.2,
+          8.4,
+          5.9,
+          5.4,
+          5.4,
+          5.6,
+          5.7,
+          6.2,
+          6.3
+        ]
+      },
+      {
+        "cx": 1344.8,
+        "cy": 1449.2,
+        "w": 108,
+        "h": 109,
+        "r_eq": 50.2,
+        "fill": 0.674,
+        "frame_lum_mean": 6.93,
+        "frame_lum_std": 3.09,
+        "frame_grad_mean": 2.14,
+        "alpha_min": 255,
+        "ref_lum_mean": 109.63,
+        "reference_footprint_radius_px": 66.0,
+        "reference_footprint_diameter_px": 132.0,
+        "reference_footprint_capped_at_120px": false,
+        "diff_radial_profile_6px": [
+          96.8,
+          96.5,
+          97.9,
+          98.6,
+          98.8,
+          104.0,
+          122.1,
+          98.8,
+          95.6,
+          82.0,
+          42.1,
+          6.7,
+          6.2,
+          6.5,
+          4.7,
+          3.3,
+          3.1,
+          3.4,
+          4.1,
+          4.2,
+          4.3
+        ]
+      }
+    ],
+    "knob_count": 6,
+    "all_knobs_clean": true
+  },
+  "labels": {
+    "ink_bands": [
+      {
+        "y0": 519,
+        "y1": 557,
+        "ink_peak_pct": 23.61
+      },
+      {
+        "y0": 563,
+        "y1": 569,
+        "ink_peak_pct": 4.57
+      },
+      {
+        "y0": 573,
+        "y1": 606,
+        "ink_peak_pct": 7.54
+      },
+      {
+        "y0": 608,
+        "y1": 615,
+        "ink_peak_pct": 3.5
+      },
+      {
+        "y0": 621,
+        "y1": 635,
+        "ink_peak_pct": 4.42
+      },
+      {
+        "y0": 649,
+        "y1": 652,
+        "ink_peak_pct": 2.89
+      },
+      {
+        "y0": 655,
+        "y1": 655,
+        "ink_peak_pct": 2.06
+      },
+      {
+        "y0": 657,
+        "y1": 661,
+        "ink_peak_pct": 2.74
+      },
+      {
+        "y0": 673,
+        "y1": 716,
+        "ink_peak_pct": 6.32
+      },
+      {
+        "y0": 718,
+        "y1": 718,
+        "ink_peak_pct": 2.13
+      },
+      {
+        "y0": 736,
+        "y1": 740,
+        "ink_peak_pct": 2.51
+      },
+      {
+        "y0": 742,
+        "y1": 753,
+        "ink_peak_pct": 7.31
+      },
+      {
+        "y0": 755,
+        "y1": 756,
+        "ink_peak_pct": 2.44
+      },
+      {
+        "y0": 813,
+        "y1": 839,
+        "ink_peak_pct": 27.42
+      },
+      {
+        "y0": 866,
+        "y1": 878,
+        "ink_peak_pct": 3.96
+      },
+      {
+        "y0": 880,
+        "y1": 976,
+        "ink_peak_pct": 14.24
+      },
+      {
+        "y0": 978,
+        "y1": 1145,
+        "ink_peak_pct": 24.37
+      },
+      {
+        "y0": 1147,
+        "y1": 1173,
+        "ink_peak_pct": 7.46
+      },
+      {
+        "y0": 1176,
+        "y1": 1547,
+        "ink_peak_pct": 25.67
+      },
+      {
+        "y0": 1550,
+        "y1": 1587,
+        "ink_peak_pct": 29.4
+      }
+    ],
+    "top_row_label_band": {
+      "y0": 813,
+      "y1": 839,
+      "ink_peak_pct": 27.42
+    },
+    "top_row_labels": {
+      "column_groups": [
+        {
+          "x0": 462,
+          "x1": 554,
+          "w": 93,
+          "ink_pct": 43.8
+        },
+        {
+          "x0": 650,
+          "x1": 811,
+          "w": 162,
+          "ink_pct": 34.5
+        },
+        {
+          "x0": 856,
+          "x1": 951,
+          "w": 96,
+          "ink_pct": 43.5
+        },
+        {
+          "x0": 1114,
+          "x1": 1184,
+          "w": 71,
+          "ink_pct": 48.5
+        },
+        {
+          "x0": 1282,
+          "x1": 1405,
+          "w": 124,
+          "ink_pct": 49.1
+        },
+        {
+          "x0": 1497,
+          "x1": 1580,
+          "w": 84,
+          "ink_pct": 49.6
+        }
+      ],
+      "group_count": 6,
+      "frame_vs_ref_ink_iou": 0.9078,
+      "labels_baked": true
+    },
+    "canvas_mapping": {
+      "canvas": [
+        960,
+        720
+      ],
+      "top_bar_px": 48,
+      "side_margin_px": 16,
+      "vert_margin_px": 12,
+      "frame_body_bbox": {
+        "x0": 367,
+        "x1": 1680,
+        "y0": 419,
+        "y1": 1630,
+        "w": 1314,
+        "h": 1212,
+        "cx": 1023.5,
+        "cy": 1024.5
+      },
+      "scale": 0.534653,
+      "scale_limited_by": "height",
+      "body_size_on_canvas_px": [
+        702.5,
+        648.0
+      ],
+      "body_origin_on_canvas_px": [
+        128.7,
+        60.0
+      ],
+      "knob_row_center_y_canvas": 216.9,
+      "knob_diameter_frame_px_median": 168.0,
+      "socket_diameter_frame_px_median": 71.30000000000001,
+      "knob_diameter_on_canvas_px": 89.8,
+      "socket_diameter_on_canvas_px": 38.1,
+      "labels_bottom_y_frame": 839,
+      "labels_bottom_y_canvas": 284.6,
+      "advanced_drawer_max_height_px": 435.4,
+      "advanced_drawer_note": "Top System Bar + the 6 knobs + their baked labels must stay 100% visible, so the drawer top edge must stay below labels_bottom_y_canvas."
+    }
+  },
+  "leds_and_diff": {
+    "leds": [
+      {
+        "center": [
+          702.5,
+          1288.0
+        ],
+        "size_px": [
+          63,
+          62
+        ],
+        "ref_core_rgb": [
+          233,
+          171,
+          69
+        ],
+        "frame_core_rgb": [
+          95,
+          68,
+          30
+        ],
+        "frame_lit": false,
+        "verdict": "lens baked unlit"
+      },
+      {
+        "center": [
+          1343.8,
+          1287.7
+        ],
+        "size_px": [
+          62,
+          62
+        ],
+        "ref_core_rgb": [
+          229,
+          70,
+          64
+        ],
+        "frame_core_rgb": [
+          69,
+          30,
+          32
+        ],
+        "frame_lit": false,
+        "verdict": "lens baked unlit"
+      }
+    ],
+    "frame_vs_reference": {
+      "note": "both files are 2048x2048 and pixel-aligned; no resampling applied",
+      "mean_abs_diff_on_plate": 11.271,
+      "median_abs_diff_on_plate": 4.667,
+      "p95_abs_diff_on_plate": 46.0,
+      "pearson_corr_lum_on_plate": 0.7989,
+      "plate_mean_lum": {
+        "frame": 42.33,
+        "reference": 45.88
+      },
+      "interpretation": "large diffs are confined to the hardware footprints (knobs, switches, footswitches, LED lenses) — the plate itself is the same artwork."
+    }
+  },
+  "background": {
+    "meta": {
+      "filename": "background_v1.jpeg",
+      "relative_path": "user/pedal/background_v1.jpeg",
+      "snake_case_valid": true,
+      "real_format": "PNG",
+      "declared_extension": ".jpeg",
+      "extension_matches_format": false,
+      "mode": "RGBA",
+      "width": 2336,
+      "height": 1752,
+      "aspect": 1.333333,
+      "bytes": 7330575,
+      "md5": "ec4bce59a13b5ab555e19c573c7e60c2"
+    },
+    "aspect_is_4x3": true,
+    "aspect": 1.333333,
+    "lum_mean": 36.9,
+    "lum_median": 27.67,
+    "lum_p5": 3.0,
+    "lum_p95": 99.0,
+    "mean_rgb": [
+      43.2,
+      38.4,
+      29.0
+    ],
+    "mean_saturation": 0.455,
+    "top_bar_equivalent_band_px": 117,
+    "top_band_mean_rgb": [
+      48.2,
+      50.2,
+      53.0
+    ],
+    "top_bar_rgb": [
+      23,
+      21,
+      18
+    ],
+    "top_band_vs_bar_contrast_ratio": 1.422,
+    "edge_mean_rgb": {
+      "top": [
+        47.4,
+        50.4,
+        54.1
+      ],
+      "bottom": [
+        8.1,
+        8.0,
+        3.9
+      ],
+      "left": [
+        24.1,
+        23.7,
+        17.6
+      ],
+      "right": [
+        23.8,
+        23.3,
+        19.0
+      ]
+    },
+    "needs_top_bar_separator": true
+  },
+  "migrated_sprites": {
+    "sprites": [
+      {
+        "filename": "fs_base.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 11,
+          "x1": 239,
+          "y0": 11,
+          "y1": 244,
+          "w": 229,
+          "h": 234,
+          "cx": 125.0,
+          "cy": 127.5
+        },
+        "opaque_bbox": {
+          "x0": 12,
+          "x1": 238,
+          "y0": 12,
+          "y1": 244,
+          "w": 227,
+          "h": 233,
+          "cx": 125.0,
+          "cy": 128.0
+        },
+        "opaque_fraction": 0.6297,
+        "alpha_is_binary_clean": true,
+        "md5": "6120044dd0b801ba061b8d4710add053",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 230.0
+      },
+      {
+        "filename": "fs_button.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 14,
+          "x1": 243,
+          "y0": 13,
+          "y1": 243,
+          "w": 230,
+          "h": 231,
+          "cx": 128.5,
+          "cy": 128.0
+        },
+        "opaque_bbox": {
+          "x0": 15,
+          "x1": 242,
+          "y0": 14,
+          "y1": 242,
+          "w": 228,
+          "h": 229,
+          "cx": 128.5,
+          "cy": 128.0
+        },
+        "opaque_fraction": 0.6264,
+        "alpha_is_binary_clean": true,
+        "md5": "cada8e972a8c2b02e882c640259c7a10",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 228.5
+      },
+      {
+        "filename": "sw_base.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 50,
+          "x1": 205,
+          "y0": 50,
+          "y1": 205,
+          "w": 156,
+          "h": 156,
+          "cx": 127.5,
+          "cy": 127.5
+        },
+        "opaque_bbox": {
+          "x0": 50,
+          "x1": 205,
+          "y0": 50,
+          "y1": 205,
+          "w": 156,
+          "h": 156,
+          "cx": 127.5,
+          "cy": 127.5
+        },
+        "opaque_fraction": 0.2894,
+        "alpha_is_binary_clean": true,
+        "md5": "097828fcde17cddc84999636bf7d1e14",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 156.0
+      },
+      {
+        "filename": "sw_lever_up.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 112,
+          "x1": 143,
+          "y0": 12,
+          "y1": 137,
+          "w": 32,
+          "h": 126,
+          "cx": 127.5,
+          "cy": 74.5
+        },
+        "opaque_bbox": {
+          "x0": 112,
+          "x1": 143,
+          "y0": 12,
+          "y1": 136,
+          "w": 32,
+          "h": 125,
+          "cx": 127.5,
+          "cy": 74.0
+        },
+        "opaque_fraction": 0.0442,
+        "alpha_is_binary_clean": true,
+        "md5": "215c9535effaa10e74aeb69c191d0c55",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 78.5
+      },
+      {
+        "filename": "sw_lever_center.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 101,
+          "x1": 154,
+          "y0": 95,
+          "y1": 160,
+          "w": 54,
+          "h": 66,
+          "cx": 127.5,
+          "cy": 127.5
+        },
+        "opaque_bbox": {
+          "x0": 101,
+          "x1": 154,
+          "y0": 95,
+          "y1": 160,
+          "w": 54,
+          "h": 66,
+          "cx": 127.5,
+          "cy": 127.5
+        },
+        "opaque_fraction": 0.0377,
+        "alpha_is_binary_clean": true,
+        "md5": "ceef3227435da97d5ce6317cd5b73021",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 60.0
+      },
+      {
+        "filename": "sw_lever_down.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 112,
+          "x1": 143,
+          "y0": 119,
+          "y1": 243,
+          "w": 32,
+          "h": 125,
+          "cx": 127.5,
+          "cy": 181.0
+        },
+        "opaque_bbox": {
+          "x0": 112,
+          "x1": 143,
+          "y0": 119,
+          "y1": 243,
+          "w": 32,
+          "h": 125,
+          "cx": 127.5,
+          "cy": 181.0
+        },
+        "opaque_fraction": 0.0417,
+        "alpha_is_binary_clean": true,
+        "md5": "8b04f1f18d765f13c3575b134be58bfe",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 78.5
+      },
+      {
+        "filename": "knob_black.png",
+        "mode": "RGBA",
+        "size": [
+          512,
+          512
+        ],
+        "visible_bbox": {
+          "x0": 23,
+          "x1": 488,
+          "y0": 24,
+          "y1": 485,
+          "w": 466,
+          "h": 462,
+          "cx": 255.5,
+          "cy": 254.5
+        },
+        "opaque_bbox": {
+          "x0": 26,
+          "x1": 486,
+          "y0": 26,
+          "y1": 483,
+          "w": 461,
+          "h": 458,
+          "cx": 256.0,
+          "cy": 254.5
+        },
+        "opaque_fraction": 0.6324,
+        "alpha_is_binary_clean": true,
+        "md5": "09cfc8f4f45843c72d9ca565ff656c7d",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 459.5
+      },
+      {
+        "filename": "icon_undo.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 45,
+          "x1": 215,
+          "y0": 57,
+          "y1": 181,
+          "w": 171,
+          "h": 125,
+          "cx": 130.0,
+          "cy": 119.0
+        },
+        "opaque_bbox": {
+          "x0": 46,
+          "x1": 213,
+          "y0": 58,
+          "y1": 180,
+          "w": 168,
+          "h": 123,
+          "cx": 129.5,
+          "cy": 119.0
+        },
+        "opaque_fraction": 0.0809,
+        "alpha_is_binary_clean": true,
+        "md5": "e3e1646b6deea7e6a0cee9a25deb7ce9",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 145.5
+      },
+      {
+        "filename": "icon_redo.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 40,
+          "x1": 210,
+          "y0": 57,
+          "y1": 181,
+          "w": 171,
+          "h": 125,
+          "cx": 125.0,
+          "cy": 119.0
+        },
+        "opaque_bbox": {
+          "x0": 42,
+          "x1": 209,
+          "y0": 58,
+          "y1": 180,
+          "w": 168,
+          "h": 123,
+          "cx": 125.5,
+          "cy": 119.0
+        },
+        "opaque_fraction": 0.0809,
+        "alpha_is_binary_clean": true,
+        "md5": "25367324dbfeb2183317029012e0cc8f",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 145.5
+      },
+      {
+        "filename": "icon_lock_closed.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 86,
+          "x1": 169,
+          "y0": 97,
+          "y1": 187,
+          "w": 84,
+          "h": 91,
+          "cx": 127.5,
+          "cy": 142.0
+        },
+        "opaque_bbox": {
+          "x0": 87,
+          "x1": 168,
+          "y0": 98,
+          "y1": 186,
+          "w": 82,
+          "h": 89,
+          "cx": 127.5,
+          "cy": 142.0
+        },
+        "opaque_fraction": 0.0806,
+        "alpha_is_binary_clean": true,
+        "md5": "cfbdc78093758c7966e30fe616aa0705",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 85.5
+      },
+      {
+        "filename": "icon_lock_open.png",
+        "mode": "RGBA",
+        "size": [
+          256,
+          256
+        ],
+        "visible_bbox": {
+          "x0": 86,
+          "x1": 177,
+          "y0": 77,
+          "y1": 187,
+          "w": 92,
+          "h": 111,
+          "cx": 131.5,
+          "cy": 132.0
+        },
+        "opaque_bbox": {
+          "x0": 87,
+          "x1": 175,
+          "y0": 79,
+          "y1": 186,
+          "w": 89,
+          "h": 108,
+          "cx": 131.0,
+          "cy": 132.5
+        },
+        "opaque_fraction": 0.0788,
+        "alpha_is_binary_clean": true,
+        "md5": "048a35f7168c8bd80e9d038b01e1fe7b",
+        "snake_case_valid": true,
+        "opaque_diameter_px": 98.5
+      }
+    ],
+    "fonts": [
+      {
+        "filename": "EBGaramond12-Regular.ttf",
+        "bytes": 63840,
+        "md5": "96c1e46cd76f442dc2bf11da7aebae69"
+      },
+      {
+        "filename": "EBGaramond12-Bold.ttf",
+        "bytes": 31180,
+        "md5": "5ed176f55b0e9aec3c920ce28a709242"
+      },
+      {
+        "filename": "UISans-Regular.ttf",
+        "bytes": 27836,
+        "md5": "f332623554b9b4a7403a9ae4e4d3c4f2"
+      },
+      {
+        "filename": "UISans-Bold.ttf",
+        "bytes": 27880,
+        "md5": "a337f38fc98213721beca62e4513d34a"
+      }
+    ],
+    "calibration": {
+      "knob_black_scale_to_reference_knob": 0.3656,
+      "knob_black_scale_to_socket": 0.1552,
+      "note": "sprite scales are in 2048-frame pixel space; multiply by canvas scale for UI pixels"
+    }
+  },
+  "test_inputs": {
+    "files": [
+      {
+        "filename": "di_chug_dropE.wav",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_s": 22.0,
+        "peak": 0.6906,
+        "rms": 0.03743,
+        "spectral_centroid_hz": 271.7,
+        "energy_below_120hz_pct": 15.36,
+        "energy_120_1000hz_pct": 83.37,
+        "energy_above_1000hz_pct": 1.27,
+        "md5": "dc0651f6749d2593956d62faa7aee95d"
+      },
+      {
+        "filename": "di_clean_arpeggio.wav",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_s": 22.0,
+        "peak": 0.4392,
+        "rms": 0.07144,
+        "spectral_centroid_hz": 299.5,
+        "energy_below_120hz_pct": 11.56,
+        "energy_120_1000hz_pct": 87.29,
+        "energy_above_1000hz_pct": 1.15,
+        "md5": "470cda712f6462ddea17e4aad14f457d"
+      },
+      {
+        "filename": "di_lead_plus24.wav",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_s": 22.0,
+        "peak": 0.5182,
+        "rms": 0.03514,
+        "spectral_centroid_hz": 1592.5,
+        "energy_below_120hz_pct": 0.05,
+        "energy_120_1000hz_pct": 39.31,
+        "energy_above_1000hz_pct": 60.64,
+        "md5": "9aedb85307debf8b8ffbe61d6acfcbd1"
+      },
+      {
+        "filename": "di_scrapes_dead.wav",
+        "sample_rate": 44100,
+        "channels": 2,
+        "duration_s": 22.0,
+        "peak": 0.4675,
+        "rms": 0.0146,
+        "spectral_centroid_hz": 370.7,
+        "energy_below_120hz_pct": 23.17,
+        "energy_120_1000hz_pct": 71.23,
+        "energy_above_1000hz_pct": 5.6,
+        "md5": "1576eee7ae9e71a83301b7d4165d0c78"
+      },
+      {
+        "filename": "ir_4x12_synthetic.wav",
+        "sample_rate": 44100,
+        "channels": 1,
+        "duration_s": 0.55,
+        "peak": 0.1948,
+        "rms": 0.00578,
+        "spectral_centroid_hz": 1361.1,
+        "energy_below_120hz_pct": 37.8,
+        "energy_120_1000hz_pct": 37.8,
+        "energy_above_1000hz_pct": 24.4,
+        "md5": "aa97003b555b1e100ebf87172e1455ed"
+      }
+    ],
+    "register_coverage": {
+      "ultra_low_D1_Fs1_36_46hz": "MISSING",
+      "low_G1_D2_49_73hz": "PARTIAL (di_chug_dropE lowest tracked pitch ~48 Hz = G1)",
+      "mid_chords_E2_E4_dissonant": "MISSING (only single-note arpeggio available)",
+      "high_lead_above_E4_330hz": "COVERED (di_lead_plus24, 248-1050 Hz)",
+      "noise_scrapes": "COVERED (di_scrapes_dead)",
+      "sample_rate_note": "all migrated DI is 44.1 kHz; NAM models usually expect 48 kHz and the NAM render tool refuses a sample-rate mismatch — the bench must resample."
+    }
+  },
+  "gates": [
+    {
+      "id": "frame_is_rgba_png_2048",
+      "status": "PASS",
+      "detail": "PNG RGBA 2048x2048"
+    },
+    {
+      "id": "reference_extension_mismatch",
+      "status": "FAIL",
+      "detail": "pedal_reference.jpeg is really PNG (RGBA)"
+    },
+    {
+      "id": "frame_clean_plate_no_baked_knobs",
+      "status": "PASS",
+      "detail": "6 black sockets, interior std<= 8.0"
+    },
+    {
+      "id": "six_knob_sockets_found",
+      "status": "PASS",
+      "detail": "6 sockets in the top row"
+    },
+    {
+      "id": "top_row_labels_baked",
+      "status": "PASS",
+      "detail": "6 label groups, IoU vs reference 0.9078"
+    },
+    {
+      "id": "stray_matte_noise_clean",
+      "status": "FAIL",
+      "detail": "37591 px of alpha<= 9 outside the silhouette — must be zeroed"
+    },
+    {
+      "id": "alpha_253_trap_absent",
+      "status": "FAIL",
+      "detail": "667 px at alpha=253, 3175 px in [250,254]"
+    },
+    {
+      "id": "background_is_4x3",
+      "status": "PASS",
+      "detail": "2336x1752 aspect 1.333333"
+    },
+    {
+      "id": "top_bar_contrast_ok",
+      "status": "FAIL",
+      "detail": "contrast 1.422:1 (min 1.5:1) — a separator/shadow under the Top Bar is required"
+    },
+    {
+      "id": "di_register_coverage_complete",
+      "status": "FAIL",
+      "detail": "ultra-low (D1-F#1) and mid dissonant chords are missing from the migrated DI set"
+    }
+  ]
+}

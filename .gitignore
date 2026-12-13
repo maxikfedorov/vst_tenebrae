@@ -1,0 +1,41 @@
+# Builds / release artifacts
+build_linux/
+build_win/
+build/
+dist/
+backups/
+installer/out/
+
+# External dependencies (JUCE 7.0.12, NeuralAmpModelerCore — pulled by script, never committed)
+external/
+
+# Python isolated environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Temp / scratch
+.temp/
+*.log
+*.tmp
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local rendered iteration data (keep docs/reports/, ignore heavy renders)
+data/iter_*/
+!data/test_inputs/.gitkeep
+
+# Test inputs (DI / probes / IR are recreated or copied by scripts, never committed)
+data/test_inputs/*.wav
+
+# User-supplied binary captures that must not leak into the repo
+user/nam/*.nam
+user/samples/*.wav
