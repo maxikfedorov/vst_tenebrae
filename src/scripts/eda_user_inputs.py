@@ -33,7 +33,7 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[2]
 AUDIO_DIR = ROOT / "user" / "gtr audio"
 NAM_DIR = ROOT / "user" / "nam profiles"
-OUT = ROOT / "docs" / "reports" / "iter_1A_plots" / "iter_1a_user_inputs.json"
+OUT = ROOT / "docs" / "iterations" / "iter_1a" / "plots" / "iter_1a_user_inputs.json"
 
 TARGET_SR = 48_000
 TARGET_BITS = 24

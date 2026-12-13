@@ -18,8 +18,7 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 | `docs/MANIFEST.md` | Целевой продукт и UX. |
 | `docs/SPEC.md` | Текущее состояние репозитория. |
 | `docs/PARAMETER_REGISTRY.md` | Контракт `48` APVTS ID; runtime-реализации нет. |
-| `docs/iterations/` | RFC DSP, каркаса 1B и NAM-стенда. |
-| `docs/reports/` | Отчёты и строгие JSON-артефакты проверок. |
+| `docs/iterations/` | Подкаталоги итераций: отчёт `iter_<ID>_report.md`, графика в `plots`, RFC/спецификации и материалы. |
 | `docs/runbooks/` | Toolchain, DSP/NAM и JUCE UI инварианты. |
 | `TODO.md` | Только незавершённые задачи. |
 | `CHANGELOG.md` | Только выполненные изменения. |
@@ -49,7 +48,7 @@ TENEBRAE — проект pre-amp DI Sculptor и synth-fuzz для гитарн�
 | `src/scripts/make_font_subsets.py` | Системные EB Garamond/Liberation Sans | Четыре TTF в `assets/`. |
 | `src/scripts/deploy_vst3.sh` | `Tenebrae.vst3` bundle | Системный Windows VST3 или debug per-user путь. |
 | `docs/PARAMETER_REGISTRY.md` | Архитектурный контракт | Стабильные ID, диапазоны, defaults и роли. |
-| `docs/iterations/iter_1A_skeleton_nam_spec.md` | Контракт 1B | CLI synopsis, калибровка, телеметрия, target graph. |
+| `docs/iterations/iter_1a/iter_1a_skeleton_and_nam_spec.md` | Контракт 1B | CLI synopsis, калибровка, телеметрия, target graph. |
 
 - Синтетические WAV: RIFF/WAVE, `48 kHz`, mono, IEEE float32, без timestamped `PEAK` chunk.
 - Мигрированные DI/IR: `44.1 kHz`, stereo, `22.0 s`.

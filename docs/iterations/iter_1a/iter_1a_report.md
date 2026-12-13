@@ -14,7 +14,7 @@
 | Гейт | Статус | Ключевая цифра / факт |
 | :--- | :--- | :--- |
 | Фаза `A` без боевого C++ | `PASS` | `0` файлов `.cpp/.h/.hpp/.cc` в `src/`; сборочный граф отсутствует |
-| Строгий SDD `SPEC.md` | `PASS` | `153` строки, ровно `7` разделов, `29` проверенных path-токенов, `0` отсутствующих |
+| Строгий SDD `SPEC.md` | `PASS` | `152` строки, ровно `7` разделов, `28` проверенных path-токенов, `0` отсутствующих |
 | История/планы/код в `SPEC.md` | `PASS` | Маркеры истории и планов не найдены; C++-фрагментов нет |
 | Реестр APVTS | `PASS` | `48` уникальных ID: `10 CORE_*`, `3 SYS_*`, `35 ADV_*`; дублей `0` |
 | Типы параметров | `PASS` | `35 Float`, `8 Choice`, `5 Bool` |
@@ -118,9 +118,9 @@
 | Tab I / II / III / IV / V | `8 / 7 / 8 / 7 / 6` |
 | APVTS-дубли | `0` |
 | Non-APVTS states | `5` |
-| `SPEC.md` строк | `153` |
+| `SPEC.md` строк | `152` |
 | `SPEC.md` разделов | `7` |
-| Проверенные repository paths | `29` |
+| Проверенные repository paths | `28` |
 | Отсутствующие paths | `0` |
 
 ### 3.2 Синтетические WAV
@@ -235,11 +235,11 @@ Cab IR:
 | Артефакт | Путь |
 | :--- | :--- |
 | Реестр параметров | `docs/PARAMETER_REGISTRY.md` |
-| DSP RFC | `docs/iterations/iter_1A_dsp_rfc.md` |
-| 1B/NAM spec | `docs/iterations/iter_1A_skeleton_nam_spec.md` |
+| DSP RFC | `docs/iterations/iter_1a/iter_1a_dsp_rfc.md` |
+| 1B/NAM spec | `docs/iterations/iter_1a/iter_1a_skeleton_and_nam_spec.md` |
 | Генератор | `src/scripts/make_test_inputs.py` |
-| JSON валидации синтетики | `docs/reports/iter_1A_plots/iter_1a_synth_inputs.json` |
-| JSON аудита входов Заказчика | `docs/reports/iter_1A_plots/iter_1a_user_inputs.json` |
+| JSON валидации синтетики | `docs/iterations/iter_1a/plots/iter_1a_synth_inputs.json` |
+| JSON аудита входов Заказчика | `docs/iterations/iter_1a/plots/iter_1a_user_inputs.json` |
 | Аудит входов Заказчика | `src/scripts/eda_user_inputs.py` |
 | Синтетические WAV | `data/test_inputs/synth_*_48k.wav` |
 | Текущая спецификация | `docs/SPEC.md` |
@@ -277,14 +277,14 @@ Cab IR:
 ### 5.1 Синхронизация
 
 - `AGENTS.md` — добавлен строгий семисекционный As-Is стандарт `SPEC.md`.
-- `docs/SPEC.md` — `153` строки, семь разделов, только текущее состояние и существующие контракты.
+- `docs/SPEC.md` — `152` строки, семь разделов, только текущее состояние и существующие контракты.
 - `docs/PARAMETER_REGISTRY.md` — создан финальный контракт `48` параметров.
-- `docs/iterations/iter_1A_dsp_rfc.md` — создан математический RFC.
-- `docs/iterations/iter_1A_skeleton_nam_spec.md` — создана спецификация 1B/NAM.
+- `docs/iterations/iter_1a/iter_1a_dsp_rfc.md` — создан математический RFC.
+- `docs/iterations/iter_1a/iter_1a_skeleton_and_nam_spec.md` — создана спецификация 1B/NAM.
 - `TODO.md` — задачи 1A удалены; оставлен точный открытый чеклист 1B и последующие незавершённые работы.
 - `CHANGELOG.md` — результаты 1A добавлены в `[Unreleased]`; Known Issues уточнены.
 - `src/README.md` и `.gitignore` — синхронизированы с новым скриптом и HIIR.
-- `docs/SPEC.md` — добавлены факты входов Заказчика и команда `eda_user_inputs.py`; объём `153` строки, разделов `7`.
+- `docs/SPEC.md` — добавлены факты входов Заказчика и команда `eda_user_inputs.py`; объём `152` строки, разделов `7`.
 - `.gitignore` — каталоги `user/gtr audio/`, `user/nam profiles/` и все `user/**/*.wav|.nam|.aif*|.flac` исключены; `user/pedal/` и `user/pinterest/` по-прежнему версионируются.
 
 ### 5.2 Требуют подтверждения перед 1B

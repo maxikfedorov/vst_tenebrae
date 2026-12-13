@@ -14,12 +14,12 @@
 - [ ] Собрать сквозной каркас `Tenebrae_VST3` и `Tenebrae_Standalone`; проверить Windows static link, strip и три VST3-экспорта.
 - [ ] Реализовать `tenebrae_cli` с режимами `null`, `silence`, `phase-mix`, `dead-control`, `multi-sr-block`, `hibernation`.
 - [ ] Реализовать `tenebrae_ui_snapshot` с offscreen-рендером `960×720` и числовым layout-отчётом без vision.
-- [ ] Реализовать `nam_reamp_cli` по `docs/iterations/iter_1A_skeleton_nam_spec.md`: stereo→mono, Lanczos A12, `validate_nam_file`, `Reset()`/`prewarm()`, калибровка, strict/fallback и OOD JSON.
+- [ ] Реализовать `nam_reamp_cli` по `docs/iterations/iter_1a/iter_1a_skeleton_and_nam_spec.md`: stereo→mono, Lanczos A12, `validate_nam_file`, `Reset()`/`prewarm()`, калибровка, strict/fallback и OOD JSON.
 - [ ] Реализовать `src/scripts/reamp_bench.py`: три NAM-профиля, 4x12 IR, физический 4x waveshaper fallback, метрики и `PASS/FAIL/BLOCKED`.
 - [ ] Подтвердить `Null Test == 0.0` при `CORE_CLANK_ON=false && CORE_BOIL_ON=false` после `8 ms`.
 - [ ] Подтвердить `Silence Sweep < -120 dBFS`, 50/50 phase ripple `< 0.5 dB`, `Dead-Control 100%`, `Multi-SR × Block` и `Hibernation >= 3x`.
 - [ ] Собрать Windows x64 VST3/Standalone, проверить `objdump`, выполнить системный deploy `Tenebrae.vst3` и тест загрузки в Ableton Live.
-- [ ] Оформить отчёт `docs/reports/iter_1B_report.md`, обновить `docs/SPEC.md`, `TODO.md`, `CHANGELOG.md` и сделать атомарный коммит.
+- [ ] Оформить отчёт `docs/iterations/iter_1b/iter_1b_report.md`, обновить `docs/SPEC.md`, `TODO.md`, `CHANGELOG.md` и сделать атомарный коммит.
 
 ## Итерация 2A / 2B — DSP Полюс A (`CLANK` + `DI Sculpt` + `Amp Interface` + `Safety`)
 

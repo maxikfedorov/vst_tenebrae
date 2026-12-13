@@ -29,7 +29,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Local rendered iteration data (keep docs/reports/, ignore heavy renders)
+# Local rendered iteration data (keep docs/iterations/, ignore heavy renders)
 data/iter_*/
 !data/test_inputs/.gitkeep
 

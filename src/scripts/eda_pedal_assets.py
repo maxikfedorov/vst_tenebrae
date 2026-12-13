@@ -8,8 +8,8 @@ from ``PIL``/``numpy``/``scipy`` measurements and is fully reproducible:
 
 Outputs
 -------
-docs/reports/iter_0_plots/iter_0_eda.json          strict JSON + PASS/FAIL gates
-docs/reports/iter_0_plots/assets_inspection_sheet.png  contact sheet for the Customer
+docs/iterations/iter_0/plots/iter_0_eda.json          strict JSON + PASS/FAIL gates
+docs/iterations/iter_0/plots/assets_inspection_sheet.png  contact sheet for the Customer
 
 What is measured
 ----------------
@@ -45,7 +45,7 @@ PEDAL = USER / "pedal"
 PINTEREST = USER / "pinterest"
 ASSETS = ROOT / "assets"
 TEST_INPUTS = ROOT / "data" / "test_inputs"
-OUT = ROOT / "docs" / "reports" / "iter_0_plots"
+OUT = ROOT / "docs" / "iterations" / "iter_0" / "plots"
 OUT.mkdir(parents=True, exist_ok=True)
 
 FRAME = PEDAL / "pedal_frame_v1.png"

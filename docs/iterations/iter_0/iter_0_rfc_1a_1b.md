@@ -34,7 +34,7 @@
 
 - DI-набор в `data/test_inputs/` (`44.1 кГц`, стерео, `22 с`): `di_chug_dropE`, `di_clean_arpeggio`, `di_lead_plus24`, `di_scrapes_dead`, `ir_4x12_synthetic`.
 - Не покрыты: ультраниз `D1–F#1` (`36–46 Гц`) и диссонансные аккорды `E2–E4` — запрос Заказчику (см. `TODO.md`, блок «Блокер Заказчика»).
-- `.nam`-профили `5150 / Diezel / Marshall` ожидаются в `user/nam/`.
+- `.nam`-профили `5150 / Diezel / Marshall` ожидаются в `user/nam profiles/`.
 
 ## 5. Инфраструктура
 

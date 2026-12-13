@@ -148,7 +148,7 @@ JSON содержит только конечные числа; `NaN/Inf` отр
 
 ## 7. Синтетические входы 1A
 
-`src/scripts/make_test_inputs.py` создаёт шесть `48 kHz`, mono, IEEE float32 WAV в `data/test_inputs/` и JSON-контракт в `docs/reports/iter_1A_plots/iter_1a_synth_inputs.json`:
+`src/scripts/make_test_inputs.py` создаёт шесть `48 kHz`, mono, IEEE float32 WAV в `data/test_inputs/` и JSON-контракт в `docs/iterations/iter_1a/plots/iter_1a_synth_inputs.json`:
 
 - `synth_ultralow_E1_48k.wav`;
 - `synth_riff_A1_48k.wav`;

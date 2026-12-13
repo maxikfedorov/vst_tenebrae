@@ -5,7 +5,7 @@ The files complement live Customer DI captures and are intentionally synthetic:
 they are suitable for CI, register coverage, aliasing/IMD probes and impulse
 response checks. WAV files are written to ``data/test_inputs`` (gitignored);
 the strict validation contract is written to
-``docs/reports/iter_1A_plots/iter_1a_synth_inputs.json``.
+``docs/iterations/iter_1a/plots/iter_1a_synth_inputs.json``.
 
 Run from the project root with the isolated environment::
 
@@ -27,7 +27,7 @@ from scipy import signal
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "test_inputs"
-REPORT = ROOT / "docs" / "reports" / "iter_1A_plots" / "iter_1a_synth_inputs.json"
+REPORT = ROOT / "docs" / "iterations" / "iter_1a" / "plots" / "iter_1a_synth_inputs.json"
 
 SR = 48_000
 TWO_PI = 2.0 * math.pi

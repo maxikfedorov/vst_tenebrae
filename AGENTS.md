@@ -19,8 +19,7 @@
   - `docs/runbooks/toolchain_wsl2_mingw.md` — сборка, кросс-компиляция MinGW-w64, strip, деплой, релиз.
   - `docs/runbooks/dsp_invariants_and_nam.md` — законы C++20 Audio DSP и протокол NAM Amp-in-the-Loop.
   - `docs/runbooks/ui_juce7_hidpi_rules.md` — законы JUCE 7 UI, HiDPI, анимации, UTF-8, Legibility & Air Audit.
-- **`docs/reports/`** — отчёты и графики по итерациям (`iter_<ID>_report.md`, `iter_<ID>_plots/`).
-- **`docs/iterations/`** — сохранённые RFC-заметки и промпты итераций.
+- **`docs/iterations/<iter>/`** — единственное место материалов итерации: `iter_<ID>_report.md`, `plots/`, RFC/спецификации и вспомогательные файлы. Отдельного `docs/reports/` нет: один отчёт `iter_<ID>_report.md` на итерацию.
 
 ## 2. Критические незыблемые запреты
 
@@ -29,7 +28,7 @@
    - Вся инспекция ассетов, углов вращения, шрифтов, воздуха, контраста и графиков — **только числовыми Python-скриптами** (`Pillow`, `numpy`, `scipy`) с выводом строгого JSON (`PASS/FAIL`) и сборкой сводного коллажа для глаз Заказчика.
 2. **READ-ONLY `user/`:** никогда не изменяй, не переименовывай и не удаляй файлы в `user/`. Рабочие копии переносить в `assets/` и `data/test_inputs/` строго в `snake_case` на латинице (`[a-z0-9_.-]`).
 3. **Изоляция Python:** все зависимости строго в локальном `.venv` проекта (`requirements.txt` + `src/scripts/bootstrap_env.sh`). Системный Python не трогать.
-4. **Запрет на «слепую» разработку:** ни одна боевая фаза (`B`/`C`) не принимается без зелёных автотестов (`tenebrae_cli` + NAM/Amp-in-the-Loop и/или `tenebrae_ui_snapshot`), сборки без ошибок, проверки `objdump`/экспортов и отчёта в `docs/reports/`.
+4. **Запрет на «слепую» разработку:** ни одна боевая фаза (`B`/`C`) не принимается без зелёных автотестов (`tenebrae_cli` + NAM/Amp-in-the-Loop и/или `tenebrae_ui_snapshot`), сборки без ошибок, проверки `objdump`/экспортов и отчёта в `docs/iterations/<iter>/iter_<ID>_report.md`.
 5. **Чистый C++20 DSP без GUI/APVTS:** ядро `tenebrae_dsp` не зависит от GUI и APVTS; параметры передаются через плоский POD `ParameterSnapshot` один раз на блок; ноль аллокаций, мьютексов и `juce::String` в `processBlock`.
 
 ## 3. Метод итераций (`XA` -> `XB`)
@@ -55,10 +54,9 @@
 │   ├── SPEC.md               # Текущее состояние системы (As-Is, SDD)
 │   ├── PARAMETER_REGISTRY.md # Стабильный реестр ID параметров APVTS
 │   ├── runbooks/             # Инженерные стандарты и уроки прошлых проектов
-│   ├── iterations/           # Материалы и заметки итераций
-│   ├── reports/              # iter_<ID>_report.md и iter_<ID>_plots/
+│   ├── iterations/           # <iter>/iter_<ID>_report.md, <iter>/plots/, RFC и материалы
 │   └── images/               # Веб-ассеты витрины
-├── user/                     # READ-ONLY исходники Заказчика (pedal/, pinterest/, samples/, nam/)
+├── user/                     # READ-ONLY исходники Заказчика (pedal/, pinterest/, gtr audio/, nam profiles/)
 ├── assets/                   # Очищенные вшиваемые ассеты (строго латиница) + JSON-контракты
 ├── external/                 # Локальные зависимости в .gitignore (JUCE 7.0.12, NeuralAmpModelerCore)
 ├── src/
@@ -79,7 +77,7 @@
 
 - Атомарные коммиты в конце каждой успешной фазы строго на английском в формате Conventional Commits (`chore(iter-0): ...`, `feat(dsp): ...`, `fix(ui): ...`, `release(v1.0.0): ...`).
 - Никаких `build_*/`, `dist/`, `external/`, `.venv/`, `.temp/` в git. Существующие релизные теги не удалять и не force-push'ить.
-- **Обязательный 5-секционный формат отчёта (`docs/reports/iter_<ID>_report.md`):**
+- **Обязательный 5-секционный формат отчёта (`docs/iterations/<iter>/iter_<ID>_report.md`):**
   1. **Executive Summary** (таблица гейтов `PASS/FAIL`, ключевые цифры, хэш коммита).
   2. **Архитектурные и технические решения** (классы, формулы, обоснование компромиссов).
   3. **Инспекция и метрики** (строго таблицы с точными числами и путями к артефактам).

@@ -44,13 +44,13 @@
 | `deploy_vst3.sh` | донор | `src/scripts/` | имя бандла `Tenebrae.vst3`, **режим по умолчанию — системный**, добавлен guard на per-user дубль и флаг `--purge-user` |
 | `make_font_subsets.py` | донор | `src/scripts/` | обновлён docstring (TENEBRAE) |
 | 4 шрифта + 11 спрайтов | `donor/assets/` | `assets/` | побайтовое копирование, MD5 совпадают |
-| 4 DI + `ir_4x12_synthetic.wav` | `donor/user/samples/`, `donor/data/test_inputs/` | `data/test_inputs/` | **не** в `user/` — каталог `user/` строго read-only |
+| 4 DI + `ir_4x12_synthetic.wav` | DI и `data/test_inputs/` донора | `data/test_inputs/` | **не** в `user/` — каталог `user/` строго read-only |
 
-Решение по DI: копия в `data/test_inputs/` (а не в `user/samples/`) выбрана осознанно — директива `READ-ONLY user/` запрещает изменять этот каталог, а `data/test_inputs/*.wav` уже в `.gitignore`, поэтому репозиторий не раздувается бинарниками.
+Решение по DI: копия в `data/test_inputs/` (а не в пользовательский `user/`) выбрана осознанно — директива `READ-ONLY user/` запрещает изменять этот каталог, а `data/test_inputs/*.wav` уже в `.gitignore`, поэтому репозиторий не раздувается бинарниками.
 
 ### 2.2 `.gitignore`
 
-Исключены: `build_*/`, `build/`, `dist/`, `backups/`, `installer/out/`, `external/` (JUCE и NeuralAmpModelerCore), `.venv/`, `__pycache__/`, `.pytest_cache/`, `.temp/`, `*.log`, `.idea/`, `.vscode/`, `data/iter_*/`, `data/test_inputs/*.wav`, `user/nam/*.nam`, `user/samples/*.wav`.
+Исключены: `build_*/`, `build/`, `dist/`, `backups/`, `installer/out/`, `external/` (JUCE и NeuralAmpModelerCore), `.venv/`, `__pycache__/`, `.pytest_cache/`, `.temp/`, `*.log`, `.idea/`, `.vscode/`, `data/iter_*/`, `data/test_inputs/*.wav` и аудио/NAM-бинарники внутри `user/`.
 
 ### 2.3 Инструмент аудита `src/scripts/eda_pedal_assets.py`
 
@@ -214,9 +214,9 @@
 
 | Артефакт | Путь |
 | :--- | :--- |
-| JSON-отчёт аудита | `docs/reports/iter_0_plots/iter_0_eda.json` |
-| Контактный лист | `docs/reports/iter_0_plots/assets_inspection_sheet.png` (`1956×1652`) |
-| Окружение | `docs/reports/iter_0_plots/iter_0_env.json` |
+| JSON-отчёт аудита | `docs/iterations/iter_0/plots/iter_0_eda.json` |
+| Контактный лист | `docs/iterations/iter_0/plots/assets_inspection_sheet.png` (`1956×1652`) |
+| Окружение | `docs/iterations/iter_0/plots/iter_0_env.json` |
 | Скрипт аудита | `src/scripts/eda_pedal_assets.py` |
 
 ---
