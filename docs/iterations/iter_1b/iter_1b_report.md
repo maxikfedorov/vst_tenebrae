@@ -3,7 +3,7 @@
 **Итерация:** `1B`  
 **Дата:** 2026-12-14  
 **Ветка:** `main`  
-**Commit:** одиночный атомарный коммит `feat(iter-1b): build C++20/JUCE7 skeleton, HIIR 4x engine, calibrated nam_reamp_cli and Windows VST3` (полный hash — `git log -1 --format=%H`)  
+**Commit:** `d2fde1543544b15f16effade26e8e41de4227e6e` — `feat(iter-1b): build C++20/JUCE7 skeleton, HIIR 4x engine, calibrated nam_reamp_cli and Windows VST3`  
 **Статус:** все обязательные гейты `PASS`.
 
 ## 1. Executive Summary
