@@ -42,6 +42,7 @@ user/nam/*.nam
 user/samples/*.wav
 user/nam profiles/
 user/gtr audio/
+user/media/
 user/**/*.nam
 user/**/*.wav
 user/**/*.aif

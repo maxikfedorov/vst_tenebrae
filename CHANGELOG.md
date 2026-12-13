@@ -37,6 +37,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 1B — `src/scripts/reamp_bench.py`: smart Amp-only selection per family, Mesa Oversized 4x12 V30 IR resampling/energy normalization, 4x waveshaper proxy, Vassilakis roughness/SFM/Sub-Mud/Fizz/crest metrics, `nam_baseline_1b.json`.
 - Iteration 1B — `src/scripts/validate_iter_1b.py` orchestration; current result: all gates `PASS` (APVTS parity 48/48, null `0.0`, phase ripple `1.17e-6 dB`, RTF `0.0067` at 96 kHz, hibernation 3/3, NAM 16/16, Windows build/deploy).
 - Iteration 1B — Windows x64 `Tenebrae.vst3` and `Tenebrae.exe` built with MinGW-w64 posix, statically linked (0 MinGW DLLs), stripped, 3 VST3 exports verified and deployed to `C:\Program Files\Common Files\VST3\Tenebrae.vst3` with matching MD5.
+- Iteration 2A — `src/scripts/reamp_bench.py` now applies a fixed `-6.0 dB` post-IR headroom pad and reports separate pre-cab (`wet_di`, `amp_di`) and post-cab metric domains: Ultra-HF/Alias, DC, two-tone ASR, OOD, Sub-Mud, Clank Band `1.0–3.2 kHz`, Post-Cab Fizz `3.8–6.8 kHz`, Presence/Clank ratio, centroid, roughness and SFM.
+- Iteration 2A — `src/scripts/proto_clank_2a.py`: deterministic Pole A prototype with Stage 0 (DC/trim/gate/De-Humbucker RLC morph/guard/mud/pick), 4x CLANK LED-like asymmetric clipper with ADAA1 in `double`, dynamic bias, Zero-Point Law, Anti-Fizz LPF, drive compensation, `PUSH` and four ZDF Amp Interface profiles.
+- Iteration 2A — corrected RFC 1A clipper antiderivative (`-u - 0.5` for `u < -1`) and ADAA bias handling (bias held constant over the integration interval), removing a unit jump that produced alias spikes.
+- Iteration 2A — `src/scripts/validate_iter_2a.py`: 13/13 gates and 64/64 NAM cases; silence `0.0`, 50/50 phase ripple `0.030/0.251 dB`, ASR `-47.47 -> -49.74 dB` (`4x+ADAA`), HF control `7.0/7.3 kHz` `-21.34 -> -43.97 dB`, De-Humbucker peaks `3.55/4.30/2.80 kHz`.
+- Iteration 2A — NAM results: 5150 Sub-Mud `31.84 -> 12.15%` and `26.00 -> 6.25%` (A1), Clank Band growth `+15.0/+24.9/+16.1 pp` on 5150/Diezel/Marshall, Presence/Clank ratio `<=0.20`, A3 max OOD `6.85%` (Marshall), Diezel `--override-in-dbu 18` OOD `0`.
+- Iteration 2A — Amp Interface convergence: cross-amp centroid CV `0.211` vs `0.230` Flat, Clank Band CV `0.244` vs `0.267`; 18 A/B audition WAVs in gitignored `data/iter_2a/audition/`; plots `clank_fr_and_dehum.png`, `clank_transfer_and_asr.png`, `nam_comparison_2a.png`.
 
 ### Changed
 
@@ -51,7 +57,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Live Customer DI for the ultra-low register (`D1–F#1`) and dissonant mid chords is still absent; the deterministic synthetic set covers CI registers but does not replace live material.
 - The migrated live-style DI set is `44.1 kHz` while NAM models are typically `48 kHz`; `nam_reamp_cli` must resample.
 - `JUCE 7.0.12`, HIIR, NAM and their submodules are present only in gitignored `external/` and must be re-created via `src/scripts/bootstrap_deps.sh` on a fresh checkout.
-- The 1B wet branch is a linear passthrough; `CLANK`, `BOIL`, `SUB`, `FOLD`, `CORE`, `RegisterBrain` and the Amp Interface remain unimplemented.
+- The production C++ wet branch is still the linear 1B passthrough; the calibrated Pole A exists only in `src/scripts/proto_clank_2a.py` until Iteration 2B.
+- Pole A 2A deliberately deviates from RFC 1A: De-Humbucker source resonance is `2100 Hz` (not `3000 Hz`), Bass VI `fp` is `3300 Hz` (not `2600 Hz`), Pre-HPF uses `60+300·(TIGHT/100)^0.30`, and the clipper has drive compensation `1/(1+9c)`. These changes are calibrated against the NAM bench.
 - The physical Lemme pickup model is second-order all-pole; the RFC's finite zero at `20 kHz` is an explicit minimum-phase engineering extension, not a literal Lemme circuit element.
 - The recommended `5150`, `Diezel` and `Marshall` NAM profiles are present but lack `input_level_dbu`; the root `_t.nam` duplicates the Diezel `(Ch 2-) EOB bal` file.
 - Cab IRs mix `44.1 kHz` and `48 kHz`, so the bench must resample them.

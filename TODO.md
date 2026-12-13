@@ -2,10 +2,15 @@
 
 > Здесь находятся только незавершённые задачи. Выполненные пункты удаляются и фиксируются в `CHANGELOG.md` и `docs/SPEC.md`.
 
-## Итерация 2A / 2B — DSP Полюс A (`CLANK` + `DI Sculpt` + `Amp Interface` + `Safety`)
+## Итерация 2B — C++20 Полюс A (`DI Sculpt` + `CLANK` + `PUSH` + `Amp Interface`)
 
-- [ ] Спроектировать и откалибровать через NAM-стенд: Stage 0 (DC/Trim/Gate), De-Humbucker RLC, асимметричный Clank-шейпер, Post-Clip Fizz LPF, in-line Pick-Attack, `PUSH`, `Amp Interface`, `Zero-Idle Hibernation` и `SafetyLimiter`.
-- [ ] Перенести в боевой C++20, прогнать валидацию и послушать в Ableton Live.
+- [ ] Перенести `zdf_svf.h`: Cytomic TPT/ZDF SVF (LP/HP/Bell/Shelf), `double`, по-сэмпловая модуляция.
+- [ ] Перенести Stage 0: DC blocker, Input Trim, Gate с гистерезисом, De-Humbucker morph, guard LPF, dynamic Mud Cut и in-line Pick Attack.
+- [ ] Перенести CLANK: Pre-HPF `60..360 Hz`, Mid-Clank bell, HIIR 4x, ADAA1 с исправленной первообразной, dynamic bias, Anti-Fizz LPF, DC blocker и drive compensation.
+- [ ] Подключить `CORE_PUSH` и 4 профиля `Amp Interface` с `20 ms` кроссфейдом.
+- [ ] Встроить Полюс A в `tenebrae_engine` вместо линейного wet passthrough, сохранив hard-bypass и нулевые аллокации.
+- [ ] Прогнать `tenebrae_cli` (null/silence/phase/ASR/Dead-Control/Multi-SR), NAM-матрицу `Baseline vs A1/A2/A3`, собрать Windows VST3 и задеплоить.
+- [ ] Обновить `docs/SPEC.md`, `README`/`src/README`, отчёт `docs/iterations/iter_2b/iter_2b_report.md`, `CHANGELOG.md` и закоммитить.
 
 ## Итерация 3A / 3B — DSP Полюс B (`BOIL / SUB / FOLD` + `CORE`) и `REGISTER BRAIN`
 
