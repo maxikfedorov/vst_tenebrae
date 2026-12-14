@@ -186,17 +186,6 @@ GNU GPLv3 `LICENSE`, full showcase media, NSIS installer and Portable ZIP.
 
 ### Known Issues
 
-- `user/pedal/pedal_frame_v1.png` carries matte residue (`alpha <= 9` on ~37.6k px outside the silhouette) and 1 px antialiasing in `alpha = 250..254` (incl. the `alpha = 253` trap) — the battle asset must be cleaned before use in the UI.
-- `user/pedal/pedal_reference.jpeg` and `user/pedal/background_v1.jpeg` are really PNG containers (extension mismatch).
-- `background_v1.jpeg` top band vs Top System Bar `#171512` gives only `1.42:1` contrast — a separator/shadow under the bar is required.
-- Live Customer DI for the ultra-low register (`D1–F#1`) and dissonant mid chords is still absent; the deterministic synthetic set covers CI registers but does not replace live material.
-- The migrated live-style DI set is `44.1 kHz` while NAM models are typically `48 kHz`; `nam_reamp_cli` must resample.
-- `JUCE 7.0.12`, HIIR, NAM and their submodules are present only in gitignored `external/` and must be re-created via `src/scripts/bootstrap_deps.sh` on a fresh checkout.
-- Pole A 2B deliberately deviates from the Architect's A2 draft (`DEHUM_MIX 50%`, `CLANK 30%`, `MUD 65%`) because `Single 100% @ 4.8 kHz` pushed the Diezel post-cab `Presence/Clank` above `0.20`; the rest of A2 (`TIGHT 85`, `PUSH +14`, `FIZZ 5.7 kHz`) is preserved.
-- The `2x` phase path reuses the same 2-tap ADAA compensation and measures `~0.95 dB` ripple at `14 kHz`; the production/default `4x` domain is `~0.23 dB`, below the `0.5 dB` gate.
-- Windows x64 VST3/Standalone rebuild and system deploy are deferred to the next pass by the Customer's instruction; Linux DSP, CLI and NAM validation are complete.
-- Pole A 2B keeps the 2A calibration deviations from RFC 1A: De-Humbucker source `2100 Hz`, Bass VI `3300 Hz`, drive compensation `1/(1+9c)`; the Pre-HPF taper is superseded by the 2B `50+500·(TIGHT/100)^1.42` curve.
-- The physical Lemme pickup model is second-order all-pole; the RFC's finite zero at `20 kHz` is an explicit minimum-phase engineering extension, not a literal Lemme circuit element.
-- The recommended `5150`, `Diezel` and `Marshall` NAM profiles are present but lack `input_level_dbu`; the root `_t.nam` duplicates the Diezel `(Ch 2-) EOB bal` file.
-- Cab IRs mix `44.1 kHz` and `48 kHz`, so the bench must resample them.
-- `EBGaramond12-Bold.ttf` subset lacks `—`, `×`, `→`, `≤`, `≥`, `≠`, `≈`, `−`, `∞`; `EBGaramond12-Regular.ttf` lacks `≈` (display font only, readouts must use `UISans`).
+- `JUCE 7.0.12`, HIIR, NAM и их подмодули лежат только в gitignored `external/` и восстанавливаются на чистом checkout через `src/scripts/bootstrap_deps.sh`.
+- `EBGaramond12-Bold.ttf` subset не содержит `—`, `×`, `→`, `≤`, `≥`, `≠`, `≈`, `−`, `∞`; `EBGaramond12-Regular.ttf` не содержит `≈` (шрифт только для display-подписей, readout/цифры используют `UISans`).
+- Исходные видео `user/media/video/vid_pedal.mp4` и `vid_knight.mp4` не коммитятся в Git; они приложены к GitHub Release `v1.0.0`, а в README/релизе встроены лёгкие autoplay WebP-превью.
