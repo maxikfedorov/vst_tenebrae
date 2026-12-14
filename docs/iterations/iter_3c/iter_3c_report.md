@@ -3,7 +3,7 @@
 **Итерация:** `3C`  
 **Дата:** 2026-12-14  
 **Ветка:** `main`  
-**Commit:** `<FILL>`  
+**Commit:** `ae02aeb66fafdf1b541be0d038e70b38eb83e45d` — `perf(iter-3c): unify single 4x HIIR domain, add PolyBLEP SUB, fuzz-sine tone smoothing, transient ducking and glue`  
 **Статус:** `18/18` гейтов `PASS`; единый HIIR 4x домен; Windows x64 VST3/Standalone собраны и задеплоены.
 
 ## 1. Executive Summary
