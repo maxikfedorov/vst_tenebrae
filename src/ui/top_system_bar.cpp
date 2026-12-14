@@ -159,7 +159,11 @@ void MiniKnob::mouseDoubleClick(const juce::MouseEvent&)
 {
     if (param != nullptr)
     {
-        attachment.setValueAsCompleteGesture(param->getDefaultValue());
+        float presetValue = 0.0f;
+        if (presetValueProvider && presetValueProvider(id, presetValue))
+            attachment.setValueAsCompleteGesture(presetValue);
+        else
+            attachment.setValueAsCompleteGesture(param->getDefaultValue());
         apvts.copyState();
     }
 }
@@ -279,6 +283,7 @@ public:
     void setActive(bool a) { active = a; repaint(); }
     void setFlipLeft(bool f) { flipLeft = f; repaint(); }
     bool isActiveVisual() const noexcept { return active; }
+    bool isEnabledVisual() const noexcept { return enabledVisual; }
     void setEnabledVisual(bool e) { enabledVisual = e; repaint(); }
 
     void paintButton(juce::Graphics& g, bool highlighted, bool down) override
@@ -509,6 +514,12 @@ TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, Sprit
 
     mixKnob = std::make_unique<MiniKnob>(processor.parameters(), "SYS_MIX", "MIX", 0, "%", false);
     outKnob = std::make_unique<MiniKnob>(processor.parameters(), "SYS_OUTPUT", "OUT", 1, " dB", true);
+    auto presetProvider = [this](const juce::String& id, float& value)
+    {
+        return processor.presets().valueForParameter(id, value);
+    };
+    mixKnob->setPresetValueProvider(presetProvider);
+    outKnob->setPresetValueProvider(presetProvider);
     addAndMakeVisible(*mixKnob);
     addAndMakeVisible(*outKnob);
 
@@ -647,6 +658,16 @@ void TopSystemBar::timerCallback()
 {
     if (processor.isShowingB() != abB->isActiveVisual())
         refreshState();
+
+    // Undo/redo availability changes asynchronously after the first gesture
+    // (APVTS flushes transactions on the timer); poll it on the 20 Hz meter tick.
+    const bool canUndo = processor.undoManager().canUndo();
+    const bool canRedo = processor.undoManager().canRedo();
+    if (undoBtn != nullptr && undoBtn->isEnabledVisual() != canUndo)
+        undoBtn->setEnabledVisual(canUndo);
+    if (redoBtn != nullptr && redoBtn->isEnabledVisual() != canRedo)
+        redoBtn->setEnabledVisual(canRedo);
+
     setLevels(processor.inputPeakDb(), processor.outputPeakDb());
 
     // 4B-fix: the 20 Hz meter tick is the heartbeat that wakes the editor's

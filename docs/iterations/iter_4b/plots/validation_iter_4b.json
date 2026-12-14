@@ -2,8 +2,8 @@
   "schema": "tenebrae.iter4b.validation/1",
   "vision_used": false,
   "pass": true,
-  "gate_count": 34,
-  "gates_passed": 34,
+  "gate_count": 36,
+  "gates_passed": 36,
   "gates": [
     {
       "id": "sse2_null_test_zero",
@@ -55,6 +55,14 @@
     },
     {
       "id": "mix_lock_preserved",
+      "pass": true
+    },
+    {
+      "id": "init_preset_first",
+      "pass": true
+    },
+    {
+      "id": "preset_value_reset",
       "pass": true
     },
     {
@@ -148,9 +156,9 @@
     "hiir_comb_db": 0.056242,
     "dead_control": 48,
     "multi_sr_cases": 25,
-    "rtf_mono": 0.0283868455,
-    "rtf_dual": 0.053809421,
-    "hibernation_speedup": 106.850684
+    "rtf_mono": 0.0279907725,
+    "rtf_dual": 0.0540724775,
+    "hibernation_speedup": 101.052148
   },
   "presets": {
     "rows": [
@@ -265,10 +273,12 @@
       "ab_round_trip": true,
       "mix_lock": true,
       "skull_wakeup": true,
+      "init_preset": true,
+      "preset_value_reset": true,
       "timer_slept": true,
       "timer_woke": true,
-      "reactive_level": 0.984189,
-      "preset_count": 14,
+      "reactive_level": 0.988553,
+      "preset_count": 15,
       "after_set": 73,
       "after_undo": 50,
       "after_redo": 73,

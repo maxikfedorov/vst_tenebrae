@@ -39,6 +39,10 @@ public:
 
     void setDesignScale(float scale) { designScale = scale; repaint(); }
     void setForceReadoutForSnapshot(bool on) { forceReadout = on; repaint(); }
+    void setPresetValueProvider(std::function<bool(const juce::String&, float&)> provider)
+    {
+        presetValueProvider = std::move(provider);
+    }
     void setOutlineForSnapshot(float radiusScale, float thickness)
     {
         outlineScale = juce::jlimit(1.0f, 1.25f, radiusScale);
@@ -90,6 +94,7 @@ private:
     float designScale = 1.0f;
     float outlineScale = 1.10f;
     float outlineThickness = 1.5f;
+    std::function<bool(const juce::String&, float&)> presetValueProvider;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(RotaryKnob)
 };

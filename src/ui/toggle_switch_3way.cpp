@@ -180,6 +180,16 @@ void ToggleSwitch3Way::mouseDown(const juce::MouseEvent& e)
     apvts.copyState();
 }
 
+void ToggleSwitch3Way::mouseDoubleClick(const juce::MouseEvent&)
+{
+    float presetValue = 0.0f;
+    if (presetValueProvider && presetValueProvider(control.id, presetValue))
+        setIndex(juce::roundToInt(presetValue), true);
+    else if (param != nullptr)
+        setIndex(juce::roundToInt(param->convertFrom0to1(param->getDefaultValue())), true);
+    apvts.copyState();
+}
+
 void ToggleSwitch3Way::setIndex(int newIndex, bool complete)
 {
     if (param == nullptr)

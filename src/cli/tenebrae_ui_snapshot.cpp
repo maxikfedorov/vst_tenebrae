@@ -102,9 +102,18 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     const float lockedMix = mix->convertFrom0to1(mix->getValue());
     const bool mixOk = presetOk && std::abs(lockedMix - 42.0f) < 0.01f;
 
-    // Factory preset contract.
+    // Factory preset contract + immutable Init entry + preset-value lookup.
     const int presetCount = processor.presets().count();
-    const bool presetsOk = presetCount >= 14;
+    const auto presetNames = processor.presets().names();
+    const bool initFirst = presetCount >= 15 && ! presetNames.isEmpty()
+                           && presetNames[0] == "Init";
+    const bool presetsOk = presetCount >= 15 && initFirst;
+
+    processor.loadPreset(2);
+    float storedTight = 0.0f;
+    const bool hasStoredTight = processor.presets().valueForParameter("CORE_TIGHT", storedTight);
+    const float currentTight = tight->convertFrom0to1(tight->getValue());
+    const bool presetValueOk = hasStoredTight && std::abs(currentTight - storedTight) < 0.01f;
 
     // 4B-fix: reactive skull wake-up. Feed silence -> the 60 FPS artwork timer
     // sleeps; feed a loud block -> the Top Bar's 20 Hz meter tick must restart
@@ -134,12 +143,14 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     const bool skullWakeOk = slept && reactiveLevel > 1.0e-4f && woke;
     editor.reset();
 
-    const bool pass = undoOk && abOk && mixOk && presetsOk && skullWakeOk;
+    const bool pass = undoOk && abOk && mixOk && presetsOk && presetValueOk && skullWakeOk;
     std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"self-test\","
               << "\"undo_redo\":" << (undoOk ? "true" : "false") << ","
               << "\"ab_round_trip\":" << (abOk ? "true" : "false") << ","
               << "\"mix_lock\":" << (mixOk ? "true" : "false") << ","
               << "\"skull_wakeup\":" << (skullWakeOk ? "true" : "false") << ","
+              << "\"init_preset\":" << (initFirst ? "true" : "false") << ","
+              << "\"preset_value_reset\":" << (presetValueOk ? "true" : "false") << ","
               << "\"timer_slept\":" << (slept ? "true" : "false") << ","
               << "\"timer_woke\":" << (woke ? "true" : "false") << ","
               << "\"reactive_level\":" << reactiveLevel << ","

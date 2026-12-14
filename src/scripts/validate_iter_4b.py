@@ -283,6 +283,8 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         "undo_redo_one_step": bool(selftest.get("undo_redo")),
         "ab_round_trip": bool(selftest.get("ab_round_trip")),
         "mix_lock_preserved": bool(selftest.get("mix_lock")),
+        "init_preset_first": bool(selftest.get("init_preset")),
+        "preset_value_reset": bool(selftest.get("preset_value_reset")),
         "skull_wakeup": bool(selftest.get("skull_wakeup")),
         "juce_splash_disabled": splash_cmake_ok,
         "snapshot_no_juce_splash": splash_ok,

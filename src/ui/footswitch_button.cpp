@@ -181,6 +181,16 @@ void FootswitchButton::mouseUp(const juce::MouseEvent&)
     repaint();
 }
 
+void FootswitchButton::mouseDoubleClick(const juce::MouseEvent&)
+{
+    float presetValue = 0.0f;
+    if (presetValueProvider && presetValueProvider(control.id, presetValue))
+        setParam(presetValue > 0.5f, true);
+    else if (param != nullptr)
+        setParam(param->convertFrom0to1(param->getDefaultValue()) > 0.5f, true);
+    apvts.copyState();
+}
+
 void FootswitchButton::mouseExit(const juce::MouseEvent&)
 {
     if (! mouseHeld)

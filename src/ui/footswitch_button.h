@@ -28,9 +28,14 @@ public:
 
     void mouseDown(const juce::MouseEvent&) override;
     void mouseUp(const juce::MouseEvent&) override;
+    void mouseDoubleClick(const juce::MouseEvent&) override;
     void mouseExit(const juce::MouseEvent&) override;
 
     void setDesignScale(float scale) { designScale = scale; repaint(); }
+    void setPresetValueProvider(std::function<bool(const juce::String&, float&)> provider)
+    {
+        presetValueProvider = std::move(provider);
+    }
     void setPressedForSnapshot(bool pressed);
     void snapAnimationToTarget();
 
@@ -57,6 +62,7 @@ private:
     float targetPress = 0.0f;
     double lastMs = 0.0;
     float designScale = 1.0f;
+    std::function<bool(const juce::String&, float&)> presetValueProvider;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(FootswitchButton)
 };

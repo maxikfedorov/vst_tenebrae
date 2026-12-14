@@ -23,9 +23,20 @@ PresetManager::PresetManager(juce::AudioProcessorValueTreeState& state,
 void PresetManager::load()
 {
     presets.clear();
+
+    // Init is always the first, immutable entry. Its values are the registry
+    // defaults, so double-click resets land on the saved pre-edit state.
+    Preset init;
+    init.name = "Init";
+    init.factory = true;
+    for (const auto& spec : kParamSpecs)
+        init.values[juce::String(spec.id)] = spec.defaultValue;
+    presets.push_back(std::move(init));
+
     parseFactory(juce::String::fromUTF8(BinaryData::presets_4b_json,
                                         (int) BinaryData::presets_4b_jsonSize));
     loadUserPresets();
+    current = 0;
 }
 
 void PresetManager::parseFactory(const juce::String& json)
@@ -69,6 +80,8 @@ void PresetManager::loadUserPresets()
         Preset preset;
         preset.name = key.substring((int) std::strlen(kUserPrefix));
         preset.factory = false;
+        if (preset.name.equalsIgnoreCase("Init"))
+            continue;
         if (auto* obj = parsed.getDynamicObject())
             for (const auto& prop : obj->getProperties())
                 preset.values[prop.name.toString()] = (float) (double) prop.value;
@@ -158,6 +171,8 @@ bool PresetManager::saveUserPreset(const juce::String& name)
         return false;
 
     const auto trimmed = name.trim();
+    if (trimmed.equalsIgnoreCase("Init"))
+        return false;
     props->setValue(juce::String(kUserPrefix) + trimmed, serialiseCurrent());
     props->saveIfNeeded();
 
@@ -190,10 +205,17 @@ bool PresetManager::saveUserPreset(const juce::String& name)
 
 void PresetManager::resetToInit()
 {
-    for (const auto& spec : kParamSpecs)
-        if (auto* parameter = apvts.getParameter(spec.id))
-            parameter->setValueNotifyingHost(parameter->convertTo0to1(spec.defaultValue));
-    current = -1;
-    apvts.copyState();
+    loadIndex(0, false);
+}
+
+bool PresetManager::valueForParameter(const juce::String& id, float& out) const
+{
+    if (current < 0 || current >= (int) presets.size())
+        return false;
+    const auto it = presets[(size_t) current].values.find(id);
+    if (it == presets[(size_t) current].values.end())
+        return false;
+    out = it->second;
+    return true;
 }
 } // namespace tenebrae

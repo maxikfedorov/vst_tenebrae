@@ -1,4 +1,4 @@
-# Итерация 4B — Отчёт: боевой лицевой UI, Top System Bar, v2-крутилка, 3-поз. REGISTER, underglow и Editor readout (4B-fix2)
+# Итерация 4B — Отчёт: боевой лицевой UI, Top System Bar, v2-крутилка, 3-поз. REGISTER, underglow, Editor readout, Init и preset reset (4B-fix3)
 
 **Проект:** TENEBRAE by FEDOROV  
 **Дата:** 2026-12-14  
@@ -12,16 +12,16 @@
 
 | Гейт | Статус | Ключевая цифра / факт |
 | :--- | :--- | :--- |
-| Валидация 4B / 4B-fix2 | `PASS` | `34/34` гейтов (`validation_iter_4b.json`) |
+| Валидация 4B / 4B-fix3 | `PASS` | `36/36` гейтов (`validation_iter_4b.json`) |
 | SSE2 Null Test | `PASS` | `max_abs_diff = 0.0` |
 | SSE2 Silence | `PASS` | `worst_peak_db = -1000` (`< -120 dBFS`) |
 | SSE2 HIIR phase | `PASS` | comb `0.0562 dB` (`< 0.5 dB`) |
 | SSE2 Dead-Control | `PASS` | `48/48` |
 | SSE2 Multi-SR × Block | `PASS` | `25/25`, `0` NaN/Inf |
-| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02839` (`< 0.032`), Dual `0.05381` (`< 0.07`) |
-| Hibernation | `PASS` | speedup `106.85x` (`>= 3x`) |
+| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02799` (`< 0.032`), Dual `0.05407` (`< 0.07`) |
+| Hibernation | `PASS` | speedup `101.05x` (`>= 3x`) |
 | 14 пресетов | `PASS` | `14/14`, peak `-0.100…-7.366 dBFS`, `non_finite=0` |
-| UI self-test | `PASS` | Undo/Redo, A/B, Mix Lock + skull wake (`reactive 0.984`) |
+| UI self-test | `PASS` | Undo/Redo, A/B, Mix Lock, `Init`, preset-value reset, skull wake |
 | 4 стадии | `PASS` | body diff `9.038 / 5.973 / 2.877` (`> 2.0`) |
 | `FUZZ` / `REGISTER` / футсвич | `PASS` | diffs `0.059/0.062`, `0.114/0.122`, press `0.270` |
 | Emissive bloom | `PASS` | 3 × `527×486`, coverage `7.5–7.9 %`, `84–88 KB` each |
@@ -30,6 +30,8 @@
 | Gaussian underglow | `PASS` | `240×180 L`, σ `56 px`, border `0.0`, max step `0.0196` |
 | Editor readout | `PASS` | `TIGHT: 50 %`, bounds `[186,170,84,19]`, 0 clip |
 | Preset `*` / `v` | `PASS` | dedicated slots, gap bright px `0` |
+| Undo/Redo lamps | `PASS` | 20 Hz poll of `canUndo/canRedo`, first gesture lights them |
+| `Init` + double-click | `PASS` | immutable first preset; reset to loaded preset value |
 | Top Bar grid | `PASS` | brand `118 px`, preset `196 px`, A/B flip diff `12.01`, square icons |
 | JUCE splash | `PASS` | `JUCE_DISPLAY_SPLASH_SCREEN=0`, `JUCE_REPORT_APP_USAGE=0` |
 | Масштабы `85/100/150%` | `PASS` | первый кадр непустой, `816×612 / 960×720 / 1440×1080` |
@@ -83,8 +85,8 @@
 
 ### 2.5 Пресеты, A/B, Mix Lock, масштаб
 
-- `PresetManager` парсит вшитый `presets_4b.json` (14 полных 48-значных снимков), пользовательские — `PropertiesFile` под `userPreset::<name>`.
-- A/B — два полных `ValueTree`-снимка APVTS; **4B-fix:** кнопка копирования запускает 420 ms copy-flash (искра + импульс слотов) и обновляет tooltip направления.
+- `PresetManager` ставит первым неизменяемый `Init` (registry defaults), затем 14 заводских снимков `presets_4b.json`; пользовательские — `PropertiesFile` под `userPreset::<name>`.
+- A/B — два полных `ValueTree`-снимка APVTS; **4B-fix:** кнопка копирования запускает 420 ms copy-flash; **4B-fix3:** 20 Hz tick обновляет лампы Undo/Redo, а double-click любого контрола возвращает значение текущего пресета.
 - Mix Lock сохраняет `SYS_MIX` при загрузке пресета и при A/B.
 - `UI_SCALE`, `TOOLTIPS`, `REACTIVE_ARTWORK`, `MIX_LOCK` — `PropertiesFile`, не APVTS.
 - Масштаб `85/100/115/130/150%` — только `setSize` + `resized()`; окно жёстко `setResizable(false)`.
@@ -116,6 +118,15 @@
 | Readout | `KnobReadoutOverlay` child of Editor, `setInterceptsMouseClicks(false,false)`, 30 Hz poller, dynamic width, gold frame, above knob or below Top Bar |
 | Top Bar | brand `84 px`, divider rolled back to `102` (−22 px from 124), preset `186 px` (−20% from 232), freed space distributed as inter-group air, ellipsis + dedicated star/chevron slots, `flipLeft` copy arrow |
 
+### 2.9 4B-fix3 — Undo-лампы, Init и double-click
+
+| Узел | Реализация |
+| :--- | :--- |
+| Undo/Redo lamps | В 20 Hz `TopSystemBar::timerCallback` добавлен poll `canUndo/canRedo`; лампы зажигаются после первого же изменения, в том числе после загрузки и A/B |
+| Init preset | `PresetManager::load()` вставляет `Init` индексом `0` из `kParamSpecs[].defaultValue`; `saveUserPreset("Init")` и `userPreset::Init` отбрасываются |
+| Preset reset | `PresetManager::valueForParameter(id, out)` читает снимок текущего пресета; провайдер прокинут в 6 крутилок, `FUZZ`, `MIX/OUT`, `REGISTER`, футсвичи; fallback — registry default |
+| Gesture path | Double-click использует `ParameterAttachment::setValueAsCompleteGesture`, поэтому сброс остаётся одним шагом Undo |
+
 ---
 
 ## 3. Инспекция и метрики
@@ -129,9 +140,9 @@
 | HIIR phase comb | `0.056242 dB` | `< 0.5` |
 | Dead-Control | `48/48` | `48/48` |
 | Multi-SR × Block | `25/25`, `0` non-finite | `25/25` |
-| RTF @ 96 kHz, full 4x, Mono Sum | `0.028387` | `< 0.032` |
-| RTF Dual Mono | `0.053809` | `< 0.07` |
-| Hibernation speedup | `106.85x` | `>= 3x` |
+| RTF @ 96 kHz, full 4x, Mono Sum | `0.027991` | `< 0.032` |
+| RTF Dual Mono | `0.054072` | `< 0.07` |
+| Hibernation speedup | `101.05x` | `>= 3x` |
 
 ### 3.2 UI и пресеты
 
@@ -150,7 +161,8 @@
 | A/B arrow flip diff | `12.011054` |
 | Clean cap sector uniformity | `0.0/255` |
 | Emissive bloom | boil `88 470 B` / eclipse `83 426 B` / skull `83 807 B`; coverage `0.0795 / 0.0748 / 0.0749` |
-| Snapshot wake test | `timer_slept=true`, `timer_woke=true`, `reactive_level=0.984189` |
+| Snapshot wake test | `timer_slept=true`, `timer_woke=true` |
+| Init / reset self-test | `init_preset=true`, `preset_value_reset=true`, `preset_count=15` |
 | Масштабы | `816×612`, `960×720`, `1440×1080`; все кадры непустые |
 | Шрифты первого кадра | `EBGaramond12-Bold`, `UISans-Regular`, `UISans-Bold` |
 | UTF-8 нарушения | `0` |
@@ -171,12 +183,12 @@ Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и �
 
 | Метрика | Значение |
 | :--- | :--- |
-| VST3 | `11 126 250 B`, MD5 `b2ed57da18f18ed16c0d039f72c04f99` |
-| Standalone | `12 335 704 B`, MD5 `8def4b39b06800b3017abd7326c994ba` |
+| VST3 | `11 130 858 B`, MD5 `92bbc47a9efda0f470d99742082e7efc` |
+| Standalone | `12 340 312 B`, MD5 `68d9c3a7c5a26fafbd1c561d8f9c5aa9` |
 | DLL dependencies | `17` системных, `0` MinGW (`libstdc++/libgcc/libwinpthread`) |
 | Экспорты | `ExitDll`, `GetPluginFactory`, `InitDll` |
 | Strip | `stripped to external PDB` |
-| Deploy | `--system` OK; source/dest MD5 `b2ed57da…`; per-user дубль отсутствует |
+| Deploy | `--system` OK; source/dest MD5 `92bbc47a…`; per-user дубль отсутствует |
 
 ### 3.5 Артефакты
 
@@ -210,9 +222,9 @@ Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и �
 
 ### 5.1 Синхронизация
 
-- `docs/SPEC.md` — `245` строк, ровно `7` разделов, только As-Is: `v0.4.0`, SSE2, v2 knob, `sw_pos_*`, underglow, Editor readout, Top Bar slots, `34/34`.
+- `docs/SPEC.md` — `245` строк, ровно `7` разделов, только As-Is: `v0.4.0`, SSE2, v2 knob, `sw_pos_*`, underglow, readout, `Init` + preset reset, `36/36`.
 - `TODO.md` — блок `4B` удалён; остались `5A/5B` (`Advanced`, Codex, About, MIDI CC Learn), `6` (релиз) и блокер Заказчика.
-- `CHANGELOG.md` — добавлены записи `4B-fix2` (v2 knob, 3-pos toggle, underglow, readout, Top Bar slots, `34/34`).
+- `CHANGELOG.md` — добавлены записи `4B-fix3` (Undo-лампы, `Init`, preset double-click, `36/36`).
 - `user/` не изменялся; DSP-математика `src/dsp/` не менялась.
 - `assets/` обновлён: v2 knob, 3 `sw_pos_*` вместо `sw_lever_*`, `pedal_underglow.png`; бюджет `4.1736 MiB` (`<= 4.35 MiB`).
 

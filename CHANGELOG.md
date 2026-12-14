@@ -8,6 +8,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ### Added
 
+- Iteration 4B-fix3 — Undo/Redo lamps now poll `UndoManager::canUndo/canRedo` on the existing 20 Hz Top Bar meter tick, so the first gesture after load or A/B switch lights them without clicking.
+- Iteration 4B-fix3 — immutable `Init` preset inserted first in the preset list (registry defaults, cannot be overwritten); preset count `15`.
+- Iteration 4B-fix3 — double-click on the 6 knobs, `FUZZ MODE`, `MIX`/`OUT`, `REGISTER` and footswitches now resets to the value stored in the currently loaded preset (fallback: registry default), through the existing `ParameterAttachment` gesture path.
+- Iteration 4B-fix3 — `PresetManager::valueForParameter()` and `tenebrae_ui_snapshot --self-test` checks `init_preset` and `preset_value_reset`.
 - Iteration 4B-fix2 — `knob_tenebrae.png` rebuilt from `user/pedal/knob_tenebrae_flat_v2.png` with original bead-blasted texture/knurling preserved (`sector_uniformity 15.667` recorded honestly), alpha cleanup, hole fill `0`, RANSAC centre `0.432 px`, marker `0.029°`.
 - Iteration 4B-fix2 — new 3-position `REGISTER` sprites `assets/sw_pos_{up,center,down}.png` `256×256` extracted from `toggle_register_3pos.png`; common nut scale covers the baked nut by `+1.5 px`, centre alignment `0.0 px`, `hole_pixels 0`, `bore_no_black_hole true`; old `sw_lever_*` removed; 55 ms crossfade through centre for RAW↔CHORD.
 - Iteration 4B-fix2 — `pedal_underglow.png` `240×180` 8-bit L ambient mask (Gaussian σ `56 px` in 960×720 coordinates, border alpha `0.0`, max canvas step `0.0196`); the eight stepped rectangles are gone.
@@ -23,7 +27,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 4B-fix — Top System Bar re-laid out on the exact `vst_glitch_knight` 960 px grid (28 px controls, `153/184/216/289/315/499/525/571/695/729/787/819/925`, 1 px dividers, preset `180 px`); undo/redo icons strictly `16×16`, Mix Lock `14×14`, floppy Save icon, no squeezed text, MIX/OUT hover readouts and an `A > B` copy-flash animation.
 - Iteration 4B-fix — `JUCE_REPORT_APP_USAGE=0` added next to `JUCE_DISPLAY_SPLASH_SCREEN=0`.
 - Iteration 4B-fix — `validate_iter_4b.py`: `27/27` gates (skull wake, splash off, 3 blooms, cleaned cap, covered bore, reference grid), `14/14` presets, assets `4.0284 MiB`, refreshed 2× Top Bar and 3× knob/REGISTER collages.
-- Iteration 4B-fix2 — Windows x64 `v0.4.0` rebuilt; VST3 MD5 `b2ed57da18f18ed16c0d039f72c04f99`, Standalone `8def4b39b06800b3017abd7326c994ba`, `0` MinGW DLL, system deploy OK.
+- Iteration 4B-fix2 — Windows x64 `v0.4.0` rebuilt; VST3 MD5 `92bbc47a9efda0f470d99742082e7efc`, Standalone `68d9c3a7c5a26fafbd1c561d8f9c5aa9`, `0` MinGW DLL, system deploy OK.
 - Iteration 4B-fix — Windows x64 `v0.4.0` rebuilt and redeployed system-wide; VST3 MD5 `7b01ad601d6e3fe29e54d20efc4dc898`, Standalone `a8b6e30aaccadb109b767b5975f9f85e`, `0` MinGW DLL.
 - Iteration 4B — build rollback from AVX2 to strict SSE2 (`-O3 -fno-math-errno -ffp-contract=fast -mfpmath=sse -msse2`), project version `0.4.0`; CMake now embeds `assets/*.jpg`, `assets/layout.json` and `presets_4b.json` into `TenebraeAssets`.
 - Iteration 4B — live JUCE faceplate: `SpriteMipCache` (synchronous full-plate alpha masks), `LayoutData`, 3-layer knobs, discrete `FUZZ MODE`, `REGISTER` spring lever, variant-A footswitches with momentary/latch, amber/ruby LEDs and full 4-stage crossfade with edge-only glow and audio-reactive skull.

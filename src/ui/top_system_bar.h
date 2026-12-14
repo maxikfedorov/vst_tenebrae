@@ -29,6 +29,10 @@ public:
     juce::String displayText() const;
     void setDesignScale(float scale) { designScale = scale; repaint(); }
     void setForceReadoutForSnapshot(bool on) { forceReadout = on; repaint(); }
+    void setPresetValueProvider(std::function<bool(const juce::String&, float&)> provider)
+    {
+        presetValueProvider = std::move(provider);
+    }
 
 private:
     void setNorm(float, bool partOfGesture);
@@ -41,6 +45,7 @@ private:
     float norm = 0.0f, value = 0.0f, dragStart = 0.0f;
     bool dragging = false, hover = false, forceReadout = false;
     float designScale = 1.0f;
+    std::function<bool(const juce::String&, float&)> presetValueProvider;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MiniKnob)
 };

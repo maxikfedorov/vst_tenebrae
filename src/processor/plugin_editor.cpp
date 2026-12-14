@@ -172,6 +172,19 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
     readoutOverlay->toFront(false);
     readoutPoller = std::make_unique<ReadoutPoller>(*this);
 
+    auto presetProvider = [this](const juce::String& id, float& value)
+    {
+        return proc.presets().valueForParameter(id, value);
+    };
+    for (auto* knob : knobs)
+        knob->setPresetValueProvider(presetProvider);
+    if (fuzzKnob != nullptr)
+        fuzzKnob->setPresetValueProvider(presetProvider);
+    if (toggle != nullptr)
+        toggle->setPresetValueProvider(presetProvider);
+    for (auto* fs : footswitches)
+        fs->setPresetValueProvider(presetProvider);
+
     if (proc.tooltipsEnabled())
         tooltipWindow = std::make_unique<juce::TooltipWindow>(this, 700);
 

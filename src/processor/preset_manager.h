@@ -23,6 +23,7 @@ public:
     bool loadNext(bool preserveMix);
     bool saveUserPreset(const juce::String& name);
     void resetToInit();
+    bool valueForParameter(const juce::String& id, float& out) const;
 
 private:
     struct Preset

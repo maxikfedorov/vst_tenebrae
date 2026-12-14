@@ -26,8 +26,13 @@ public:
     bool hitTest(int x, int y) override { juce::ignoreUnused(x, y); return true; }
 
     void mouseDown(const juce::MouseEvent&) override;
+    void mouseDoubleClick(const juce::MouseEvent&) override;
 
     void setDesignScale(float scale) { designScale = scale; repaint(); }
+    void setPresetValueProvider(std::function<bool(const juce::String&, float&)> provider)
+    {
+        presetValueProvider = std::move(provider);
+    }
     void snapAnimationToTarget();
     juce::Point<float> nutCentreLocal() const;
 
@@ -51,6 +56,7 @@ private:
     bool transitioning = false;
     bool ready = false;
     float designScale = 1.0f;
+    std::function<bool(const juce::String&, float&)> presetValueProvider;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ToggleSwitch3Way)
 };

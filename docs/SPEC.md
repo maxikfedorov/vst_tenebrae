@@ -36,7 +36,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | `src/dsp/param_smoother.h` | По-сэмпловый one-pole smoother. |
 | `src/processor/parameter_layout.*` | Регистрация `48` APVTS ID из общего реестра. |
 | `src/processor/plugin_processor.*` | `AudioProcessor`, APVTS, снимок параметров раз в блок. |
-| `src/processor/plugin_editor.*`, `preset_manager.*` | Редактор `960×720` (кроссфейд, underglow, bloom, череп, Editor readout) + 14 заводских и пользовательские пресеты. |
+| `src/processor/plugin_editor.*`, `preset_manager.*` | Редактор `960×720` (кроссфейд, underglow, bloom, череп, readout) + `Init` + 14 заводских и пользовательские пресеты; double-click = значение текущего пресета. |
 | `src/ui/tenebrae_look_and_feel.*` | Палитра, контрастные цвета, вшитые `EBGaramond12`/`UISans` Regular/Bold. |
 | `src/ui/layout_loader.*`, `sprite_mip_cache.*` | Парсер `layout.json` + синхронный кэш/мипы, full-plate маски по альфе корпуса. |
 | `src/ui/rotary_knob.*`, `toggle_switch_3way.*`, `footswitch_button.*`, `glow_led.*` | v2-крутилки/`FUZZ`, 3-поз. `REGISTER`, футсвичи, LED. |
@@ -88,7 +88,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | `tenebrae_cli --aliasing-test` | WAV + `--out-dir` | Пять ASR-вариантов и HF-control WAV. |
 | `tenebrae_cli --multi-sr-test` | `--preset` | Матрица SR × block и `rtf_96k_4x_block512`. |
 | `tenebrae_cli --hibernation-test` | — | `sleep_transitions`, `wake_transitions`. |
-| `tenebrae_ui_snapshot` | `--state`, `--reactive`, `--fuzz`, `--register`, `--scale`, `--readout`, `--ab`, `--fuzz-hover`, `--pressed`, `--self-test` | PNG + JSON; self-test Undo/Redo, A/B, Mix Lock, skull wake. |
+| `tenebrae_ui_snapshot` | `--state`, `--reactive`, `--fuzz`, `--register`, `--scale`, `--readout`, `--outline-*`, `--ab`, `--fuzz-hover`, `--pressed`, `--self-test` | PNG + JSON; self-test Undo/Redo, A/B, Mix Lock, skull wake, Init/preset reset. |
 | `nam_reamp_cli` | `.nam`, WAV, флаги калибровки | Mono float32 WAV + телеметрия JSON. |
 | `Tenebrae_VST3` / `Tenebrae_Standalone` | — | Windows x64 артефакты MinGW. |
 
@@ -159,7 +159,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | Shared Glue | Общий ADAA1 soft-sat `+2.5 dB` с level compensation после суммирования полюсов. |
 | UI assets 4A/4B | Body `1054×972`; 3 plates `1054×972` q86; 3 bloom `527×486`; underglow `240×180 L`; bg `1440×1080`; v2 knob `512×512`; бюджет `4.1736 MiB`. |
 | Hardware fit 4A/4B | Body `644.951×595`, воздух `38.5 px`; крутилки `Ø72.110` + readout padding `8 px`; `REGISTER` 3 спрайта `256×256`, nut alignment `0.0 px`; `FUZZ` `-34.06/+0.26/+34.18°`; drawer `y=304` (5B). |
-| Presets 4B | `14` полных 48-параметрических снимков вшиты в `TenebraeAssets`; пользовательские — `PropertiesFile`. |
+| Presets 4B | `Init` (registry defaults, immutable, first) + `14` полных 48-параметрических снимков вшиты; пользовательские — `PropertiesFile`. |
 
 - `.gitignore` исключает `external/`, `build_*`, `dist`, `.venv/`, `.temp/`, `data/iter_*/` и все WAV/NAM/AIFF/FLAC внутри `user/`.
 - `user/` read-only: ни один скрипт не изменяет его содержимое.
@@ -183,7 +183,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 - 3C C++: `SUB <0.5%` энергии `<35 Hz`; FOLD ASR `<= -55 dB`, Ultra-HF `<0.08%`; `STACK_ORDER` spread `<3 dB`; Dead-Control `48/48`; NAM `104` кейса, `0` non-finite; B3 post-cab `Presence/Clank <= 0.22`, centroid `1000–1850 Hz`.
 - 4B-fix2 UI: v2-текстура крутилки (`sector_uniformity 15.667`), hover outline `+10% / 1.5 px`, 3-поз. `REGISTER` (`nut_alignment 0.0`), Gaussian underglow `240×180 L` (`max_step 0.0196`), Editor readout без обрезки, dirty `*`/`v` слоты; `34/34`; бюджет `4.1736 MiB`.
 - Windows VST3 `v0.4.0`: `0` MinGW DLL, экспорты `GetPluginFactory`, `InitDll`, `ExitDll`, strip.
-- UI: 1 жест = 1 шаг Undo, A/B round-trip, Mix Lock сохраняет `SYS_MIX`, 20 Hz tick будит 60 FPS анимацию черепа; `0` не-ASCII raw literal (только `fromUTF8`).
+- UI: 1 жест = 1 шаг Undo, 20 Hz tick обновляет Undo/Redo и будит 60 FPS анимацию, A/B round-trip, Mix Lock, double-click → значение пресета; `0` не-ASCII raw literal.
 - Python используется только через `.venv`.
 
 ## 7. Команды запуска и проверки

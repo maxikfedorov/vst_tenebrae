@@ -254,9 +254,13 @@ void RotaryKnob::mouseUp(const juce::MouseEvent&)
 
 void RotaryKnob::mouseDoubleClick(const juce::MouseEvent&)
 {
-    if (param == nullptr || discrete)
+    if (param == nullptr)
         return;
-    attachment.setValueAsCompleteGesture(param->getDefaultValue());
+    float presetValue = 0.0f;
+    if (presetValueProvider && presetValueProvider(paramId, presetValue))
+        attachment.setValueAsCompleteGesture(presetValue);
+    else
+        attachment.setValueAsCompleteGesture(param->getDefaultValue());
     apvts.copyState();
 }
 
