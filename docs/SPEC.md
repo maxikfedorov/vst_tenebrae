@@ -181,7 +181,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 - `A1` C++ vs Python: корреляция `> 0.95`, полосы `63 Hz–8 kHz` в пределах `1 dB`; ZDF АЧХ `< 0.05 dB`.
 - 2B NAM: `60` кейсов; Sub-Mud 5150 `<16.5%`; `Presence/Clank <= 0.20` на A1 и A2 (включая Diezel).
 - 3C C++: `SUB <0.5%` энергии `<35 Hz`; FOLD ASR `<= -55 dB`, Ultra-HF `<0.08%`; `STACK_ORDER` spread `<3 dB`; Dead-Control `48/48`; NAM `104` кейса, `0` non-finite; B3 post-cab `Presence/Clank <= 0.22`, centroid `1000–1850 Hz`.
-- 4B-fix2 UI: v2-текстура крутилки (`sector_uniformity 15.667`), hover outline `+5% / 1.5 px`, 3-поз. `REGISTER` (`nut_alignment 0.0`), Gaussian underglow `240×180 L` (`max_step 0.0196`), Editor readout без обрезки, dirty `*`/`v` слоты; `34/34`; бюджет `4.1736 MiB`.
+- 4B-fix2 UI: v2-текстура крутилки (`sector_uniformity 15.667`), hover outline `+10% / 1.5 px`, 3-поз. `REGISTER` (`nut_alignment 0.0`), Gaussian underglow `240×180 L` (`max_step 0.0196`), Editor readout без обрезки, dirty `*`/`v` слоты; `34/34`; бюджет `4.1736 MiB`.
 - Windows VST3 `v0.4.0`: `0` MinGW DLL, экспорты `GetPluginFactory`, `InitDll`, `ExitDll`, strip.
 - UI: 1 жест = 1 шаг Undo, A/B round-trip, Mix Lock сохраняет `SYS_MIX`, 20 Hz tick будит 60 FPS анимацию черепа; `0` не-ASCII raw literal (только `fromUTF8`).
 - Python используется только через `.venv`.

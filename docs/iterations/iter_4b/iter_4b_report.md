@@ -18,8 +18,8 @@
 | SSE2 HIIR phase | `PASS` | comb `0.0562 dB` (`< 0.5 dB`) |
 | SSE2 Dead-Control | `PASS` | `48/48` |
 | SSE2 Multi-SR × Block | `PASS` | `25/25`, `0` NaN/Inf |
-| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02889` (`< 0.032`), Dual `0.05385` (`< 0.07`) |
-| Hibernation | `PASS` | speedup `100.78x` (`>= 3x`) |
+| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02839` (`< 0.032`), Dual `0.05381` (`< 0.07`) |
+| Hibernation | `PASS` | speedup `106.85x` (`>= 3x`) |
 | 14 пресетов | `PASS` | `14/14`, peak `-0.100…-7.366 dBFS`, `non_finite=0` |
 | UI self-test | `PASS` | Undo/Redo, A/B, Mix Lock + skull wake (`reactive 0.984`) |
 | 4 стадии | `PASS` | body diff `9.038 / 5.973 / 2.877` (`> 2.0`) |
@@ -73,13 +73,13 @@
 
 | Контрол | Реализация |
 | :--- | :--- |
-| 6 крутилок | тень + вращаемый v2 `knob_tenebrae.png`; `-135..+135°`; bounds `+8 px`; hover outline `+5% / 1.5 px` (варианты 3–15% / 1–2 px в `knob_outline_variants.png`) |
+| 6 крутилок | тень + вращаемый v2 `knob_tenebrae.png`; `-135..+135°`; bounds `+8 px`; hover outline `+10% / 1.5 px` (варианты 3–15% / 1–2 px в `knob_outline_variants.png`) |
 | Шапка крутилки | **4B-fix2:** оригинальная пескоструйная текстура v2 и рифление сохранены 1-в-1; только alpha cleanup, fill holes, RANSAC-центровка и доводка риски |
 | `FUZZ MODE` | 3 жёстких детента `-34.055 / +0.260 / +34.175°`, `0 ms`, `26 px/step`, клик циклирует |
 | `REGISTER` | **4B-fix2:** цельные `sw_pos_{up,center,down}.png` `256×256` с гайкой и шарниром, общий масштаб `+1.5 px` к запечённой гайке; RAW↔CHORD кроссфейд `55 ms` через center |
 | Футсвичи | Родное кольцо + тёмно-стальная подложка + `fs_button`; `scale 0.955`, `dy +1.1 px`, brightness `0.84`; `ADV_BOIL_LATCH=false` = momentary |
 | LED | Аддитивное ядро + радиальное гало, `alpha=0` до края, hitTest по линзе |
-| Top Bar | **4B-fix2:** бренд `78 px`, divider `96`, preset `232 px` со слотами `[name 8 | * 12 | gap 4 | v 18 | pad 6]`, A/B крупнее + flip-стрелка, readout MIX/OUT через Editor overlay |
+| Top Bar | **4B-fix2:** бренд `84 px`, divider `102`, preset `186 px` со слотами `[name 8 | * 12 | gap 4 | v 18 | pad 6]`, A/B крупнее + flip-стрелка, readout MIX/OUT через Editor overlay |
 
 ### 2.5 Пресеты, A/B, Mix Lock, масштаб
 
@@ -114,7 +114,7 @@
 | Toggle 3-pos | 1×3 sheet split by alpha gaps, per-sprite distance-transform centre, common `nut_diameter` scale, sub-pixel `(0.5,0.5)` shift -> `(128,128)` |
 | Underglow | `pedal_underglow.png` `240×180 L`, fill-holes silhouette, Gaussian `σ 14` quarter = `56 px` canvas, edge fade to zero |
 | Readout | `KnobReadoutOverlay` child of Editor, `setInterceptsMouseClicks(false,false)`, 30 Hz poller, dynamic width, gold frame, above knob or below Top Bar |
-| Top Bar | brand `78 px` + 28 px left shift of divider (`124→96`), preset `232 px`, ellipsis and dedicated star/chevron slots, `flipLeft` copy arrow |
+| Top Bar | brand `84 px`, divider rolled back to `102` (−22 px from 124), preset `186 px` (−20% from 232), freed space distributed as inter-group air, ellipsis + dedicated star/chevron slots, `flipLeft` copy arrow |
 
 ---
 
@@ -129,9 +129,9 @@
 | HIIR phase comb | `0.056242 dB` | `< 0.5` |
 | Dead-Control | `48/48` | `48/48` |
 | Multi-SR × Block | `25/25`, `0` non-finite | `25/25` |
-| RTF @ 96 kHz, full 4x, Mono Sum | `0.028886` | `< 0.032` |
-| RTF Dual Mono | `0.053854` | `< 0.07` |
-| Hibernation speedup | `100.78x` | `>= 3x` |
+| RTF @ 96 kHz, full 4x, Mono Sum | `0.028387` | `< 0.032` |
+| RTF Dual Mono | `0.053809` | `< 0.07` |
+| Hibernation speedup | `106.85x` | `>= 3x` |
 
 ### 3.2 UI и пресеты
 
@@ -146,7 +146,7 @@
 | v2 knob | `sector_uniformity 15.667`, centre `0.432 px`, angle `0.029°` |
 | Underglow | `240×180`, `4 319 B`, `max_step_canvas 0.019608`, border `0.0` |
 | Readout `TIGHT` | `TIGHT: 50 %`, bounds `[186,170,84,19]` |
-| Preset slots | star `[470,10,12,28]`, arrow `[486,10,18,28]`, gap bright `0` |
+| Preset slots | star `[440,10,12,28]`, arrow `[456,10,18,28]`, gap bright `0` |
 | A/B arrow flip diff | `12.011054` |
 | Clean cap sector uniformity | `0.0/255` |
 | Emissive bloom | boil `88 470 B` / eclipse `83 426 B` / skull `83 807 B`; coverage `0.0795 / 0.0748 / 0.0749` |
@@ -162,8 +162,8 @@
 
 | Артефакт | Размер | Байт | pixel std | unique colours |
 | :--- | :--- | ---: | ---: | ---: |
-| `ui_4b_states_and_topbar.png` | `1996×1840` | `3 735 850` | `33.814` | `209 850` |
-| `ui_4b_controls_and_scales.png` | `1466×2118` | `1 737 022` | `33.340` | `111 670` |
+| `ui_4b_states_and_topbar.png` | `1996×1840` | `3 735 825` | `33.820` | `209 850` |
+| `ui_4b_controls_and_scales.png` | `1466×2118` | `1 738 878` | `33.342` | `111 620` |
 
 Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и развёрнутой стрелкой; добавлен `2×` кроп необрезанного readout над `TIGHT`. В контрольном листе — `3×` кропы v2-крутилки, 3-поз. `REGISTER`, `FUZZ` hover и readout.
 
@@ -171,12 +171,12 @@ Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и �
 
 | Метрика | Значение |
 | :--- | :--- |
-| VST3 | `11 126 250 B`, MD5 `56a7021ce71dae4398094cd18d1ffb74` |
-| Standalone | `12 335 704 B`, MD5 `92339b4f3c46f4cb381258a22ba4db31` |
+| VST3 | `11 126 250 B`, MD5 `b2ed57da18f18ed16c0d039f72c04f99` |
+| Standalone | `12 335 704 B`, MD5 `8def4b39b06800b3017abd7326c994ba` |
 | DLL dependencies | `17` системных, `0` MinGW (`libstdc++/libgcc/libwinpthread`) |
 | Экспорты | `ExitDll`, `GetPluginFactory`, `InitDll` |
 | Strip | `stripped to external PDB` |
-| Deploy | `--system` OK; source/dest MD5 `56a7021c…`; per-user дубль отсутствует |
+| Deploy | `--system` OK; source/dest MD5 `b2ed57da…`; per-user дубль отсутствует |
 
 ### 3.5 Артефакты
 

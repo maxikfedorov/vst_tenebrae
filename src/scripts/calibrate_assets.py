@@ -1036,25 +1036,25 @@ def build_layout(hw: dict, art: dict) -> dict:
         "dim_colour": "#A99777",
         "elements": {
             # 4B-fix2: vst_glitch_knight grid with the brand tightened to text.
-            "logo": {"rect": [12, 10, 78, 28], "text": "FEDOROV / TENEBRAE"},
-            "div_brand": {"rect": [96, 14, 1, 20]},
-            "undo": {"rect": [106, 10, 28, 28], "icon": "icon_undo.png"},
-            "redo": {"rect": [138, 10, 28, 28], "icon": "icon_redo.png"},
-            "ab": {"rect": [176, 10, 58, 28], "text": "A > B"},
-            "div_history": {"rect": [242, 14, 1, 20]},
-            "prev": {"rect": [252, 10, 22, 28], "text": "<"},
-            "preset": {"rect": [278, 10, 232, 28], "text": "Preset"},
-            "next": {"rect": [514, 10, 22, 28], "text": ">"},
-            "save": {"rect": [542, 10, 28, 28], "text": "Save"},
-            "div_preset": {"rect": [579, 14, 1, 20]},
-            "advanced": {"rect": [588, 10, 76, 28], "text": "ADVANCED"},
-            "div_adv": {"rect": [673, 14, 1, 20]},
-            "mix_label": {"rect": [682, 16, 24, 16], "text": "MIX"},
-            "mix_knob": {"rect": [712, 10, 28, 28]},
-            "mix_lock": {"rect": [746, 10, 22, 28], "icon": "icon_lock_closed.png"},
-            "out_label": {"rect": [774, 16, 24, 16], "text": "OUT"},
-            "out_knob": {"rect": [804, 10, 28, 28]},
-            "meter": {"rect": [838, 10, 86, 28]},
+            "logo": {"rect": [12, 10, 84, 28], "text": "FEDOROV / TENEBRAE"},
+            "div_brand": {"rect": [102, 14, 1, 20]},
+            "undo": {"rect": [112, 10, 28, 28], "icon": "icon_undo.png"},
+            "redo": {"rect": [148, 10, 28, 28], "icon": "icon_redo.png"},
+            "ab": {"rect": [186, 10, 58, 28], "text": "A > B"},
+            "div_history": {"rect": [254, 14, 1, 20]},
+            "prev": {"rect": [264, 10, 22, 28], "text": "<"},
+            "preset": {"rect": [294, 10, 186, 28], "text": "Preset"},
+            "next": {"rect": [488, 10, 22, 28], "text": ">"},
+            "save": {"rect": [518, 10, 28, 28], "text": "Save"},
+            "div_preset": {"rect": [556, 14, 1, 20]},
+            "advanced": {"rect": [566, 10, 76, 28], "text": "ADVANCED"},
+            "div_adv": {"rect": [652, 14, 1, 20]},
+            "mix_label": {"rect": [662, 16, 24, 16], "text": "MIX"},
+            "mix_knob": {"rect": [694, 10, 28, 28]},
+            "mix_lock": {"rect": [730, 10, 22, 28], "icon": "icon_lock_closed.png"},
+            "out_label": {"rect": [760, 16, 24, 16], "text": "OUT"},
+            "out_knob": {"rect": [792, 10, 28, 28]},
+            "meter": {"rect": [829, 10, 86, 28]},
             "menu": {"rect": [934, 10, 20, 28], "text": "..."},
         },
         "preset_slots": {"pad": 6, "name_pad": 8, "star_w": 12, "star_gap": 4,
@@ -1193,7 +1193,7 @@ def main() -> int:
                   for e in elements.values())
     grid_ok = grid_ok and all(elements[k]["rect"][2] == elements[k]["rect"][3]
                               for k in ("undo", "redo", "save"))
-    grid_ok = grid_ok and elements["preset"]["rect"][2] >= 190
+    grid_ok = grid_ok and elements["preset"]["rect"][2] >= 180
     slots = layout["top_bar"]["preset_slots"]
     p = elements["preset"]["rect"]
     arrow_x = p[0] + p[2] - slots["pad"] - slots["arrow_w"]

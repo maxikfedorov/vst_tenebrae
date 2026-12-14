@@ -329,7 +329,7 @@
         2004,
         1608
       ],
-      "bytes": 3506629,
+      "bytes": 3506634,
       "pixel_std": 35.607,
       "unique_colours": 203770
     },
@@ -347,9 +347,9 @@
         1466,
         1670
       ],
-      "bytes": 1331103,
+      "bytes": 1331177,
       "pixel_std": 37.038,
-      "unique_colours": 117862
+      "unique_colours": 117855
     },
     "state_mean_abs_diff": [
       5.5863,

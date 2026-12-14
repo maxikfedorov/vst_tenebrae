@@ -88,7 +88,7 @@ private:
     bool forceReadout = false;
     bool movedDuringDrag = false;
     float designScale = 1.0f;
-    float outlineScale = 1.05f;
+    float outlineScale = 1.10f;
     float outlineThickness = 1.5f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(RotaryKnob)
