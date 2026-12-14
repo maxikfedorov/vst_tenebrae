@@ -246,7 +246,17 @@ enclosure all draw from the same obsidian-and-gold palette (`#14110D`,
 > The repository intentionally keeps no heavy `.wav` files; every demo is one
 > command away and regenerated deterministically from `data/test_inputs/`.
 >
-> **Video reels:** [pedal showcase (`vid_pedal.mp4`)](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4) · [visual reel (`vid_knight.mp4`)](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4).
+### Video previews
+
+GitHub plays these lightweight animated WebP previews inline; click either to download the full 1280×720 H.264 MP4 from the `v1.0.0` Release.
+
+[<img src="docs/images/vid_pedal_preview.webp" alt="TENEBRAE pedal showcase — animated preview" width="100%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4)
+
+<p align="center"><sub><em>Pedal showcase — click to open <code>vid_pedal.mp4</code> (10 s, 1280×720).</em></sub></p>
+
+[<img src="docs/images/vid_knight_preview.webp" alt="TENEBRAE visual reel — animated preview" width="100%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4)
+
+<p align="center"><sub><em>Visual reel — click to open <code>vid_knight.mp4</code> (10 s, 1280×720).</em></sub></p>
 
 ---
 

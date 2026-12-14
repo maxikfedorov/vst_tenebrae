@@ -75,6 +75,11 @@ Two 10-second 1280×720 H.264 reels are attached directly to this release
 - [`vid_pedal.mp4`](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4) — `10.027 s`, `4 343 841 B` — pedal showcase;
 - [`vid_knight.mp4`](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4) — `10.027 s`, `7 307 424 B` — visual reel.
 
+Inline animated previews (click to download the full MP4):
+
+[<img src="https://github.com/maxikfedorov/vst_tenebrae/raw/main/docs/images/vid_pedal_preview.webp" alt="TENEBRAE pedal showcase preview" width="49%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4)
+[<img src="https://github.com/maxikfedorov/vst_tenebrae/raw/main/docs/images/vid_knight_preview.webp" alt="TENEBRAE visual reel preview" width="49%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4)
+
 ## Licence
 
 GNU General Public License v3.0 — Copyright (C) 2026 Maxim Fedorov.
