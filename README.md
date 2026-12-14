@@ -246,17 +246,29 @@ enclosure all draw from the same obsidian-and-gold palette (`#14110D`,
 > The repository intentionally keeps no heavy `.wav` files; every demo is one
 > command away and regenerated deterministically from `data/test_inputs/`.
 >
-### Video previews
+### The Rite in Motion
 
-GitHub plays these lightweight animated WebP previews inline; click either to download the full 1280×720 H.264 MP4 from the `v1.0.0` Release.
+TENEBRAE is not only heard — it is witnessed. These two silent reels are
+painted from the same obsidian-and-gold palette as the instrument: candle-lit
+metal, a knight in field flowers, and the slow breath of a pedal forged in the
+dark. Let them play; when a frame stays with you, step closer and open the full
+1280×720 reel from the `v1.0.0` Release.
 
-[<img src="docs/images/vid_pedal_preview.webp" alt="TENEBRAE pedal showcase — animated preview" width="100%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4)
+<p align="center">
+  <a href="https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4">
+    <img src="docs/images/vid_pedal_preview.webp" alt="TENEBRAE — The Altar: pedal reliquary in motion" width="78%">
+  </a>
+</p>
 
-<p align="center"><sub><em>Pedal showcase — click to open <code>vid_pedal.mp4</code> (10 s, 1280×720).</em></sub></p>
+<p align="center"><sub><em><strong>I · The Altar</strong> — the pedal resting in its storm-lit reliquary, gold filigree breathing against black metal.<br>Click the frame to open <code>vid_pedal.mp4</code>.</em></sub></p>
 
-[<img src="docs/images/vid_knight_preview.webp" alt="TENEBRAE visual reel — animated preview" width="100%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4)
+<p align="center">
+  <a href="https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4">
+    <img src="docs/images/vid_knight_preview.webp" alt="TENEBRAE — The Vigil: knight and ember in motion" width="78%">
+  </a>
+</p>
 
-<p align="center"><sub><em>Visual reel — click to open <code>vid_knight.mp4</code> (10 s, 1280×720).</em></sub></p>
+<p align="center"><sub><em><strong>II · The Vigil</strong> — the knight keeps his oath in field flowers while the eclipse ember wakes behind the strings.<br>Click the frame to open <code>vid_knight.mp4</code>.</em></sub></p>
 
 ---
 

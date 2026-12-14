@@ -67,18 +67,24 @@ Requires 64-bit Windows 10/11. No iLok, no online activation.
 | `Tenebrae_v1.0.0_Windows_x64_Setup.exe` | `9 026 819` | `0e31b9d1892acb373e14c3629f6c2889aafa16fe33858671c2c2f028df62caa7` |
 | `Tenebrae_v1.0.0_Windows_x64_Portable.zip` | `16 572 253` | `9b03b301be8fae65f7f69419edaf9ac2bfffc43fd9a9cf21cc9e4406c8c92c11` |
 
-## Video demos
+## The Rite in Motion
 
-Two 10-second 1280×720 H.264 reels are attached directly to this release
-(source files stay read-only in `user/media/video/`, never committed to Git):
+TENEBRAE is a world before it is a signal chain. These two silent reels —
+ritual, unhurried, cut from the same cloth as the enclosure — belong to the
+same dusk as the pedal: black metal, candle smoke, field flowers and the ember
+that wakes on the peak. Let them play. If a frame holds you, the full
+1280×720 MP4 is one click away.
 
-- [`vid_pedal.mp4`](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4) — `10.027 s`, `4 343 841 B` — pedal showcase;
-- [`vid_knight.mp4`](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4) — `10.027 s`, `7 307 424 B` — visual reel.
+<p align="center">
+  <a href="https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4">
+    <img src="https://github.com/maxikfedorov/vst_tenebrae/raw/main/docs/images/vid_pedal_preview.webp" alt="TENEBRAE — The Altar (pedal showcase)" width="49%">
+  </a>
+  <a href="https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4">
+    <img src="https://github.com/maxikfedorov/vst_tenebrae/raw/main/docs/images/vid_knight_preview.webp" alt="TENEBRAE — The Vigil (visual reel)" width="49%">
+  </a>
+</p>
 
-Inline animated previews (click to download the full MP4):
-
-[<img src="https://github.com/maxikfedorov/vst_tenebrae/raw/main/docs/images/vid_pedal_preview.webp" alt="TENEBRAE pedal showcase preview" width="49%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4)
-[<img src="https://github.com/maxikfedorov/vst_tenebrae/raw/main/docs/images/vid_knight_preview.webp" alt="TENEBRAE visual reel preview" width="49%">](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4)
+<p align="center"><sub><em><strong>I · The Altar</strong> — <code>vid_pedal.mp4</code> · the pedal in its reliquary &nbsp;&nbsp;|&nbsp;&nbsp; <strong>II · The Vigil</strong> — <code>vid_knight.mp4</code> · the knight and the waking ember</em></sub></p>
 
 ## Licence
 

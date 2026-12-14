@@ -44,7 +44,7 @@
 
 Проверки Windows-бинарников: `0` зависимостей от MinGW DLL (`libgcc` / `libstdc++` / `libwinpthread`), ровно `3` экспорта (`ExitDll`, `GetPluginFactory`, `InitDll`), `0` debug-секций (stripped), PE32+ x86-64. NSIS лог `.temp/release_nsis.log` — `0` warnings. `.ico` — 7 BGRA DIB-слоёв (`16/24/32/48/64/128/256`, без PNG-внутри-ICO); BMP — 24-bit `BI_RGB` (`164×314` и `150×57`).
 
-> Видео `vid_pedal.mp4` (`10.027 s`, `1280×720`, `4 343 841 B`) и `vid_knight.mp4` (`10.027 s`, `1280×720`, `7 307 424 B`) приложены к GitHub Release `v1.0.0`; в Git они по-прежнему не добавлялись (`user/media/` read-only и в `.gitignore`). Для inline-воспроизведения в README и описании релиза добавлены лёгкие autoplay-превью `docs/images/vid_pedal_preview.webp` (`742 528 B`, 120 кадров) и `docs/images/vid_knight_preview.webp` (`2 149 992 B`, 120 кадров) со ссылкой на полный MP4.
+> Видео `vid_pedal.mp4` (`10.027 s`, `1280×720`, `4 343 841 B`) и `vid_knight.mp4` (`10.027 s`, `1280×720`, `7 307 424 B`) приложены к GitHub Release `v1.0.0`; в Git они по-прежнему не добавлялись (`user/media/` read-only и в `.gitignore`). Для inline-воспроизведения в README и описании релиза добавлены лёгкие autoplay-превью (оформлены как атмосферные главы «The Rite in Motion»: «The Altar» и «The Vigil») `docs/images/vid_pedal_preview.webp` (`742 528 B`, 120 кадров) и `docs/images/vid_knight_preview.webp` (`2 149 992 B`, 120 кадров) со ссылкой на полный MP4.
 
 ---
 
