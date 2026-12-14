@@ -18,8 +18,8 @@
 | SSE2 HIIR phase | `PASS` | comb `0.0562 dB` (`< 0.5 dB`) |
 | SSE2 Dead-Control | `PASS` | `48/48` |
 | SSE2 Multi-SR × Block | `PASS` | `25/25`, `0` NaN/Inf |
-| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02737` (`< 0.032`), Dual `0.05254` (`< 0.07`) |
-| Hibernation | `PASS` | speedup `98.87x` (`>= 3x`) |
+| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02917` (`< 0.032`), Dual `0.05551` (`< 0.07`) |
+| Hibernation | `PASS` | speedup `103.93x` (`>= 3x`) |
 | 14 пресетов | `PASS` | `14/14`, peak `-0.100…-7.366 dBFS`, `non_finite=0` |
 | UI self-test | `PASS` | Undo/Redo, A/B, Mix Lock + skull wake (`reactive 0.984`) |
 | 4 стадии | `PASS` | body diff `9.038 / 5.973 / 2.877` (`> 2.0`) |
@@ -79,7 +79,7 @@
 | `REGISTER` | **4B-fix2:** цельные `sw_pos_{up,center,down}.png` `256×256` с гайкой и шарниром, общий масштаб `+1.5 px` к запечённой гайке; RAW↔CHORD кроссфейд `55 ms` через center |
 | Футсвичи | Родное кольцо + тёмно-стальная подложка + `fs_button`; `scale 0.955`, `dy +1.1 px`, brightness `0.84`; `ADV_BOIL_LATCH=false` = momentary |
 | LED | Аддитивное ядро + радиальное гало, `alpha=0` до края, hitTest по линзе |
-| Top Bar | **4B-fix2:** бренд `118 px`, preset `196 px` с рамкой и слотами `[name 8 | * 12 | gap 4 | v 18 | pad 6]`, A/B крупнее + flip-стрелка, readout MIX/OUT через Editor overlay |
+| Top Bar | **4B-fix2:** бренд `108 px`, preset `216 px` с рамкой и слотами `[name 8 | * 12 | gap 4 | v 18 | pad 6]`, A/B крупнее + flip-стрелка, readout MIX/OUT через Editor overlay |
 
 ### 2.5 Пресеты, A/B, Mix Lock, масштаб
 
@@ -114,7 +114,7 @@
 | Toggle 3-pos | 1×3 sheet split by alpha gaps, per-sprite distance-transform centre, common `nut_diameter` scale, sub-pixel `(0.5,0.5)` shift -> `(128,128)` |
 | Underglow | `pedal_underglow.png` `240×180 L`, fill-holes silhouette, Gaussian `σ 14` quarter = `56 px` canvas, edge fade to zero |
 | Readout | `KnobReadoutOverlay` child of Editor, `setInterceptsMouseClicks(false,false)`, 30 Hz poller, dynamic width, gold frame, above knob or below Top Bar |
-| Top Bar | brand shrink + 30 px redistribution, preset custom paint with ellipsis and dedicated star/chevron slots, `flipLeft` copy arrow |
+| Top Bar | brand `108 px` + 40 px redistribution, preset custom paint with ellipsis and dedicated star/chevron slots, `flipLeft` copy arrow |
 
 ---
 
@@ -129,9 +129,9 @@
 | HIIR phase comb | `0.056242 dB` | `< 0.5` |
 | Dead-Control | `48/48` | `48/48` |
 | Multi-SR × Block | `25/25`, `0` non-finite | `25/25` |
-| RTF @ 96 kHz, full 4x, Mono Sum | `0.027372` | `< 0.032` |
-| RTF Dual Mono | `0.052538` | `< 0.07` |
-| Hibernation speedup | `98.87x` | `>= 3x` |
+| RTF @ 96 kHz, full 4x, Mono Sum | `0.029174` | `< 0.032` |
+| RTF Dual Mono | `0.055509` | `< 0.07` |
+| Hibernation speedup | `103.93x` | `>= 3x` |
 
 ### 3.2 UI и пресеты
 
@@ -146,7 +146,7 @@
 | v2 knob | `sector_uniformity 15.667`, centre `0.432 px`, angle `0.029°` |
 | Underglow | `240×180`, `4 319 B`, `max_step_canvas 0.019608`, border `0.0` |
 | Readout `TIGHT` | `TIGHT: 50 %`, bounds `[186,170,84,19]` |
-| Preset slots | star `[475,10,12,28]`, arrow `[491,10,18,28]`, gap bright `0` |
+| Preset slots | star `[482,10,12,28]`, arrow `[498,10,18,28]`, gap bright `0` |
 | A/B arrow flip diff | `12.011054` |
 | Clean cap sector uniformity | `0.0/255` |
 | Emissive bloom | boil `88 470 B` / eclipse `83 426 B` / skull `83 807 B`; coverage `0.0795 / 0.0748 / 0.0749` |
@@ -162,8 +162,8 @@
 
 | Артефакт | Размер | Байт | pixel std | unique colours |
 | :--- | :--- | ---: | ---: | ---: |
-| `ui_4b_states_and_topbar.png` | `1996×1840` | `3 661 894` | `33.788` | `207 325` |
-| `ui_4b_controls_and_scales.png` | `1466×2118` | `1 736 748` | `33.321` | `110 988` |
+| `ui_4b_states_and_topbar.png` | `1996×1840` | `3 735 422` | `33.809` | `209 833` |
+| `ui_4b_controls_and_scales.png` | `1466×2118` | `1 735 121` | `33.329` | `111 587` |
 
 Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и развёрнутой стрелкой; добавлен `2×` кроп необрезанного readout над `TIGHT`. В контрольном листе — `3×` кропы v2-крутилки, 3-поз. `REGISTER`, `FUZZ` hover и readout.
 
@@ -171,12 +171,12 @@ Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и �
 
 | Метрика | Значение |
 | :--- | :--- |
-| VST3 | `11 124 714 B`, MD5 `236142abdb678d5eb6aa34cbf5e25fe6` |
-| Standalone | `12 334 168 B`, MD5 `4de8b5b100dcf47e96a4010b38443410` |
+| VST3 | `11 124 714 B`, MD5 `891a05d1531899c0a93b3c7e22d1aebb` |
+| Standalone | `12 334 168 B`, MD5 `0e46d6e543eb76772cbce493139df91b` |
 | DLL dependencies | `17` системных, `0` MinGW (`libstdc++/libgcc/libwinpthread`) |
 | Экспорты | `ExitDll`, `GetPluginFactory`, `InitDll` |
 | Strip | `stripped to external PDB` |
-| Deploy | `--system` OK; source/dest MD5 `236142ab…`; per-user дубль отсутствует |
+| Deploy | `--system` **pending**: Ableton Live запущен, требуется закрыть и повторить |
 
 ### 3.5 Артефакты
 

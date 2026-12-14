@@ -379,7 +379,8 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
                                        ? &underglowCrimson
                                    : visualState == "boil" ? &underglowOrange
                                                            : &underglowAmber;
-    drawUnderglow(g, *underglow, 0.14f + reactive * 0.24f);
+    const float underBase = (visualState == "v1" && clankOn) ? 0.23f : 0.15f;
+    drawUnderglow(g, *underglow, underBase + reactive * 0.28f);
 
     auto plateImage = [&](const juce::String& state)
     {

@@ -113,8 +113,8 @@ void RotaryKnob::paint(juce::Graphics& g)
         g.drawImageTransformed(sprite, transform, false);
     }
 
-    // Layer 3: static procedural specular.
-    paintSpecular(g, centre, discrete ? fuzz.visibleDiameter * s : knob.visibleDiameter * s);
+    // Layer 3: the v2 sprite already carries the correct bead-blasted surface.
+    // No synthetic specular overlay: it added a visible central disc.
 
     if (hover || dragging || forceReadout)
     {

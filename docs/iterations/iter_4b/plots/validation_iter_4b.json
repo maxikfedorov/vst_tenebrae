@@ -148,9 +148,9 @@
     "hiir_comb_db": 0.056242,
     "dead_control": 48,
     "multi_sr_cases": 25,
-    "rtf_mono": 0.027372387,
-    "rtf_dual": 0.052537859,
-    "hibernation_speedup": 98.8669723
+    "rtf_mono": 0.0291736805,
+    "rtf_dual": 0.055508616,
+    "hibernation_speedup": 103.925319
   },
   "presets": {
     "rows": [
@@ -276,13 +276,13 @@
       "pass": true
     },
     "state_diffs_body": [
-      8.7287,
-      5.7573,
-      3.0761
+      8.8178,
+      5.7594,
+      3.114
     ],
     "fuzz_diffs": [
-      0.058971,
-      0.062119
+      0.060602,
+      0.063798
     ],
     "register_diffs": [
       0.113652,
@@ -331,19 +331,19 @@
     ],
     "preset_slots": {
       "star": [
-        475,
+        482,
         10,
         12,
         28
       ],
       "arrow": [
-        491,
+        498,
         10,
         18,
         28
       ],
       "gap": [
-        487,
+        494,
         10,
         4,
         28
@@ -389,8 +389,8 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 36.11618,
-        "pixel_std": 34.737002,
+        "pixel_mean": 36.12527,
+        "pixel_std": 34.717715,
         "min_luminance": 0.0,
         "max_luminance": 254.7874,
         "title": "TENEBRAE",
@@ -421,8 +421,8 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 35.99267,
-        "pixel_std": 34.654227,
+        "pixel_mean": 36.003692,
+        "pixel_std": 34.63799,
         "min_luminance": 0.0,
         "max_luminance": 254.7112,
         "title": "TENEBRAE",
@@ -453,8 +453,8 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 35.875359,
-        "pixel_std": 34.682689,
+        "pixel_mean": 35.8898,
+        "pixel_std": 34.671815,
         "min_luminance": 0.0,
         "max_luminance": 254.7874,
         "title": "TENEBRAE",
@@ -484,25 +484,25 @@
   "collages": {
     "ui_4b_states_and_topbar.png": {
       "size": [
-        3661894
+        3735422
       ],
       "pixels": [
         1996,
         1840
       ],
-      "pixel_std": 33.788,
-      "unique_colours": 207325
+      "pixel_std": 33.809,
+      "unique_colours": 209833
     },
     "ui_4b_controls_and_scales.png": {
       "size": [
-        1736748
+        1735121
       ],
       "pixels": [
         1466,
         2118
       ],
-      "pixel_std": 33.321,
-      "unique_colours": 110988
+      "pixel_std": 33.329,
+      "unique_colours": 111587
     }
   },
   "artifacts": {

@@ -177,8 +177,8 @@ public:
         setJustificationType(juce::Justification::centredLeft);
         setColour(juce::ComboBox::backgroundColourId, juce::Colours::transparentBlack);
         setColour(juce::ComboBox::outlineColourId, juce::Colours::transparentBlack);
-        setColour(juce::ComboBox::textColourId, Lnf::cream);
-        setColour(juce::ComboBox::arrowColourId, Lnf::gold);
+        setColour(juce::ComboBox::textColourId, juce::Colours::transparentBlack);
+        setColour(juce::ComboBox::arrowColourId, juce::Colours::transparentBlack);
         setColour(juce::PopupMenu::backgroundColourId, juce::Colour(0xFF151311));
         setColour(juce::PopupMenu::textColourId, Lnf::cream);
         setColour(juce::PopupMenu::highlightedBackgroundColourId, juce::Colour(0xFF3A3020));
