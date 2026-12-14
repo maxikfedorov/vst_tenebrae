@@ -1,0 +1,74 @@
+{
+  "pedal_states_2x2": {
+    "path": "docs/iterations/iter_6/plots/ui_pedal_states_2x2.png",
+    "size": [
+      1976,
+      1592
+    ],
+    "bytes": 3600680,
+    "std": 35.521,
+    "unique_colours": 216368,
+    "panels": [
+      {
+        "label": "1 \u00b7 CLANK only \u2014 Loathe Clank (v1, amber body)",
+        "file": "data/iter_6_collages/pedal_v1.png",
+        "unique": 91038,
+        "std": 36.2
+      },
+      {
+        "label": "2 \u00b7 BOIL only \u2014 Bubbling Breakdown (boil plate, boil_v2 ready)",
+        "file": "data/iter_6_collages/pedal_boil.png",
+        "unique": 89780,
+        "std": 34.87
+      },
+      {
+        "label": "3 \u00b7 BOIL only peak \u2014 cracked helmet boil_v2 + bloom",
+        "file": "data/iter_6_collages/pedal_boil_peak.png",
+        "unique": 101790,
+        "std": 35.89
+      },
+      {
+        "label": "4 \u00b7 CLANK + BOIL peak \u2014 eclipse + burning skull",
+        "file": "data/iter_6_collages/pedal_eclipse_peak.png",
+        "unique": 100007,
+        "std": 35.98
+      }
+    ]
+  },
+  "advanced_tabs_2x2": {
+    "path": "docs/iterations/iter_6/plots/ui_advanced_tabs_2x2.png",
+    "size": [
+      1976,
+      1592
+    ],
+    "bytes": 1716955,
+    "std": 27.005,
+    "unique_colours": 81998,
+    "panels": [
+      {
+        "label": "I \u00b7 DI SCULPT & GATE \u2014 Stage-0 and RLC controls",
+        "file": "data/iter_6_collages/adv_tab1.png",
+        "unique": 30199,
+        "std": 25.56
+      },
+      {
+        "label": "III \u00b7 BOIL & FUZZ \u2014 FOLD mode codex and controls",
+        "file": "data/iter_6_collages/adv_tab3.png",
+        "unique": 37807,
+        "std": 25.29
+      },
+      {
+        "label": "IV \u00b7 REGISTER BRAIN \u2014 live monitor mock + Caravaggio codex",
+        "file": "data/iter_6_collages/adv_tab4.png",
+        "unique": 38776,
+        "std": 27.98
+      },
+      {
+        "label": "V \u00b7 AMP & MIDI \u2014 Amp profile, stack order, MIDI CC map",
+        "file": "data/iter_6_collages/adv_tab5.png",
+        "unique": 40521,
+        "std": 26.18
+      }
+    ]
+  }
+}
