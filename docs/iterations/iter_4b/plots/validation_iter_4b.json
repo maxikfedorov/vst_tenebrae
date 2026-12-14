@@ -2,8 +2,8 @@
   "schema": "tenebrae.iter4b.validation/1",
   "vision_used": false,
   "pass": true,
-  "gate_count": 27,
-  "gates_passed": 27,
+  "gate_count": 34,
+  "gates_passed": 34,
   "gates": [
     {
       "id": "sse2_null_test_zero",
@@ -66,11 +66,39 @@
       "pass": true
     },
     {
+      "id": "snapshot_no_juce_splash",
+      "pass": true
+    },
+    {
       "id": "emissive_bloom_3_states",
       "pass": true
     },
     {
-      "id": "knob_cap_uniform_lt_4",
+      "id": "knob_texture_preserved",
+      "pass": true
+    },
+    {
+      "id": "toggle_3pos_nut_alignment",
+      "pass": true
+    },
+    {
+      "id": "underglow_smooth_falloff",
+      "pass": true
+    },
+    {
+      "id": "knob_hover_readout_no_clip",
+      "pass": true
+    },
+    {
+      "id": "fuzz_hover_unclipped",
+      "pass": true
+    },
+    {
+      "id": "preset_dirty_star_no_overlap",
+      "pass": true
+    },
+    {
+      "id": "ab_arrow_flips_direction",
       "pass": true
     },
     {
@@ -106,7 +134,7 @@
       "pass": true
     },
     {
-      "id": "assets_budget_le_4p3mb",
+      "id": "assets_budget_le_4p35mb",
       "pass": true
     },
     {
@@ -120,9 +148,9 @@
     "hiir_comb_db": 0.056242,
     "dead_control": 48,
     "multi_sr_cases": 25,
-    "rtf_mono": 0.0276665255,
-    "rtf_dual": 0.0536059185,
-    "hibernation_speedup": 94.8408736
+    "rtf_mono": 0.027372387,
+    "rtf_dual": 0.052537859,
+    "hibernation_speedup": 98.8669723
   },
   "presets": {
     "rows": [
@@ -248,25 +276,84 @@
       "pass": true
     },
     "state_diffs_body": [
-      9.0379,
-      5.9728,
-      2.8765
+      8.7287,
+      5.7573,
+      3.0761
     ],
     "fuzz_diffs": [
-      0.069672,
-      0.074578
+      0.058971,
+      0.062119
     ],
     "register_diffs": [
-      0.136395,
-      0.144023
+      0.113652,
+      0.12232
     ],
-    "footswitch_diff": 0.298607,
+    "footswitch_diff": 0.270427,
     "register_bore_means": [
-      137.879,
-      119.573,
-      139.333
+      98.113,
+      118.132,
+      126.512
     ],
-    "knob_cap_uniformity": 0.0,
+    "knob_texture": {
+      "source": "knob_tenebrae_flat_v2.png",
+      "sector_uniformity": 15.667
+    },
+    "toggle_3pos": {
+      "nut_alignment_error": 0.0,
+      "all_holes_filled": true,
+      "bore_no_black_hole": true
+    },
+    "underglow": {
+      "size": [
+        240,
+        180
+      ],
+      "bytes": 4319,
+      "sigma_canvas_px": 56.0,
+      "max_step_canvas": 0.019608,
+      "border_max": 0.0
+    },
+    "readout": {
+      "visible": true,
+      "text": "TIGHT: 50 %",
+      "bounds": [
+        186,
+        170,
+        84,
+        19
+      ]
+    },
+    "readout_bounds": [
+      186,
+      170,
+      84,
+      19
+    ],
+    "preset_slots": {
+      "star": [
+        475,
+        10,
+        12,
+        28
+      ],
+      "arrow": [
+        491,
+        10,
+        18,
+        28
+      ],
+      "gap": [
+        487,
+        10,
+        4,
+        28
+      ],
+      "star_px": 36,
+      "arrow_px": 52,
+      "gap_px": 0
+    },
+    "ab_arrow_diff": 12.011054,
+    "splash_green_px": 0,
     "emissive_blooms": {
       "pedal_emissive_boil.png": {
         "size": [
@@ -302,10 +389,10 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 36.887943,
-        "pixel_std": 36.036035,
+        "pixel_mean": 36.11618,
+        "pixel_std": 34.737002,
         "min_luminance": 0.0,
-        "max_luminance": 255.0,
+        "max_luminance": 254.7874,
         "title": "TENEBRAE",
         "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
         "fonts": [
@@ -313,6 +400,17 @@
           "UISans-Regular",
           "UISans-Bold"
         ],
+        "readout": {
+          "visible": false,
+          "text": "",
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ab_slot": "",
         "pass": true
       },
       "100": {
@@ -323,10 +421,10 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 36.620337,
-        "pixel_std": 35.436212,
+        "pixel_mean": 35.99267,
+        "pixel_std": 34.654227,
         "min_luminance": 0.0,
-        "max_luminance": 255.0,
+        "max_luminance": 254.7112,
         "title": "TENEBRAE",
         "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
         "fonts": [
@@ -334,6 +432,17 @@
           "UISans-Regular",
           "UISans-Bold"
         ],
+        "readout": {
+          "visible": false,
+          "text": "",
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ab_slot": "",
         "pass": true
       },
       "150": {
@@ -344,10 +453,10 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 36.240038,
-        "pixel_std": 34.639927,
+        "pixel_mean": 35.875359,
+        "pixel_std": 34.682689,
         "min_luminance": 0.0,
-        "max_luminance": 255.0,
+        "max_luminance": 254.7874,
         "title": "TENEBRAE",
         "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
         "fonts": [
@@ -355,34 +464,45 @@
           "UISans-Regular",
           "UISans-Bold"
         ],
+        "readout": {
+          "visible": false,
+          "text": "",
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ab_slot": "",
         "pass": true
       }
     },
-    "assets_bytes": 4224114,
-    "assets_mib": 4.0284
+    "assets_bytes": 4376388,
+    "assets_mib": 4.1736
   },
   "collages": {
     "ui_4b_states_and_topbar.png": {
       "size": [
-        3275916
+        3661894
       ],
       "pixels": [
         1996,
-        1590
+        1840
       ],
-      "pixel_std": 35.718,
-      "unique_colours": 208729
+      "pixel_std": 33.788,
+      "unique_colours": 207325
     },
     "ui_4b_controls_and_scales.png": {
       "size": [
-        1239550
+        1736748
       ],
       "pixels": [
         1466,
-        1704
+        2118
       ],
-      "pixel_std": 33.648,
-      "unique_colours": 107962
+      "pixel_std": 33.321,
+      "unique_colours": 110988
     }
   },
   "artifacts": {

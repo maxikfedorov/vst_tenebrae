@@ -55,8 +55,8 @@ RotaryKnob::RotaryKnob(juce::AudioProcessorValueTreeState& state, const FuzzSpec
 bool RotaryKnob::hitTest(int x, int y)
 {
     const auto c = getLocalBounds().toFloat().getCentre();
-    const float d = (float) juce::jmin(getWidth(), getHeight());
-    return c.getDistanceFrom({ (float) x, (float) y }) <= d * 0.55f;
+    const float visible = visibleDiameterPx();
+    return c.getDistanceFrom({ (float) x, (float) y }) <= visible * 0.5f;
 }
 
 float RotaryKnob::currentAngleDeg() const
@@ -73,7 +73,7 @@ float RotaryKnob::currentAngleDeg() const
 void RotaryKnob::paint(juce::Graphics& g)
 {
     const auto centre = getLocalBounds().toFloat().getCentre();
-    const float d = (float) juce::jmin(getWidth(), getHeight());
+    const float d = visibleDiameterPx();
     const float s = designScale;
     const float spriteSize = discrete ? fuzz.spriteSize * s : knob.spriteSize * s;
     if (d < 2.0f || spriteSize < 2.0f)
@@ -120,28 +120,6 @@ void RotaryKnob::paint(juce::Graphics& g)
     {
         g.setColour(TenebraeLookAndFeel::gold.withAlpha(0.40f));
         g.drawEllipse(juce::Rectangle<float>(d * 1.02f, d * 1.02f).withCentre(centre), 1.0f);
-    }
-
-    if (hover || dragging || forceReadout)
-    {
-        const auto text = readoutText();
-        const float fs = juce::jmax(11.5f, d * 0.19f);
-        const auto font = TenebraeLookAndFeel::boldFont(fs);
-        const float w = juce::jmax(d * 1.15f, font.getStringWidthFloat(text) + 10.0f);
-        const float h = fs * 1.55f;
-        juce::Rectangle<float> box(w, h);
-        box.setCentre({ centre.x, centre.y - d * 0.72f });
-        box = box.constrainedWithin(getLocalBounds().toFloat().expanded(d * 0.4f)
-                                        .constrainedWithin(getParentComponent() != nullptr
-                                                               ? getParentComponent()->getLocalBounds().toFloat()
-                                                               : getLocalBounds().toFloat()));
-        g.setColour(juce::Colour(0xF0181510));
-        g.fillRoundedRectangle(box, 3.0f);
-        g.setColour(TenebraeLookAndFeel::gold.withAlpha(0.55f));
-        g.drawRoundedRectangle(box, 3.0f, 1.0f);
-        g.setColour(TenebraeLookAndFeel::cream);
-        g.setFont(font);
-        g.drawText(text, box, juce::Justification::centred, false);
     }
 }
 

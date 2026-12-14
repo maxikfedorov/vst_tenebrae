@@ -206,9 +206,62 @@ public:
         setSelectedItemIndex(processor.presets().currentIndex(), juce::dontSendNotification);
     }
 
+    void setForceDirtyForSnapshot(bool on) { forceDirty = on; repaint(); }
+
+    void paint(juce::Graphics& g) override
+    {
+        const auto r = getLocalBounds().toFloat().reduced(0.5f);
+        g.setColour(juce::Colour(0xFF1D1915));
+        g.fillRoundedRectangle(r, 3.0f);
+        g.setColour(Lnf::gold.withAlpha(0.45f));
+        g.drawRoundedRectangle(r, 3.0f, 1.0f);
+
+        const float s = juce::jmax(0.7f, (float) getHeight() / 28.0f);
+        const float pad = 6.0f * s, arrowW = 18.0f * s, gap = 4.0f * s, starW = 12.0f * s;
+        const float namePad = 8.0f * s;
+        const auto arrowRect = juce::Rectangle<float>(r.getRight() - pad - arrowW, r.getY(),
+                                                       arrowW, r.getHeight());
+        const auto starRect = juce::Rectangle<float>(arrowRect.getX() - gap - starW, r.getY(),
+                                                     starW, r.getHeight());
+        const auto textRect = juce::Rectangle<float>(r.getX() + namePad, r.getY(),
+                                                     starRect.getX() - (r.getX() + namePad) - 2.0f * s,
+                                                     r.getHeight());
+
+        auto shown = bar.presetOverride.isNotEmpty() ? bar.presetOverride
+                                                     : processor.currentPresetName();
+        bool dirty = processor.isPresetDirty() || forceDirty || bar.presetOverrideDirty;
+        if (shown.endsWith("*"))
+        {
+            shown = shown.dropLastCharacters(1).trimEnd();
+            dirty = true;
+        }
+        g.setColour(Lnf::cream);
+        g.setFont(Lnf::uiFont(12.5f * s));
+        g.drawText(shown, textRect, juce::Justification::centredLeft, true);
+
+        if (dirty)
+        {
+            g.setColour(Lnf::cream);
+            g.setFont(Lnf::boldFont(13.5f * s));
+            g.drawText("*", starRect, juce::Justification::centred, false);
+        }
+
+        // Dedicated dropdown chevron slot (never overlaps the dirty star).
+        const float cx = arrowRect.getCentreX(), cy = arrowRect.getCentreY();
+        const float w = 3.4f * s;
+        juce::Path chevron;
+        chevron.startNewSubPath(cx - w, cy - w * 0.5f);
+        chevron.lineTo(cx, cy + w * 0.55f);
+        chevron.lineTo(cx + w, cy - w * 0.5f);
+        g.setColour(Lnf::gold.withAlpha(0.9f));
+        g.strokePath(chevron, juce::PathStrokeType(1.5f * s, juce::PathStrokeType::curved,
+                                                   juce::PathStrokeType::rounded));
+    }
+
 private:
     TenebraeAudioProcessor& processor;
     TopSystemBar& bar;
+    bool forceDirty = false;
 };
 
 //==============================================================================
@@ -224,6 +277,7 @@ public:
 
     void setCache(SpriteMipCache* c) { cache = c; }
     void setActive(bool a) { active = a; repaint(); }
+    void setFlipLeft(bool f) { flipLeft = f; repaint(); }
     bool isActiveVisual() const noexcept { return active; }
     void setEnabledVisual(bool e) { enabledVisual = e; repaint(); }
 
@@ -266,7 +320,7 @@ public:
                 break;
             case Kind::ABA:
             case Kind::ABB:
-                g.setFont(Lnf::boldFont(12.5f * s));
+                g.setFont(Lnf::boldFont(14.5f * s));
                 g.setColour(active ? Lnf::cream : Lnf::gold.withAlpha(0.85f));
                 g.drawText(kind == Kind::ABA ? "A" : "B", getLocalBounds(),
                            juce::Justification::centred, false);
@@ -275,13 +329,22 @@ public:
             {
                 const auto r = getLocalBounds().toFloat();
                 const float cx = r.getCentreX(), cy = r.getCentreY();
-                const float hh = 3.4f * s, hw = 2.1f * s;
+                const float hh = 4.4f * s, hw = 2.6f * s;
                 juce::Path p;
-                p.startNewSubPath(cx - hw, cy - hh);
-                p.lineTo(cx + hw, cy);
-                p.lineTo(cx - hw, cy + hh);
+                if (flipLeft)
+                {
+                    p.startNewSubPath(cx + hw, cy - hh);
+                    p.lineTo(cx - hw, cy);
+                    p.lineTo(cx + hw, cy + hh);
+                }
+                else
+                {
+                    p.startNewSubPath(cx - hw, cy - hh);
+                    p.lineTo(cx + hw, cy);
+                    p.lineTo(cx - hw, cy + hh);
+                }
                 g.setColour(col);
-                g.strokePath(p, juce::PathStrokeType(1.6f, juce::PathStrokeType::curved,
+                g.strokePath(p, juce::PathStrokeType(1.8f, juce::PathStrokeType::curved,
                                                      juce::PathStrokeType::rounded));
                 break;
             }
@@ -354,6 +417,7 @@ private:
     SpriteMipCache* cache = nullptr;
     bool active = false;
     bool enabledVisual = true;
+    bool flipLeft = false;
 };
 
 //==============================================================================
@@ -482,7 +546,7 @@ void TopSystemBar::resized()
     place(*redoBtn, "redo");
 
     const auto ab = scaled("ab");
-    const float cW = 11.0f * designScale;
+    const float cW = 14.0f * designScale;
     const float aW = (ab.getWidth() - cW) * 0.5f;
     abA->setBounds(juce::Rectangle<float>(ab.getX(), ab.getY(), aW, ab.getHeight()).toNearestInt());
     abButton->setBounds(juce::Rectangle<float>(ab.getX() + aW, ab.getY(), cW, ab.getHeight()).toNearestInt());
@@ -506,6 +570,7 @@ void TopSystemBar::refreshState()
     redoBtn->setEnabledVisual(processor.undoManager().canRedo());
     abA->setActive(! processor.isShowingB());
     abB->setActive(processor.isShowingB());
+    abButton->setFlipLeft(processor.isShowingB());
     abButton->setTooltip(processor.isShowingB() ? "Copy B to A" : "Copy A to B");
     lockBtn->setActive(processor.isMixLocked());
     repaint();
@@ -515,9 +580,39 @@ void TopSystemBar::refreshState()
 void TopSystemBar::setPresetNameOverrideForSnapshot(const juce::String& name)
 {
     presetOverride = name;
-    if (presetBox != nullptr && name.isNotEmpty())
-        presetBox->setText(name, juce::dontSendNotification);
+    presetOverrideDirty = name.trimEnd().endsWith("*");
+    if (presetBox != nullptr)
+        presetBox->setForceDirtyForSnapshot(presetOverrideDirty);
     repaint();
+}
+
+bool TopSystemBar::miniReadoutActive() const
+{
+    return (mixKnob != nullptr && mixKnob->active())
+           || (outKnob != nullptr && outKnob->active());
+}
+
+juce::String TopSystemBar::miniReadoutText() const
+{
+    if (mixKnob != nullptr && mixKnob->active())
+        return mixKnob->displayText();
+    if (outKnob != nullptr && outKnob->active())
+        return outKnob->displayText();
+    return {};
+}
+
+juce::Rectangle<float> TopSystemBar::miniReadoutBounds() const
+{
+    if (mixKnob != nullptr && mixKnob->active())
+        return mixKnob->getBounds().toFloat();
+    if (outKnob != nullptr && outKnob->active())
+        return outKnob->getBounds().toFloat();
+    return {};
+}
+
+juce::Rectangle<float> TopSystemBar::presetRectForSnapshot() const
+{
+    return scaled("preset");
 }
 
 void TopSystemBar::setLevels(float inDb, float outDb)
@@ -722,18 +817,6 @@ void TopSystemBar::drawMiniReadouts(juce::Graphics& g)
 
 void TopSystemBar::paintOverChildren(juce::Graphics& g)
 {
-    // Dirty star at the right edge of the preset field.
-    if (processor.isPresetDirty())
-    {
-        const auto r = scaled("preset");
-        g.setColour(Lnf::cream);
-        g.setFont(Lnf::boldFont(juce::jmax(14.0f, 15.0f * designScale)));
-        g.drawText("*", juce::Rectangle<float>(r.getRight() - 27.0f * designScale, r.getY(),
-                                               16.0f, r.getHeight()),
-                   juce::Justification::centred, false);
-    }
-
-    drawMiniReadouts(g);
     drawCopyFlash(g);
 }
 
@@ -759,7 +842,7 @@ void TopSystemBar::drawCopyFlash(juce::Graphics& g)
 
     const auto ab = scaled("ab");
     const float s = designScale;
-    const float cW = 11.0f * s;
+    const float cW = 14.0f * s;
     const float aW = (ab.getWidth() - cW) * 0.5f;
     const float ax = ab.getX() + aW * 0.5f;
     const float bx = ab.getRight() - aW * 0.5f;

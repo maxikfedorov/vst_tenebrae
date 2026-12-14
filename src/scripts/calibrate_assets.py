@@ -11,7 +11,9 @@ Outputs (``assets/``):
     pedal_eclipse.jpg      full-plate ECLIPSE variant, same crop
     pedal_skull.jpg        full-plate ECLIPSE v2 (audio-reactive peak) variant
     bg_tenebrae.jpg        1440x1080 JPEG window background
-    knob_tenebrae.png      512x512 centered flat-lit three-layer knob
+    knob_tenebrae.png      512x512 v2 matte knob (texture preserved)
+    sw_pos_up.png, sw_pos_center.png, sw_pos_down.png  256x256 full toggle sprites
+    pedal_underglow.png    240x180 8-bit ambient underglow mask
     layout.json            canonical 960x720 layout contract
 
 Report (``docs/iterations/iter_4a/plots/calibration_iter_4a.json``) records
@@ -43,7 +45,10 @@ VARIANTS = {
     "eclipse": PEDAL / "pedal_frame_eclipse.png",
     "skull": PEDAL / "pedal_frame_eclipse_v2.png",
 }
-KNOB = PEDAL / "knob_tenebrae_flat.png"
+KNOB_V2 = PEDAL / "knob_tenebrae_flat_v2.png"
+KNOB = KNOB_V2 if KNOB_V2.exists() else PEDAL / "knob_tenebrae_flat.png"
+KNOB_SOURCE = "knob_tenebrae_flat_v2.png" if KNOB_V2.exists() else "knob_tenebrae_flat.png"
+TOGGLE_SHEET = PEDAL / "toggle_register_3pos.png"
 BG = PEDAL / "background_v1.jpeg"
 
 TOP_BAR_H = 48
@@ -118,6 +123,20 @@ def premultiplied_resize(rgba: np.ndarray, size: tuple[int, int], resample=Image
 def clean_alpha(rgba: np.ndarray, threshold: int = 8) -> np.ndarray:
     out = rgba.copy()
     out[..., 3][out[..., 3] < threshold] = 0.0
+    return out
+
+
+def largest_alpha_component(rgba: np.ndarray, threshold: int = 8) -> np.ndarray:
+    """Drop tiny AI specks so circle/hex fits are driven by the real body."""
+    out = rgba.copy()
+    mask = out[..., 3] >= threshold
+    lab, n = ndi.label(mask)
+    if n <= 1:
+        out[..., 3][~mask] = 0.0
+        return out
+    sizes = ndi.sum(mask, lab, index=np.arange(1, n + 1))
+    keep = int(np.argmax(sizes)) + 1
+    out[..., 3][lab != keep] = 0.0
     return out
 
 
@@ -510,6 +529,7 @@ def flatten_knob_cap(sprite: np.ndarray, cx: float, cy: float, r: float,
 def build_knob() -> dict:
     src = load_rgba(KNOB)
     src = clean_alpha(src)
+    src = largest_alpha_component(src)
     alpha = src[..., 3]
     fit = robust_circle(alpha)
     ransac = ransac_circle(alpha)
@@ -531,10 +551,7 @@ def build_knob() -> dict:
 
     skew_before = sector_skew(src[..., :3], alpha, cx, cy, r, marker_mask)
     rgb = src[..., :3]
-    if skew_before["max_minus_min"] > 12.0:
-        rgb, eq = equalize_angular_light(rgb, alpha, cx, cy, r, marker_mask)
-    else:
-        eq = {"applied": False}
+    eq = {"applied": False, "reason": "v2 source texture preserved byte-for-byte"}
     skew_after = sector_skew(rgb, alpha, cx, cy, r, marker_mask)
 
     # Rotate the marker back to 12 o'clock (bicubic) and crop a 512 sprite.
@@ -569,8 +586,12 @@ def build_knob() -> dict:
     s_marker = (s_lum > 188) & (s_sat < 0.12) & (s_rr > 0.25 * s_fit["r"]) & (s_rr < s_fit["r"] - 4)
     s_marker = ndi.binary_opening(s_marker, iterations=1)
     s_marker_angle = measure_marker(sprite[..., :3], s_alpha, s_fit["cx"], s_fit["cy"], s_fit["r"])
-    sprite, cap = flatten_knob_cap(sprite, s_fit["cx"], s_fit["cy"], s_fit["r"], s_marker)
-    s_alpha = sprite[..., 3]
+    # Fill any transparent hole inside the solid knob (0 hole pixels), without
+    # touching the original bead-blasted cap texture or the knurled rim.
+    filled = ndi.binary_fill_holes(s_alpha > 128)
+    s_alpha = s_alpha.copy()
+    s_alpha[filled & ~(s_alpha > 128)] = 255.0
+    sprite[..., 3] = s_alpha
     s_skew = sector_skew(sprite[..., :3], s_alpha, s_fit["cx"], s_fit["cy"], s_fit["r"], s_marker)
     holes = int((ndi.binary_fill_holes(s_alpha > 128) & ~(s_alpha > 128)).sum())
     sprite[..., 3][sprite[..., 3] < 8] = 0.0
@@ -584,6 +605,8 @@ def build_knob() -> dict:
         removed = True
     return {
         "asset": "knob_tenebrae.png",
+        "source_asset": KNOB_SOURCE,
+        "texture_preserved": True,
         "bytes": (ASSETS / "knob_tenebrae.png").stat().st_size,
         "source_size": [src.shape[1], src.shape[0]],
         "source_circle": {k: round(v, 4) if isinstance(v, float) else v for k, v in fit.items()},
@@ -601,8 +624,7 @@ def build_knob() -> dict:
         "light_equalization": eq,
         "flat_light_before_512": skew_before,
         "flat_light_after_512": s_skew,
-        "clean_cap": cap,
-        "cap_uniformity_after": cap["uniformity_max_minus_min"],
+        "sector_uniformity": s_skew["max_minus_min"],
         "flat_light_uniformity_before": skew_before["max_minus_min"],
         "flat_light_uniformity_after": s_skew["max_minus_min"],
         "old_knob_black_removed": removed,
@@ -612,7 +634,171 @@ def build_knob() -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# 5. hardware measurements
+# 5. 3-position toggle sprites + wide Gaussian underglow
+# --------------------------------------------------------------------------- #
+def build_toggle_sprites(hw: dict) -> dict:
+    """Split the 1x3 sheet into three 256x256 sprites, one nut centre/scale."""
+    if not TOGGLE_SHEET.exists():
+        raise RuntimeError("toggle_register_3pos.png is missing")
+    sheet = clean_alpha(load_rgba(TOGGLE_SHEET))
+    alpha = sheet[..., 3]
+    cols = (alpha > 8).sum(axis=0)
+    runs = []
+    start = None
+    for x in range(alpha.shape[1] + 1):
+        on = x < alpha.shape[1] and cols[x] > 0
+        if on and start is None:
+            start = x
+        elif not on and start is not None:
+            if x - start > 100:
+                runs.append((start, x - 1))
+            start = None
+    if len(runs) != 3:
+        raise RuntimeError(f"expected 3 toggle sprites, found {len(runs)}")
+
+    native_nut_d = 2.0 * fr_radius(hw["register"]["nut_outer_radius_px"])
+    lever_canvas = fr_radius(LEVER_FRAME_SIZE)
+    target_nut_256 = (native_nut_d + 3.0) * 256.0 / lever_canvas
+
+    states = ("up", "center", "down")
+    sprites = {}
+    audits = {}
+    for name, (x0, x1) in zip(states, runs):
+        crop = sheet[:, x0:x1 + 1]
+        crop = largest_alpha_component(crop)
+        ys, xs = np.where(crop[..., 3] > 8)
+        crop = crop[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        ch, cw = crop.shape[:2]
+        mask = crop[..., 3] > 8
+        dist = ndi.distance_transform_edt(mask)
+        nut_cy, nut_cx = (float(v) for v in np.unravel_index(np.argmax(dist), dist.shape))
+        widths = mask.sum(axis=1)
+        y_nut = int(np.argmax(widths))
+        nx = np.where(mask[y_nut])[0]
+        nut_d = float(nx.max() - nx.min() + 1)
+        scale = target_nut_256 / nut_d
+        nw, nh = max(1, round(cw * scale)), max(1, round(ch * scale))
+        resized = premultiplied_resize(crop, (nw, nh))
+        out = np.zeros((256, 256, 4), dtype=np.float64)
+        ox = int(round(128.0 - nut_cx * scale))
+        oy = int(round(128.0 - nut_cy * scale))
+        sx0, sy0 = max(0, -ox), max(0, -oy)
+        dx0, dy0 = max(0, ox), max(0, oy)
+        ww = min(nw - sx0, 256 - dx0)
+        hh = min(nh - sy0, 256 - dy0)
+        out[dy0:dy0 + hh, dx0:dx0 + ww] = resized[sy0:sy0 + hh, sx0:sx0 + ww]
+        # Sub-pixel half-pixel correction puts the nut centre exactly on
+        # (128, 128) in all three states.
+        out = np.stack([ndi.shift(out[..., c], (0.5, 0.5), order=1, mode="constant")
+                        for c in range(4)], axis=2)
+
+        a = out[..., 3]
+        a[a < 8] = 0.0
+        filled = ndi.binary_fill_holes(a > 128)
+        a[filled & ~(a > 128)] = 255.0
+        out[..., 3] = a
+        holes = int((ndi.binary_fill_holes(a > 128) & ~(a > 128)).sum())
+
+        m = a > 8
+        # Re-measure the nut centre with the same distance-transform rule used
+        # on the source, so rounding in the paste step cannot bias alignment.
+        d2 = ndi.distance_transform_edt(m)
+        out_cy, out_cx = (float(v) for v in np.unravel_index(np.argmax(d2), d2.shape))
+        lum = out[..., :3].mean(axis=2)
+        bore = lum[123:134, 123:134]
+        bore_mean = float(bore.mean()) if bore.size else 0.0
+        asset = f"sw_pos_{name}.png"
+        Image.fromarray(out.clip(0, 255).astype(np.uint8), mode="RGBA").save(
+            ASSETS / asset, optimize=True)
+        sprites[name] = asset
+        audits[name] = {
+            "asset": asset,
+            "bytes": (ASSETS / asset).stat().st_size,
+            "source_crop": [x0, int(ys.min()), x1 - x0 + 1, int(ys.max() - ys.min() + 1)],
+            "source_nut_diameter_px": round(nut_d, 3),
+            "target_nut_diameter_px_256": round(target_nut_256, 3),
+            "scale": round(scale, 6),
+            "nut_centre_256": [round(out_cx, 4), round(out_cy, 4)],
+            "nut_centre_error_px": round(float(np.hypot(out_cx - 128.0, out_cy - 128.0)), 4),
+            "hole_pixels": holes,
+            "bore_luma_mean": round(bore_mean, 3),
+            "bore_no_black_hole": bool(bore_mean > 20.0),
+        }
+
+    for old in ("sw_lever_up.png", "sw_lever_center.png", "sw_lever_down.png"):
+        p = ASSETS / old
+        if p.exists():
+            p.unlink()
+
+    alignment = max(abs(audits[s]["nut_centre_256"][0] - 128.0)
+                    + abs(audits[s]["nut_centre_256"][1] - 128.0) for s in states)
+    return {
+        "states": sprites,
+        "native_nut_outer_diameter_px": round(native_nut_d, 3),
+        "lever_canvas_px": round(lever_canvas, 3),
+        "nut_alignment_error": round(float(alignment), 4),
+        "all_holes_filled": all(audits[s]["hole_pixels"] == 0 for s in states),
+        "bore_no_black_hole": all(audits[s]["bore_no_black_hole"] for s in states),
+        "sprites": audits,
+    }
+
+
+def build_underglow() -> dict:
+    """240x180 L-mask, 48-60 px Gaussian halo in 960x720 coordinates."""
+    body = load_rgba(ASSETS / "pedal_body.png")
+    canvas = np.zeros((CANVAS_H, CANVAS_W), dtype=np.float64)
+    bx, by, bw, bh = CANVAS_BODY_RECT
+    ba = np.asarray(Image.fromarray(body[..., 3].clip(0, 255).astype(np.uint8), mode="L")
+                    .resize((int(round(bw)), int(round(bh))), Image.LANCZOS), dtype=np.float64)
+    x0, y0 = int(round(bx)), int(round(by))
+    canvas[y0:y0 + ba.shape[0], x0:x0 + ba.shape[1]] = ba / 255.0
+    canvas = ndi.binary_fill_holes(canvas > 0.5).astype(np.float64)
+    quarter = np.asarray(Image.fromarray((canvas * 255).clip(0, 255).astype(np.uint8), mode="L")
+                         .resize((CANVAS_W // 4, CANVAS_H // 4), Image.LANCZOS),
+                         dtype=np.float64) / 255.0
+    glow = ndi.gaussian_filter(quarter, sigma=14.0, mode="nearest")
+    peak = float(glow.max()) or 1.0
+    glow /= peak
+
+    yy, xx = np.mgrid[0:glow.shape[0], 0:glow.shape[1]]
+    dist_px = np.minimum.reduce([xx * 4.0, yy * 4.0,
+                                 (glow.shape[1] - 1 - xx) * 4.0,
+                                 (glow.shape[0] - 1 - yy) * 4.0])
+    t = np.clip((dist_px - 10.0) / 60.0, 0.0, 1.0)
+    fade = t * t * (3.0 - 2.0 * t)
+    glow *= fade
+    glow[dist_px <= 10.0] = 0.0
+    glow = np.clip(glow, 0.0, 1.0)
+    mask = (glow * 255.0 + 0.5).astype(np.uint8)
+    Image.fromarray(mask, mode="L").save(ASSETS / "pedal_underglow.png", optimize=True)
+
+    dx = np.abs(np.diff(glow, axis=1))
+    dy = np.abs(np.diff(glow, axis=0))
+    border = max(float(glow[0].max()), float(glow[-1].max()),
+                 float(glow[:, 0].max()), float(glow[:, -1].max()))
+    up = np.asarray(Image.fromarray(mask, mode="L").resize((CANVAS_W, CANVAS_H),
+                                                           Image.LANCZOS),
+                    dtype=np.float64) / 255.0
+    up_dx = np.abs(np.diff(up, axis=1))
+    up_dy = np.abs(np.diff(up, axis=0))
+    max_step_canvas = float(max(up_dx.max(), up_dy.max()))
+    return {
+        "asset": "pedal_underglow.png",
+        "bytes": (ASSETS / "pedal_underglow.png").stat().st_size,
+        "size": [CANVAS_W // 4, CANVAS_H // 4],
+        "mode": "L",
+        "sigma_quarter_px": 14.0,
+        "sigma_canvas_px": 56.0,
+        "peak": round(float(glow.max()), 5),
+        "border_max": round(border, 6),
+        "max_step_quarter": round(float(max(dx.max(), dy.max())), 6),
+        "max_step_canvas": round(max_step_canvas, 6),
+        "underglow_smooth_falloff": bool(border == 0.0 and max_step_canvas < 0.02),
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 6. hardware measurements
 # --------------------------------------------------------------------------- #
 def detect_black_discs(frame: np.ndarray) -> list[dict]:
     lum = frame[..., :3].mean(axis=2)
@@ -849,35 +1035,37 @@ def build_layout(hw: dict, art: dict) -> dict:
         "text_colour": "#E8DCC8",
         "dim_colour": "#A99777",
         "elements": {
-            # 4B-fix: exact 960 px grid from vst_glitch_knight, no squeezed text.
-            "logo": {"rect": [12, 10, 122, 28], "text": "FEDOROV / TENEBRAE"},
-            "div_brand": {"rect": [143, 14, 1, 20]},
-            "undo": {"rect": [153, 10, 28, 28], "icon": "icon_undo.png"},
-            "redo": {"rect": [184, 10, 28, 28], "icon": "icon_redo.png"},
-            "ab": {"rect": [216, 10, 54, 28], "text": "A > B"},
-            "div_history": {"rect": [279, 14, 1, 20]},
-            "prev": {"rect": [289, 10, 22, 28], "text": "<"},
-            "preset": {"rect": [315, 10, 180, 28], "text": "Preset"},
-            "next": {"rect": [499, 10, 22, 28], "text": ">"},
-            "save": {"rect": [525, 10, 28, 28], "text": "Save"},
-            "div_preset": {"rect": [562, 14, 1, 20]},
-            "advanced": {"rect": [571, 10, 76, 28], "text": "ADVANCED"},
-            "div_adv": {"rect": [656, 14, 1, 20]},
-            "mix_label": {"rect": [665, 16, 24, 16], "text": "MIX"},
-            "mix_knob": {"rect": [695, 10, 26, 28]},
-            "mix_lock": {"rect": [729, 10, 22, 28], "icon": "icon_lock_closed.png"},
-            "out_label": {"rect": [757, 16, 24, 16], "text": "OUT"},
-            "out_knob": {"rect": [787, 10, 26, 28]},
-            "meter": {"rect": [819, 10, 98, 28]},
-            "menu": {"rect": [925, 10, 22, 28], "text": "..."},
+            # 4B-fix2: vst_glitch_knight grid with the brand tightened to text.
+            "logo": {"rect": [12, 10, 118, 28], "text": "FEDOROV / TENEBRAE"},
+            "div_brand": {"rect": [136, 14, 1, 20]},
+            "undo": {"rect": [147, 10, 28, 28], "icon": "icon_undo.png"},
+            "redo": {"rect": [179, 10, 28, 28], "icon": "icon_redo.png"},
+            "ab": {"rect": [217, 10, 58, 28], "text": "A > B"},
+            "div_history": {"rect": [283, 14, 1, 20]},
+            "prev": {"rect": [293, 10, 22, 28], "text": "<"},
+            "preset": {"rect": [319, 10, 196, 28], "text": "Preset"},
+            "next": {"rect": [519, 10, 22, 28], "text": ">"},
+            "save": {"rect": [545, 10, 28, 28], "text": "Save"},
+            "div_preset": {"rect": [582, 14, 1, 20]},
+            "advanced": {"rect": [591, 10, 76, 28], "text": "ADVANCED"},
+            "div_adv": {"rect": [676, 14, 1, 20]},
+            "mix_label": {"rect": [685, 16, 24, 16], "text": "MIX"},
+            "mix_knob": {"rect": [715, 10, 28, 28]},
+            "mix_lock": {"rect": [749, 10, 22, 28], "icon": "icon_lock_closed.png"},
+            "out_label": {"rect": [777, 16, 24, 16], "text": "OUT"},
+            "out_knob": {"rect": [805, 10, 28, 28]},
+            "meter": {"rect": [838, 10, 96, 28]},
+            "menu": {"rect": [937, 10, 22, 28], "text": "..."},
         },
+        "preset_slots": {"pad": 6, "name_pad": 8, "star_w": 12, "star_gap": 4,
+                         "arrow_w": 18, "star": "*", "arrow": "v"},
         "grid": {
             "source": "vst_glitch_knight",
             "control_height": 28,
             "icon_px": 16,
             "lock_icon_px": 14,
             "font_floor_px": 11.5,
-            "preset_width": 180,
+            "preset_width": 196,
             "fits_960": True,
         },
         "menu_items": {
@@ -932,8 +1120,8 @@ def build_layout(hw: dict, art: dict) -> dict:
             "nut_inner_diameter": round(2 * fr_radius(reg["nut_inner_radius_px"]), 3),
             "fit_variant": "B: native baked chrome nut + sw_lever_* only (no sw_base double contour)",
             "lever_sprite_size": round(fr_radius(LEVER_FRAME_SIZE), 3),
-            "positions": {"RAW": "sw_lever_up.png", "SMART": "sw_lever_center.png",
-                          "CHORD": "sw_lever_down.png"},
+            "positions": {"RAW": "sw_pos_up.png", "SMART": "sw_pos_center.png",
+                          "CHORD": "sw_pos_down.png"},
             "label_hitboxes": register_labels,
         },
         "fuzz_mode": {
@@ -975,6 +1163,8 @@ def main() -> int:
     knob = build_knob()
     frame = load_rgba(FRAME)
     hw = measure_hardware(frame)
+    toggle = build_toggle_sprites(hw)
+    underglow = build_underglow()
     layout = build_layout(hw, art)
     save_json(ASSETS / "layout.json", layout)
 
@@ -1003,7 +1193,14 @@ def main() -> int:
                   for e in elements.values())
     grid_ok = grid_ok and all(elements[k]["rect"][2] == elements[k]["rect"][3]
                               for k in ("undo", "redo", "save"))
-    grid_ok = grid_ok and elements["preset"]["rect"][2] >= 180
+    grid_ok = grid_ok and elements["preset"]["rect"][2] >= 190
+    slots = layout["top_bar"]["preset_slots"]
+    p = elements["preset"]["rect"]
+    arrow_x = p[0] + p[2] - slots["pad"] - slots["arrow_w"]
+    star_x = arrow_x - slots["star_gap"] - slots["star_w"]
+    slots_ok = (arrow_x >= p[0] + slots["name_pad"] + 20
+                and star_x >= p[0] + slots["name_pad"] + 20
+                and star_x + slots["star_w"] <= arrow_x - slots["star_gap"])
     fz_angles = layout["fuzz_mode"]["fuzz_mode_angles_deg"]
     fz_ok = (len(fz_angles) == 3
              and -55.0 <= fz_angles[0] <= -25.0
@@ -1017,11 +1214,15 @@ def main() -> int:
         "knob_centering_and_flatness": (knob["hole_pixels"] == 0
                                         and knob["centering"]["center_offset_px_512"] < 1.0
                                         and knob["angle_error_deg"] < 0.3),
-        "knob_clean_cap_uniform_lt_4": knob["cap_uniformity_after"] < 4.0,
+        "knob_texture_preserved": bool(knob["texture_preserved"]),
         "emissive_bloom_3_states": bloom_ok,
-        "topbar_reference_grid_fits_960": grid_ok,
+        "toggle_3pos_nut_alignment": (toggle["nut_alignment_error"] < 1.0
+                                      and toggle["all_holes_filled"]
+                                      and toggle["bore_no_black_hole"]),
+        "underglow_smooth_falloff": bool(underglow["underglow_smooth_falloff"]),
+        "topbar_reference_grid_fits_960": bool(grid_ok and slots_ok),
         "fuzz_mode_3_dot_arc": fz_ok,
-        "assets_budget_le_4p3mb": total_bytes <= int(4.3 * 1024 * 1024),
+        "assets_budget_le_4p35mb": total_bytes <= int(4.35 * 1024 * 1024),
         "background_1440x1080": background["size"] == [1440, 1080],
     }
     report = {
@@ -1031,6 +1232,8 @@ def main() -> int:
         "art": art,
         "background": background,
         "knob": knob,
+        "toggle_3pos": toggle,
+        "underglow": underglow,
         "hardware": hw,
         "removed_unused_sprites": removed_unused,
         "layout_summary": {

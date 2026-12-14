@@ -6,13 +6,6 @@
 
 namespace tenebrae
 {
-namespace
-{
-float targetForIndex(int i) noexcept
-{
-    return i == 0 ? -1.0f : (i == 2 ? 1.0f : 0.0f);
-}
-} // namespace
 
 ToggleSwitch3Way::ToggleSwitch3Way(juce::AudioProcessorValueTreeState& state,
                                    const ToggleSpec& spec, SpriteMipCache& cache)
@@ -20,15 +13,27 @@ ToggleSwitch3Way::ToggleSwitch3Way(juce::AudioProcessorValueTreeState& state,
       attachment(*state.getParameter(spec.id),
                  [this](float v)
                  {
-                     index = juce::jlimit(0, 2, juce::roundToInt(v));
-                     const float target = targetForIndex(index);
+                     const int newIndex = juce::jlimit(0, 2, juce::roundToInt(v));
+                     const int oldIndex = index;
+                     index = newIndex;
                      if (! ready)
                      {
-                         animPos = targetPos = target;
-                         animVel = 0.0f;
+                         visualFrom = visualTo = index;
+                         transitionT = 1.0f;
+                         transitioning = false;
                      }
-                     else if (std::abs(target - targetPos) > 1.0e-6f)
-                         startSpring(target);
+                     else if (newIndex != oldIndex)
+                     {
+                         if (std::abs(newIndex - oldIndex) == 2)
+                             startTransition(oldIndex, newIndex);
+                         else
+                         {
+                             visualFrom = visualTo = index;
+                             transitionT = 1.0f;
+                             transitioning = false;
+                             stopTimer();
+                         }
+                     }
                      repaint();
                  },
                  state.undoManager),
@@ -38,7 +43,7 @@ ToggleSwitch3Way::ToggleSwitch3Way(juce::AudioProcessorValueTreeState& state,
     setTooltip("REGISTER: RAW / SMART / CHORD");
     setMouseCursor(juce::MouseCursor::PointingHandCursor);
     attachment.sendInitialUpdate();
-    animPos = targetPos = targetForIndex(index);
+    visualFrom = visualTo = index;
     ready = true;
 }
 
@@ -50,9 +55,9 @@ juce::Point<float> ToggleSwitch3Way::nutCentreLocal() const
 void ToggleSwitch3Way::snapAnimationToTarget()
 {
     stopTimer();
-    targetPos = targetForIndex(index);
-    animPos = targetPos;
-    animVel = 0.0f;
+    visualFrom = visualTo = index;
+    transitionT = 1.0f;
+    transitioning = false;
     repaint();
 }
 
@@ -64,33 +69,55 @@ void ToggleSwitch3Way::ensureTimer()
         startTimerHz(60);
 }
 
-void ToggleSwitch3Way::startSpring(float target)
+void ToggleSwitch3Way::startTransition(int from, int to)
 {
-    targetPos = target;
+    visualFrom = juce::jlimit(0, 2, from);
+    visualTo = juce::jlimit(0, 2, to);
+    transitionT = 0.0f;
+    transitioning = true;
     ensureTimer();
 }
 
 void ToggleSwitch3Way::timerCallback()
 {
-    constexpr float dt = 1.0f / 60.0f;
-    constexpr float omega = 96.0f;
-    constexpr float zeta = 0.58f;
-    constexpr int steps = 4;
-    const float h = dt / (float) steps;
-    for (int i = 0; i < steps; ++i)
+    transitionT = juce::jmin(1.0f, transitionT + (1.0f / 60.0f) / 0.055f);
+    if (transitionT >= 1.0f)
     {
-        const float accel = omega * omega * (targetPos - animPos) - 2.0f * zeta * omega * animVel;
-        animVel += accel * h;
-        animPos += animVel * h;
-        animPos = juce::jlimit(-1.08f, 1.08f, animPos);
-    }
-    if (std::abs(animPos - targetPos) < 0.002f && std::abs(animVel) < 0.01f)
-    {
-        animPos = targetPos;
-        animVel = 0.0f;
+        visualFrom = visualTo = index;
+        transitionT = 1.0f;
+        transitioning = false;
         stopTimer();
     }
     repaint();
+}
+
+void ToggleSwitch3Way::drawSprite(juce::Graphics& g, int stateIndex, float alpha)
+{
+    if (alpha <= 0.001f)
+        return;
+    const float leverSide = control.leverSize * designScale;
+    const float psf = juce::jmax(1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
+    const juce::String asset = stateIndex == 0 ? control.leverAssets[0]
+                              : stateIndex == 2 ? control.leverAssets[2]
+                                                : control.leverAssets[1];
+    auto sprite = mips.get(asset, leverSide, psf, 2.0f);
+    if (! sprite.isValid())
+        sprite = mips.getSource(asset);
+    if (! sprite.isValid())
+        return;
+    const auto hinge = nutCentreLocal();
+    juce::Graphics::ScopedSaveState layer(g);
+    g.setColour(juce::Colours::white);
+    g.setOpacity(juce::jlimit(0.0f, 1.0f, alpha));
+    g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+    const float w = (float) sprite.getWidth();
+    const float h = (float) sprite.getHeight();
+    const float k = leverSide / w;
+    const auto transform = juce::AffineTransform::translation(-w * 0.5f, -h * 0.5f)
+                               .scaled(k, k)
+                               .translated(hinge.x, hinge.y);
+    g.drawImageTransformed(sprite, transform, false);
+    g.setOpacity(1.0f);
 }
 
 void ToggleSwitch3Way::paint(juce::Graphics& g)
@@ -101,84 +128,30 @@ void ToggleSwitch3Way::paint(juce::Graphics& g)
     if (leverSide < 4.0f)
         return;
 
-    // Native nut shadow (the nut itself is baked on the plate).
+    // Soft contact shadow under the integrated hex nut.
     const float nutR = control.nutOuterDiameter * s * 0.5f;
-    g.setColour(juce::Colours::black.withAlpha(0.22f));
-    g.fillEllipse(juce::Rectangle<float>(nutR * 2.0f, nutR * 2.0f)
-                      .withCentre({ hinge.x + 1.2f * s, hinge.y + 1.9f * s }));
+    g.setColour(juce::Colours::black.withAlpha(0.24f));
+    g.fillEllipse(juce::Rectangle<float>(nutR * 1.75f, nutR * 1.75f)
+                      .withCentre({ hinge.x + 1.4f * s, hinge.y + 2.4f * s }));
 
-    const float psf = juce::jmax(1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
-    const juce::String asset = index == 0 ? control.leverAssets[0]
-                                          : (index == 2 ? control.leverAssets[2]
-                                                        : control.leverAssets[1]);
-    auto sprite = mips.get(asset, leverSide, psf, 2.0f);
-    if (! sprite.isValid())
-        sprite = mips.getSource(asset);
-    jassert(sprite.isValid());
-    if (! sprite.isValid())
-        return;
-
-    // Live dropping shadow follows the animated throw.
+    if (transitioning)
     {
-        juce::Graphics::ScopedSaveState layer(g);
-        const float dropX = 2.2f * s;
-        const float dropY = juce::jmap(animPos, -1.0f, 1.0f, -1.4f * s, 3.2f * s);
-        g.setColour(juce::Colours::black.withAlpha(0.26f));
-        g.fillEllipse(juce::Rectangle<float>(nutR * 1.45f, nutR * 0.78f)
-                          .withCentre({ hinge.x + dropX, hinge.y + dropY }));
-    }
-
-    // 4B-fix: close the black bore with a dark threaded steel bushing and a
-    // convex chrome pivot dome. It sits under the lever but above the shadow,
-    // so no black well is visible for RAW / SMART / CHORD.
-    {
-        const float boreR = control.nutInnerDiameter * s * 0.5f;
-        const float domeR = boreR + 1.5f * s;
-        const auto dome = juce::Rectangle<float>(domeR * 2.0f, domeR * 2.0f)
-                              .withCentre(hinge);
-
-        g.setColour(juce::Colour(0xFF23211F));
-        g.fillEllipse(dome);
-        g.setColour(juce::Colour(0xFF0E0D0C));
-        g.drawEllipse(dome, 1.0f * s);
-
-        // Machined thread rings.
-        for (int i = 1; i <= 2; ++i)
+        if (transitionT < 0.5f)
         {
-            const float rr = boreR * (0.62f + 0.16f * (float) i);
-            g.setColour(juce::Colour(0xFF6A6660).withAlpha(0.30f));
-            g.drawEllipse(juce::Rectangle<float>(rr * 2.0f, rr * 2.0f).withCentre(hinge),
-                          0.8f * s);
+            const float k = transitionT * 2.0f;
+            drawSprite(g, visualFrom, 1.0f - k);
+            drawSprite(g, 1, k);
         }
-
-        const float ballR = boreR * 0.78f;
-        const auto ball = juce::Rectangle<float>(ballR * 2.0f, ballR * 2.0f).withCentre(hinge);
-        juce::ColourGradient chrome(juce::Colour(0xFFF2EEE6),
-                                    hinge.x - ballR * 0.42f, hinge.y - ballR * 0.50f,
-                                    juce::Colour(0xFF59544D),
-                                    hinge.x + ballR * 0.55f, hinge.y + ballR * 0.60f, true);
-        chrome.addColour(0.55, juce::Colour(0xFFB8B2A7));
-        g.setGradientFill(chrome);
-        g.fillEllipse(ball);
-        g.setColour(juce::Colour(0xFF141210).withAlpha(0.55f));
-        g.drawEllipse(ball, 0.9f * s);
+        else
+        {
+            const float k = (transitionT - 0.5f) * 2.0f;
+            drawSprite(g, 1, 1.0f - k);
+            drawSprite(g, visualTo, k);
+        }
     }
-
-    // Lever sprite, pivot at the sprite centre (128,128 of the 256 canvas).
+    else
     {
-        juce::Graphics::ScopedSaveState layer(g);
-        g.setColour(juce::Colours::white);
-        g.setOpacity(1.0f);
-        g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
-        const float w = (float) sprite.getWidth();
-        const float h = (float) sprite.getHeight();
-        const float k = leverSide / w;
-        const float compress = 1.0f - 0.05f * juce::jlimit(0.0f, 1.0f,
-                                                           std::abs(targetPos - animPos));
-        const auto transform = juce::AffineTransform::translation(-w * 0.5f, -h * 0.5f)
-                                   .scaled(k, k * compress)
-                                   .translated(hinge.x, hinge.y);
-        g.drawImageTransformed(sprite, transform, false);
+        drawSprite(g, index, 1.0f);
     }
 }
 

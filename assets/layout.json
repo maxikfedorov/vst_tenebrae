@@ -31,14 +31,14 @@
         "rect": [
           12,
           10,
-          122,
+          118,
           28
         ],
         "text": "FEDOROV / TENEBRAE"
       },
       "div_brand": {
         "rect": [
-          143,
+          136,
           14,
           1,
           20
@@ -46,7 +46,7 @@
       },
       "undo": {
         "rect": [
-          153,
+          147,
           10,
           28,
           28
@@ -55,7 +55,7 @@
       },
       "redo": {
         "rect": [
-          184,
+          179,
           10,
           28,
           28
@@ -64,16 +64,16 @@
       },
       "ab": {
         "rect": [
-          216,
+          217,
           10,
-          54,
+          58,
           28
         ],
         "text": "A > B"
       },
       "div_history": {
         "rect": [
-          279,
+          283,
           14,
           1,
           20
@@ -81,7 +81,7 @@
       },
       "prev": {
         "rect": [
-          289,
+          293,
           10,
           22,
           28
@@ -90,16 +90,16 @@
       },
       "preset": {
         "rect": [
-          315,
+          319,
           10,
-          180,
+          196,
           28
         ],
         "text": "Preset"
       },
       "next": {
         "rect": [
-          499,
+          519,
           10,
           22,
           28
@@ -108,7 +108,7 @@
       },
       "save": {
         "rect": [
-          525,
+          545,
           10,
           28,
           28
@@ -117,7 +117,7 @@
       },
       "div_preset": {
         "rect": [
-          562,
+          582,
           14,
           1,
           20
@@ -125,7 +125,7 @@
       },
       "advanced": {
         "rect": [
-          571,
+          591,
           10,
           76,
           28
@@ -134,7 +134,7 @@
       },
       "div_adv": {
         "rect": [
-          656,
+          676,
           14,
           1,
           20
@@ -142,7 +142,7 @@
       },
       "mix_label": {
         "rect": [
-          665,
+          685,
           16,
           24,
           16
@@ -151,15 +151,15 @@
       },
       "mix_knob": {
         "rect": [
-          695,
+          715,
           10,
-          26,
+          28,
           28
         ]
       },
       "mix_lock": {
         "rect": [
-          729,
+          749,
           10,
           22,
           28
@@ -168,7 +168,7 @@
       },
       "out_label": {
         "rect": [
-          757,
+          777,
           16,
           24,
           16
@@ -177,23 +177,23 @@
       },
       "out_knob": {
         "rect": [
-          787,
+          805,
           10,
-          26,
+          28,
           28
         ]
       },
       "meter": {
         "rect": [
-          819,
+          838,
           10,
-          98,
+          96,
           28
         ]
       },
       "menu": {
         "rect": [
-          925,
+          937,
           10,
           22,
           28
@@ -201,13 +201,22 @@
         "text": "..."
       }
     },
+    "preset_slots": {
+      "pad": 6,
+      "name_pad": 8,
+      "star_w": 12,
+      "star_gap": 4,
+      "arrow_w": 18,
+      "star": "*",
+      "arrow": "v"
+    },
     "grid": {
       "source": "vst_glitch_knight",
       "control_height": 28,
       "icon_px": 16,
       "lock_icon_px": 14,
       "font_floor_px": 11.5,
-      "preset_width": 180,
+      "preset_width": 196,
       "fits_960": true
     },
     "menu_items": {
@@ -386,9 +395,9 @@
     "fit_variant": "B: native baked chrome nut + sw_lever_* only (no sw_base double contour)",
     "lever_sprite_size": 96.728,
     "positions": {
-      "RAW": "sw_lever_up.png",
-      "SMART": "sw_lever_center.png",
-      "CHORD": "sw_lever_down.png"
+      "RAW": "sw_pos_up.png",
+      "SMART": "sw_pos_center.png",
+      "CHORD": "sw_pos_down.png"
     },
     "label_hitboxes": {
       "RAW": [

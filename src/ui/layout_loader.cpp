@@ -119,9 +119,9 @@ LayoutData::LayoutData()
     toggle.nutOuterDiameter = num(reg, "nut_outer_diameter", 46.0f);
     toggle.nutInnerDiameter = num(reg, "nut_inner_diameter", 19.6f);
     toggle.leverSize = num(reg, "lever_sprite_size", 80.0f);
-    toggle.leverAssets[0] = "sw_lever_up.png";
-    toggle.leverAssets[1] = "sw_lever_center.png";
-    toggle.leverAssets[2] = "sw_lever_down.png";
+    toggle.leverAssets[0] = "sw_pos_up.png";
+    toggle.leverAssets[1] = "sw_pos_center.png";
+    toggle.leverAssets[2] = "sw_pos_down.png";
     if (auto* hit = child(reg, "label_hitboxes").getDynamicObject())
         for (const auto& prop : hit->getProperties())
             toggle.labelHitboxes[prop.name.toString()] = rectFromArray(prop.value);

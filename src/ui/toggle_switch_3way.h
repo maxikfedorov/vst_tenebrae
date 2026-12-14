@@ -9,10 +9,10 @@ namespace tenebrae
 {
 /** REGISTER three-position lever: RAW (up) / SMART (centre) / CHORD (down).
 
-    Variant B: the native baked chrome nut stays on the plate; only the
-    sw_lever_* sprite, its live directional shadow and a 60 FPS spring are
-    drawn. Clicking the upper/middle/lower third or a baked label hitbox
-    selects that detent; clicking the active zone cycles to the next one.
+    4B-fix2: three complete 256x256 sprites with an integrated hex nut and
+    chrome pivot. RAW <-> CHORD uses a 55 ms crossfade through the centre
+    sprite; all other changes snap. Clicking the upper/middle/lower third or a
+    baked label hitbox selects that detent; clicking the active zone cycles.
 */
 class ToggleSwitch3Way : public juce::Component,
                          public juce::SettableTooltipClient,
@@ -34,9 +34,10 @@ public:
 private:
     int indexFromPoint(juce::Point<float>) const;
     void setIndex(int newIndex, bool complete);
-    void startSpring(float target);
+    void startTransition(int from, int to);
     void timerCallback() override;
     void ensureTimer();
+    void drawSprite(juce::Graphics&, int stateIndex, float alpha);
 
     juce::AudioProcessorValueTreeState& apvts;
     juce::RangedAudioParameter* param = nullptr;
@@ -45,9 +46,9 @@ private:
     ToggleSpec control;
 
     int index = 1;
-    float animPos = 0.0f;
-    float targetPos = 0.0f;
-    float animVel = 0.0f;
+    int visualFrom = 1, visualTo = 1;
+    float transitionT = 1.0f;
+    bool transitioning = false;
     bool ready = false;
     float designScale = 1.0f;
 

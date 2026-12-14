@@ -36,6 +36,9 @@ struct Options
     int reg = -1;
     int scale = 0;
     int presetIndex = -1;
+    std::string readoutId;
+    std::string abSlot;
+    bool fuzzHover = false;
     bool pressed = false;
     bool selfTest = false;
     bool cacheAudit = false;
@@ -167,6 +170,9 @@ int main(int argc, char** argv)
         else if (a == "--register" && i + 1 < argc) opt.reg = std::stoi(argv[++i]);
         else if (a == "--scale" && i + 1 < argc) opt.scale = std::stoi(argv[++i]);
         else if (a == "--preset-index" && i + 1 < argc) opt.presetIndex = std::stoi(argv[++i]);
+        else if (a == "--readout") next(opt.readoutId);
+        else if (a == "--ab") next(opt.abSlot);
+        else if (a == "--fuzz-hover") opt.fuzzHover = true;
         else if (a == "--pressed") opt.pressed = true;
         else if (a == "--self-test") opt.selfTest = true;
         else if (a == "--cache-audit") opt.cacheAudit = true;
@@ -175,7 +181,8 @@ int main(int argc, char** argv)
             std::cout << "tenebrae_ui_snapshot [--out file.png] [--json file.json] "
                          "[--state v1|boil|eclipse|skull_peak] [--reactive 0..1] "
                          "[--fuzz 0..2] [--register 0..2] [--scale 85..150] "
-                         "[--preset-index N] [--pressed] [--self-test]" << std::endl;
+                         "[--preset-index N] [--preset-name NAME] [--readout ID] "
+                         "[--ab A|B] [--fuzz-hover] [--pressed] [--self-test]" << std::endl;
             return 0;
         }
     }
@@ -245,6 +252,12 @@ int main(int argc, char** argv)
         ten->setSnapshotRegister(opt.reg);
     if (opt.pressed)
         ten->setSnapshotFootswitchPressed(true);
+    if (! opt.readoutId.empty())
+        ten->setSnapshotKnobReadout(juce::String(opt.readoutId));
+    if (opt.fuzzHover)
+        ten->setSnapshotFuzzHover(true);
+    if (! opt.abSlot.empty())
+        ten->setSnapshotAB(juce::String(opt.abSlot).toLowerCase() == "b");
     if (! opt.state.empty())
         ten->setSnapshotState(juce::String(opt.state), opt.reactive);
     if (! opt.presetName.empty())
@@ -297,6 +310,12 @@ int main(int argc, char** argv)
         r += "\"title\":\"" + jsonEscape(editor->getName().toStdString()) + "\",";
         r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.4.0 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
         r += "\"fonts\":[\"EBGaramond12-Bold\",\"UISans-Regular\",\"UISans-Bold\"],";
+        const auto rb = ten->readoutBoundsForSnapshot();
+        r += "\"readout\":{\"visible\":" + std::string(ten->readoutVisibleForSnapshot() ? "true" : "false")
+             + ",\"text\":\"" + jsonEscape(ten->readoutTextForSnapshot().toStdString()) + "\","
+             + "\"bounds\":[" + std::to_string(rb.getX()) + "," + std::to_string(rb.getY()) + ","
+             + std::to_string(rb.getWidth()) + "," + std::to_string(rb.getHeight()) + "]},";
+        r += "\"ab_slot\":\"" + jsonEscape(opt.abSlot) + "\",";
         r += "\"pass\":";
         r += (stddev > 5.0 && W >= 800 && H >= 600) ? "true" : "false";
         r += "}";

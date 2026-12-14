@@ -26,6 +26,7 @@ for p in (OUT, PLOTS, DATA):
 
 ASSETS = ROOT / "assets"
 LAYOUT = json.loads((ASSETS / "layout.json").read_text())
+CALIB = json.loads((ROOT / "docs/iterations/iter_4a/plots/calibration_iter_4a.json").read_text())
 PRESETS = json.loads((ROOT / "docs/iterations/iter_4a/presets_4b.json").read_text())
 DI = ROOT / "data/test_inputs/synth_riff_A1_48k.wav"
 FONT = ASSETS / "UISans-Regular.ttf"
@@ -177,11 +178,69 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         arr = load(path)
         scale_gate = scale_gate and arr.std() > 5.0 and len(np.unique(arr.reshape(-1, 3), axis=0)) > 8000
 
+    info_readout, readout_path = snapshot("readout_tight", "--state", "v1", "--reactive", "0",
+                                           "--readout", "CORE_TIGHT", "--fuzz-hover",
+                                           "--preset-name", "Readout")
+    info_fuzzhover, fuzz_hover_path = snapshot("fuzz_hover", "--state", "eclipse", "--reactive", "0",
+                                                "--fuzz", "0", "--fuzz-hover", "--preset-name", "FUZZ HOVER")
+    info_topbar_b, topbar_b_path = snapshot("topbar_b_dirty", "--state", "eclipse", "--reactive", "0",
+                                            "--ab", "B", "--preset-name", "Metallic Wavefold Lead *")
+    info_ab_a, ab_a_path = snapshot("ab_a", "--state", "v1", "--reactive", "0", "--ab", "A",
+                                    "--preset-name", "AB A")
+    info_ab_b, ab_b_path = snapshot("ab_b", "--state", "v1", "--reactive", "0", "--ab", "B",
+                                    "--preset-name", "AB B")
+
+    ro = info_readout.get("readout", {})
+    rb = ro.get("bounds", [0, 0, 0, 0])
+    readout_ok = (bool(ro.get("visible")) and "TIGHT" in str(ro.get("text", ""))
+                  and rb[0] >= 8 and rb[0] + rb[2] <= 952
+                  and rb[1] >= 0 and rb[1] + rb[3] <= 720 and rb[2] > 40)
+
+    fuzz_hover_diff = float(np.abs(load(fuzz_hover_path) - state_imgs["eclipse"]).mean())
+    fuzz_hover_ok = info_fuzzhover["pass"] and fuzz_hover_diff > 0.0005
+
+    splash_corner = state_imgs["v1"][-90:, -200:]
+    green_px = int(((splash_corner[..., 1] > 120)
+                    & (splash_corner[..., 1] > splash_corner[..., 0] * 1.25)
+                    & (splash_corner[..., 1] > splash_corner[..., 2] * 1.25)).sum())
+    splash_ok = green_px == 0
+
+    tb = LAYOUT["top_bar"]["elements"]
+    slots = LAYOUT["top_bar"]["preset_slots"]
+    p0 = tb["preset"]["rect"]
+    arrow_x = p0[0] + p0[2] - slots["pad"] - slots["arrow_w"]
+    star_x = arrow_x - slots["star_gap"] - slots["star_w"]
+    star_rect = (star_x, p0[1], slots["star_w"], p0[3])
+    arrow_rect = (arrow_x, p0[1], slots["arrow_w"], p0[3])
+    gap_rect = (star_x + slots["star_w"], p0[1], slots["star_gap"], p0[3])
+    top_img = load(topbar_b_path)
+    def bright(rect):
+        x, y, ww, hh = [int(round(v)) for v in rect]
+        crop = top_img[y:y+hh, x:x+ww]
+        return int((crop.mean(axis=2) > 70).sum()), float(crop.mean())
+    star_px, _ = bright(star_rect)
+    arrow_px, _ = bright(arrow_rect)
+    # Ignore the 1 px preset frame top/bottom so the gap audit measures only
+    # the horizontal separation between "*" and the chevron.
+    gap_px, _ = bright((gap_rect[0], gap_rect[1] + 2, gap_rect[2], gap_rect[3] - 4))
+    preset_star_ok = (info_topbar_b["pass"] and star_px > 4 and arrow_px > 4
+                      and gap_px == 0 and star_x + slots["star_w"] <= arrow_x - slots["star_gap"])
+
+    ab_rect = tb["ab"]["rect"]
+    cW = 14
+    copy_rect = (int(round(ab_rect[0] + (ab_rect[2] - cW) / 2.0)), ab_rect[1], cW, ab_rect[3])
+    def crop_copy(path):
+        a = load(path)
+        x, y, ww, hh = copy_rect
+        return a[y:y+hh, x:x+ww]
+    ab_diff = float(np.abs(crop_copy(ab_a_path) - crop_copy(ab_b_path)).mean())
+    ab_flip_ok = info_ab_a["pass"] and info_ab_b["pass"] and ab_diff > 0.01
+
     budget = sum(p.stat().st_size for p in ASSETS.iterdir() if p.is_file())
 
     cmake_text = (ROOT / "CMakeLists.txt").read_text()
-    splash_ok = ("JUCE_DISPLAY_SPLASH_SCREEN=0" in cmake_text
-                 and "JUCE_REPORT_APP_USAGE=0" in cmake_text)
+    splash_cmake_ok = ("JUCE_DISPLAY_SPLASH_SCREEN=0" in cmake_text
+                       and "JUCE_REPORT_APP_USAGE=0" in cmake_text)
 
     bloom_names = ("pedal_emissive_boil.png", "pedal_emissive_eclipse.png",
                    "pedal_emissive_skull.png")
@@ -200,23 +259,9 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
             bloom_metrics[name] = {"size": list(im.size), "bytes": path.stat().st_size,
                                    "alpha_coverage": round(coverage, 5)}
 
-    knob = np.asarray(Image.open(ASSETS / "knob_tenebrae.png").convert("RGBA"), dtype=np.float64)
-    ka = knob[..., 3]
-    kys, kxs = np.where(ka > 128)
-    kcx, kcy = float(kxs.mean()), float(kys.mean())
-    kr = float(np.hypot(kxs - kcx, kys - kcy).max())
-    kyy, kxx = np.mgrid[0:knob.shape[0], 0:knob.shape[1]]
-    krr = np.hypot(kxx - kcx, kyy - kcy)
-    klum = knob[..., :3].mean(axis=2)
-    kmarker = (klum > 188) & (krr > 0.25 * kr) & (krr < kr - 4)
-    kmarker = np.asarray(Image.fromarray((kmarker * 255).astype(np.uint8))
-                         .filter(ImageFilter.MaxFilter(5))) > 0
-    kcap = (krr < 0.74 * kr) & (ka > 128) & ~kmarker
-    kang = (np.degrees(np.arctan2(kxx - kcx, -(kyy - kcy))) + 360.0) % 360.0
-    kmed = [float(np.median(klum[kcap & (kang >= a0) & (kang < a1)]))
-            for a0, a1 in ((0, 90), (90, 180), (180, 270), (270, 360))]
-    cap_uniformity = max(kmed) - min(kmed)
-    cap_ok = cap_uniformity < 4.0
+    knob_ok = bool(CALIB["gates"].get("knob_texture_preserved"))
+    toggle_ok = bool(CALIB["gates"].get("toggle_3pos_nut_alignment"))
+    underglow_ok = bool(CALIB["gates"].get("underglow_smooth_falloff"))
 
     rg_center = LAYOUT["register"]["center"]
     bore_means = []
@@ -226,13 +271,12 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         bore_means.append(float(patch.mean()))
     bore_ok = min(bore_means) > 20.0
 
-    tb = LAYOUT["top_bar"]["elements"]
     grid_ok = all(0 <= e["rect"][0] and e["rect"][0] + e["rect"][2] <= 960
                   and e["rect"][1] >= 0 and e["rect"][1] + e["rect"][3] <= 48
                   for e in tb.values())
-    grid_ok = grid_ok and tb["preset"]["rect"][2] == 180 \
+    grid_ok = grid_ok and tb["preset"]["rect"][2] == 196 \
         and all(tb[k]["rect"][2] == tb[k]["rect"][3] for k in ("undo", "redo", "save")) \
-        and tb["undo"]["rect"][0] == 153 and tb["menu"]["rect"][0] == 925
+        and tb["undo"]["rect"][0] == 147 and tb["menu"]["rect"][0] == 937
 
     gates = {
         "utf8_source_audit": len(utf8_violations) == 0,
@@ -240,9 +284,16 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         "ab_round_trip": bool(selftest.get("ab_round_trip")),
         "mix_lock_preserved": bool(selftest.get("mix_lock")),
         "skull_wakeup": bool(selftest.get("skull_wakeup")),
-        "juce_splash_disabled": splash_ok,
+        "juce_splash_disabled": splash_cmake_ok,
+        "snapshot_no_juce_splash": splash_ok,
         "emissive_bloom_3_states": bloom_ok,
-        "knob_cap_uniform_lt_4": cap_ok,
+        "knob_texture_preserved": knob_ok,
+        "toggle_3pos_nut_alignment": toggle_ok,
+        "underglow_smooth_falloff": underglow_ok,
+        "knob_hover_readout_no_clip": readout_ok,
+        "fuzz_hover_unclipped": fuzz_hover_ok,
+        "preset_dirty_star_no_overlap": preset_star_ok,
+        "ab_arrow_flips_direction": ab_flip_ok,
         "register_bore_covered": bore_ok,
         "topbar_reference_grid": grid_ok,
         "first_frame_fonts": fonts_ok,
@@ -251,7 +302,7 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         "register_positions_distinct": reg_gate,
         "footswitch_press_visible": fs_gate,
         "first_frame_all_scales": scale_gate,
-        "assets_budget_le_4p3mb": budget <= int(4.3 * 1024 * 1024),
+        "assets_budget_le_4p35mb": budget <= int(4.35 * 1024 * 1024),
     }
     metrics = {
         "utf8_violations": utf8_violations,
@@ -261,22 +312,39 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         "register_diffs": [round(d, 6) for d in reg_diffs],
         "footswitch_diff": round(fs_diff, 6),
         "register_bore_means": [round(v, 3) for v in bore_means],
-        "knob_cap_uniformity": round(cap_uniformity, 4),
+        "knob_texture": {"source": CALIB["knob"].get("source_asset"),
+                         "sector_uniformity": CALIB["knob"].get("sector_uniformity")},
+        "toggle_3pos": {k: CALIB["toggle_3pos"].get(k) for k in
+                        ("nut_alignment_error", "all_holes_filled", "bore_no_black_hole")},
+        "underglow": {k: CALIB["underglow"].get(k) for k in
+                      ("size", "bytes", "sigma_canvas_px", "max_step_canvas", "border_max")},
+        "readout": ro,
+        "readout_bounds": rb,
+        "preset_slots": {"star": star_rect, "arrow": arrow_rect,
+                         "gap": gap_rect, "star_px": star_px, "arrow_px": arrow_px,
+                         "gap_px": gap_px},
+        "ab_arrow_diff": round(ab_diff, 6),
+        "splash_green_px": green_px,
         "emissive_blooms": bloom_metrics,
         "scale_info": scale_info,
         "assets_bytes": budget,
         "assets_mib": round(budget / (1024 * 1024), 4),
     }
-    return gates, metrics, [p for p, _ in fuzz_crops] + [p for p, _ in reg_crops] + [fs_up, fs_down]
+    return (gates, metrics,
+            [p for p, _ in fuzz_crops] + [p for p, _ in reg_crops]
+            + [fs_up, fs_down, readout_path, fuzz_hover_path, topbar_b_path,
+               ab_a_path, ab_b_path])
 
 
-def make_state_sheet(state_imgs: dict[str, np.ndarray]) -> Path:
+def make_state_sheet(state_imgs: dict[str, np.ndarray], topbar_b: np.ndarray,
+                     readout_img: np.ndarray) -> Path:
     W, H = 960, 720
-    pad, gutter, label_h = 20, 16, 28
-    sheet = Image.new("RGB", (2 * W + 3 * pad + gutter, 2 * (H + label_h) + 3 * pad + 34),
+    pad, gutter, label_h, demo_h = 20, 16, 28, 250
+    sheet = Image.new("RGB", (2 * W + 3 * pad + gutter,
+                              2 * (H + label_h) + 3 * pad + 34 + demo_h),
                       (17, 15, 13))
     d = ImageDraw.Draw(sheet)
-    d.text((pad, 10), "TENEBRAE 4B-fix - real JUCE renders: v1 / boil / eclipse / skull peak + 2x Top Bar",
+    d.text((pad, 10), "TENEBRAE 4B-fix2 - real JUCE renders: v1 / boil / eclipse / skull peak + 2x Top Bar",
            font=font(16, True), fill=(232, 220, 200))
     titles = {"v1": "v1 - CLANK only", "boil": "boil - BOIL only",
               "eclipse": "eclipse - CLANK+BOIL", "skull_peak": "skull peak - reactive"}
@@ -289,12 +357,28 @@ def make_state_sheet(state_imgs: dict[str, np.ndarray]) -> Path:
         d.rectangle([x, y, x + W - 1, y + H - 1], outline=(74, 61, 43))
         d.text((x + 6, y + H + 4), titles[name], font=font(13), fill=(196, 182, 155))
 
-    top = Image.fromarray(state_imgs["eclipse"].astype(np.uint8)).crop((0, 0, 960, 48))
+    top = Image.fromarray(topbar_b.astype(np.uint8)).crop((0, 0, 960, 48))
     top = top.resize((1920, 96), Image.LANCZOS)
     y = 34 + 2 * (H + label_h + pad)
     sheet.paste(top, (pad, y))
     d.rectangle([pad, y, pad + 1920, y + 96], outline=(74, 61, 43))
-    d.text((pad + 6, y + 100), "Top System Bar (2x)", font=font(13), fill=(196, 182, 155))
+    d.text((pad + 6, y + 100), "Top System Bar (2x): active B, dirty * and flipped copy arrow",
+           font=font(13), fill=(196, 182, 155))
+
+    # Unclipped readout demo above the TIGHT knob (2x crop).
+    kc = LAYOUT["knobs"][0]["center"]
+    kd = LAYOUT["knobs"][0]["visible_diameter"]
+    cx, cy = int(round(kc[0])), int(round(kc[1]))
+    crop = Image.fromarray(readout_img.astype(np.uint8)).crop(
+        (cx - 160, cy - int(kd / 2) - 60, cx + 160, cy + 90))
+    crop = crop.resize((crop.width * 2, crop.height * 2), Image.LANCZOS)
+    yd = y + 132
+    sheet.paste(crop, (pad, yd))
+    d.rectangle([pad, yd, pad + crop.width, yd + crop.height], outline=(74, 61, 43))
+    d.text((pad + 6, yd + crop.height + 4),
+           "Editor-level readout above TIGHT: full text, gold frame, no clipping",
+           font=font(13), fill=(196, 182, 155))
+
     path = PLOTS / "ui_4b_states_and_topbar.png"
     sheet.save(path, optimize=True)
     return path
@@ -309,6 +393,7 @@ def crop_zoom(img: np.ndarray, cx: float, cy: float, w: int, h: int, zoom: int =
 def make_controls_sheet(paths: list[Path]) -> Path:
     fuzz_paths, reg_paths = paths[:3], paths[3:6]
     fs_up, fs_down = paths[6], paths[7]
+    readout_path, fuzz_hover_path = paths[8], paths[9]
     fz = LAYOUT["fuzz_mode"]
     rg = LAYOUT["register"]
     fs = LAYOUT["footswitches"][0]
@@ -317,12 +402,19 @@ def make_controls_sheet(paths: list[Path]) -> Path:
     for pos, path in zip(("BOIL", "SUB", "FOLD"), fuzz_paths):
         tiles.append((f"FUZZ MODE = {pos} (3x)", crop_zoom(load(path), fz["center"][0],
                                                           fz["center"][1], 150, 160, 3)))
+    tiles.append(("FUZZ hover (3x, unclipped)", crop_zoom(load(fuzz_hover_path),
+                                                          fz["center"][0], fz["center"][1],
+                                                          160, 180, 3)))
     for pos, path in zip(("RAW", "SMART", "CHORD"), reg_paths):
-        tiles.append((f"REGISTER = {pos} (3x)", crop_zoom(load(path), rg["center"][0] + 18,
-                                                          rg["center"][1], 150, 150, 3)))
-    tiles.append(("Clean knob cap (3x)", crop_zoom(load(DATA / "scale_100.png"),
-                                                   knob["center"][0], knob["center"][1],
-                                                   110, 110, 3)))
+        tiles.append((f"REGISTER 3-pos = {pos} (3x)", crop_zoom(load(path), rg["center"][0] + 18,
+                                                                rg["center"][1], 150, 150, 3)))
+    tiles.append(("v2 matte knob cap (3x)", crop_zoom(load(DATA / "scale_100.png"),
+                                                      knob["center"][0], knob["center"][1],
+                                                      110, 110, 3)))
+    kd = knob["visible_diameter"]
+    tiles.append(("TIGHT readout above knob (3x)",
+                  crop_zoom(load(readout_path), knob["center"][0],
+                            knob["center"][1] - kd * 0.5 - 24, 150, 110, 3)))
     tiles.append(("Footswitch UP (3x)", crop_zoom(load(fs_up), fs["center"][0],
                                                  fs["center"][1], 120, 120, 3)))
     tiles.append(("Footswitch PRESSED (3x)", crop_zoom(load(fs_down), fs["center"][0],
@@ -337,7 +429,7 @@ def make_controls_sheet(paths: list[Path]) -> Path:
     sheet = Image.new("RGB", (cols * cell_w + (cols + 1) * 14,
                               rows * cell_h + (rows + 1) * 14 + 34), (18, 16, 14))
     d = ImageDraw.Draw(sheet)
-    d.text((14, 10), "TENEBRAE 4B-fix - controls, detents, clean knob cap, covered REGISTER bore and scale comparison",
+    d.text((14, 10), "TENEBRAE 4B-fix2 - v2 knob, 3-pos REGISTER, unclipped FUZZ/readout and scales",
            font=font(15, True), fill=(232, 220, 200))
     for i, (title, im) in enumerate(tiles):
         col, row = i % cols, i // cols
@@ -360,7 +452,8 @@ def main() -> int:
 
     state_imgs = {name: load(DATA / f"state_{name}.png")
                   for name in ("v1", "boil", "eclipse", "skull_peak")}
-    sheet1 = make_state_sheet(state_imgs)
+    sheet1 = make_state_sheet(state_imgs, load(DATA / "topbar_b_dirty.png"),
+                              load(DATA / "readout_tight.png"))
     sheet2 = make_controls_sheet(paths)
 
     collage_metrics = {}

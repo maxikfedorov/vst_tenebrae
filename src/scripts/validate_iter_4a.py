@@ -7,7 +7,7 @@ Gates:
     plate_size_matches_body
     knob_centering_and_flatness
     fuzz_mode_3_dot_arc
-    assets_budget_le_4p3mb
+    assets_budget_le_4p35mb
     pedal_air_margins
     knob_visible_diameter_71_73
     fuzz_visible_diameter_54_56
@@ -285,7 +285,7 @@ class Renderer:
         self.plates = {name: load(ASSETS / path, "RGB")
                        for name, path in layout["plate_states"]["states"].items() if path}
         self.fs_button = load(ASSETS / "fs_button.png", "RGBA")
-        self.levers = {name: load(ASSETS / f"sw_lever_{name}.png", "RGBA")
+        self.levers = {name: load(ASSETS / f"sw_pos_{name}.png", "RGBA")
                        for name in ("up", "center", "down")}
         self.render_cache: dict[tuple, Image.Image] = {}
 
@@ -714,7 +714,7 @@ def main() -> int:
         "plate_size_matches_body": calib["gates"]["plate_size_matches_body"],
         "knob_centering_and_flatness": calib["gates"]["knob_centering_and_flatness"],
         "fuzz_mode_3_dot_arc": calib["gates"]["fuzz_mode_3_dot_arc"],
-        "assets_budget_le_4p3mb": calib["gates"]["assets_budget_le_4p3mb"],
+        "assets_budget_le_4p35mb": calib["gates"]["assets_budget_le_4p35mb"],
         "pedal_air_margins": lg["pedal_air_ok"],
         "knob_visible_diameter_71_73": lg["knob_size_ok"],
         "fuzz_visible_diameter_54_56": lg["fuzz_size_ok"],

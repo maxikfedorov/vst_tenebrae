@@ -14,6 +14,30 @@ class FootswitchButton;
 class GlowLed;
 class TopSystemBar;
 
+/** Dark obsidian/gold readout that lives above every control, never clipped. */
+class KnobReadoutOverlay : public juce::Component
+{
+public:
+    KnobReadoutOverlay();
+    void paint(juce::Graphics&) override;
+
+    void showReadout(const juce::String& text, juce::Rectangle<float> anchor,
+                     bool belowTopBar, float scale);
+    void hideReadout();
+    juce::String currentText() const { return text; }
+    bool isShowing() const noexcept { return isVisible(); }
+
+private:
+    juce::String text;
+    float centreX = 0.0f;
+    float topY = 0.0f;
+    float boxWidth = 0.0f;
+    float boxHeight = 0.0f;
+    float currentScale = 1.0f;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(KnobReadoutOverlay)
+};
+
 class TenebraeAudioProcessorEditor : public juce::AudioProcessorEditor,
                                     private juce::Timer,
                                     private juce::AudioProcessorValueTreeState::Listener
@@ -35,6 +59,14 @@ public:
     void setEditorScalePercent(int percent);
     juce::String currentArtState() const { return targetState_; }
 
+    /** 4B-fix2 snapshot hooks for readout / A>B direction audits. */
+    void setSnapshotKnobReadout(const juce::String& knobId);
+    void setSnapshotFuzzHover(bool on);
+    void setSnapshotAB(bool showB);
+    bool readoutVisibleForSnapshot() const;
+    juce::String readoutTextForSnapshot() const;
+    juce::Rectangle<int> readoutBoundsForSnapshot() const;
+
     /** 4B-fix: the Top Bar's 20 Hz meter timer wakes this 60 FPS artwork timer
         when fresh audio appears after the faceplate has gone idle. */
     bool isArtworkAnimationActive() const noexcept { return isTimerRunning(); }
@@ -42,13 +74,16 @@ public:
 
 private:
     struct LookAndFeelHolder;
+    class ReadoutPoller;
 
     void timerCallback() override;
     void parameterChanged(const juce::String& parameterID, float newValue) override;
     juce::String computeTargetState() const;
     void applyLayout();
     void refreshFromParameters();
-    void drawUnderglow(juce::Graphics&, juce::Rectangle<float>, juce::Colour, float);
+    void updateReadoutOverlay();
+    void buildUnderglowImages();
+    void drawUnderglow(juce::Graphics&, const juce::Image&, float);
     void drawEmissiveBloom(juce::Graphics&, juce::Rectangle<float>, const juce::String&,
                            float, float);
 
@@ -64,7 +99,10 @@ private:
     std::unique_ptr<ToggleSwitch3Way> toggle;
     juce::OwnedArray<FootswitchButton> footswitches;
     juce::OwnedArray<GlowLed> leds;
+    std::unique_ptr<KnobReadoutOverlay> readoutOverlay;
+    std::unique_ptr<ReadoutPoller> readoutPoller;
 
+    juce::Image underglowAmber, underglowOrange, underglowCrimson;
     float designScale = 1.0f;
     float fadeProgress = 1.0f;
     juce::String fromState { "v1" }, targetState_ { "v1" };

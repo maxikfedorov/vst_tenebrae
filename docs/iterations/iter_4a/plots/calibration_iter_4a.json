@@ -144,87 +144,80 @@
   },
   "knob": {
     "asset": "knob_tenebrae.png",
-    "bytes": 280471,
+    "source_asset": "knob_tenebrae_flat_v2.png",
+    "texture_preserved": true,
+    "bytes": 397972,
     "source_size": [
       2048,
       2048
     ],
     "source_circle": {
-      "cx": 1023.1852,
-      "cy": 1025.1491,
-      "r": 681.8826,
-      "rms_residual_px": 3.9435,
-      "p95_residual_px": 5.9743,
-      "wobble_px_2048": 46.6658,
-      "edge_points": 4392,
+      "cx": 1023.4116,
+      "cy": 1023.6542,
+      "r": 716.513,
+      "rms_residual_px": 5.363,
+      "p95_residual_px": 8.0181,
+      "wobble_px_2048": 72.8287,
+      "edge_points": 4624,
       "least_squares": {
-        "cx": 1023.4503157486671,
-        "cy": 1024.5626076255444,
-        "r": 678.4154075185787
+        "cx": 1023.4529917301358,
+        "cy": 1023.6066594652766,
+        "r": 711.0740578628927
       },
       "ransac": {
         "used": true,
-        "inliers": 848,
+        "inliers": 962,
         "iterations": 300,
         "tolerance_px": 2.0,
-        "cx": 1023.1852368530164,
-        "cy": 1025.1491481189819,
-        "r": 681.8825567155335,
-        "inlier_fraction": 0.3862
+        "cx": 1023.4115528955997,
+        "cy": 1023.6542129243717,
+        "r": 716.5129965135617,
+        "inlier_fraction": 0.4161
       }
     },
     "source_marker": {
-      "angle_deg": 0.1081,
-      "pixels": 15826,
-      "component_px": 15826,
-      "centroid_angle_deg": 0.1262
+      "angle_deg": 0.2413,
+      "pixels": 17468,
+      "component_px": 17468,
+      "centroid_angle_deg": 0.6136
     },
-    "crop_side_px": 1407.758,
-    "visible_diameter_px_512": 492.758,
+    "crop_side_px": 1479.253,
+    "visible_diameter_px_512": 491.655,
     "centering": {
-      "cx": 255.7971,
-      "cy": 255.5097,
-      "center_offset_px_512": 0.5306,
-      "sector_fit_wobble_px_512": 6.2585
+      "cx": 255.6629,
+      "cy": 255.7298,
+      "center_offset_px_512": 0.4321,
+      "sector_fit_wobble_px_512": 8.9867
     },
     "hole_pixels": 0,
-    "marker_angle_after_deg": 0.2553,
-    "angle_error_deg": 0.2553,
+    "marker_angle_after_deg": 0.0288,
+    "angle_error_deg": 0.0288,
     "rotation_applied_deg": 0.0,
     "light_equalization": {
-      "target_luma": 42.289,
-      "gain_min": 0.86,
-      "gain_max": 1.16,
-      "blend": 0.65
+      "applied": false,
+      "reason": "v2 source texture preserved byte-for-byte"
     },
     "flat_light_before_512": {
       "sectors": {
-        "TL": 29.667,
-        "TR": 59.667,
-        "BR": 29.333,
-        "BL": 46.0
+        "TL": 35.667,
+        "TR": 43.667,
+        "BR": 32.0,
+        "BL": 28.0
       },
-      "max_minus_min": 30.334
+      "max_minus_min": 15.667
     },
     "flat_light_after_512": {
       "sectors": {
-        "TL": 32.68,
-        "TR": 32.773,
-        "BR": 32.69,
-        "BL": 32.746
+        "TL": 38.333,
+        "TR": 46.0,
+        "BR": 34.667,
+        "BL": 30.333
       },
-      "max_minus_min": 0.093
+      "max_minus_min": 15.667
     },
-    "clean_cap": {
-      "cap_pixels": 120017,
-      "matte_base_l": 32.0,
-      "micro_noise_sigma": 1.15,
-      "radial_lift": 2.2,
-      "uniformity_max_minus_min": 0.0227
-    },
-    "cap_uniformity_after": 0.0227,
-    "flat_light_uniformity_before": 30.334,
-    "flat_light_uniformity_after": 0.093,
+    "sector_uniformity": 15.667,
+    "flat_light_uniformity_before": 15.667,
+    "flat_light_uniformity_after": 15.667,
     "old_knob_black_removed": false,
     "alpha_corners": [
       0,
@@ -232,6 +225,99 @@
       0,
       0
     ]
+  },
+  "toggle_3pos": {
+    "states": {
+      "up": "sw_pos_up.png",
+      "center": "sw_pos_center.png",
+      "down": "sw_pos_down.png"
+    },
+    "native_nut_outer_diameter_px": 46.033,
+    "lever_canvas_px": 96.728,
+    "nut_alignment_error": 0.0,
+    "all_holes_filled": true,
+    "bore_no_black_hole": true,
+    "sprites": {
+      "up": {
+        "asset": "sw_pos_up.png",
+        "bytes": 35663,
+        "source_crop": [
+          168,
+          238,
+          641,
+          848
+        ],
+        "source_nut_diameter_px": 641.0,
+        "target_nut_diameter_px_256": 129.77,
+        "scale": 0.20245,
+        "nut_centre_256": [
+          128.0,
+          128.0
+        ],
+        "nut_centre_error_px": 0.0,
+        "hole_pixels": 0,
+        "bore_luma_mean": 104.709,
+        "bore_no_black_hole": true
+      },
+      "center": {
+        "asset": "sw_pos_center.png",
+        "bytes": 32295,
+        "source_crop": [
+          1039,
+          445,
+          642,
+          641
+        ],
+        "source_nut_diameter_px": 642.0,
+        "target_nut_diameter_px_256": 129.77,
+        "scale": 0.202135,
+        "nut_centre_256": [
+          128.0,
+          128.0
+        ],
+        "nut_centre_error_px": 0.0,
+        "hole_pixels": 0,
+        "bore_luma_mean": 116.8,
+        "bore_no_black_hole": true
+      },
+      "down": {
+        "asset": "sw_pos_down.png",
+        "bytes": 36457,
+        "source_crop": [
+          1911,
+          445,
+          642,
+          880
+        ],
+        "source_nut_diameter_px": 642.0,
+        "target_nut_diameter_px_256": 129.77,
+        "scale": 0.202135,
+        "nut_centre_256": [
+          128.0,
+          128.0
+        ],
+        "nut_centre_error_px": 0.0,
+        "hole_pixels": 0,
+        "bore_luma_mean": 126.742,
+        "bore_no_black_hole": true
+      }
+    }
+  },
+  "underglow": {
+    "asset": "pedal_underglow.png",
+    "bytes": 4319,
+    "size": [
+      240,
+      180
+    ],
+    "mode": "L",
+    "sigma_quarter_px": 14.0,
+    "sigma_canvas_px": 56.0,
+    "peak": 1.0,
+    "border_max": 0.0,
+    "max_step_quarter": 0.073029,
+    "max_step_canvas": 0.019608,
+    "underglow_smooth_falloff": true
   },
   "hardware": {
     "knob_sockets": [
@@ -414,9 +500,9 @@
     "fuzz_visible_diameter_px": 54.848
   },
   "assets": {
-    "count": 23,
-    "total_bytes": 4224114,
-    "total_mb": 4.028,
+    "count": 24,
+    "total_bytes": 4376388,
+    "total_mb": 4.174,
     "files": [
       {
         "name": ".gitkeep",
@@ -464,11 +550,11 @@
       },
       {
         "name": "knob_tenebrae.png",
-        "bytes": 280471
+        "bytes": 397972
       },
       {
         "name": "layout.json",
-        "bytes": 9474
+        "bytes": 9634
       },
       {
         "name": "pedal_body.png",
@@ -499,16 +585,20 @@
         "bytes": 281485
       },
       {
-        "name": "sw_lever_center.png",
-        "bytes": 28835
+        "name": "pedal_underglow.png",
+        "bytes": 4319
       },
       {
-        "name": "sw_lever_down.png",
-        "bytes": 22385
+        "name": "sw_pos_center.png",
+        "bytes": 32295
       },
       {
-        "name": "sw_lever_up.png",
-        "bytes": 22901
+        "name": "sw_pos_down.png",
+        "bytes": 36457
+      },
+      {
+        "name": "sw_pos_up.png",
+        "bytes": 35663
       }
     ]
   },
@@ -517,11 +607,13 @@
     "plate_registration_residual_lt_0p1": true,
     "plate_size_matches_body": true,
     "knob_centering_and_flatness": true,
-    "knob_clean_cap_uniform_lt_4": true,
+    "knob_texture_preserved": true,
     "emissive_bloom_3_states": true,
+    "toggle_3pos_nut_alignment": true,
+    "underglow_smooth_falloff": true,
     "topbar_reference_grid_fits_960": true,
     "fuzz_mode_3_dot_arc": true,
-    "assets_budget_le_4p3mb": true,
+    "assets_budget_le_4p35mb": true,
     "background_1440x1080": true
   },
   "pass": true

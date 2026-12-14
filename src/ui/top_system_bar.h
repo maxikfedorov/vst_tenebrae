@@ -61,6 +61,10 @@ public:
     void setLevels(float inDb, float outDb);
     void snapMetersForSnapshot(float inDb, float outDb);
     void setPresetNameOverrideForSnapshot(const juce::String& name);
+    bool miniReadoutActive() const;
+    juce::String miniReadoutText() const;
+    juce::Rectangle<float> miniReadoutBounds() const;
+    juce::Rectangle<float> presetRectForSnapshot() const;
     void setCopyFlashForSnapshot(float progress)
     {
         copyFlashSnapshot = true;
@@ -106,6 +110,7 @@ private:
     float holdIn = -100.0f, holdOut = -100.0f;
     double lastMeterMs = 0.0;
     juce::String presetOverride;
+    bool presetOverrideDirty = false;
     double copyFlashStart = 0.0;
     bool copyFlashToB = false;
     bool copyFlashSnapshot = false;

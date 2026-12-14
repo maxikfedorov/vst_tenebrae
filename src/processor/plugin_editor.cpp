@@ -31,6 +31,75 @@ const char* stateName(const juce::String& s)
 }
 } // namespace
 
+//==============================================================================
+KnobReadoutOverlay::KnobReadoutOverlay()
+{
+    setInterceptsMouseClicks(false, false);
+    setVisible(false);
+}
+
+void KnobReadoutOverlay::showReadout(const juce::String& newText, juce::Rectangle<float> anchor,
+                                     bool belowTopBar, float scale)
+{
+    if (anchor.isEmpty() || newText.isEmpty())
+    {
+        hideReadout();
+        return;
+    }
+    currentScale = juce::jmax(0.7f, scale);
+    auto font = TenebraeLookAndFeel::boldFont(12.5f * currentScale);
+    boxWidth = font.getStringWidthFloat(newText) + 18.0f * currentScale;
+    boxHeight = 19.0f * currentScale;
+    centreX = anchor.getCentreX();
+    topY = belowTopBar ? 52.0f * currentScale
+                       : anchor.getY() - 6.0f * currentScale - boxHeight;
+
+    const int parentW = getParentComponent() != nullptr ? getParentComponent()->getWidth()
+                                                        : juce::roundToInt(960.0f * currentScale);
+    const float x = juce::jlimit(8.0f * currentScale,
+                                 (float) parentW - 8.0f * currentScale - boxWidth,
+                                 centreX - boxWidth * 0.5f);
+    topY = juce::jmax(2.0f * currentScale, topY);
+    text = newText;
+    setBounds(juce::roundToInt(x), juce::roundToInt(topY),
+              juce::roundToInt(boxWidth), juce::roundToInt(boxHeight));
+    setVisible(true);
+    toFront(false);
+    repaint();
+}
+
+void KnobReadoutOverlay::hideReadout()
+{
+    if (isVisible())
+        setVisible(false);
+    text.clear();
+}
+
+void KnobReadoutOverlay::paint(juce::Graphics& g)
+{
+    if (text.isEmpty())
+        return;
+    const auto r = getLocalBounds().toFloat().reduced(0.5f);
+    g.setColour(juce::Colour(0xF0181510));
+    g.fillRoundedRectangle(r, 3.0f * currentScale);
+    g.setColour(TenebraeLookAndFeel::gold.withAlpha(0.60f));
+    g.drawRoundedRectangle(r, 3.0f * currentScale, 1.0f);
+    g.setColour(TenebraeLookAndFeel::cream);
+    g.setFont(TenebraeLookAndFeel::boldFont(12.5f * currentScale));
+    g.drawText(text, r, juce::Justification::centred, false);
+}
+
+//==============================================================================
+class TenebraeAudioProcessorEditor::ReadoutPoller : public juce::Timer
+{
+public:
+    explicit ReadoutPoller(TenebraeAudioProcessorEditor& e) : editor(e) { startTimerHz(30); }
+    void timerCallback() override { editor.updateReadoutOverlay(); }
+private:
+    TenebraeAudioProcessorEditor& editor;
+};
+
+
 struct TenebraeAudioProcessorEditor::LookAndFeelHolder
 {
     TenebraeLookAndFeel lookAndFeel;
@@ -48,6 +117,8 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
     jassert(mips.isLoaded());
     if (! mips.isLoaded())
         return;
+
+    buildUnderglowImages();
 
     topBar = std::make_unique<TopSystemBar>(proc, layout, mips);
     topBar->onStateChanged = [this] { repaint(); };
@@ -95,6 +166,12 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
         addAndMakeVisible(led);
     }
 
+    readoutOverlay = std::make_unique<KnobReadoutOverlay>();
+    addAndMakeVisible(*readoutOverlay);
+    readoutOverlay->hideReadout();
+    readoutOverlay->toFront(false);
+    readoutPoller = std::make_unique<ReadoutPoller>(*this);
+
     if (proc.tooltipsEnabled())
         tooltipWindow = std::make_unique<juce::TooltipWindow>(this, 700);
 
@@ -129,22 +206,39 @@ TenebraeAudioProcessorEditor::~TenebraeAudioProcessorEditor()
     setLookAndFeel(nullptr);
 }
 
-void TenebraeAudioProcessorEditor::drawUnderglow(juce::Graphics& g, juce::Rectangle<float> bodyRect,
-                                                 juce::Colour colour, float strength)
+void TenebraeAudioProcessorEditor::buildUnderglowImages()
 {
-    if (strength <= 0.001f)
+    const auto source = mips.getSource("pedal_underglow.png");
+    if (! source.isValid())
         return;
-    // 8 concentric rounded rectangles, 14..32 px outside the plate, with a
-    // quadratic alpha falloff and no hard outline anywhere.
-    for (int i = 7; i >= 0; --i)
+    auto tint = [&source](juce::Colour colour)
     {
-        const float t = (float) i / 7.0f;
-        const float expand = 14.0f + 18.0f * t;
-        const float alpha = (0.06f - 0.055f * t * t) * strength;
-        const auto r = bodyRect.expanded(expand * designScale, expand * designScale);
-        g.setColour(colour.withAlpha(alpha));
-        g.fillRoundedRectangle(r, 26.0f * designScale);
-    }
+        juce::Image out(juce::Image::ARGB, source.getWidth(), source.getHeight(), true);
+        juce::Image::BitmapData src(source, juce::Image::BitmapData::readOnly);
+        juce::Image::BitmapData dst(out, juce::Image::BitmapData::writeOnly);
+        for (int y = 0; y < out.getHeight(); ++y)
+            for (int x = 0; x < out.getWidth(); ++x)
+            {
+                const auto a = src.getPixelColour(x, y).getAlpha();
+                dst.setPixelColour(x, y, colour.withAlpha(a));
+            }
+        return out;
+    };
+    underglowAmber = tint(TenebraeLookAndFeel::amber);
+    underglowOrange = tint(TenebraeLookAndFeel::orange);
+    underglowCrimson = tint(TenebraeLookAndFeel::crimson);
+}
+
+void TenebraeAudioProcessorEditor::drawUnderglow(juce::Graphics& g, const juce::Image& image,
+                                                 float strength)
+{
+    if (strength <= 0.001f || ! image.isValid())
+        return;
+    g.setColour(juce::Colours::white);
+    g.setOpacity(juce::jlimit(0.0f, 1.0f, strength));
+    g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+    g.drawImage(image, juce::Rectangle<float>(0.0f, 0.0f, (float) getWidth(), (float) getHeight()));
+    g.setOpacity(1.0f);
 }
 
 void TenebraeAudioProcessorEditor::drawEmissiveBloom(juce::Graphics& g,
@@ -278,13 +372,14 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     const bool boilOn = proc.parameters().getRawParameterValue("CORE_BOIL_ON")->load() > 0.5f;
     const bool clankOn = proc.parameters().getRawParameterValue("CORE_CLANK_ON")->load() > 0.5f;
     const juce::String visualState = forcedState.isNotEmpty() ? forcedState : targetState_;
-    const juce::Colour underColour = visualState == "eclipse" || visualState == "skull_peak"
-                                         ? TenebraeLookAndFeel::crimson
-                                     : visualState == "boil" ? TenebraeLookAndFeel::orange
-                                     : clankOn ? TenebraeLookAndFeel::amber
-                                               : TenebraeLookAndFeel::background;
-    const float underStrength = visualState == "v1" ? (clankOn ? 0.55f : 0.0f) : 1.0f;
-    drawUnderglow(g, bodyRect, underColour, underStrength);
+    const float reactive = forcedState.isNotEmpty() && forcedReactive01 >= 0.0f
+                               ? forcedReactive01
+                               : (proc.reactiveArtworkEnabled() ? smoothedReactive : 0.0f);
+    const juce::Image* underglow = visualState == "eclipse" || visualState == "skull_peak"
+                                       ? &underglowCrimson
+                                   : visualState == "boil" ? &underglowOrange
+                                                           : &underglowAmber;
+    drawUnderglow(g, *underglow, 0.14f + reactive * 0.24f);
 
     auto plateImage = [&](const juce::String& state)
     {
@@ -315,9 +410,6 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     if (targetState_ != fromState)
         drawPlate(targetState_, fadeProgress);
 
-    const float reactive = forcedState.isNotEmpty() && forcedReactive01 >= 0.0f
-                               ? forcedReactive01
-                               : (proc.reactiveArtworkEnabled() ? smoothedReactive : 0.0f);
     const bool boilVisual = forcedState.isNotEmpty() ? forcedState != "v1" : boilOn;
     // Live emissive glow on the knight: steel glints on CLANK, lava/fire/eyes
     // heat up with the smoothed audio level on BOIL / ECLIPSE.
@@ -354,19 +446,25 @@ void TenebraeAudioProcessorEditor::applyLayout()
     {
         const auto& spec = layout.knobs[(size_t) i];
         const float d = spec.spriteSize * s;
+        const float pad = 8.0f * s;
         const float cx = spec.center.x * s, cy = spec.center.y * s;
         knobs[i]->setDesignScale(s);
-        knobs[i]->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
-                            juce::roundToInt(d), juce::roundToInt(d));
+        knobs[i]->setBounds(juce::roundToInt(cx - d * 0.5f - pad),
+                            juce::roundToInt(cy - d * 0.5f - pad),
+                            juce::roundToInt(d + 2.0f * pad),
+                            juce::roundToInt(d + 2.0f * pad));
     }
 
     if (fuzzKnob != nullptr)
     {
         const float d = layout.fuzz.spriteSize * s;
+        const float pad = 8.0f * s;
         const float cx = layout.fuzz.center.x * s, cy = layout.fuzz.center.y * s;
         fuzzKnob->setDesignScale(s);
-        fuzzKnob->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
-                            juce::roundToInt(d), juce::roundToInt(d));
+        fuzzKnob->setBounds(juce::roundToInt(cx - d * 0.5f - pad),
+                            juce::roundToInt(cy - d * 0.5f - pad),
+                            juce::roundToInt(d + 2.0f * pad),
+                            juce::roundToInt(d + 2.0f * pad));
     }
 
     if (toggle != nullptr)
@@ -415,6 +513,27 @@ void TenebraeAudioProcessorEditor::ensureArtworkAnimation()
     startTimerHz(60);
 }
 
+void TenebraeAudioProcessorEditor::updateReadoutOverlay()
+{
+    if (readoutOverlay == nullptr)
+        return;
+    for (auto* knob : knobs)
+        if (knob->readoutActive())
+        {
+            readoutOverlay->showReadout(knob->readoutText(), knob->visibleBoundsInParent(),
+                                        false, designScale);
+            return;
+        }
+    if (topBar != nullptr && topBar->miniReadoutActive())
+    {
+        auto b = topBar->miniReadoutBounds();
+        b.translate((float) topBar->getX(), (float) topBar->getY());
+        readoutOverlay->showReadout(topBar->miniReadoutText(), b, true, designScale);
+        return;
+    }
+    readoutOverlay->hideReadout();
+}
+
 void TenebraeAudioProcessorEditor::setSnapshotState(const juce::String& state, float reactive01)
 {
     stopTimer();
@@ -424,6 +543,44 @@ void TenebraeAudioProcessorEditor::setSnapshotState(const juce::String& state, f
     fadeProgress = 1.0f;
     smoothedReactive = forcedReactive01;
     repaint();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotKnobReadout(const juce::String& knobId)
+{
+    for (auto* knob : knobs)
+        knob->setForceReadoutForSnapshot(knob->parameterId() == knobId);
+    updateReadoutOverlay();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotFuzzHover(bool on)
+{
+    if (fuzzKnob != nullptr)
+        fuzzKnob->setForceReadoutForSnapshot(on);
+    updateReadoutOverlay();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotAB(bool showB)
+{
+    if (proc.isShowingB() != showB)
+        proc.toggleAB();
+    if (topBar != nullptr)
+        topBar->refreshState();
+}
+
+bool TenebraeAudioProcessorEditor::readoutVisibleForSnapshot() const
+{
+    return readoutOverlay != nullptr && readoutOverlay->isVisible()
+           && readoutOverlay->currentText().isNotEmpty();
+}
+
+juce::String TenebraeAudioProcessorEditor::readoutTextForSnapshot() const
+{
+    return readoutOverlay != nullptr ? readoutOverlay->currentText() : juce::String();
+}
+
+juce::Rectangle<int> TenebraeAudioProcessorEditor::readoutBoundsForSnapshot() const
+{
+    return readoutOverlay != nullptr ? readoutOverlay->getBounds() : juce::Rectangle<int>();
 }
 
 void TenebraeAudioProcessorEditor::setSnapshotFuzz(int index)

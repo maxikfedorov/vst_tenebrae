@@ -40,12 +40,25 @@ public:
     void setDesignScale(float scale) { designScale = scale; repaint(); }
     void setForceReadoutForSnapshot(bool on) { forceReadout = on; repaint(); }
     float normalised() const noexcept { return norm; }
+    const juce::String& parameterId() const noexcept { return paramId; }
+
+    bool readoutActive() const noexcept { return ! discrete && (hover || dragging || forceReadout); }
+    juce::String readoutText() const;
+    float visibleDiameterPx() const noexcept
+    {
+        return (discrete ? fuzz.visibleDiameter : knob.visibleDiameter) * designScale;
+    }
+    juce::Rectangle<float> visibleBoundsInParent() const
+    {
+        const float d = visibleDiameterPx();
+        auto r = getBounds().toFloat();
+        return { r.getCentreX() - d * 0.5f, r.getCentreY() - d * 0.5f, d, d };
+    }
 
 private:
     void setNorm(float newNorm, bool partOfGesture);
     void setDiscreteIndex(int index, bool complete);
     void paintSpecular(juce::Graphics&, juce::Point<float> centre, float diameter) const;
-    juce::String readoutText() const;
     float currentAngleDeg() const;
 
     juce::AudioProcessorValueTreeState& apvts;

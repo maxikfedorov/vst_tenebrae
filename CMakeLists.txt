@@ -94,6 +94,8 @@ target_compile_definitions(tenebrae_ui PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
+    JUCE_DISPLAY_SPLASH_SCREEN=0
+    JUCE_REPORT_APP_USAGE=0
 )
 target_compile_options(tenebrae_ui PRIVATE ${TENEBRAE_ARCH_FLAGS})
 
@@ -117,6 +119,8 @@ target_compile_definitions(TenebraePlugin PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
+    JUCE_DISPLAY_SPLASH_SCREEN=0
+    JUCE_REPORT_APP_USAGE=0
 )
 target_compile_options(TenebraePlugin PRIVATE ${TENEBRAE_ARCH_FLAGS})
 
@@ -180,7 +184,10 @@ if(NOT CMAKE_CROSSCOMPILING)
     add_executable(tenebrae_ui_snapshot src/cli/tenebrae_ui_snapshot.cpp)
     target_link_libraries(tenebrae_ui_snapshot PRIVATE TenebraePlugin juce::juce_audio_utils juce::juce_gui_extra)
     target_compile_options(tenebrae_ui_snapshot PRIVATE ${TENEBRAE_ARCH_FLAGS})
-    target_compile_definitions(tenebrae_ui_snapshot PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1)
+    target_compile_definitions(tenebrae_ui_snapshot PRIVATE
+        JUCE_MODAL_LOOPS_PERMITTED=1
+        JUCE_DISPLAY_SPLASH_SCREEN=0
+        JUCE_REPORT_APP_USAGE=0)
 
     # NAM is Linux-only and never linked into the plugin or Windows targets.
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND EXISTS "${NAM_DIR}/NAM/get_dsp.cpp")

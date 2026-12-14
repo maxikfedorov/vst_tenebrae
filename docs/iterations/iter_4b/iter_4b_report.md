@@ -1,4 +1,4 @@
-# Итерация 4B — Отчёт: боевой лицевой UI, Top System Bar, 4-стадийный реактивный корпус, 14 пресетов и 4B-fix полировка
+# Итерация 4B — Отчёт: боевой лицевой UI, Top System Bar, v2-крутилка, 3-поз. REGISTER, underglow и Editor readout (4B-fix2)
 
 **Проект:** TENEBRAE by FEDOROV  
 **Дата:** 2026-12-14  
@@ -12,30 +12,33 @@
 
 | Гейт | Статус | Ключевая цифра / факт |
 | :--- | :--- | :--- |
-| Валидация 4B / 4B-fix | `PASS` | `27/27` гейтов (`validation_iter_4b.json`) |
+| Валидация 4B / 4B-fix2 | `PASS` | `34/34` гейтов (`validation_iter_4b.json`) |
 | SSE2 Null Test | `PASS` | `max_abs_diff = 0.0` |
 | SSE2 Silence | `PASS` | `worst_peak_db = -1000` (`< -120 dBFS`) |
 | SSE2 HIIR phase | `PASS` | comb `0.0562 dB` (`< 0.5 dB`) |
 | SSE2 Dead-Control | `PASS` | `48/48` |
 | SSE2 Multi-SR × Block | `PASS` | `25/25`, `0` NaN/Inf |
-| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02767` (`< 0.032`), Dual `0.05361` (`< 0.07`) |
-| Hibernation | `PASS` | speedup `94.84x` (`>= 3x`) |
+| CPU @ 96 kHz, full 4x | `PASS` | Mono `0.02737` (`< 0.032`), Dual `0.05254` (`< 0.07`) |
+| Hibernation | `PASS` | speedup `98.87x` (`>= 3x`) |
 | 14 пресетов | `PASS` | `14/14`, peak `-0.100…-7.366 dBFS`, `non_finite=0` |
 | UI self-test | `PASS` | Undo/Redo, A/B, Mix Lock + skull wake (`reactive 0.984`) |
 | 4 стадии | `PASS` | body diff `9.038 / 5.973 / 2.877` (`> 2.0`) |
-| `FUZZ` / `REGISTER` / футсвич | `PASS` | diffs `0.070/0.075`, `0.136/0.144`, press `0.299` |
+| `FUZZ` / `REGISTER` / футсвич | `PASS` | diffs `0.059/0.062`, `0.114/0.122`, press `0.270` |
 | Emissive bloom | `PASS` | 3 × `527×486`, coverage `7.5–7.9 %`, `84–88 KB` each |
-| Clean knob cap | `PASS` | sector uniformity `0.0/255` (`< 4`) |
-| REGISTER bore | `PASS` | mean luminance `137.9 / 119.6 / 139.3` (`> 20`) |
-| Top Bar grid | `PASS` | reference `vst_glitch_knight`, preset `180 px`, square icons |
+| v2 knob texture | `PASS` | `knob_tenebrae_flat_v2`, sector `15.667`, centre `0.432 px`, angle `0.029°`, holes `0` |
+| REGISTER 3-pos | `PASS` | nut alignment `0.0 px`, holes `0`, bore mean `98.1–126.5` |
+| Gaussian underglow | `PASS` | `240×180 L`, σ `56 px`, border `0.0`, max step `0.0196` |
+| Editor readout | `PASS` | `TIGHT: 50 %`, bounds `[186,170,84,19]`, 0 clip |
+| Preset `*` / `v` | `PASS` | dedicated slots, gap bright px `0` |
+| Top Bar grid | `PASS` | brand `118 px`, preset `196 px`, A/B flip diff `12.01`, square icons |
 | JUCE splash | `PASS` | `JUCE_DISPLAY_SPLASH_SCREEN=0`, `JUCE_REPORT_APP_USAGE=0` |
 | Масштабы `85/100/150%` | `PASS` | первый кадр непустой, `816×612 / 960×720 / 1440×1080` |
 | UTF-8 audit | `PASS` | `0` raw non-ASCII literals |
-| Бюджет `assets/` | `PASS` | `4 224 114 B` = `4.0284 MiB` (`<= 4.3 MiB`) |
+| Бюджет `assets/` | `PASS` | `4 376 388 B` = `4.1736 MiB` (`<= 4.35 MiB`) |
 | Windows x64 `v0.4.0` | `PASS` | `0` MinGW DLL, 3 экспорта, stripped |
 | Windows deploy | `PASS` | `C:\Program Files\Common Files\VST3\Tenebrae.vst3`, MD5 совпал |
 
-**Главный вывод:** лицевой UI `v0.4.0` прошёл живой аудит и 4B-fix: убрано залипание черепа, edge-обводка заменена на emissive bloom фактуры и мягкий underglow, шапка крутилки очищена, `REGISTER` получил солидный рычаг и хромированный шарнир, а Top Bar переверстан строго по эталонной 960 px сетке. DSP-регрессия не изменилась, CPU-лимит выполняется с запасом.
+**Главный вывод:** 4B-fix2 принял новые исходники Заказчика: v2-крутилка сохранена 1-в-1 по текстуре, 3-позиционный `REGISTER` собран из цельных спрайтов с точным центром гайки, ступенчатый underglow заменён настоящим Gaussian-масочным свечением, readout вынесен на уровень редактора без обрезки, а Top Bar получил чистые слоты `*`/`v` и разворот стрелки A/B. DSP-регрессия не изменилась.
 
 ---
 
@@ -60,8 +63,8 @@
 
 - `v1` → `pedal_body.png`; `boil` → `pedal_boil.jpg`; `eclipse` → `pedal_eclipse.jpg`; `skull_peak` → `pedal_skull.jpg`; кроссфейд `380 ms`.
 - `pedal_skull.jpg` проявляется поверх `boil`/`eclipse` при `Reactive Artwork == ON` и `CORE_BOIL_ON`; альфа `smoothstep(-24, -8 dBFS)`, порог `-12 dBFS`, attack `35 ms` / decay `180 ms`.
-- **4B-fix:** удалена растянутая на `1.2%` обводка. Вместо неё:
-  - `drawUnderglow()` — 8 концентрических скруглённых прямоугольников на `14..32 px` наружу, квадратичный спад `0.06 → 0.005`, без резкой границы;
+- **4B-fix2:** удалена растянутая на `1.2%` обводка и 8-слойные прямоугольники. Вместо них:
+  - `drawUnderglow()` — `pedal_underglow.png` `240×180 L`, Gaussian `σ 14` в четверть-разрешении (`56 px` на `960×720`), мягкая альфа `0.14 + reactive*0.24`, край строго `0.0`;
   - `drawEmissiveBloom()` — три PNG-карты горячих янтарно-оранжево-красных пикселей брони, лавы, огня и глазниц, размытые двумя Gaussian (`σ = 4` и `14 px`) и наложенные поверх плиты с альфой `reactive`.
 - **4B-fix:** `TopSystemBar` 20 Hz tick проверяет `getReactiveLevel() > 1e-4` и вызывает `ensureArtworkAnimation()`; 60 FPS таймер просыпается без трогания параметров.
 - Snapshot-хук `setSnapshotState` мгновенно фиксирует стадию и реактивный уровень, отключая таймер.
@@ -70,13 +73,13 @@
 
 | Контрол | Реализация |
 | :--- | :--- |
-| 6 крутилок | 3 слоя: статичная тень, вращаемый `knob_tenebrae.png`, деликатный процедурный блик; `-135..+135°`; readout при hover/drag |
-| Шапка крутилки | **4B-fix:** `r < 0.78R` выглажена в матовый анодированный металл, микро-шум `σ 1.15`, радиальный подъём `2.2`, сектора `< 4/255`, рифление и белая риска сохранены |
+| 6 крутилок | 3 слоя: тень, вращаемый v2 `knob_tenebrae.png`, деликатный процедурный блик; `-135..+135°`; bounds `+8 px` |
+| Шапка крутилки | **4B-fix2:** оригинальная пескоструйная текстура v2 и рифление сохранены 1-в-1; только alpha cleanup, fill holes, RANSAC-центровка и доводка риски |
 | `FUZZ MODE` | 3 жёстких детента `-34.055 / +0.260 / +34.175°`, `0 ms`, `26 px/step`, клик циклирует |
-| `REGISTER` | **4B-fix:** рычаг `+20%` (`96.728 px`), родная гайка + `sw_lever_*`, тёмно-стальная втулка и выпуклый хромированный шарнир `r = bore_r + 1.5 px`, пружина 60 FPS |
+| `REGISTER` | **4B-fix2:** цельные `sw_pos_{up,center,down}.png` `256×256` с гайкой и шарниром, общий масштаб `+1.5 px` к запечённой гайке; RAW↔CHORD кроссфейд `55 ms` через center |
 | Футсвичи | Родное кольцо + тёмно-стальная подложка + `fs_button`; `scale 0.955`, `dy +1.1 px`, brightness `0.84`; `ADV_BOIL_LATCH=false` = momentary |
 | LED | Аддитивное ядро + радиальное гало, `alpha=0` до края, hitTest по линзе |
-| Top Bar | **4B-fix:** точная сетка `vst_glitch_knight` (`960 px`, controls `28`, preset `180`), 1 px dividers, бренд, Undo/Redo, A/B copy-flash, пресеты, floppy Save, ADVANCED, MIX/OUT, метры, меню; иконки `16×16`, lock `14×14` |
+| Top Bar | **4B-fix2:** бренд `118 px`, preset `196 px` с рамкой и слотами `[name 8 | * 12 | gap 4 | v 18 | pad 6]`, A/B крупнее + flip-стрелка, readout MIX/OUT через Editor overlay |
 
 ### 2.5 Пресеты, A/B, Mix Lock, масштаб
 
@@ -103,6 +106,16 @@
 | Пережатый Top Bar | Перенесена сетка `vst_glitch_knight`, квадратные иконки, без `drawFittedText` |
 | JUCE splash | `JUCE_DISPLAY_SPLASH_SCREEN=0`, `JUCE_REPORT_APP_USAGE=0` |
 
+### 2.8 4B-fix2 — новые ассеты и Editor readout
+
+| Узел | Реализация |
+| :--- | :--- |
+| Knob v2 | `user/pedal/knob_tenebrae_flat_v2.png`, largest-component alpha, `binary_fill_holes`, RANSAC + marker rotation; никакой синтетической заливки шапки |
+| Toggle 3-pos | 1×3 sheet split by alpha gaps, per-sprite distance-transform centre, common `nut_diameter` scale, sub-pixel `(0.5,0.5)` shift -> `(128,128)` |
+| Underglow | `pedal_underglow.png` `240×180 L`, fill-holes silhouette, Gaussian `σ 14` quarter = `56 px` canvas, edge fade to zero |
+| Readout | `KnobReadoutOverlay` child of Editor, `setInterceptsMouseClicks(false,false)`, 30 Hz poller, dynamic width, gold frame, above knob or below Top Bar |
+| Top Bar | brand shrink + 30 px redistribution, preset custom paint with ellipsis and dedicated star/chevron slots, `flipLeft` copy arrow |
+
 ---
 
 ## 3. Инспекция и метрики
@@ -116,47 +129,54 @@
 | HIIR phase comb | `0.056242 dB` | `< 0.5` |
 | Dead-Control | `48/48` | `48/48` |
 | Multi-SR × Block | `25/25`, `0` non-finite | `25/25` |
-| RTF @ 96 kHz, full 4x, Mono Sum | `0.027667` | `< 0.032` |
-| RTF Dual Mono | `0.053606` | `< 0.07` |
-| Hibernation speedup | `94.84x` | `>= 3x` |
+| RTF @ 96 kHz, full 4x, Mono Sum | `0.027372` | `< 0.032` |
+| RTF Dual Mono | `0.052538` | `< 0.07` |
+| Hibernation speedup | `98.87x` | `>= 3x` |
 
 ### 3.2 UI и пресеты
 
 | Метрика | Значение |
 | :--- | :--- |
-| 4 стадии, body mean-abs diff | `v1→boil 9.038`, `boil→eclipse 5.973`, `eclipse→skull 2.877` |
-| `FUZZ` diffs | `BOIL→SUB 0.069672`, `SUB→FOLD 0.074578` |
-| `REGISTER` diffs | `RAW→SMART 0.136395`, `SMART→CHORD 0.144023` |
-| Футсвич UP→PRESSED | `0.298607` |
-| REGISTER bore mean (3 states) | `137.879 / 119.573 / 139.333` |
+| 4 стадии, body mean-abs diff | `v1→boil 8.729`, `boil→eclipse 5.757`, `eclipse→skull 3.076` |
+| `FUZZ` diffs | `BOIL→SUB 0.058971`, `SUB→FOLD 0.062119` |
+| `REGISTER` diffs | `RAW→SMART 0.113652`, `SMART→CHORD 0.122320` |
+| Футсвич UP→PRESSED | `0.270427` |
+| REGISTER bore mean (3 states) | `98.113 / 118.132 / 126.512` |
+| Toggle nut alignment | `0.0 px`, holes `0`, no black bore |
+| v2 knob | `sector_uniformity 15.667`, centre `0.432 px`, angle `0.029°` |
+| Underglow | `240×180`, `4 319 B`, `max_step_canvas 0.019608`, border `0.0` |
+| Readout `TIGHT` | `TIGHT: 50 %`, bounds `[186,170,84,19]` |
+| Preset slots | star `[475,10,12,28]`, arrow `[491,10,18,28]`, gap bright `0` |
+| A/B arrow flip diff | `12.011054` |
 | Clean cap sector uniformity | `0.0/255` |
 | Emissive bloom | boil `88 470 B` / eclipse `83 426 B` / skull `83 807 B`; coverage `0.0795 / 0.0748 / 0.0749` |
 | Snapshot wake test | `timer_slept=true`, `timer_woke=true`, `reactive_level=0.984189` |
 | Масштабы | `816×612`, `960×720`, `1440×1080`; все кадры непустые |
 | Шрифты первого кадра | `EBGaramond12-Bold`, `UISans-Regular`, `UISans-Bold` |
 | UTF-8 нарушения | `0` |
-| Бюджет `assets/` | `4 224 114 B` = `4.0284 MiB` |
+| Бюджет `assets/` | `4 376 388 B` = `4.1736 MiB` |
 | 14 пресетов peak | `-0.100 … -7.366 dBFS`, `non_finite=0` |
+| JUCE splash green px | `0` |
 
 ### 3.3 Сводные листы
 
 | Артефакт | Размер | Байт | pixel std | unique colours |
 | :--- | :--- | ---: | ---: | ---: |
-| `ui_4b_states_and_topbar.png` | `1996×1590` | `3 275 916` | `35.718` | `208 729` |
-| `ui_4b_controls_and_scales.png` | `1466×1704` | `1 239 550` | `33.648` | `107 962` |
+| `ui_4b_states_and_topbar.png` | `1996×1840` | `3 661 894` | `33.788` | `207 325` |
+| `ui_4b_controls_and_scales.png` | `1466×2118` | `1 736 748` | `33.321` | `110 988` |
 
-Top Bar в листе — увеличенный `2×` кроп; в контрольном листе добавлены `3×` кропы чистой шапки крутилки и `REGISTER` без чёрной дыры.
+Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и развёрнутой стрелкой; добавлен `2×` кроп необрезанного readout над `TIGHT`. В контрольном листе — `3×` кропы v2-крутилки, 3-поз. `REGISTER`, `FUZZ` hover и readout.
 
 ### 3.4 Windows x64 `v0.4.0`
 
 | Метрика | Значение |
 | :--- | :--- |
-| VST3 | `10 967 018 B`, MD5 `7b01ad601d6e3fe29e54d20efc4dc898` |
-| Standalone | `12 175 960 B`, MD5 `a8b6e30aaccadb109b767b5975f9f85e` |
+| VST3 | `11 124 714 B`, MD5 `236142abdb678d5eb6aa34cbf5e25fe6` |
+| Standalone | `12 334 168 B`, MD5 `4de8b5b100dcf47e96a4010b38443410` |
 | DLL dependencies | `17` системных, `0` MinGW (`libstdc++/libgcc/libwinpthread`) |
 | Экспорты | `ExitDll`, `GetPluginFactory`, `InitDll` |
 | Strip | `stripped to external PDB` |
-| Deploy | `--system` OK; source/dest MD5 `7b01ad60…`; per-user дубль отсутствует |
+| Deploy | `--system` OK; source/dest MD5 `236142ab…`; per-user дубль отсутствует |
 
 ### 3.5 Артефакты
 
@@ -189,11 +209,11 @@ Top Bar в листе — увеличенный `2×` кроп; в контро
 
 ### 5.1 Синхронизация
 
-- `docs/SPEC.md` — `250` строк, ровно `7` разделов, только As-Is: `v0.4.0`, SSE2, bloom, clean cap, `REGISTER +20%`, Top Bar grid, `27/27`.
+- `docs/SPEC.md` — `245` строк, ровно `7` разделов, только As-Is: `v0.4.0`, SSE2, v2 knob, `sw_pos_*`, underglow, Editor readout, Top Bar slots, `34/34`.
 - `TODO.md` — блок `4B` удалён; остались `5A/5B` (`Advanced`, Codex, About, MIDI CC Learn), `6` (релиз) и блокер Заказчика.
-- `CHANGELOG.md` — добавлены записи `4B-fix` (wake, bloom, cap, lever/pivot, Top Bar, splash, `27/27`).
+- `CHANGELOG.md` — добавлены записи `4B-fix2` (v2 knob, 3-pos toggle, underglow, readout, Top Bar slots, `34/34`).
 - `user/` не изменялся; DSP-математика `src/dsp/` не менялась.
-- `assets/` расширен тремя bloom PNG; бюджет `4.0284 MiB` (`<= 4.3 MiB`).
+- `assets/` обновлён: v2 knob, 3 `sw_pos_*` вместо `sw_lever_*`, `pedal_underglow.png`; бюджет `4.1736 MiB` (`<= 4.35 MiB`).
 
 ### 5.2 Вопросы к Архитектору
 

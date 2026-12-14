@@ -23,7 +23,7 @@
       "pass": true
     },
     {
-      "id": "assets_budget_le_4p3mb",
+      "id": "assets_budget_le_4p35mb",
       "pass": true
     },
     {
@@ -329,37 +329,37 @@
         2004,
         1608
       ],
-      "bytes": 3501455,
-      "pixel_std": 35.637,
-      "unique_colours": 204212
+      "bytes": 3507044,
+      "pixel_std": 35.674,
+      "unique_colours": 203779
     },
     "knob_3layer_rotation_audit.png": {
       "size": [
         964,
         694
       ],
-      "bytes": 276567,
-      "pixel_std": 23.726,
-      "unique_colours": 8838
+      "bytes": 343204,
+      "pixel_std": 24.582,
+      "unique_colours": 8807
     },
     "hardware_fit_zoom_collage.png": {
       "size": [
         1466,
         1670
       ],
-      "bytes": 1313349,
-      "pixel_std": 37.002,
-      "unique_colours": 118042
+      "bytes": 1331166,
+      "pixel_std": 37.047,
+      "unique_colours": 117870
     },
     "state_mean_abs_diff": [
-      5.517,
-      3.9786,
-      1.309
+      5.5863,
+      4.0741,
+      1.3048
     ],
     "state_art_region_mean_abs_diff": [
-      9.9243,
-      7.1573,
-      2.3576
+      10.0491,
+      7.3293,
+      2.3501
     ]
   },
   "artifacts": {

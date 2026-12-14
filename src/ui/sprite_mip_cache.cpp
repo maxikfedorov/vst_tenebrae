@@ -30,9 +30,11 @@ const AssetRef kAssets[] = {
     { "bg_tenebrae.jpg", BinaryData::bg_tenebrae_jpg, BinaryData::bg_tenebrae_jpgSize, true },
     { "knob_tenebrae.png", BinaryData::knob_tenebrae_png, BinaryData::knob_tenebrae_pngSize, true },
     { "fs_button.png", BinaryData::fs_button_png, BinaryData::fs_button_pngSize, true },
-    { "sw_lever_up.png", BinaryData::sw_lever_up_png, BinaryData::sw_lever_up_pngSize, true },
-    { "sw_lever_center.png", BinaryData::sw_lever_center_png, BinaryData::sw_lever_center_pngSize, true },
-    { "sw_lever_down.png", BinaryData::sw_lever_down_png, BinaryData::sw_lever_down_pngSize, true },
+    { "sw_pos_up.png", BinaryData::sw_pos_up_png, BinaryData::sw_pos_up_pngSize, true },
+    { "sw_pos_center.png", BinaryData::sw_pos_center_png, BinaryData::sw_pos_center_pngSize, true },
+    { "sw_pos_down.png", BinaryData::sw_pos_down_png, BinaryData::sw_pos_down_pngSize, true },
+    { "pedal_underglow.png", BinaryData::pedal_underglow_png,
+      BinaryData::pedal_underglow_pngSize, true },
     { "icon_undo.png", BinaryData::icon_undo_png, BinaryData::icon_undo_pngSize, true },
     { "icon_redo.png", BinaryData::icon_redo_png, BinaryData::icon_redo_pngSize, true },
     { "icon_lock_closed.png", BinaryData::icon_lock_closed_png, BinaryData::icon_lock_closed_pngSize, true },
@@ -52,6 +54,25 @@ juce::Image toArgb(juce::Image image)
     juce::Graphics g(out);
     g.drawImage(image, juce::Rectangle<float>(0.0f, 0.0f, (float) out.getWidth(),
                                               (float) out.getHeight()));
+    return out;
+}
+
+juce::Image toArgbMask(juce::Image image)
+{
+    if (! image.isValid())
+        return {};
+    juce::Image out(juce::Image::ARGB, image.getWidth(), image.getHeight(), true);
+    juce::Image::BitmapData src(image, juce::Image::BitmapData::readOnly);
+    juce::Image::BitmapData dst(out, juce::Image::BitmapData::writeOnly);
+    for (int y = 0; y < out.getHeight(); ++y)
+        for (int x = 0; x < out.getWidth(); ++x)
+        {
+            const auto c = src.getPixelColour(x, y);
+            const auto v = juce::jlimit(0, 255, juce::roundToInt(
+                (0.2126f * c.getFloatRed() + 0.7152f * c.getFloatGreen()
+                 + 0.0722f * c.getFloatBlue()) * 255.0f));
+            dst.setPixelColour(x, y, juce::Colours::white.withAlpha((juce::uint8) v));
+        }
     return out;
 }
 
@@ -88,7 +109,10 @@ void SpriteMipCache::loadAll()
         jassert(image.isValid());
         if (! image.isValid())
             continue;
-        add(a.name, toArgb(image), a.buildLevels);
+        if (juce::String(a.name) == "pedal_underglow.png")
+            add(a.name, toArgbMask(image), a.buildLevels);
+        else
+            add(a.name, toArgb(image), a.buildLevels);
     }
 
     // Full-plate JPEGs are clipped by the body alpha once, here.
