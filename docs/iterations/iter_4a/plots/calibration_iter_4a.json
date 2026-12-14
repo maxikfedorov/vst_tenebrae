@@ -501,7 +501,7 @@
   },
   "assets": {
     "count": 24,
-    "total_bytes": 4376388,
+    "total_bytes": 4376386,
     "total_mb": 4.174,
     "files": [
       {
@@ -554,7 +554,7 @@
       },
       {
         "name": "layout.json",
-        "bytes": 9634
+        "bytes": 9632
       },
       {
         "name": "pedal_body.png",

@@ -13,7 +13,7 @@
 
 ## Итерация 6 — финальный QA, медиа-витрина, NSIS и релиз `v1.0.0`
 
-- [ ] Живой тест `v0.4.0` (4B-fix2) в Ableton Live: v2-крутилки, 3-поз. `REGISTER`, underglow, readout, Top Bar; деплой ожидает закрытия Ableton (`891a05d1…`).
+- [ ] Живой тест `v0.4.0` (4B-fix2) в Ableton Live: v2-крутилки, 3-поз. `REGISTER`, underglow, readout, Top Bar; деплой выполнен (`56a7021c…`).
 - [ ] Пройти `44.1..192 kHz × 16..4096`, CPU/Hibernation аудит и подтвердить `0` MinGW DLL.
 - [ ] Подготовить `README.md`, `LICENSE`, UI-скриншоты, NSIS `Setup.exe`, `Portable.zip`, `SHA256SUMS.txt` и тег `v1.0.0`.
 

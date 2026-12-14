@@ -329,9 +329,9 @@
         2004,
         1608
       ],
-      "bytes": 3507044,
-      "pixel_std": 35.674,
-      "unique_colours": 203779
+      "bytes": 3506629,
+      "pixel_std": 35.607,
+      "unique_colours": 203770
     },
     "knob_3layer_rotation_audit.png": {
       "size": [
@@ -347,9 +347,9 @@
         1466,
         1670
       ],
-      "bytes": 1331166,
-      "pixel_std": 37.047,
-      "unique_colours": 117870
+      "bytes": 1331103,
+      "pixel_std": 37.038,
+      "unique_colours": 117862
     },
     "state_mean_abs_diff": [
       5.5863,

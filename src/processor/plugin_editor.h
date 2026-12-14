@@ -61,6 +61,7 @@ public:
 
     /** 4B-fix2 snapshot hooks for readout / A>B direction audits. */
     void setSnapshotKnobReadout(const juce::String& knobId);
+    void setSnapshotKnobOutline(const juce::String& knobId, float radiusScale, float thickness);
     void setSnapshotFuzzHover(bool on);
     void setSnapshotAB(bool showB);
     bool readoutVisibleForSnapshot() const;

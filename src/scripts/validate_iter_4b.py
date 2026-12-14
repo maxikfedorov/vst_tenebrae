@@ -274,9 +274,9 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
     grid_ok = all(0 <= e["rect"][0] and e["rect"][0] + e["rect"][2] <= 960
                   and e["rect"][1] >= 0 and e["rect"][1] + e["rect"][3] <= 48
                   for e in tb.values())
-    grid_ok = grid_ok and tb["preset"]["rect"][2] == 216 \
+    grid_ok = grid_ok and tb["preset"]["rect"][2] == 232 \
         and all(tb[k]["rect"][2] == tb[k]["rect"][3] for k in ("undo", "redo", "save")) \
-        and tb["undo"]["rect"][0] == 134 and tb["menu"]["rect"][0] == 934
+        and tb["undo"]["rect"][0] == 106 and tb["menu"]["rect"][0] == 934
 
     gates = {
         "utf8_source_audit": len(utf8_violations) == 0,

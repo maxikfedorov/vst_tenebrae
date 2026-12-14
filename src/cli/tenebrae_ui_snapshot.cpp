@@ -37,6 +37,9 @@ struct Options
     int scale = 0;
     int presetIndex = -1;
     std::string readoutId;
+    std::string outlineKnob;
+    float outlineRadius = 0.0f;
+    float outlineThickness = 0.0f;
     std::string abSlot;
     bool fuzzHover = false;
     bool pressed = false;
@@ -171,6 +174,9 @@ int main(int argc, char** argv)
         else if (a == "--scale" && i + 1 < argc) opt.scale = std::stoi(argv[++i]);
         else if (a == "--preset-index" && i + 1 < argc) opt.presetIndex = std::stoi(argv[++i]);
         else if (a == "--readout") next(opt.readoutId);
+        else if (a == "--outline-knob") next(opt.outlineKnob);
+        else if (a == "--outline-radius" && i + 1 < argc) opt.outlineRadius = std::stof(argv[++i]);
+        else if (a == "--outline-thickness" && i + 1 < argc) opt.outlineThickness = std::stof(argv[++i]);
         else if (a == "--ab") next(opt.abSlot);
         else if (a == "--fuzz-hover") opt.fuzzHover = true;
         else if (a == "--pressed") opt.pressed = true;
@@ -182,6 +188,7 @@ int main(int argc, char** argv)
                          "[--state v1|boil|eclipse|skull_peak] [--reactive 0..1] "
                          "[--fuzz 0..2] [--register 0..2] [--scale 85..150] "
                          "[--preset-index N] [--preset-name NAME] [--readout ID] "
+                         "[--outline-knob ID --outline-radius 1.03..1.15 --outline-thickness 1.0..2.0] "
                          "[--ab A|B] [--fuzz-hover] [--pressed] [--self-test]" << std::endl;
             return 0;
         }
@@ -254,6 +261,9 @@ int main(int argc, char** argv)
         ten->setSnapshotFootswitchPressed(true);
     if (! opt.readoutId.empty())
         ten->setSnapshotKnobReadout(juce::String(opt.readoutId));
+    if (! opt.outlineKnob.empty() && opt.outlineRadius > 0.0f)
+        ten->setSnapshotKnobOutline(juce::String(opt.outlineKnob), opt.outlineRadius,
+                                    opt.outlineThickness > 0.0f ? opt.outlineThickness : 1.5f);
     if (opt.fuzzHover)
         ten->setSnapshotFuzzHover(true);
     if (! opt.abSlot.empty())

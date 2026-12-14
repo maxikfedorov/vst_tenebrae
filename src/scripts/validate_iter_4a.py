@@ -225,7 +225,7 @@ def draw_top_bar(canvas: Image.Image, header: dict) -> None:
     text(el["logo"]["rect"], "FEDOROV", font(FONT_DISPLAY, 11), dim_col)
     logo = el["logo"]["rect"]
     d.text((logo[0], logo[1] + logo[3] * 0.78), "TENEBRAE",
-           font=font(FONT_DISPLAY, 16), fill=text_col, anchor="lm")
+           font=font(FONT_DISPLAY, 15), fill=text_col, anchor="lm")
 
     for key in ("undo", "redo", "mix_lock"):
         e = el[key]

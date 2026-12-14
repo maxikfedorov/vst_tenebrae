@@ -39,6 +39,12 @@ public:
 
     void setDesignScale(float scale) { designScale = scale; repaint(); }
     void setForceReadoutForSnapshot(bool on) { forceReadout = on; repaint(); }
+    void setOutlineForSnapshot(float radiusScale, float thickness)
+    {
+        outlineScale = juce::jlimit(1.0f, 1.25f, radiusScale);
+        outlineThickness = juce::jlimit(0.5f, 4.0f, thickness);
+        repaint();
+    }
     float normalised() const noexcept { return norm; }
     const juce::String& parameterId() const noexcept { return paramId; }
 
@@ -82,6 +88,8 @@ private:
     bool forceReadout = false;
     bool movedDuringDrag = false;
     float designScale = 1.0f;
+    float outlineScale = 1.05f;
+    float outlineThickness = 1.5f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(RotaryKnob)
 };

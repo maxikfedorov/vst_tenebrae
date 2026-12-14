@@ -553,6 +553,19 @@ void TenebraeAudioProcessorEditor::setSnapshotKnobReadout(const juce::String& kn
     updateReadoutOverlay();
 }
 
+void TenebraeAudioProcessorEditor::setSnapshotKnobOutline(const juce::String& knobId,
+                                                          float radiusScale, float thickness)
+{
+    for (auto* knob : knobs)
+        if (knob->parameterId() == knobId)
+        {
+            knob->setOutlineForSnapshot(radiusScale, thickness);
+            knob->setForceReadoutForSnapshot(true);
+        }
+    if (readoutOverlay != nullptr)
+        readoutOverlay->hideReadout();
+}
+
 void TenebraeAudioProcessorEditor::setSnapshotFuzzHover(bool on)
 {
     if (fuzzKnob != nullptr)

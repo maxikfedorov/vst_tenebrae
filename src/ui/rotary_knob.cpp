@@ -118,8 +118,9 @@ void RotaryKnob::paint(juce::Graphics& g)
 
     if (hover || dragging || forceReadout)
     {
-        g.setColour(TenebraeLookAndFeel::gold.withAlpha(0.40f));
-        g.drawEllipse(juce::Rectangle<float>(d * 1.02f, d * 1.02f).withCentre(centre), 1.0f);
+        g.setColour(TenebraeLookAndFeel::gold.withAlpha(0.45f));
+        g.drawEllipse(juce::Rectangle<float>(d * outlineScale, d * outlineScale)
+                          .withCentre(centre), outlineThickness);
     }
 }
 
