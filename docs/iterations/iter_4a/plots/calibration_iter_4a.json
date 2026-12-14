@@ -1,0 +1,516 @@
+{
+  "schema": "tenebrae.iter4a.calibration/1",
+  "vision_used": false,
+  "body": {
+    "asset": "pedal_body.png",
+    "bytes": 2032910,
+    "size": [
+      1054,
+      972
+    ],
+    "crop_2048": [
+      365,
+      417,
+      1682,
+      1632
+    ],
+    "source_silhouette_2048": [
+      367,
+      1680,
+      419,
+      1630
+    ],
+    "stray_matte_px": 0,
+    "alpha_min_nonzero": 8,
+    "alpha_opaque_fraction": 0.95874,
+    "scale_from_frame": 0.8003037,
+    "premultiplied_lanczos": true
+  },
+  "art": {
+    "rect_2048": [
+      690,
+      846,
+      1430,
+      1490
+    ],
+    "rect_on_canvas": [
+      301.393,
+      288.297,
+      395.644,
+      344.317
+    ],
+    "patch_size": [
+      592,
+      515
+    ],
+    "feather_px_2048": 22,
+    "cutouts": [
+      {
+        "center": [
+          702.5,
+          1288.0
+        ],
+        "zero_radius_px": 46
+      },
+      {
+        "center": [
+          1343.8,
+          1287.7
+        ],
+        "zero_radius_px": 46
+      },
+      {
+        "center": [
+          701.3,
+          1446.6
+        ],
+        "zero_radius_px": 86
+      },
+      {
+        "center": [
+          1344.8,
+          1449.2
+        ],
+        "zero_radius_px": 86
+      }
+    ],
+    "mask_asset": "art_mask.png",
+    "mask_bytes": 2753,
+    "mask_alpha_max_on_labels": 0,
+    "zones": {
+      "top_row_labels": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "register_labels": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "fuzz_labels": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "tenebrae_logo": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "footswitch_labels": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "register_nut": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "fuzz_socket": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "led_clank": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "led_boil": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "fs_clank": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      },
+      "fs_boil": {
+        "max_alpha": 0,
+        "nonzero_px": 0
+      }
+    },
+    "patches": {
+      "boil": {
+        "asset": "art_boil.jpg",
+        "bytes": 105038,
+        "registration": {
+          "dx_px": 0.035,
+          "dy_px": -0.0298,
+          "l1_cost": 6.49678,
+          "inlier_px": 781433
+        }
+      },
+      "eclipse": {
+        "asset": "art_eclipse.jpg",
+        "bytes": 110851,
+        "registration": {
+          "dx_px": 0.0311,
+          "dy_px": -0.0302,
+          "l1_cost": 6.60231,
+          "inlier_px": 781390
+        }
+      },
+      "skull": {
+        "asset": "art_skull.jpg",
+        "bytes": 112003,
+        "registration": {
+          "dx_px": 0.0323,
+          "dy_px": -0.0309,
+          "l1_cost": 7.14653,
+          "inlier_px": 781375
+        }
+      }
+    },
+    "registration_residual_max_px": 0.046
+  },
+  "background": {
+    "asset": "bg_tenebrae.jpg",
+    "source_format": "PNG",
+    "source_size": [
+      2336,
+      1752
+    ],
+    "size": [
+      1440,
+      1080
+    ],
+    "aspect": 1.333333,
+    "bytes": 452413
+  },
+  "knob": {
+    "asset": "knob_tenebrae.png",
+    "bytes": 480448,
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_circle": {
+      "cx": 1023.1852,
+      "cy": 1025.1491,
+      "r": 681.8826,
+      "rms_residual_px": 3.9435,
+      "p95_residual_px": 5.9743,
+      "wobble_px_2048": 46.6658,
+      "edge_points": 4392,
+      "least_squares": {
+        "cx": 1023.4503157486671,
+        "cy": 1024.5626076255444,
+        "r": 678.4154075185787
+      },
+      "ransac": {
+        "used": true,
+        "inliers": 848,
+        "iterations": 300,
+        "tolerance_px": 2.0,
+        "cx": 1023.1852368530164,
+        "cy": 1025.1491481189819,
+        "r": 681.8825567155335,
+        "inlier_fraction": 0.3862
+      }
+    },
+    "source_marker": {
+      "angle_deg": 0.1081,
+      "pixels": 15826,
+      "component_px": 15826,
+      "centroid_angle_deg": 0.1262
+    },
+    "crop_side_px": 1407.758,
+    "visible_diameter_px_512": 492.758,
+    "centering": {
+      "cx": 255.7971,
+      "cy": 255.5097,
+      "center_offset_px_512": 0.5306,
+      "sector_fit_wobble_px_512": 6.2585
+    },
+    "hole_pixels": 0,
+    "marker_angle_after_deg": 0.2553,
+    "angle_error_deg": 0.2553,
+    "rotation_applied_deg": 0.0,
+    "light_equalization": {
+      "target_luma": 42.289,
+      "gain_min": 0.86,
+      "gain_max": 1.16,
+      "blend": 0.65
+    },
+    "flat_light_before_512": {
+      "sectors": {
+        "TL": 29.667,
+        "TR": 59.667,
+        "BR": 29.333,
+        "BL": 46.0
+      },
+      "max_minus_min": 30.334
+    },
+    "flat_light_after_512": {
+      "sectors": {
+        "TL": 32.0,
+        "TR": 56.667,
+        "BR": 32.333,
+        "BL": 48.333
+      },
+      "max_minus_min": 24.667
+    },
+    "flat_light_uniformity_before": 30.334,
+    "flat_light_uniformity_after": 24.667,
+    "old_knob_black_removed": false,
+    "alpha_corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "hardware": {
+    "knob_sockets": [
+      {
+        "cx": 508.7699775952203,
+        "cy": 712.4834453572317,
+        "r_eq": 35.758227204383154,
+        "area": 4017,
+        "w": 71,
+        "h": 72
+      },
+      {
+        "cx": 705.6831510934394,
+        "cy": 712.5606361829026,
+        "r_eq": 35.78936967876878,
+        "area": 4024,
+        "w": 72,
+        "h": 72
+      },
+      {
+        "cx": 903.5383084577114,
+        "cy": 712.5084577114428,
+        "r_eq": 35.77157729900708,
+        "area": 4020,
+        "w": 72,
+        "h": 72
+      },
+      {
+        "cx": 1142.4757863205193,
+        "cy": 712.6602596105841,
+        "r_eq": 35.70923415661929,
+        "area": 4006,
+        "w": 72,
+        "h": 72
+      },
+      {
+        "cx": 1340.4863852110916,
+        "cy": 712.5435923057706,
+        "r_eq": 35.69586074594243,
+        "area": 4003,
+        "w": 72,
+        "h": 72
+      },
+      {
+        "cx": 1537.5577068141815,
+        "cy": 712.4068393261252,
+        "r_eq": 35.57974729186445,
+        "area": 3977,
+        "w": 71,
+        "h": 72
+      }
+    ],
+    "footswitch_holes": [
+      {
+        "cx": 702.7599911190053,
+        "cy": 1446.7099245115453,
+        "r_eq": 53.54750652218632,
+        "area": 9008,
+        "w": 109,
+        "h": 108
+      },
+      {
+        "cx": 1343.3959079875158,
+        "cy": 1447.8797826840828,
+        "r_eq": 52.47569747393524,
+        "area": 8651,
+        "w": 109,
+        "h": 109
+      }
+    ],
+    "register": {
+      "cx": 507.6,
+      "cy": 1024.2,
+      "nut_inner_radius_px": 20.0,
+      "nut_outer_radius_px": 47.0,
+      "label_hitboxes": [
+        {
+          "x0": 582,
+          "x1": 631,
+          "y0": 978,
+          "y1": 996
+        },
+        {
+          "x0": 581,
+          "x1": 658,
+          "y0": 1015,
+          "y1": 1033
+        },
+        {
+          "x0": 582,
+          "x1": 657,
+          "y0": 1052,
+          "y1": 1070
+        }
+      ]
+    },
+    "fuzz_mode": {
+      "cx": 1537.8,
+      "cy": 1025.2,
+      "socket_radius_px": 36.0,
+      "dots": [
+        {
+          "cx": 1521.945652173913,
+          "cy": 916.9021739130435,
+          "r": 109.4521789648394,
+          "angle_deg": -8.329
+        },
+        {
+          "cx": 1537.7931034482758,
+          "cy": 916.9310344827586,
+          "r": 108.26896573689083,
+          "angle_deg": -0.004
+        },
+        {
+          "cx": 1553.044776119403,
+          "cy": 916.5074626865671,
+          "r": 109.75641606103366,
+          "angle_deg": 7.984
+        }
+      ],
+      "angles_deg": [
+        -8.329,
+        -0.004,
+        7.984
+      ]
+    },
+    "leds": {
+      "clank": {
+        "cx": 702.5,
+        "cy": 1288.0,
+        "lens_radius_px": 31.0,
+        "bezel_outer_radius_px": 45.0
+      },
+      "boil": {
+        "cx": 1343.8,
+        "cy": 1287.7,
+        "lens_radius_px": 31.0,
+        "bezel_outer_radius_px": 45.0
+      }
+    }
+  },
+  "removed_unused_sprites": [],
+  "layout_summary": {
+    "knobs": 6,
+    "knob_gaps_px": [
+      15.458,
+      15.962,
+      37.927,
+      16.045,
+      15.543
+    ],
+    "fuzz_mode_angles_deg": [
+      -8.329,
+      -0.004,
+      7.984
+    ],
+    "drawer_top_y": 296,
+    "labels_bottom_y": 285.089
+  },
+  "assets": {
+    "count": 21,
+    "total_bytes": 3663159,
+    "total_mb": 3.493,
+    "files": [
+      {
+        "name": ".gitkeep",
+        "bytes": 0
+      },
+      {
+        "name": "EBGaramond12-Bold.ttf",
+        "bytes": 31180
+      },
+      {
+        "name": "EBGaramond12-Regular.ttf",
+        "bytes": 63840
+      },
+      {
+        "name": "UISans-Bold.ttf",
+        "bytes": 27880
+      },
+      {
+        "name": "UISans-Regular.ttf",
+        "bytes": 27836
+      },
+      {
+        "name": "art_boil.jpg",
+        "bytes": 105038
+      },
+      {
+        "name": "art_eclipse.jpg",
+        "bytes": 110851
+      },
+      {
+        "name": "art_mask.png",
+        "bytes": 2753
+      },
+      {
+        "name": "art_skull.jpg",
+        "bytes": 112003
+      },
+      {
+        "name": "bg_tenebrae.jpg",
+        "bytes": 452413
+      },
+      {
+        "name": "fs_button.png",
+        "bytes": 113688
+      },
+      {
+        "name": "icon_lock_closed.png",
+        "bytes": 5203
+      },
+      {
+        "name": "icon_lock_open.png",
+        "bytes": 5612
+      },
+      {
+        "name": "icon_redo.png",
+        "bytes": 4181
+      },
+      {
+        "name": "icon_undo.png",
+        "bytes": 4207
+      },
+      {
+        "name": "knob_tenebrae.png",
+        "bytes": 480448
+      },
+      {
+        "name": "layout.json",
+        "bytes": 8995
+      },
+      {
+        "name": "pedal_body.png",
+        "bytes": 2032910
+      },
+      {
+        "name": "sw_lever_center.png",
+        "bytes": 28835
+      },
+      {
+        "name": "sw_lever_down.png",
+        "bytes": 22385
+      },
+      {
+        "name": "sw_lever_up.png",
+        "bytes": 22901
+      }
+    ]
+  },
+  "gates": {
+    "pedal_alpha_clean": true,
+    "art_patches_zero_label_drift": true,
+    "art_registration_residual_lt_0p5": true,
+    "knob_centering_and_flatness": true,
+    "fuzz_mode_3_dot_alignment": true,
+    "assets_budget_le_3p8mb": true,
+    "background_1440x1080": true
+  },
+  "pass": true
+}

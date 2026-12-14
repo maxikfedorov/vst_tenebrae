@@ -8,6 +8,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ### Added
 
+- Iteration 4A — reproducible CV pipeline `src/scripts/calibrate_assets.py` (no vision model): cleaned `pedal_body.png` `1054×972`, sub-pixel registered `art_boil/eclipse/skull.jpg` `592×515` and one shared `art_mask.png` (feather `22 px`, hardware cut-outs) with `max_alpha_on_labels == 0`.
+- Iteration 4A — 3-layer black knob: `knob_tenebrae.png` `512×512`, RANSAC-style circle fit, marker angle error `0.2553°`, centre offset `0.5306 px`, soft angular light equalisation (skew `30.334 → 24.667`), static specular Layer 3 contract.
+- Iteration 4A — measured hardware fit and `assets/layout.json` for `960×720`: 6 knobs `Ø89.822 px`, `REGISTER` native nut + lever, `FUZZ MODE` dots `-8.329/-0.004/+7.984°`, footswitch variant A (native ring + `fs_button`), LED `R_bounds=49.723 px`, Top Bar `13.681:1`, Advanced drawer `y=296`.
+- Iteration 4A — 14-preset Iteration 4B contract (`src/scripts/iter_4a_presets.py`, `docs/iterations/iter_4a/presets_4b.json`), every snapshot rendered through `tenebrae_cli` with `non_finite=0` and peak `<= -0.09 dBFS`.
+- Iteration 4A — `src/scripts/validate_iter_4a.py`: `10/10` gates, three Python mockups (`mockup_4_states_and_reactive.png`, `knob_3layer_rotation_audit.png`, `hardware_fit_zoom_collage.png`) and `validation_iter_4a.json`.
+- Iteration 4A — `docs/iterations/iter_4a/iter_4a_ui_rfc_4b.md`: 4-state audio-reactive artwork, glow `35/180 ms`, skull threshold `-12 dBFS`, hardware fit, presets and mandatory `4B` rollback `-march=x86-64-v3 → -mfpmath=sse -msse2` with `RTF < 0.032`.
+- Iteration 4A — asset budget `3 663 159 B` (`3.493 MiB`): removed unused `knob_black.png`, `fs_base.png`, `sw_base.png`.
 - Iteration 3C — unified single HIIR 2x/4x domain (`src/dsp/hiir_domain.h`): one shared OS mixing buffer and one shared down-sampler for both poles, linear pre-filters kept at the base rate; removed the 2x fast-path from `B1b`/`B4`, all presets now run full 4x.
 - Iteration 3C — production `--hiir-phase-test` now measures the real engine at `SYS_MIX 50/50`: A1 `0.0015 dB`, B1 linear `0.056 dB`, B1 50 % `0.000 dB`, B1b stack `0.000 dB`.
 - Iteration 3C — `BOIL` first pinch moved to ADAA1 (double, `log(cosh)` antiderivative + 28 Hz DC blocker), feed-forward starve/rail/sputter stage moved to base rate; fuzz-sine tone becomes a 2-stage resonant LPF below 1.2 kHz with a 4.6 kHz ceiling.

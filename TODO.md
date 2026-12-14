@@ -5,14 +5,19 @@
 ## Итерация 2B — остаток после базовой реализации
 
 - [ ] Прослушать боевой C++ `A1`/`A2`/`A3` и `B1..B4` в Ableton Live, подтвердить характер и баланс.
-- [ ] Подтвердить минимальное CPU-требование AVX2 (`-march=x86-64-v3`) для `v0.3.5`.
 - [ ] Подтвердить у Архитектора калибровочное отклонение A2: `DEHUM_MIX = 50%` и `CLANK = 30%` вместо `100%/15%` — без этого `Presence/Clank` на Diezel превышает `0.20`.
 
-## Итерация 4A / 4B — лицевой UI (`1590DD`, `3+3`, `REGISTER`, `FUZZ MODE`, Top Bar)
+## Итерация 4B — боевой лицевой UI (`1590DD`, `3+3`, `REGISTER`, `FUZZ MODE`, Top Bar)
 
-- [ ] Подготовить боевой ассет платы: `alpha<8→0`, порог альфы `128`, проверить сокеты и запечённые подписи.
-- [ ] Откалибровать плату `702.5×648.0 px`, крутилки `Ø168 px` в координатах фрейма, тумблер, галетник, футсвичи, аддитивные LED и Top Bar с золотой линией/тенью.
-- [ ] Реализовать боевой лицевой UI, Undo/Redo, A>B, Mix Lock, заводские пресеты и Windows VST3.
+- [ ] `CMakeLists.txt`: добавить `assets/*.jpg` и `assets/layout.json` в `TenebraeAssets`; убрать `-march=x86-64-v3`, оставить `-mfpmath=sse -msse2`; закрепить `RTF @ 96 kHz, full 4x, Mono Sum < 0.032`.
+- [ ] `SpriteMipCache`: синхронная загрузка `pedal_body`, 3 art JPEG + общей маски, `bg_tenebrae`, `knob_tenebrae`; мипы и `highResamplingQuality`.
+- [ ] Faceplate: 6 крутилок + статичный Layer 3, `REGISTER` (родная гайка + `sw_lever`), `FUZZ MODE` (3 угла, `0 ms`), 2 футсвича (вариант A), 2 LED с аддитивным гало.
+- [ ] Top System Bar: FEDOROV/TENEBRAE, Undo/Redo, A>B, `< Preset* >`, Save, ADVANCED, MIX+Mix Lock, OUT, двойной IN/OUT метр, меню `...` (масштабы, Tooltips, Reactive Artwork, MIDI).
+- [ ] Advanced drawer `top_y=296`/`height=424`: 5 вкладок, spotlight верхнего ряда, сохранение состояния.
+- [ ] 4-стадийный арт (`v1/boil/eclipse/skull_peak`), backlit glow `35/180 ms`, аудио-реактивный череп, флаг `Reactive Artwork`, `0%` GUI CPU в тишине.
+- [ ] 14 пресетов из `docs/iterations/iter_4a/presets_4b.json`, A/B, Undo/Redo, Mix Lock, MIDI CC Learn.
+- [ ] Живой тест в Ableton Live: оба полюса, все 4 стадии, 14 пресетов, `0%` GUI CPU в покое.
+- [ ] Windows x64 VST3/Standalone: `0` MinGW DLL, 3 экспорта, strip, системный деплой.
 
 ## Итерация 5A / 5B — `Advanced`, Codex-иллюстрации и MIDI CC Learn
 

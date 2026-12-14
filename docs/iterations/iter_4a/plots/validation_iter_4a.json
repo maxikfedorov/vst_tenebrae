@@ -1,0 +1,328 @@
+{
+  "schema": "tenebrae.iter4a.validation/1",
+  "vision_used": false,
+  "gates": [
+    {
+      "id": "pedal_alpha_clean",
+      "pass": true
+    },
+    {
+      "id": "art_patches_zero_label_drift",
+      "pass": true
+    },
+    {
+      "id": "art_registration_residual_lt_0p5",
+      "pass": true
+    },
+    {
+      "id": "knob_centering_and_flatness",
+      "pass": true
+    },
+    {
+      "id": "fuzz_mode_3_dot_alignment",
+      "pass": true
+    },
+    {
+      "id": "assets_budget_le_3p8mb",
+      "pass": true
+    },
+    {
+      "id": "layout_no_overlaps",
+      "pass": true
+    },
+    {
+      "id": "top_bar_legibility_and_air",
+      "pass": true
+    },
+    {
+      "id": "presets_14_valid",
+      "pass": true
+    },
+    {
+      "id": "mockups_numeric_nonblank",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "gate_count": 10,
+  "gates_passed": 10,
+  "calibration": "docs/iterations/iter_4a/plots/calibration_iter_4a.json",
+  "layout": "assets/layout.json",
+  "layout_audit": {
+    "knob_gaps_px": [
+      15.458,
+      15.962,
+      37.927,
+      16.045,
+      15.543
+    ],
+    "min_knob_gap_px": 15.458,
+    "knob_bottom_y": 261.917,
+    "labels_top_y": 270.653,
+    "drawer_top_y": 296,
+    "knob_to_label_air_px": 8.736,
+    "knob_to_drawer_air_px": 34.083,
+    "fuzz_bottom_y": 416.186,
+    "fuzz_label_top_y": 433.723,
+    "register_to_label_air_px": 10.649,
+    "footswitch_pressed_margin_px": [
+      1.187,
+      2.333
+    ],
+    "top_bar_overlaps": [],
+    "top_bar_contrast": 13.681,
+    "meter_air_px": [
+      6,
+      6
+    ],
+    "no_overlaps": true,
+    "top_bar_ok": true
+  },
+  "presets": {
+    "count": 14,
+    "all_pass": true,
+    "rows": [
+      {
+        "name": "Loathe Clank",
+        "base": "A1",
+        "scenario": "Loathe Clank",
+        "pass": true,
+        "render": {
+          "peak_db": -7.36627221,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/loathe_clank.wav"
+        }
+      },
+      {
+        "name": "Loathe Clank Bright",
+        "base": "A3",
+        "scenario": "Loathe Clank",
+        "pass": true,
+        "render": {
+          "peak_db": -4.80325758,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/loathe_clank_bright.wav"
+        }
+      },
+      {
+        "name": "Fortin Tight",
+        "base": "A2",
+        "scenario": "Modern Tight Boost",
+        "pass": true,
+        "render": {
+          "peak_db": -0.115910238,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/fortin_tight.wav"
+        }
+      },
+      {
+        "name": "Fortin Tight Extreme",
+        "base": "A2",
+        "scenario": "Modern Tight Boost",
+        "pass": true,
+        "render": {
+          "peak_db": -0.100599574,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/fortin_tight_extreme.wav"
+        }
+      },
+      {
+        "name": "Bubbling Synth-Fuzz",
+        "base": "B1b",
+        "scenario": "Bubbling Synth-Fuzz Breakdown",
+        "pass": true,
+        "render": {
+          "peak_db": -4.03075039,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/bubbling_synth_fuzz.wav"
+        }
+      },
+      {
+        "name": "Bubbling Breakdown",
+        "base": "B1",
+        "scenario": "Bubbling Synth-Fuzz Breakdown",
+        "pass": true,
+        "render": {
+          "peak_db": -7.16080189,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/bubbling_breakdown.wav"
+        }
+      },
+      {
+        "name": "Sub-Weight Wall",
+        "base": "B2",
+        "scenario": "Sub-Weight Doom / Thall Wall",
+        "pass": true,
+        "render": {
+          "peak_db": -6.34400547,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/sub_weight_wall.wav"
+        }
+      },
+      {
+        "name": "Sub-Weight Doom",
+        "base": "B2",
+        "scenario": "Sub-Weight Doom / Thall Wall",
+        "pass": true,
+        "render": {
+          "peak_db": -5.21838307,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/sub_weight_doom.wav"
+        }
+      },
+      {
+        "name": "Metallic Wavefold",
+        "base": "B3",
+        "scenario": "Metallic Wavefold Lead / Riff",
+        "pass": true,
+        "render": {
+          "peak_db": -0.150193935,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/metallic_wavefold.wav"
+        }
+      },
+      {
+        "name": "Metallic Wavefold Lead",
+        "base": "B3",
+        "scenario": "Metallic Wavefold Lead / Riff",
+        "pass": true,
+        "render": {
+          "peak_db": -0.100650378,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/metallic_wavefold_lead.wav"
+        }
+      },
+      {
+        "name": "Shoegaze Chords",
+        "base": "B4",
+        "scenario": "Complex Shoegaze Chords",
+        "pass": true,
+        "render": {
+          "peak_db": -1.30398467,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/shoegaze_chords.wav"
+        }
+      },
+      {
+        "name": "Shoegaze Cathedral",
+        "base": "B4",
+        "scenario": "Complex Shoegaze Chords",
+        "pass": true,
+        "render": {
+          "peak_db": -3.91103238,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/shoegaze_cathedral.wav"
+        }
+      },
+      {
+        "name": "Singing Lead",
+        "base": "A1",
+        "scenario": "Singing Lead",
+        "pass": true,
+        "render": {
+          "peak_db": -5.13041854,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/singing_lead.wav"
+        }
+      },
+      {
+        "name": "JCM800 Crusher",
+        "base": "B3",
+        "scenario": "JCM800 Crusher",
+        "pass": true,
+        "render": {
+          "peak_db": -0.0999999046,
+          "non_finite": 0,
+          "frames": 480000,
+          "sample_rate": 48000,
+          "wav_bytes": 1920044,
+          "out": "data/iter_4a/jcm800_crusher.wav"
+        }
+      }
+    ],
+    "contract": "docs/iterations/iter_4a/presets_4b.json"
+  },
+  "mockups": {
+    "mockup_4_states_and_reactive.png": {
+      "size": [
+        2004,
+        1608
+      ],
+      "bytes": 2931478,
+      "pixel_std": 37.88,
+      "unique_colours": 244064
+    },
+    "knob_3layer_rotation_audit.png": {
+      "size": [
+        964,
+        694
+      ],
+      "bytes": 382897,
+      "pixel_std": 25.411,
+      "unique_colours": 9260
+    },
+    "hardware_fit_zoom_collage.png": {
+      "size": [
+        1466,
+        1670
+      ],
+      "bytes": 1348539,
+      "pixel_std": 37.771,
+      "unique_colours": 119597
+    },
+    "state_mean_abs_diff": [
+      3.3147,
+      2.4665,
+      0.4891
+    ],
+    "state_art_region_mean_abs_diff": [
+      10.7261,
+      6.1069,
+      2.3987
+    ]
+  },
+  "artifacts": {
+    "mockup_4_states_and_reactive": "docs/iterations/iter_4a/plots/mockup_4_states_and_reactive.png",
+    "knob_3layer_rotation_audit": "docs/iterations/iter_4a/plots/knob_3layer_rotation_audit.png",
+    "hardware_fit_zoom_collage": "docs/iterations/iter_4a/plots/hardware_fit_zoom_collage.png"
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "schema": "tenebrae.layout/1",
+  "canvas": [
+    960,
+    720
+  ],
+  "design_scale": 1.0,
+  "hidpi_asset_scale": 2.0,
+  "top_bar": {
+    "bounds": [
+      0,
+      0,
+      960,
+      48
+    ],
+    "colour": "#151311",
+    "divider": {
+      "colour": "#8A6D3B",
+      "y": 47,
+      "height": 1
+    },
+    "shadow": {
+      "height": 12,
+      "alpha_start": 0.55,
+      "alpha_end": 0.0
+    },
+    "text_colour": "#E8DCC8",
+    "dim_colour": "#A99777",
+    "elements": {
+      "fedorov_logo": {
+        "rect": [
+          16,
+          6,
+          120,
+          16
+        ],
+        "text": "FEDOROV"
+      },
+      "tenebrae_logo": {
+        "rect": [
+          16,
+          23,
+          150,
+          18
+        ],
+        "text": "TENEBRAE"
+      },
+      "undo": {
+        "rect": [
+          178,
+          12,
+          24,
+          24
+        ],
+        "icon": "icon_undo.png"
+      },
+      "redo": {
+        "rect": [
+          204,
+          12,
+          24,
+          24
+        ],
+        "icon": "icon_redo.png"
+      },
+      "ab": {
+        "rect": [
+          236,
+          13,
+          34,
+          22
+        ],
+        "text": "A > B"
+      },
+      "preset_prev": {
+        "rect": [
+          278,
+          13,
+          18,
+          22
+        ],
+        "text": "<"
+      },
+      "preset_name": {
+        "rect": [
+          298,
+          13,
+          112,
+          22
+        ],
+        "text": "Preset"
+      },
+      "preset_next": {
+        "rect": [
+          412,
+          13,
+          18,
+          22
+        ],
+        "text": ">"
+      },
+      "save": {
+        "rect": [
+          438,
+          13,
+          38,
+          22
+        ],
+        "text": "Save"
+      },
+      "advanced": {
+        "rect": [
+          484,
+          13,
+          70,
+          22
+        ],
+        "text": "ADVANCED"
+      },
+      "mix": {
+        "rect": [
+          562,
+          8,
+          46,
+          32
+        ],
+        "label": "MIX"
+      },
+      "mix_lock": {
+        "rect": [
+          610,
+          14,
+          20,
+          20
+        ],
+        "icon": "icon_lock_closed.png"
+      },
+      "out": {
+        "rect": [
+          638,
+          8,
+          46,
+          32
+        ],
+        "label": "OUT"
+      },
+      "in_label": {
+        "rect": [
+          692,
+          8,
+          20,
+          14
+        ],
+        "text": "IN"
+      },
+      "in_bar": {
+        "rect": [
+          718,
+          10,
+          70,
+          10
+        ]
+      },
+      "out_label": {
+        "rect": [
+          692,
+          26,
+          20,
+          14
+        ],
+        "text": "OUT"
+      },
+      "out_bar": {
+        "rect": [
+          718,
+          28,
+          70,
+          10
+        ]
+      },
+      "menu": {
+        "rect": [
+          920,
+          13,
+          24,
+          22
+        ],
+        "text": "..."
+      },
+      "meter_scale_db": [
+        -48,
+        0
+      ],
+      "meter_air_px": 6
+    },
+    "menu_items": {
+      "scales": [
+        85,
+        100,
+        115,
+        130,
+        150
+      ],
+      "tooltips": true,
+      "reactive_artwork": true,
+      "midi": true
+    }
+  },
+  "background": {
+    "asset": "bg_tenebrae.jpg",
+    "bounds": [
+      0,
+      0,
+      960,
+      720
+    ]
+  },
+  "pedal_body": {
+    "asset": "pedal_body.png",
+    "bounds": [
+      127.631,
+      58.931,
+      704.139,
+      649.604
+    ],
+    "frame_crop_2048": [
+      365,
+      417,
+      1682,
+      1632
+    ],
+    "frame_scale": 0.5346535
+  },
+  "art_patch": {
+    "asset_mask": "art_mask.png",
+    "rect": [
+      301.393,
+      288.297,
+      395.644,
+      344.317
+    ],
+    "states": {
+      "v1": null,
+      "boil": "art_boil.jpg",
+      "eclipse": "art_eclipse.jpg",
+      "skull_peak": "art_skull.jpg"
+    },
+    "transition_ms": 380,
+    "backlight": {
+      "attack_ms": 35,
+      "decay_ms": 180,
+      "colours": {
+        "clank": "#E9AB45",
+        "boil": "#E0662A",
+        "eclipse": "#C8241C"
+      },
+      "reactive_skull_threshold_db": -12.0
+    }
+  },
+  "knobs": [
+    {
+      "id": "CORE_TIGHT",
+      "label": "TIGHT",
+      "center": [
+        204.498,
+        216.912
+      ],
+      "visible_diameter": 89.822,
+      "sprite_size": 92.719,
+      "rotation_range_deg": [
+        -135.0,
+        135.0
+      ]
+    },
+    {
+      "id": "CORE_CLANK",
+      "label": "CLANK",
+      "center": [
+        309.778,
+        216.953
+      ],
+      "visible_diameter": 89.822,
+      "sprite_size": 92.719,
+      "rotation_range_deg": [
+        -135.0,
+        135.0
+      ]
+    },
+    {
+      "id": "CORE_PUSH",
+      "label": "PUSH",
+      "center": [
+        415.562,
+        216.925
+      ],
+      "visible_diameter": 89.822,
+      "sprite_size": 92.719,
+      "rotation_range_deg": [
+        -135.0,
+        135.0
+      ]
+    },
+    {
+      "id": "CORE_BOIL",
+      "label": "BOIL",
+      "center": [
+        543.311,
+        217.006
+      ],
+      "visible_diameter": 89.822,
+      "sprite_size": 92.719,
+      "rotation_range_deg": [
+        -135.0,
+        135.0
+      ]
+    },
+    {
+      "id": "CORE_WEIGHT",
+      "label": "WEIGHT",
+      "center": [
+        649.178,
+        216.944
+      ],
+      "visible_diameter": 89.822,
+      "sprite_size": 92.719,
+      "rotation_range_deg": [
+        -135.0,
+        135.0
+      ]
+    },
+    {
+      "id": "CORE_CORE",
+      "label": "CORE",
+      "center": [
+        754.543,
+        216.871
+      ],
+      "visible_diameter": 89.822,
+      "sprite_size": 92.719,
+      "rotation_range_deg": [
+        -135.0,
+        135.0
+      ]
+    }
+  ],
+  "knob_gaps": [
+    15.458,
+    15.962,
+    37.927,
+    16.045,
+    15.543
+  ],
+  "top_row_labels": {
+    "top_y": 270.653,
+    "bottom_y": 285.089
+  },
+  "register": {
+    "id": "CORE_REGISTER",
+    "center": [
+      203.872,
+      383.572
+    ],
+    "nut_outer_diameter": 50.257,
+    "nut_inner_diameter": 21.386,
+    "fit_variant": "B: native baked chrome nut + sw_lever_* only (no sw_base double contour)",
+    "lever_sprite_size": 88.0,
+    "positions": {
+      "RAW": "sw_lever_up.png",
+      "SMART": "sw_lever_center.png",
+      "CHORD": "sw_lever_down.png"
+    },
+    "label_hitboxes": {
+      "RAW": [
+        239.65,
+        355.871,
+        34.198,
+        22
+      ],
+      "SMART": [
+        239.116,
+        375.653,
+        49.168,
+        22
+      ],
+      "CHORD": [
+        239.65,
+        395.436,
+        48.099,
+        22
+      ]
+    }
+  },
+  "fuzz_mode": {
+    "id": "CORE_FUZZ_MODE",
+    "center": [
+      754.672,
+      384.107
+    ],
+    "visible_diameter": 64.158,
+    "sprite_size": 66.228,
+    "socket_radius": 19.248,
+    "dots": [
+      {
+        "angle_deg": -8.329,
+        "center": [
+          746.196,
+          326.205
+        ]
+      },
+      {
+        "angle_deg": -0.004,
+        "center": [
+          754.669,
+          326.221
+        ]
+      },
+      {
+        "angle_deg": 7.984,
+        "center": [
+          762.823,
+          325.994
+        ]
+      }
+    ],
+    "fuzz_mode_angles_deg": [
+      -8.329,
+      -0.004,
+      7.984
+    ],
+    "positions": {
+      "BOIL": -8.329,
+      "SUB": -0.004,
+      "FOLD": 7.984
+    },
+    "drag_px_per_step": 26.0,
+    "animation_ms": 0
+  },
+  "footswitches": [
+    {
+      "id": "CORE_CLANK_ON",
+      "label": "CLANK",
+      "center": [
+        308.215,
+        609.469
+      ],
+      "native_ring_outer_diameter": 89.822,
+      "native_hole_diameter": 57.259,
+      "button_visible_diameter": 61.2,
+      "sprite_size": 68.565,
+      "pressed_scale": 0.955,
+      "pressed_dy": 1.1,
+      "pressed_brightness": 0.84,
+      "fit_variant": "A: native baked chrome ring + fs_button only (no fs_base double nut)"
+    },
+    {
+      "id": "CORE_BOIL_ON",
+      "label": "BOIL",
+      "center": [
+        650.733,
+        610.094
+      ],
+      "native_ring_outer_diameter": 89.822,
+      "native_hole_diameter": 56.113,
+      "button_visible_diameter": 61.2,
+      "sprite_size": 68.565,
+      "pressed_scale": 0.955,
+      "pressed_dy": 1.1,
+      "pressed_brightness": 0.84,
+      "fit_variant": "A: native baked chrome ring + fs_button only (no fs_base double nut)"
+    }
+  ],
+  "leds": {
+    "clank": {
+      "center": [
+        308.076,
+        524.614
+      ],
+      "lens_radius": 16.574,
+      "bezel_outer_radius": 24.059,
+      "bounds_radius": 49.723,
+      "bounds": 99.446,
+      "hit_test_radius": 16.574,
+      "glow_zero_radius": 47.237,
+      "colour": "#E9AB45"
+    },
+    "boil": {
+      "center": [
+        650.95,
+        524.453
+      ],
+      "lens_radius": 16.574,
+      "bezel_outer_radius": 24.059,
+      "bounds_radius": 49.723,
+      "bounds": 99.446,
+      "hit_test_radius": 16.574,
+      "glow_zero_radius": 47.237,
+      "colour": "#E54640"
+    }
+  },
+  "advanced_drawer": {
+    "top_y": 296,
+    "height": 424,
+    "bottom_y": 720,
+    "keeps_visible": [
+      "top_bar",
+      "6 knobs",
+      "baked labels"
+    ],
+    "spotlight_knobs": true
+  }
+}
