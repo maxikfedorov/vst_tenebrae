@@ -225,7 +225,7 @@ Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и �
 - `docs/SPEC.md` — `245` строк, ровно `7` разделов, только As-Is: `v0.4.0`, SSE2, v2 knob, `sw_pos_*`, underglow, readout, `Init` + preset reset, `36/36`.
 - `TODO.md` — блок `4B` удалён; остались `5A/5B` (`Advanced`, Codex, About, MIDI CC Learn), `6` (релиз) и блокер Заказчика.
 - `CHANGELOG.md` — добавлены записи `4B-fix3` (Undo-лампы, `Init`, preset double-click, `36/36`).
-- `user/` не изменялся; DSP-математика `src/dsp/` не менялась.
+- `user/` не изменялся; DSP-математика `src/dsp/` не менялась; живой тест `v0.4.0` в Ableton Live принят заказчиком.
 - `assets/` обновлён: v2 knob, 3 `sw_pos_*` вместо `sw_lever_*`, `pedal_underglow.png`; бюджет `4.1736 MiB` (`<= 4.35 MiB`).
 
 ### 5.2 Вопросы к Архитектору
@@ -233,4 +233,4 @@ Top Bar в листе — `2×` кроп с активным `B`, dirty `*` и �
 1. Подтвердить визуальную приёмку обновлённых листов (`ui_4b_states_and_topbar.png`, `ui_4b_controls_and_scales.png`).
 2. Подтвердить поведение `ADVANCED`-заглушки до 5B.
 3. Подтвердить, что при 150% допустим максимальный мип `1024 px` для full-plate (`1054×972`) без апскейла.
-4. Подтвердить живой тест `v0.4.0` в Ableton Live после повторного деплоя: bloom, чистые крутилки, `REGISTER`, Top Bar и copy-flash.
+4. ~~Подтвердить живой тест `v0.4.0` в Ableton Live~~ — **APPROVED** заказчиком: Undo-лампы, `Init`, preset double-click, v2-крутилки, 3-поз. `REGISTER`, underglow, readout и Top Bar приняты.
