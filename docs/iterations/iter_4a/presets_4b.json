@@ -398,7 +398,7 @@
         "SYS_OUTPUT": 0.0
       },
       "render": {
-        "peak_db": -7.16080189,
+        "peak_db": -7.16080129,
         "non_finite": 0,
         "frames": 480000,
         "sample_rate": 48000,
@@ -803,7 +803,7 @@
         "SYS_OUTPUT": -2.0
       },
       "render": {
-        "peak_db": -3.91103238,
+        "peak_db": -3.91103148,
         "non_finite": 0,
         "frames": 480000,
         "sample_rate": 48000,

@@ -49,10 +49,9 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
     if (! mips.isLoaded())
         return;
 
-    buildGlowImages();
-
     topBar = std::make_unique<TopSystemBar>(proc, layout, mips);
     topBar->onStateChanged = [this] { repaint(); };
+    topBar->onReactiveWake = [this] { ensureArtworkAnimation(); };
     topBar->onTooltipsToggled = [this](bool enabled)
     {
         if (enabled)
@@ -130,29 +129,45 @@ TenebraeAudioProcessorEditor::~TenebraeAudioProcessorEditor()
     setLookAndFeel(nullptr);
 }
 
-void TenebraeAudioProcessorEditor::buildGlowImages()
+void TenebraeAudioProcessorEditor::drawUnderglow(juce::Graphics& g, juce::Rectangle<float> bodyRect,
+                                                 juce::Colour colour, float strength)
 {
-    const auto body = mips.getSource("pedal_body.png");
-    if (! body.isValid())
+    if (strength <= 0.001f)
         return;
-
-    auto build = [&body](juce::Colour colour)
+    // 8 concentric rounded rectangles, 14..32 px outside the plate, with a
+    // quadratic alpha falloff and no hard outline anywhere.
+    for (int i = 7; i >= 0; --i)
     {
-        juce::Image out(juce::Image::ARGB, body.getWidth(), body.getHeight(), true);
-        juce::Image::BitmapData src(body, juce::Image::BitmapData::readOnly);
-        juce::Image::BitmapData dst(out, juce::Image::BitmapData::writeOnly);
-        for (int y = 0; y < out.getHeight(); ++y)
-            for (int x = 0; x < out.getWidth(); ++x)
-            {
-                const auto a = src.getPixelColour(x, y).getAlpha();
-                dst.setPixelColour(x, y, colour.withAlpha((juce::uint8) juce::jlimit(
-                    0, 36, juce::roundToInt(0.14f * 255.0f * (float) a / 255.0f))));
-            }
-        return out;
-    };
-    glowAmber = build(TenebraeLookAndFeel::amber);
-    glowOrange = build(TenebraeLookAndFeel::orange);
-    glowCrimson = build(TenebraeLookAndFeel::crimson);
+        const float t = (float) i / 7.0f;
+        const float expand = 14.0f + 18.0f * t;
+        const float alpha = (0.06f - 0.055f * t * t) * strength;
+        const auto r = bodyRect.expanded(expand * designScale, expand * designScale);
+        g.setColour(colour.withAlpha(alpha));
+        g.fillRoundedRectangle(r, 26.0f * designScale);
+    }
+}
+
+void TenebraeAudioProcessorEditor::drawEmissiveBloom(juce::Graphics& g,
+                                                     juce::Rectangle<float> bodyRect,
+                                                     const juce::String& state,
+                                                     float reactive, float strength)
+{
+    if (reactive <= 0.001f || state == "v1" || strength <= 0.001f)
+        return;
+    const juce::String asset = state == "skull_peak" ? "pedal_emissive_skull.png"
+                              : state == "eclipse" ? "pedal_emissive_eclipse.png"
+                                                   : "pedal_emissive_boil.png";
+    const float psf = juce::jmax(1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
+    auto bloom = mips.get(asset, bodyRect.getWidth(), psf, 1.5f);
+    if (! bloom.isValid())
+        bloom = mips.getSource(asset);
+    if (! bloom.isValid())
+        return;
+    g.setColour(juce::Colours::white);
+    g.setOpacity(juce::jlimit(0.0f, 1.0f, reactive * strength));
+    g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+    g.drawImage(bloom, bodyRect);
+    g.setOpacity(1.0f);
 }
 
 juce::String TenebraeAudioProcessorEditor::computeTargetState() const
@@ -257,23 +272,19 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     if (bodyRect.isEmpty())
         return;
 
-    // Edge-only backlit glow: a slightly expanded tinted silhouette drawn
-    // behind the plate. The opaque body hides the interior completely, leaving
-    // only a thin halo outside the contour (max alpha 0.14).
+    // 4B-fix: no expanded 1.2% silhouette. A soft multi-layer underglow sits
+    // strictly outside the opaque plate; the emissive bloom is generated from
+    // the actual hot armour/lava/eye pixels and drawn over the plate below.
     const bool boilOn = proc.parameters().getRawParameterValue("CORE_BOIL_ON")->load() > 0.5f;
     const bool clankOn = proc.parameters().getRawParameterValue("CORE_CLANK_ON")->load() > 0.5f;
     const juce::String visualState = forcedState.isNotEmpty() ? forcedState : targetState_;
-    const juce::Image* glow = visualState == "eclipse" || visualState == "skull_peak"
-                                  ? &glowCrimson
-                              : visualState == "boil" ? &glowOrange
-                              : clankOn ? &glowAmber : nullptr;
-    if (glow != nullptr && glow->isValid())
-    {
-        auto gr = bodyRect.expanded(bodyRect.getWidth() * 0.012f, bodyRect.getHeight() * 0.012f);
-        g.setColour(juce::Colours::white);
-        g.setOpacity(1.0f);
-        g.drawImage(*glow, gr);
-    }
+    const juce::Colour underColour = visualState == "eclipse" || visualState == "skull_peak"
+                                         ? TenebraeLookAndFeel::crimson
+                                     : visualState == "boil" ? TenebraeLookAndFeel::orange
+                                     : clankOn ? TenebraeLookAndFeel::amber
+                                               : TenebraeLookAndFeel::background;
+    const float underStrength = visualState == "v1" ? (clankOn ? 0.55f : 0.0f) : 1.0f;
+    drawUnderglow(g, bodyRect, underColour, underStrength);
 
     auto plateImage = [&](const juce::String& state)
     {
@@ -308,8 +319,16 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
                                ? forcedReactive01
                                : (proc.reactiveArtworkEnabled() ? smoothedReactive : 0.0f);
     const bool boilVisual = forcedState.isNotEmpty() ? forcedState != "v1" : boilOn;
+    // Live emissive glow on the knight: steel glints on CLANK, lava/fire/eyes
+    // heat up with the smoothed audio level on BOIL / ECLIPSE.
+    drawEmissiveBloom(g, bodyRect, visualState != "v1" ? visualState
+                                                       : (clankOn ? "boil" : "v1"),
+                      reactive, visualState == "v1" ? 0.38f : 1.0f);
     if (boilVisual && reactive > 0.001f)
+    {
         drawPlate("skull_peak", reactive);
+        drawEmissiveBloom(g, bodyRect, "skull_peak", reactive, 1.0f);
+    }
 
     // Snapshot-only diagnostic caption in the empty lower air? No: keep the
     // plate clean. The state is reported numerically by tenebrae_ui_snapshot.
@@ -386,6 +405,14 @@ void TenebraeAudioProcessorEditor::applyLayout()
         leds[i]->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
                            juce::roundToInt(d), juce::roundToInt(d));
     }
+}
+
+void TenebraeAudioProcessorEditor::ensureArtworkAnimation()
+{
+    if (forcedState.isNotEmpty() || isTimerRunning())
+        return;
+    lastTimerMs = juce::Time::getMillisecondCounterHiRes();
+    startTimerHz(60);
 }
 
 void TenebraeAudioProcessorEditor::setSnapshotState(const juce::String& state, float reactive01)

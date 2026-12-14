@@ -128,6 +128,42 @@ void ToggleSwitch3Way::paint(juce::Graphics& g)
                           .withCentre({ hinge.x + dropX, hinge.y + dropY }));
     }
 
+    // 4B-fix: close the black bore with a dark threaded steel bushing and a
+    // convex chrome pivot dome. It sits under the lever but above the shadow,
+    // so no black well is visible for RAW / SMART / CHORD.
+    {
+        const float boreR = control.nutInnerDiameter * s * 0.5f;
+        const float domeR = boreR + 1.5f * s;
+        const auto dome = juce::Rectangle<float>(domeR * 2.0f, domeR * 2.0f)
+                              .withCentre(hinge);
+
+        g.setColour(juce::Colour(0xFF23211F));
+        g.fillEllipse(dome);
+        g.setColour(juce::Colour(0xFF0E0D0C));
+        g.drawEllipse(dome, 1.0f * s);
+
+        // Machined thread rings.
+        for (int i = 1; i <= 2; ++i)
+        {
+            const float rr = boreR * (0.62f + 0.16f * (float) i);
+            g.setColour(juce::Colour(0xFF6A6660).withAlpha(0.30f));
+            g.drawEllipse(juce::Rectangle<float>(rr * 2.0f, rr * 2.0f).withCentre(hinge),
+                          0.8f * s);
+        }
+
+        const float ballR = boreR * 0.78f;
+        const auto ball = juce::Rectangle<float>(ballR * 2.0f, ballR * 2.0f).withCentre(hinge);
+        juce::ColourGradient chrome(juce::Colour(0xFFF2EEE6),
+                                    hinge.x - ballR * 0.42f, hinge.y - ballR * 0.50f,
+                                    juce::Colour(0xFF59544D),
+                                    hinge.x + ballR * 0.55f, hinge.y + ballR * 0.60f, true);
+        chrome.addColour(0.55, juce::Colour(0xFFB8B2A7));
+        g.setGradientFill(chrome);
+        g.fillEllipse(ball);
+        g.setColour(juce::Colour(0xFF141210).withAlpha(0.55f));
+        g.drawEllipse(ball, 0.9f * s);
+    }
+
     // Lever sprite, pivot at the sprite centre (128,128 of the 256 canvas).
     {
         juce::Graphics::ScopedSaveState layer(g);

@@ -37,6 +37,21 @@ void drawChevron(juce::Graphics& g, juce::Rectangle<float> r, bool left, juce::C
     g.strokePath(p, juce::PathStrokeType(1.5f, juce::PathStrokeType::curved,
                                          juce::PathStrokeType::rounded));
 }
+
+void drawFloppy(juce::Graphics& g, juce::Rectangle<float> r, juce::Colour colour)
+{
+    const float side = juce::jmin(r.getWidth(), r.getHeight()) * 0.62f;
+    juce::Rectangle<float> body(side, side);
+    body.setCentre(r.getCentre());
+    g.setColour(colour);
+    g.drawRoundedRectangle(body, 1.0f, 1.5f);
+    juce::Rectangle<float> shutter(body.getWidth() * 0.52f, body.getHeight() * 0.30f);
+    shutter.setCentre({ body.getCentreX(), body.getY() + body.getHeight() * 0.22f });
+    g.fillRect(shutter);
+    juce::Rectangle<float> label(body.getWidth() * 0.62f, body.getHeight() * 0.34f);
+    label.setCentre({ body.getCentreX(), body.getBottom() - body.getHeight() * 0.20f });
+    g.drawRect(label, 0.9f);
+}
 } // namespace
 
 //==============================================================================
@@ -72,9 +87,9 @@ juce::String MiniKnob::displayText() const
 
 void MiniKnob::paint(juce::Graphics& g)
 {
-    const auto r = getLocalBounds().toFloat();
-    const auto centre = juce::Point<float>(r.getCentreX(), r.getY() + r.getHeight() * 0.42f);
-    const float radius = juce::jmin(r.getWidth(), r.getHeight()) * 0.27f;
+    const float side = (float) juce::jmin(getWidth(), getHeight());
+    const float radius = side * 0.42f;
+    const auto centre = getLocalBounds().toFloat().getCentre();
     const float start = juce::degreesToRadians(-135.0f);
     const float end = juce::degreesToRadians(135.0f);
     const float angle = start + norm * (end - start);
@@ -82,43 +97,24 @@ void MiniKnob::paint(juce::Graphics& g)
     juce::Path track;
     track.addCentredArc(centre.x, centre.y, radius, radius, 0.0f, start, end, true);
     g.setColour(juce::Colour(0xFF3A3020));
-    g.strokePath(track, juce::PathStrokeType(1.1f));
+    g.strokePath(track, juce::PathStrokeType(1.2f, juce::PathStrokeType::curved,
+                                             juce::PathStrokeType::rounded));
 
     juce::Path val;
     val.addCentredArc(centre.x, centre.y, radius, radius, 0.0f, start, angle, true);
     g.setColour(Lnf::gold);
-    g.strokePath(val, juce::PathStrokeType(1.5f));
+    g.strokePath(val, juce::PathStrokeType(1.6f, juce::PathStrokeType::curved,
+                                           juce::PathStrokeType::rounded));
 
+    const float capR = radius * 0.52f;
     g.setColour(juce::Colour(0xFF14110D));
-    g.fillEllipse(juce::Rectangle<float>(radius * 1.1f, radius * 1.1f).withCentre(centre));
-    const auto tip = centre.getPointOnCircumference(radius * 0.55f, angle);
+    g.fillEllipse(juce::Rectangle<float>(capR * 2.0f, capR * 2.0f).withCentre(centre));
+    g.setColour(Lnf::gold.withAlpha(0.65f));
+    g.drawEllipse(juce::Rectangle<float>(capR * 2.0f, capR * 2.0f).withCentre(centre), 0.8f);
+
+    const auto tip = centre.getPointOnCircumference(capR * 0.86f, angle);
     g.setColour(Lnf::cream);
-    g.drawLine({ centre, tip }, 1.2f);
-
-    g.setColour(Lnf::dim);
-    g.setFont(Lnf::boldFont(10.0f));
-    g.drawText(label, juce::Rectangle<float>(r.getX(), r.getBottom() - 13.0f,
-                                             r.getWidth(), 12.0f),
-               juce::Justification::centred, false);
-
-    if (hover || dragging)
-    {
-        const auto text = displayText();
-        const auto font = Lnf::boldFont(12.0f);
-        const float w = font.getStringWidthFloat(text) + 10.0f;
-        juce::Rectangle<float> box(w, 15.0f);
-        box.setCentre({ centre.x, r.getBottom() + 9.0f });
-        box = box.constrainedWithin(getParentComponent() != nullptr
-                                        ? getParentComponent()->getLocalBounds().toFloat()
-                                        : r);
-        g.setColour(juce::Colour(0xF0181510));
-        g.fillRoundedRectangle(box, 3.0f);
-        g.setColour(Lnf::gold.withAlpha(0.55f));
-        g.drawRoundedRectangle(box, 3.0f, 1.0f);
-        g.setColour(Lnf::cream);
-        g.setFont(font);
-        g.drawText(text, box, juce::Justification::centred, false);
-    }
+    g.drawLine({ centre, tip }, 1.3f);
 }
 
 void MiniKnob::setNorm(float newNorm, bool partOfGesture)
@@ -143,7 +139,8 @@ void MiniKnob::mouseDown(const juce::MouseEvent&)
 void MiniKnob::mouseDrag(const juce::MouseEvent& e)
 {
     const float dy = (float) (e.getMouseDownY() - e.y);
-    setNorm(dragStart + dy / 130.0f, true);
+    const float range = 150.0f * juce::jmax(0.5f, designScale);
+    setNorm(dragStart + dy / range, true);
     repaint();
 }
 
@@ -255,18 +252,21 @@ public:
             g.drawRoundedRectangle(area, 3.0f, 1.0f);
         }
 
+        const float s = juce::jmax(0.75f, (float) getHeight() / 28.0f);
         switch (kind)
         {
             case Kind::Undo:
             case Kind::Redo:
-                drawIcon(g, kind == Kind::Undo ? "icon_undo.png" : "icon_redo.png", col);
+                drawIcon(g, kind == Kind::Undo ? "icon_undo.png" : "icon_redo.png", col,
+                         16.0f * s);
                 break;
             case Kind::Lock:
-                drawIcon(g, active ? "icon_lock_closed.png" : "icon_lock_open.png", col);
+                drawIcon(g, active ? "icon_lock_closed.png" : "icon_lock_open.png", col,
+                         14.0f * s);
                 break;
             case Kind::ABA:
             case Kind::ABB:
-                g.setFont(Lnf::boldFont(juce::jmax(11.0f, (float) getHeight() * 0.48f)));
+                g.setFont(Lnf::boldFont(12.5f * s));
                 g.setColour(active ? Lnf::cream : Lnf::gold.withAlpha(0.85f));
                 g.drawText(kind == Kind::ABA ? "A" : "B", getLocalBounds(),
                            juce::Justification::centred, false);
@@ -275,13 +275,14 @@ public:
             {
                 const auto r = getLocalBounds().toFloat();
                 const float cx = r.getCentreX(), cy = r.getCentreY();
-                const float hh = r.getHeight() * 0.15f, hw = r.getWidth() * 0.30f;
+                const float hh = 3.4f * s, hw = 2.1f * s;
                 juce::Path p;
                 p.startNewSubPath(cx - hw, cy - hh);
                 p.lineTo(cx + hw, cy);
                 p.lineTo(cx - hw, cy + hh);
                 g.setColour(col);
-                g.strokePath(p, juce::PathStrokeType(1.5f));
+                g.strokePath(p, juce::PathStrokeType(1.6f, juce::PathStrokeType::curved,
+                                                     juce::PathStrokeType::rounded));
                 break;
             }
             case Kind::Prev:
@@ -291,50 +292,61 @@ public:
                 drawChevron(g, getLocalBounds().toFloat(), false, col);
                 break;
             case Kind::Save:
-                g.setColour(col);
-                {
-                    auto body = getLocalBounds().toFloat();
-                    body = body.withSizeKeepingCentre(body.getWidth() * 0.52f,
-                                                      body.getHeight() * 0.58f);
-                    g.drawRoundedRectangle(body, 1.0f, 1.4f);
-                    g.fillRect(body.withHeight(body.getHeight() * 0.30f)
-                                   .translated(0.0f, body.getHeight() * 0.10f));
-                }
+                drawFloppy(g, getLocalBounds().toFloat(), col);
                 break;
             case Kind::Advanced:
-                g.setColour(enabledVisual ? col : Lnf::gold.withAlpha(0.35f));
-                g.setFont(Lnf::boldFont(juce::jmax(10.5f, (float) getHeight() * 0.44f)));
-                g.drawText("ADVANCED", getLocalBounds().reduced(3, 0),
+                g.setColour(col);
+                g.setFont(Lnf::boldFont(12.2f * s));
+                g.drawText("ADVANCED", getLocalBounds().reduced(4, 0),
                            juce::Justification::centred, false);
                 break;
             case Kind::Menu:
                 g.setColour(col);
                 for (int i = -1; i <= 1; ++i)
-                    g.fillEllipse(juce::Rectangle<float>(2.6f, 2.6f)
-                                      .withCentre({ (float) getWidth() * 0.5f + (float) i * 5.2f,
+                    g.fillEllipse(juce::Rectangle<float>(3.0f * s, 3.0f * s)
+                                      .withCentre({ (float) getWidth() * 0.5f + (float) i * 5.6f * s,
                                                     (float) getHeight() * 0.5f }));
                 break;
         }
     }
 
 private:
-    void drawIcon(juce::Graphics& g, const char* file, juce::Colour col)
+    void drawIcon(juce::Graphics& g, const char* file, juce::Colour col, float maxPx)
     {
         juce::ignoreUnused(col);
         if (cache == nullptr)
             return;
-        const float target = (float) getHeight() * 0.72f;
         const float psf = juce::jmax(1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
-        auto img = cache->get(file, target, psf, 2.0f);
+        auto img = cache->get(file, maxPx, psf, 2.0f);
         if (! img.isValid())
             img = cache->getSource(file);
         if (! img.isValid())
             return;
+
+        // Crop the generous transparent margin, then blit a strictly square
+        // glyph (undo/redo 16 px, lock 14 px) centred with air in the button.
+        {
+            const int iw = img.getWidth(), ih = img.getHeight();
+            juce::Image::BitmapData bd(img, juce::Image::BitmapData::readOnly);
+            int minX = iw, minY = ih, maxX = -1, maxY = -1;
+            for (int y = 0; y < ih; ++y)
+                for (int x = 0; x < iw; ++x)
+                    if (bd.getPixelColour(x, y).getAlpha() > 8)
+                    {
+                        minX = juce::jmin(minX, x); maxX = juce::jmax(maxX, x);
+                        minY = juce::jmin(minY, y); maxY = juce::jmax(maxY, y);
+                    }
+            if (maxX > minX && maxY > minY)
+                img = img.getClippedImage({ minX, minY, maxX - minX + 1, maxY - minY + 1 });
+        }
+
+        const auto r = getLocalBounds().toFloat();
+        juce::Rectangle<float> dst(maxPx, maxPx);
+        dst.setCentre(r.getCentre());
         g.setColour(juce::Colours::white);
         g.setOpacity(enabledVisual ? 1.0f : 0.40f);
         g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
-        g.drawImage(img, juce::Rectangle<float>((float) getWidth(), (float) getHeight())
-                             .withSizeKeepingCentre(target, target));
+        g.drawImage(img, dst, juce::RectanglePlacement::centred);
         g.setOpacity(1.0f);
     }
 
@@ -373,7 +385,13 @@ TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, Sprit
     redoBtn->onClick = [this] { processor.undoManager().redo(); refreshState(); };
     abA->onClick = [this] { if (processor.isShowingB()) processor.toggleAB(); refreshState(); };
     abB->onClick = [this] { if (! processor.isShowingB()) processor.toggleAB(); refreshState(); };
-    abButton->onClick = [this] { processor.copyActiveSlotToOther(); refreshState(); };
+    abButton->onClick = [this]
+    {
+        const bool toB = ! processor.isShowingB();
+        processor.copyActiveSlotToOther();
+        startCopyFlash(toB);
+        refreshState();
+    };
     prev->onClick = [this] { processor.loadPreviousPreset(); refreshState(); };
     next->onClick = [this] { processor.loadNextPreset(); refreshState(); };
     save->onClick = [this]
@@ -447,6 +465,8 @@ juce::Rectangle<float> TopSystemBar::scaled(const juce::String& id) const
 void TopSystemBar::setDesignScale(float scale)
 {
     designScale = scale;
+    if (mixKnob) mixKnob->setDesignScale(scale);
+    if (outKnob) outKnob->setDesignScale(scale);
     resized();
     repaint();
 }
@@ -468,14 +488,14 @@ void TopSystemBar::resized()
     abButton->setBounds(juce::Rectangle<float>(ab.getX() + aW, ab.getY(), cW, ab.getHeight()).toNearestInt());
     abB->setBounds(juce::Rectangle<float>(ab.getX() + aW + cW, ab.getY(), aW, ab.getHeight()).toNearestInt());
 
-    place(*buttons[5], "preset_prev");
-    place(*presetBox, "preset_name");
-    place(*buttons[6], "preset_next");
+    place(*buttons[5], "prev");
+    place(*presetBox, "preset");
+    place(*buttons[6], "next");
     place(*buttons[7], "save");
     place(*buttons[8], "advanced");
-    place(*mixKnob, "mix");
+    place(*mixKnob, "mix_knob");
     place(*lockBtn, "mix_lock");
-    place(*outKnob, "out");
+    place(*outKnob, "out_knob");
     place(*buttons[10], "menu");
 }
 
@@ -486,6 +506,7 @@ void TopSystemBar::refreshState()
     redoBtn->setEnabledVisual(processor.undoManager().canRedo());
     abA->setActive(! processor.isShowingB());
     abB->setActive(processor.isShowingB());
+    abButton->setTooltip(processor.isShowingB() ? "Copy B to A" : "Copy A to B");
     lockBtn->setActive(processor.isMixLocked());
     repaint();
     if (onStateChanged) onStateChanged();
@@ -532,6 +553,22 @@ void TopSystemBar::timerCallback()
     if (processor.isShowingB() != abB->isActiveVisual())
         refreshState();
     setLevels(processor.inputPeakDb(), processor.outputPeakDb());
+
+    // 4B-fix: the 20 Hz meter tick is the heartbeat that wakes the editor's
+    // 60 FPS artwork timer as soon as fresh audio appears after idle.
+    if (processor.reactiveArtworkEnabled() && processor.getReactiveLevel() > 1.0e-4f
+        && onReactiveWake)
+        onReactiveWake();
+
+    if (copyFlashStart > 0.0)
+    {
+        repaint();
+        if (juce::Time::getMillisecondCounterHiRes() - copyFlashStart > 420.0)
+        {
+            copyFlashStart = 0.0;
+            startTimerHz(20);
+        }
+    }
 }
 
 void TopSystemBar::paint(juce::Graphics& g)
@@ -557,71 +594,130 @@ void TopSystemBar::paint(juce::Graphics& g)
     g.setColour(Lnf::gold.withAlpha(0.55f));
     g.drawRoundedRectangle(ab, 3.0f, 1.0f);
 
+    // Reference grid dividers (1 px, 20 px tall) between groups.
+    for (const auto& [id, elem] : layout.topBar)
+        if (id.startsWith("div_"))
+        {
+            g.setColour(Lnf::gold.withAlpha(0.35f));
+            g.fillRect(elem.rect * designScale);
+        }
+
     drawBrand(g);
+
+    g.setColour(Lnf::gold.withAlpha(0.80f));
+    g.setFont(Lnf::boldFont(juce::jmax(12.0f, 12.0f * designScale)));
+    g.drawText("MIX", scaled("mix_label"), juce::Justification::centred, false);
+    g.drawText("OUT", scaled("out_label"), juce::Justification::centred, false);
+
     drawMeters(g);
 }
 
 void TopSystemBar::drawBrand(juce::Graphics& g)
 {
-    const auto fed = scaled("fedorov_logo");
-    const auto ten = scaled("tenebrae_logo");
-    if (fed.isEmpty() || ten.isEmpty())
+    const auto r = scaled("logo");
+    if (r.isEmpty())
         return;
 
-    auto small = Lnf::boldFont(juce::jmax(9.5f, 10.0f * designScale));
+    const float top = r.getY() + 2.0f * designScale;
+    auto small = Lnf::boldFont(juce::jmax(11.5f, 11.5f * designScale));
     small.setExtraKerningFactor(0.16f);
     g.setFont(small);
     g.setColour(Lnf::dim);
-    g.drawText("FEDOROV", fed, juce::Justification::centredLeft, false);
+    g.drawText("FEDOROV", juce::Rectangle<float>(r.getX(), top, r.getWidth(),
+                                                 r.getHeight() * 0.34f),
+               juce::Justification::centredLeft, false);
 
-    auto title = Lnf::displayFont(juce::jmax(14.0f, 17.0f * designScale));
+    auto title = Lnf::displayFont(juce::jmax(14.5f, 14.5f * designScale));
+    title.setExtraKerningFactor(0.04f);
     g.setFont(title);
     g.setColour(Lnf::cream);
-    g.drawText("TENEBRAE", ten, juce::Justification::centredLeft, false);
+    g.drawText("TENEBRAE",
+               juce::Rectangle<float>(r.getX(), top + r.getHeight() * 0.34f,
+                                      r.getWidth(), r.getHeight() * 0.62f),
+               juce::Justification::centredLeft, false);
 }
 
 void TopSystemBar::drawMeters(juce::Graphics& g)
 {
-    const auto inLabel = scaled("in_label");
-    const auto inBar = scaled("in_bar");
-    const auto outLabel = scaled("out_label");
-    const auto outBar = scaled("out_bar");
-    if (inBar.isEmpty() || outBar.isEmpty())
+    const auto r = scaled("meter");
+    if (r.isEmpty())
         return;
 
-    auto drawRow = [&](juce::Rectangle<float> labelR, juce::Rectangle<float> barR,
-                       const char* label, float db, float hold)
+    g.setColour(juce::Colour(0xFF1A1713));
+    g.fillRoundedRectangle(r, 2.0f);
+    g.setColour(Lnf::gold.withAlpha(0.40f));
+    g.drawRoundedRectangle(r, 2.0f, 1.0f);
+
+    const float s = designScale;
+    const float labelW = 25.0f * s;
+    const float pad = 5.0f * s;
+    const float air = 8.0f * s;
+    const float rowH = 8.0f * s;
+    const float gap = 3.0f * s;
+    const float totalH = rowH * 2.0f + gap;
+    const float y0 = r.getCentreY() - totalH * 0.5f;
+    const float barX = r.getX() + pad + labelW;
+    const float barW = r.getRight() - air - barX;
+
+    g.setFont(Lnf::boldFont(juce::jmax(11.0f, 11.0f * s)));
+
+    auto drawRow = [&](float y, const char* label, float db, float hold)
     {
+        juce::Rectangle<float> labelR(r.getX() + pad, y, labelW, rowH);
         g.setColour(Lnf::cream.withAlpha(0.92f));
-        g.setFont(Lnf::boldFont(juce::jmax(9.5f, 10.0f * designScale)));
         g.drawText(label, labelR, juce::Justification::centredLeft, false);
 
+        juce::Rectangle<float> track(barX, y, barW, rowH);
         g.setColour(juce::Colour(0xFF2A2118));
-        g.fillRoundedRectangle(barR, 1.5f);
-        const float fillW = barR.getWidth() * dbToNorm(db);
+        g.fillRoundedRectangle(track, 1.5f);
+        const float fillW = barW * dbToNorm(db);
         if (fillW > 0.5f)
         {
-            juce::ColourGradient grad(juce::Colour(0xFF4A3A22), barR.getX(), barR.getY(),
-                                       juce::Colour(0xFFB8322A), barR.getRight(), barR.getY(), false);
-            grad.addColour(0.60, juce::Colour(0xFFC9A24B));
+            juce::Rectangle<float> fill(barX, y, fillW, rowH);
+            juce::ColourGradient grad(juce::Colour(0xFF4A3A22), barX, y,
+                                       juce::Colour(0xFFB8322A), barX + barW, y, false);
+            grad.addColour(0.55, juce::Colour(0xFFC9A24B));
             g.setGradientFill(grad);
-            g.fillRoundedRectangle(barR.withWidth(fillW), 1.5f);
+            g.fillRoundedRectangle(fill, 1.5f);
         }
-        const float hx = barR.getX() + barR.getWidth() * dbToNorm(hold);
+        const float hx = barX + barW * dbToNorm(hold);
         g.setColour(Lnf::cream.withAlpha(0.95f));
-        g.fillRect(juce::Rectangle<float>(juce::jmax(1.5f, 2.0f * designScale), barR.getHeight())
-                       .withCentre({ hx, barR.getCentreY() }));
+        g.fillRect(juce::Rectangle<float>(juce::jmax(1.5f, 2.0f * s), rowH)
+                       .withCentre({ hx, y + rowH * 0.5f }));
         g.setColour(Lnf::gold.withAlpha(0.40f));
-        g.drawRoundedRectangle(barR, 1.5f, 0.8f);
+        g.drawRoundedRectangle(track, 1.5f, 0.8f);
     };
 
-    drawRow(inLabel, inBar, "IN", meterIn, holdIn);
-    drawRow(outLabel, outBar, "OUT", meterOut, holdOut);
+    drawRow(y0, "IN", meterIn, holdIn);
+    drawRow(y0 + rowH + gap, "OUT", meterOut, holdOut);
 }
 
 void TopSystemBar::drawMiniReadouts(juce::Graphics& g)
 {
-    juce::ignoreUnused(g);
+    auto drawOne = [&](MiniKnob& knob, const juce::String& id)
+    {
+        if (! knob.active())
+            return;
+        const auto kr = scaled(id);
+        if (kr.isEmpty())
+            return;
+        const auto text = knob.displayText();
+        auto f = Lnf::boldFont(juce::jmax(12.5f, 12.5f * designScale));
+        const float w = juce::jmax(58.0f * designScale, f.getStringWidthFloat(text) + 10.0f);
+        const float h = 15.0f * designScale;
+        juce::Rectangle<float> box(w, h);
+        box.setCentre({ kr.getCentreX(), kr.getBottom() + h * 0.55f });
+        box = box.constrainedWithin(getLocalBounds().toFloat().reduced(2.0f));
+        g.setColour(juce::Colour(0xF0181510));
+        g.fillRoundedRectangle(box, 3.0f);
+        g.setColour(Lnf::gold.withAlpha(0.55f));
+        g.drawRoundedRectangle(box, 3.0f, 1.0f);
+        g.setColour(Lnf::cream);
+        g.setFont(f);
+        g.drawText(text, box, juce::Justification::centred, false);
+    };
+    drawOne(*mixKnob, "mix_knob");
+    drawOne(*outKnob, "out_knob");
 }
 
 void TopSystemBar::paintOverChildren(juce::Graphics& g)
@@ -629,16 +725,63 @@ void TopSystemBar::paintOverChildren(juce::Graphics& g)
     // Dirty star at the right edge of the preset field.
     if (processor.isPresetDirty())
     {
-        const auto r = scaled("preset_name");
+        const auto r = scaled("preset");
         g.setColour(Lnf::cream);
-        g.setFont(Lnf::boldFont(juce::jmax(13.0f, 15.0f * designScale)));
-        g.drawText("*", r.withTrimmedRight(2.0f).withWidth(14.0f * designScale),
-                   juce::Justification::centredRight, false);
+        g.setFont(Lnf::boldFont(juce::jmax(14.0f, 15.0f * designScale)));
+        g.drawText("*", juce::Rectangle<float>(r.getRight() - 27.0f * designScale, r.getY(),
+                                               16.0f, r.getHeight()),
+                   juce::Justification::centred, false);
     }
 
-    // Snapshot/readout for MIX and OUT are drawn by the child MiniKnobs.
-    juce::ignoreUnused(copyFlashSnapshot);
     drawMiniReadouts(g);
+    drawCopyFlash(g);
+}
+
+void TopSystemBar::startCopyFlash(bool toB)
+{
+    copyFlashToB = toB;
+    copyFlashSnapshot = false;
+    copyFlashStart = juce::Time::getMillisecondCounterHiRes();
+    startTimerHz(60);
+    repaint();
+}
+
+void TopSystemBar::drawCopyFlash(juce::Graphics& g)
+{
+    float p = 0.0f;
+    if (copyFlashSnapshot)
+        p = copyFlashSnapshotProgress;
+    else if (copyFlashStart > 0.0)
+        p = (float) juce::jlimit(0.0, 1.0,
+                                 (juce::Time::getMillisecondCounterHiRes() - copyFlashStart) / 420.0);
+    if (p <= 0.0f || p >= 1.0f)
+        return;
+
+    const auto ab = scaled("ab");
+    const float s = designScale;
+    const float cW = 11.0f * s;
+    const float aW = (ab.getWidth() - cW) * 0.5f;
+    const float ax = ab.getX() + aW * 0.5f;
+    const float bx = ab.getRight() - aW * 0.5f;
+
+    const float eased = p * p * (3.0f - 2.0f * p);
+    const float x = copyFlashToB ? ax + (bx - ax) * eased : bx + (ax - bx) * eased;
+    const float alpha = std::sin(juce::MathConstants<float>::pi * p);
+
+    juce::ColourGradient glow(Lnf::cream.withAlpha(0.55f * alpha), x, ab.getCentreY(),
+                               Lnf::cream.withAlpha(0.0f), x + 14.0f * s, ab.getCentreY(), true);
+    g.setGradientFill(glow);
+    g.fillEllipse(juce::Rectangle<float>(18.0f * s, 18.0f * s)
+                       .withCentre({ x, ab.getCentreY() }));
+    g.setColour(Lnf::cream.withAlpha(0.45f * alpha));
+    g.fillRect(juce::Rectangle<float>(1.0f * s, ab.getHeight() * 0.7f)
+                    .withCentre({ x, ab.getCentreY() }));
+
+    const auto slotA = juce::Rectangle<float>(ab.getX(), ab.getY(), aW, ab.getHeight());
+    const auto slotB = juce::Rectangle<float>(ab.getRight() - aW, ab.getY(), aW, ab.getHeight());
+    g.setColour(Lnf::cream.withAlpha(0.24f * alpha));
+    g.fillRoundedRectangle(slotA.reduced(1.0f), 2.0f);
+    g.fillRoundedRectangle(slotB.reduced(1.0f), 2.0f);
 }
 
 void TopSystemBar::showSettingsMenu()

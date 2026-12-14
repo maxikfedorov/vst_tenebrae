@@ -6,6 +6,8 @@
 #include "preset_manager.h"
 #include "tenebrae_engine.h"
 
+#include <cmath>
+
 namespace tenebrae
 {
 class TenebraeAudioProcessor : public juce::AudioProcessor
@@ -44,6 +46,12 @@ public:
     float inputPeakDb() const noexcept { return engine_.inputPeakDb(); }
     float outputPeakDb() const noexcept { return engine_.outputPeakDb(); }
     float reactiveLevelDb() const noexcept { return engine_.outputPeakDb(); }
+    /** Linear 0..1 output level used by the Top Bar 20 Hz wake-up check. */
+    float getReactiveLevel() const noexcept
+    {
+        const float db = engine_.outputPeakDb();
+        return db <= -160.0f ? 0.0f : std::pow(10.0f, db / 20.0f);
+    }
 
     bool loadPreset(int index);
     bool loadPreviousPreset();

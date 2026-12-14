@@ -25,8 +25,10 @@ public:
     void mouseEnter(const juce::MouseEvent&) override;
     void mouseExit(const juce::MouseEvent&) override;
 
-    bool active() const noexcept { return hover || dragging; }
+    bool active() const noexcept { return hover || dragging || forceReadout; }
     juce::String displayText() const;
+    void setDesignScale(float scale) { designScale = scale; repaint(); }
+    void setForceReadoutForSnapshot(bool on) { forceReadout = on; repaint(); }
 
 private:
     void setNorm(float, bool partOfGesture);
@@ -37,7 +39,8 @@ private:
     int decimals = 0;
     bool showSign = false;
     float norm = 0.0f, value = 0.0f, dragStart = 0.0f;
-    bool dragging = false, hover = false;
+    bool dragging = false, hover = false, forceReadout = false;
+    float designScale = 1.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MiniKnob)
 };
@@ -58,11 +61,17 @@ public:
     void setLevels(float inDb, float outDb);
     void snapMetersForSnapshot(float inDb, float outDb);
     void setPresetNameOverrideForSnapshot(const juce::String& name);
-    void setCopyFlashForSnapshot(float progress) { copyFlashSnapshot = progress; repaint(); }
+    void setCopyFlashForSnapshot(float progress)
+    {
+        copyFlashSnapshot = true;
+        copyFlashSnapshotProgress = juce::jlimit(0.0f, 1.0f, progress);
+        repaint();
+    }
 
     std::function<void()> onStateChanged;
     std::function<void(int)> onScaleRequested;
     std::function<void(bool)> onTooltipsToggled;
+    std::function<void()> onReactiveWake;
 
 private:
     class BarButton;
@@ -72,6 +81,8 @@ private:
     void drawBrand(juce::Graphics&);
     void drawMeters(juce::Graphics&);
     void drawMiniReadouts(juce::Graphics&);
+    void drawCopyFlash(juce::Graphics&);
+    void startCopyFlash(bool toB);
     void showSettingsMenu();
     void timerCallback() override;
 
@@ -95,7 +106,10 @@ private:
     float holdIn = -100.0f, holdOut = -100.0f;
     double lastMeterMs = 0.0;
     juce::String presetOverride;
-    float copyFlashSnapshot = -1.0f;
+    double copyFlashStart = 0.0;
+    bool copyFlashToB = false;
+    bool copyFlashSnapshot = false;
+    float copyFlashSnapshotProgress = 0.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(TopSystemBar)
 };

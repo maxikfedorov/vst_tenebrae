@@ -8,6 +8,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ### Added
 
+- Iteration 4B-fix — reactive skull wake-up: the Top Bar 20 Hz meter tick now restarts the editor's 60 FPS artwork timer when fresh audio appears (`getReactiveLevel() > 1e-4`), tested by `tenebrae_ui_snapshot --self-test` (`sleep → wake`, `reactive_level 0.984`).
+- Iteration 4B-fix — `assets/pedal_emissive_{boil,eclipse,skull}.png` `527×486` blooms generated from the hot warm armour/lava/eye pixels (Gaussian σ `4` + `14`, posterised for `~84–88 KB` each); the old expanded `1.2%` silhouette is gone and replaced by a soft `8`-layer underglow plus an audio-driven emissive layer over the plate.
+- Iteration 4B-fix — clean satin-anodised knob cap (`r < 0.78R` flattened, four-sector uniformity `0.0/255`, outer knurling and white marker preserved) and a more delicate Layer-3 specular.
+- Iteration 4B-fix — `REGISTER` lever sprites `+20%` (`80.607 → 96.728 px`) and a dark threaded steel bushing + convex chrome pivot dome that closes the native nut bore for `RAW / SMART / CHORD`.
+- Iteration 4B-fix — Top System Bar re-laid out on the exact `vst_glitch_knight` 960 px grid (28 px controls, `153/184/216/289/315/499/525/571/695/729/787/819/925`, 1 px dividers, preset `180 px`); undo/redo icons strictly `16×16`, Mix Lock `14×14`, floppy Save icon, no squeezed text, MIX/OUT hover readouts and an `A > B` copy-flash animation.
+- Iteration 4B-fix — `JUCE_REPORT_APP_USAGE=0` added next to `JUCE_DISPLAY_SPLASH_SCREEN=0`.
+- Iteration 4B-fix — `validate_iter_4b.py`: `27/27` gates (skull wake, splash off, 3 blooms, cleaned cap, covered bore, reference grid), `14/14` presets, assets `4.0284 MiB`, refreshed 2× Top Bar and 3× knob/REGISTER collages.
+- Iteration 4B-fix — Windows x64 `v0.4.0` rebuilt and redeployed system-wide; VST3 MD5 `7b01ad601d6e3fe29e54d20efc4dc898`, Standalone `a8b6e30aaccadb109b767b5975f9f85e`, `0` MinGW DLL.
 - Iteration 4B — build rollback from AVX2 to strict SSE2 (`-O3 -fno-math-errno -ffp-contract=fast -mfpmath=sse -msse2`), project version `0.4.0`; CMake now embeds `assets/*.jpg`, `assets/layout.json` and `presets_4b.json` into `TenebraeAssets`.
 - Iteration 4B — live JUCE faceplate: `SpriteMipCache` (synchronous full-plate alpha masks), `LayoutData`, 3-layer knobs, discrete `FUZZ MODE`, `REGISTER` spring lever, variant-A footswitches with momentary/latch, amber/ruby LEDs and full 4-stage crossfade with edge-only glow and audio-reactive skull.
 - Iteration 4B — Top System Bar: FEDOROV/TENEBRAE, Undo/Redo, A/B snapshots, 14 factory presets + user presets in `PropertiesFile`, Save, inactive ADVANCED status, MIX + Mix Lock, OUT, IN/OUT meters, UI scale `85/100/115/130/150%`, Tooltips and Reactive Artwork flags.

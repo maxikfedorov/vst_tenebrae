@@ -84,7 +84,7 @@ CANVAS_BODY_ORIGIN = (
 KNOB_VISIBLE_FRAME_D = 147.25       # -> ~72.1 px on the 960x720 canvas (-5% vs 4A-fix)
 FUZZ_VISIBLE_FRAME_D = 112.0        # -> ~54.9 px on the canvas
 FOOTSWITCH_FRAME_D = 114.46         # -> ~56.1 px on the canvas
-LEVER_FRAME_SIZE = 164.6            # -> ~80.6 px on the canvas
+LEVER_FRAME_SIZE = 164.6 * 1.20     # 4B-fix: +20% -> ~96.7 px on the canvas
 
 
 BAR_RGB = (0x15, 0x13, 0x11)
@@ -246,6 +246,52 @@ def build_pedal_body() -> dict:
 # --------------------------------------------------------------------------- #
 # 2. aligned art patches + one shared mask
 # --------------------------------------------------------------------------- #
+def build_emissive_bloom(pm: np.ndarray, body_alpha: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Extract hot/warm pixels (lava, armour cracks, eyes) and build a soft bloom."""
+    r, g, b = pm[..., 0], pm[..., 1], pm[..., 2]
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    hot = ((lum > 108.0) & (r > 112.0) & (r > g * 1.04) & (r > b * 1.22)
+           & (body_alpha > 24.0))
+    score = np.clip((r - b) / 120.0, 0.0, 1.0)
+    core = hot.astype(np.float64) * (0.45 + 0.55 * score)
+
+    def blur(channel: np.ndarray, sigma: float) -> np.ndarray:
+        return ndi.gaussian_filter(channel, sigma=sigma, mode="nearest")
+
+    small = blur(core, 4.0)
+    large = blur(core, 14.0)
+    smax = float(small.max()) or 1.0
+    lmax = float(large.max()) or 1.0
+    intensity = np.clip(0.62 * small / smax + 0.38 * large / lmax, 0.0, 1.0)
+
+    # Colour: blur the warm plate colour weighted by the core mask, then
+    # normalise by the blurred mask so the bloom keeps the lava hue.
+    weight = blur(core, 5.0)
+    colour = np.zeros_like(pm)
+    for c in range(3):
+        colour[..., c] = blur(pm[..., c] * core, 5.0) / np.maximum(weight, 1.0e-6)
+    colour = np.where(weight[..., None] > 1.0e-5, colour, 0.0)
+    # Lift the core toward incandescent amber.
+    colour = np.clip(colour * 0.65 + np.array([255.0, 148.0, 48.0]) * 0.35, 0, 255)
+
+    rgba = np.dstack([colour, intensity * 255.0])
+    rgba8 = rgba.clip(0, 255).astype(np.uint8)
+    rgba8[..., 3][rgba8[..., 3] < 3] = 0
+    half8 = np.asarray(Image.fromarray(rgba8, mode="RGBA")
+                       .resize((BODY_TARGET[0] // 2, BODY_TARGET[1] // 2), Image.LANCZOS)).copy()
+    half8[..., 3][half8[..., 3] < 3] = 0
+    # Posterise the smooth bloom to keep the RGBA PNG compact (~60-90 KB).
+    half8[..., :3] &= 0xF0
+    half8[..., 3] &= 0xE0
+    stats = {
+        "hot_pixels_full": int(hot.sum()),
+        "hot_fraction": round(float(hot.mean()), 6),
+        "alpha_coverage_half": round(float((half8[..., 3] > 8).mean()), 5),
+        "peak_alpha_half": int(half8[..., 3].max()),
+    }
+    return half8, stats
+
+
 def build_plate_variants() -> dict:
     """Full-plate RGB variants, same crop/size as pedal_body.png, aligned to v1."""
     frame = load_rgba(FRAME)
@@ -262,6 +308,7 @@ def build_plate_variants() -> dict:
 
     cx0, cy0, cx1, cy1 = BODY_CROP
     crop_w, crop_h = cx1 - cx0, cy1 - cy0
+    body_alpha = load_rgba(ASSETS / "pedal_body.png")[..., 3]
     registrations = {}
     plates = {}
     for name, path in VARIANTS.items():
@@ -279,8 +326,16 @@ def build_plate_variants() -> dict:
         asset = f"pedal_{name}.jpg"
         Image.fromarray(pm.clip(0, 255).astype(np.uint8), mode="RGB").save(
             ASSETS / asset, quality=PLATE_QUALITY, subsampling=0, optimize=True)
+        bloom, bloom_stats = build_emissive_bloom(pm, body_alpha)
+        bloom_asset = f"pedal_emissive_{name}.png"
+        Image.fromarray(bloom, mode="RGBA").save(ASSETS / bloom_asset, optimize=True,
+                                                 compress_level=9)
         plates[name] = {
             "asset": asset,
+            "bloom_asset": bloom_asset,
+            "bloom_bytes": (ASSETS / bloom_asset).stat().st_size,
+            "bloom_size": [bloom.shape[1], bloom.shape[0]],
+            "bloom": bloom_stats,
             "bytes": (ASSETS / asset).stat().st_size,
             "size": list(BODY_TARGET),
             "registration": {
@@ -403,6 +458,55 @@ def equalize_angular_light(rgb: np.ndarray, alpha: np.ndarray, cx: float, cy: fl
                  "blend": 0.65}
 
 
+def flatten_knob_cap(sprite: np.ndarray, cx: float, cy: float, r: float,
+                     marker_mask: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Replace the AI swirls inside r<0.78R with clean satin-anodised metal.
+
+    The outer knurling and the white marker are preserved byte-for-byte; only
+    the flat cap receives a uniform matte base plus deterministic micro-noise.
+    """
+    out = sprite.copy()
+    alpha = out[..., 3]
+    yy, xx = np.mgrid[0:out.shape[0], 0:out.shape[1]]
+    rr = np.hypot(xx - cx, yy - cy)
+    protect = ndi.binary_dilation(marker_mask, iterations=2)
+    cap = (rr < 0.80 * r) & (alpha > 0) & ~protect
+    if not cap.any():
+        return out, {"cap_pixels": 0, "uniformity_max_minus_min": 0.0}
+
+    lum = out[..., :3].mean(axis=2)
+    base = float(np.median(lum[(rr < 0.74 * r) & (alpha > 0) & ~protect]))
+    base = max(26.0, base - 5.0)
+    rng = np.random.default_rng(0x4B7F1)
+    noise = rng.normal(0.0, 1.15, (out.shape[0], out.shape[1]))
+    radial = np.clip(1.0 - rr / (0.78 * r), 0.0, 1.0)
+    target = base + noise + 2.2 * radial
+    # Feathered seam: full synthetic cap for rr<0.74R, untouched knurling >0.79R.
+    w = np.clip((0.79 * r - rr) / (0.05 * r), 0.0, 1.0)
+    w = w * w * (3.0 - 2.0 * w)
+    w[protect] = 0.0
+    for c in range(3):
+        out[..., c] = out[..., c] * (1.0 - w) + target * w
+    out[..., 3] = alpha
+
+    cap_lum = out[..., :3].mean(axis=2)
+    ang = (np.degrees(np.arctan2(xx - cx, -(yy - cy))) + 360.0) % 360.0
+    inner = (rr < 0.74 * r) & (alpha > 128) & ~protect
+    medians = []
+    for a0, a1 in ((0, 90), (90, 180), (180, 270), (270, 360)):
+        sel = inner & (ang >= a0) & (ang < a1)
+        if sel.any():
+            medians.append(float(np.median(cap_lum[sel])))
+    uniformity = round(max(medians) - min(medians), 4) if medians else 0.0
+    return out, {
+        "cap_pixels": int(cap.sum()),
+        "matte_base_l": round(base, 3),
+        "micro_noise_sigma": 1.15,
+        "radial_lift": 2.2,
+        "uniformity_max_minus_min": uniformity,
+    }
+
+
 def build_knob() -> dict:
     src = load_rgba(KNOB)
     src = clean_alpha(src)
@@ -465,6 +569,8 @@ def build_knob() -> dict:
     s_marker = (s_lum > 188) & (s_sat < 0.12) & (s_rr > 0.25 * s_fit["r"]) & (s_rr < s_fit["r"] - 4)
     s_marker = ndi.binary_opening(s_marker, iterations=1)
     s_marker_angle = measure_marker(sprite[..., :3], s_alpha, s_fit["cx"], s_fit["cy"], s_fit["r"])
+    sprite, cap = flatten_knob_cap(sprite, s_fit["cx"], s_fit["cy"], s_fit["r"], s_marker)
+    s_alpha = sprite[..., 3]
     s_skew = sector_skew(sprite[..., :3], s_alpha, s_fit["cx"], s_fit["cy"], s_fit["r"], s_marker)
     holes = int((ndi.binary_fill_holes(s_alpha > 128) & ~(s_alpha > 128)).sum())
     sprite[..., 3][sprite[..., 3] < 8] = 0.0
@@ -495,6 +601,8 @@ def build_knob() -> dict:
         "light_equalization": eq,
         "flat_light_before_512": skew_before,
         "flat_light_after_512": s_skew,
+        "clean_cap": cap,
+        "cap_uniformity_after": cap["uniformity_max_minus_min"],
         "flat_light_uniformity_before": skew_before["max_minus_min"],
         "flat_light_uniformity_after": s_skew["max_minus_min"],
         "old_knob_black_removed": removed,
@@ -741,26 +849,36 @@ def build_layout(hw: dict, art: dict) -> dict:
         "text_colour": "#E8DCC8",
         "dim_colour": "#A99777",
         "elements": {
-            "fedorov_logo": {"rect": [16, 6, 120, 16], "text": "FEDOROV"},
-            "tenebrae_logo": {"rect": [16, 23, 150, 18], "text": "TENEBRAE"},
-            "undo": {"rect": [178, 12, 24, 24], "icon": "icon_undo.png"},
-            "redo": {"rect": [204, 12, 24, 24], "icon": "icon_redo.png"},
-            "ab": {"rect": [236, 13, 34, 22], "text": "A > B"},
-            "preset_prev": {"rect": [278, 13, 18, 22], "text": "<"},
-            "preset_name": {"rect": [298, 13, 112, 22], "text": "Preset"},
-            "preset_next": {"rect": [412, 13, 18, 22], "text": ">"},
-            "save": {"rect": [438, 13, 38, 22], "text": "Save"},
-            "advanced": {"rect": [484, 13, 70, 22], "text": "ADVANCED"},
-            "mix": {"rect": [562, 8, 46, 32], "label": "MIX"},
-            "mix_lock": {"rect": [610, 14, 20, 20], "icon": "icon_lock_closed.png"},
-            "out": {"rect": [638, 8, 46, 32], "label": "OUT"},
-            "in_label": {"rect": [692, 8, 20, 14], "text": "IN"},
-            "in_bar": {"rect": [718, 10, 70, 10]},
-            "out_label": {"rect": [692, 26, 20, 14], "text": "OUT"},
-            "out_bar": {"rect": [718, 28, 70, 10]},
-            "menu": {"rect": [920, 13, 24, 22], "text": "..."},
-            "meter_scale_db": [-48, 0],
-            "meter_air_px": 6,
+            # 4B-fix: exact 960 px grid from vst_glitch_knight, no squeezed text.
+            "logo": {"rect": [12, 10, 122, 28], "text": "FEDOROV / TENEBRAE"},
+            "div_brand": {"rect": [143, 14, 1, 20]},
+            "undo": {"rect": [153, 10, 28, 28], "icon": "icon_undo.png"},
+            "redo": {"rect": [184, 10, 28, 28], "icon": "icon_redo.png"},
+            "ab": {"rect": [216, 10, 54, 28], "text": "A > B"},
+            "div_history": {"rect": [279, 14, 1, 20]},
+            "prev": {"rect": [289, 10, 22, 28], "text": "<"},
+            "preset": {"rect": [315, 10, 180, 28], "text": "Preset"},
+            "next": {"rect": [499, 10, 22, 28], "text": ">"},
+            "save": {"rect": [525, 10, 28, 28], "text": "Save"},
+            "div_preset": {"rect": [562, 14, 1, 20]},
+            "advanced": {"rect": [571, 10, 76, 28], "text": "ADVANCED"},
+            "div_adv": {"rect": [656, 14, 1, 20]},
+            "mix_label": {"rect": [665, 16, 24, 16], "text": "MIX"},
+            "mix_knob": {"rect": [695, 10, 26, 28]},
+            "mix_lock": {"rect": [729, 10, 22, 28], "icon": "icon_lock_closed.png"},
+            "out_label": {"rect": [757, 16, 24, 16], "text": "OUT"},
+            "out_knob": {"rect": [787, 10, 26, 28]},
+            "meter": {"rect": [819, 10, 98, 28]},
+            "menu": {"rect": [925, 10, 22, 28], "text": "..."},
+        },
+        "grid": {
+            "source": "vst_glitch_knight",
+            "control_height": 28,
+            "icon_px": 16,
+            "lock_icon_px": 14,
+            "font_floor_px": 11.5,
+            "preset_width": 180,
+            "fits_960": True,
         },
         "menu_items": {
             "scales": [85, 100, 115, 130, 150],
@@ -873,6 +991,19 @@ def main() -> int:
 
     asset_files = sorted(p for p in ASSETS.iterdir() if p.is_file())
     total_bytes = sum(p.stat().st_size for p in asset_files)
+    blooms = sorted(ASSETS.glob("pedal_emissive_*.png"))
+    bloom_ok = len(blooms) == 3
+    for p in blooms:
+        with Image.open(p) as im:
+            bloom_ok = bloom_ok and im.size == (BODY_TARGET[0] // 2, BODY_TARGET[1] // 2) \
+                and p.stat().st_size <= 220_000
+    elements = layout["top_bar"]["elements"]
+    grid_ok = all(0 <= e["rect"][0] and e["rect"][0] + e["rect"][2] <= CANVAS_W
+                  and e["rect"][1] >= 0 and e["rect"][1] + e["rect"][3] <= TOP_BAR_H
+                  for e in elements.values())
+    grid_ok = grid_ok and all(elements[k]["rect"][2] == elements[k]["rect"][3]
+                              for k in ("undo", "redo", "save"))
+    grid_ok = grid_ok and elements["preset"]["rect"][2] >= 180
     fz_angles = layout["fuzz_mode"]["fuzz_mode_angles_deg"]
     fz_ok = (len(fz_angles) == 3
              and -55.0 <= fz_angles[0] <= -25.0
@@ -886,8 +1017,11 @@ def main() -> int:
         "knob_centering_and_flatness": (knob["hole_pixels"] == 0
                                         and knob["centering"]["center_offset_px_512"] < 1.0
                                         and knob["angle_error_deg"] < 0.3),
+        "knob_clean_cap_uniform_lt_4": knob["cap_uniformity_after"] < 4.0,
+        "emissive_bloom_3_states": bloom_ok,
+        "topbar_reference_grid_fits_960": grid_ok,
         "fuzz_mode_3_dot_arc": fz_ok,
-        "assets_budget_le_4p2mb": total_bytes <= int(4.2 * 1024 * 1024),
+        "assets_budget_le_4p3mb": total_bytes <= int(4.3 * 1024 * 1024),
         "background_1440x1080": background["size"] == [1440, 1080],
     }
     report = {

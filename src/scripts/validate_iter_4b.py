@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 CLI = ROOT / "build_linux" / "tenebrae_cli"
@@ -178,18 +178,80 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         scale_gate = scale_gate and arr.std() > 5.0 and len(np.unique(arr.reshape(-1, 3), axis=0)) > 8000
 
     budget = sum(p.stat().st_size for p in ASSETS.iterdir() if p.is_file())
+
+    cmake_text = (ROOT / "CMakeLists.txt").read_text()
+    splash_ok = ("JUCE_DISPLAY_SPLASH_SCREEN=0" in cmake_text
+                 and "JUCE_REPORT_APP_USAGE=0" in cmake_text)
+
+    bloom_names = ("pedal_emissive_boil.png", "pedal_emissive_eclipse.png",
+                   "pedal_emissive_skull.png")
+    bloom_ok = True
+    bloom_metrics = {}
+    for name in bloom_names:
+        path = ASSETS / name
+        if not path.exists():
+            bloom_ok = False
+            continue
+        with Image.open(path) as im:
+            alpha = np.asarray(im.convert("RGBA"))[..., 3]
+            coverage = float((alpha > 8).mean())
+            bloom_ok = bloom_ok and im.size == (527, 486) and coverage > 0.015 \
+                and path.stat().st_size <= 220_000
+            bloom_metrics[name] = {"size": list(im.size), "bytes": path.stat().st_size,
+                                   "alpha_coverage": round(coverage, 5)}
+
+    knob = np.asarray(Image.open(ASSETS / "knob_tenebrae.png").convert("RGBA"), dtype=np.float64)
+    ka = knob[..., 3]
+    kys, kxs = np.where(ka > 128)
+    kcx, kcy = float(kxs.mean()), float(kys.mean())
+    kr = float(np.hypot(kxs - kcx, kys - kcy).max())
+    kyy, kxx = np.mgrid[0:knob.shape[0], 0:knob.shape[1]]
+    krr = np.hypot(kxx - kcx, kyy - kcy)
+    klum = knob[..., :3].mean(axis=2)
+    kmarker = (klum > 188) & (krr > 0.25 * kr) & (krr < kr - 4)
+    kmarker = np.asarray(Image.fromarray((kmarker * 255).astype(np.uint8))
+                         .filter(ImageFilter.MaxFilter(5))) > 0
+    kcap = (krr < 0.74 * kr) & (ka > 128) & ~kmarker
+    kang = (np.degrees(np.arctan2(kxx - kcx, -(kyy - kcy))) + 360.0) % 360.0
+    kmed = [float(np.median(klum[kcap & (kang >= a0) & (kang < a1)]))
+            for a0, a1 in ((0, 90), (90, 180), (180, 270), (270, 360))]
+    cap_uniformity = max(kmed) - min(kmed)
+    cap_ok = cap_uniformity < 4.0
+
+    rg_center = LAYOUT["register"]["center"]
+    bore_means = []
+    for arr in reg_paths:
+        cx, cy = int(round(rg_center[0])), int(round(rg_center[1]))
+        patch = arr[cy - 5:cy + 6, cx - 5:cx + 6]
+        bore_means.append(float(patch.mean()))
+    bore_ok = min(bore_means) > 20.0
+
+    tb = LAYOUT["top_bar"]["elements"]
+    grid_ok = all(0 <= e["rect"][0] and e["rect"][0] + e["rect"][2] <= 960
+                  and e["rect"][1] >= 0 and e["rect"][1] + e["rect"][3] <= 48
+                  for e in tb.values())
+    grid_ok = grid_ok and tb["preset"]["rect"][2] == 180 \
+        and all(tb[k]["rect"][2] == tb[k]["rect"][3] for k in ("undo", "redo", "save")) \
+        and tb["undo"]["rect"][0] == 153 and tb["menu"]["rect"][0] == 925
+
     gates = {
         "utf8_source_audit": len(utf8_violations) == 0,
         "undo_redo_one_step": bool(selftest.get("undo_redo")),
         "ab_round_trip": bool(selftest.get("ab_round_trip")),
         "mix_lock_preserved": bool(selftest.get("mix_lock")),
+        "skull_wakeup": bool(selftest.get("skull_wakeup")),
+        "juce_splash_disabled": splash_ok,
+        "emissive_bloom_3_states": bloom_ok,
+        "knob_cap_uniform_lt_4": cap_ok,
+        "register_bore_covered": bore_ok,
+        "topbar_reference_grid": grid_ok,
         "first_frame_fonts": fonts_ok,
         "four_states_distinct": states_gate,
         "fuzz_positions_distinct": fuzz_gate,
         "register_positions_distinct": reg_gate,
         "footswitch_press_visible": fs_gate,
         "first_frame_all_scales": scale_gate,
-        "assets_budget_le_4p2mb": budget <= int(4.2 * 1024 * 1024),
+        "assets_budget_le_4p3mb": budget <= int(4.3 * 1024 * 1024),
     }
     metrics = {
         "utf8_violations": utf8_violations,
@@ -198,6 +260,9 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         "fuzz_diffs": [round(d, 6) for d in fuzz_diffs],
         "register_diffs": [round(d, 6) for d in reg_diffs],
         "footswitch_diff": round(fs_diff, 6),
+        "register_bore_means": [round(v, 3) for v in bore_means],
+        "knob_cap_uniformity": round(cap_uniformity, 4),
+        "emissive_blooms": bloom_metrics,
         "scale_info": scale_info,
         "assets_bytes": budget,
         "assets_mib": round(budget / (1024 * 1024), 4),
@@ -211,7 +276,7 @@ def make_state_sheet(state_imgs: dict[str, np.ndarray]) -> Path:
     sheet = Image.new("RGB", (2 * W + 3 * pad + gutter, 2 * (H + label_h) + 3 * pad + 34),
                       (17, 15, 13))
     d = ImageDraw.Draw(sheet)
-    d.text((pad, 10), "TENEBRAE 4B - real JUCE renders: v1 / boil / eclipse / skull peak + 2x Top Bar",
+    d.text((pad, 10), "TENEBRAE 4B-fix - real JUCE renders: v1 / boil / eclipse / skull peak + 2x Top Bar",
            font=font(16, True), fill=(232, 220, 200))
     titles = {"v1": "v1 - CLANK only", "boil": "boil - BOIL only",
               "eclipse": "eclipse - CLANK+BOIL", "skull_peak": "skull peak - reactive"}
@@ -247,6 +312,7 @@ def make_controls_sheet(paths: list[Path]) -> Path:
     fz = LAYOUT["fuzz_mode"]
     rg = LAYOUT["register"]
     fs = LAYOUT["footswitches"][0]
+    knob = LAYOUT["knobs"][0]
     tiles: list[tuple[str, Image.Image]] = []
     for pos, path in zip(("BOIL", "SUB", "FOLD"), fuzz_paths):
         tiles.append((f"FUZZ MODE = {pos} (3x)", crop_zoom(load(path), fz["center"][0],
@@ -254,6 +320,9 @@ def make_controls_sheet(paths: list[Path]) -> Path:
     for pos, path in zip(("RAW", "SMART", "CHORD"), reg_paths):
         tiles.append((f"REGISTER = {pos} (3x)", crop_zoom(load(path), rg["center"][0] + 18,
                                                           rg["center"][1], 150, 150, 3)))
+    tiles.append(("Clean knob cap (3x)", crop_zoom(load(DATA / "scale_100.png"),
+                                                   knob["center"][0], knob["center"][1],
+                                                   110, 110, 3)))
     tiles.append(("Footswitch UP (3x)", crop_zoom(load(fs_up), fs["center"][0],
                                                  fs["center"][1], 120, 120, 3)))
     tiles.append(("Footswitch PRESSED (3x)", crop_zoom(load(fs_down), fs["center"][0],
@@ -268,7 +337,7 @@ def make_controls_sheet(paths: list[Path]) -> Path:
     sheet = Image.new("RGB", (cols * cell_w + (cols + 1) * 14,
                               rows * cell_h + (rows + 1) * 14 + 34), (18, 16, 14))
     d = ImageDraw.Draw(sheet)
-    d.text((14, 10), "TENEBRAE 4B - controls, detents, press animation and scale comparison",
+    d.text((14, 10), "TENEBRAE 4B-fix - controls, detents, clean knob cap, covered REGISTER bore and scale comparison",
            font=font(15, True), fill=(232, 220, 200))
     for i, (title, im) in enumerate(tiles):
         col, row = i % cols, i // cols

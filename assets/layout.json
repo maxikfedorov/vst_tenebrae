@@ -27,171 +27,188 @@
     "text_colour": "#E8DCC8",
     "dim_colour": "#A99777",
     "elements": {
-      "fedorov_logo": {
+      "logo": {
         "rect": [
-          16,
-          6,
-          120,
-          16
+          12,
+          10,
+          122,
+          28
         ],
-        "text": "FEDOROV"
+        "text": "FEDOROV / TENEBRAE"
       },
-      "tenebrae_logo": {
+      "div_brand": {
         "rect": [
-          16,
-          23,
-          150,
-          18
-        ],
-        "text": "TENEBRAE"
+          143,
+          14,
+          1,
+          20
+        ]
       },
       "undo": {
         "rect": [
-          178,
-          12,
-          24,
-          24
+          153,
+          10,
+          28,
+          28
         ],
         "icon": "icon_undo.png"
       },
       "redo": {
         "rect": [
-          204,
-          12,
-          24,
-          24
+          184,
+          10,
+          28,
+          28
         ],
         "icon": "icon_redo.png"
       },
       "ab": {
         "rect": [
-          236,
-          13,
-          34,
-          22
+          216,
+          10,
+          54,
+          28
         ],
         "text": "A > B"
       },
-      "preset_prev": {
+      "div_history": {
         "rect": [
-          278,
-          13,
-          18,
-          22
+          279,
+          14,
+          1,
+          20
+        ]
+      },
+      "prev": {
+        "rect": [
+          289,
+          10,
+          22,
+          28
         ],
         "text": "<"
       },
-      "preset_name": {
+      "preset": {
         "rect": [
-          298,
-          13,
-          112,
-          22
+          315,
+          10,
+          180,
+          28
         ],
         "text": "Preset"
       },
-      "preset_next": {
+      "next": {
         "rect": [
-          412,
-          13,
-          18,
-          22
+          499,
+          10,
+          22,
+          28
         ],
         "text": ">"
       },
       "save": {
         "rect": [
-          438,
-          13,
-          38,
-          22
+          525,
+          10,
+          28,
+          28
         ],
         "text": "Save"
       },
+      "div_preset": {
+        "rect": [
+          562,
+          14,
+          1,
+          20
+        ]
+      },
       "advanced": {
         "rect": [
-          484,
-          13,
-          70,
-          22
+          571,
+          10,
+          76,
+          28
         ],
         "text": "ADVANCED"
       },
-      "mix": {
+      "div_adv": {
         "rect": [
-          562,
-          8,
-          46,
-          32
+          656,
+          14,
+          1,
+          20
+        ]
+      },
+      "mix_label": {
+        "rect": [
+          665,
+          16,
+          24,
+          16
         ],
-        "label": "MIX"
+        "text": "MIX"
+      },
+      "mix_knob": {
+        "rect": [
+          695,
+          10,
+          26,
+          28
+        ]
       },
       "mix_lock": {
         "rect": [
-          610,
-          14,
-          20,
-          20
+          729,
+          10,
+          22,
+          28
         ],
         "icon": "icon_lock_closed.png"
       },
-      "out": {
-        "rect": [
-          638,
-          8,
-          46,
-          32
-        ],
-        "label": "OUT"
-      },
-      "in_label": {
-        "rect": [
-          692,
-          8,
-          20,
-          14
-        ],
-        "text": "IN"
-      },
-      "in_bar": {
-        "rect": [
-          718,
-          10,
-          70,
-          10
-        ]
-      },
       "out_label": {
         "rect": [
-          692,
-          26,
-          20,
-          14
+          757,
+          16,
+          24,
+          16
         ],
         "text": "OUT"
       },
-      "out_bar": {
+      "out_knob": {
         "rect": [
-          718,
-          28,
-          70,
-          10
+          787,
+          10,
+          26,
+          28
+        ]
+      },
+      "meter": {
+        "rect": [
+          819,
+          10,
+          98,
+          28
         ]
       },
       "menu": {
         "rect": [
-          920,
-          13,
-          24,
-          22
+          925,
+          10,
+          22,
+          28
         ],
         "text": "..."
-      },
-      "meter_scale_db": [
-        -48,
-        0
-      ],
-      "meter_air_px": 6
+      }
+    },
+    "grid": {
+      "source": "vst_glitch_knight",
+      "control_height": 28,
+      "icon_px": 16,
+      "lock_icon_px": 14,
+      "font_floor_px": 11.5,
+      "preset_width": 180,
+      "fits_960": true
     },
     "menu_items": {
       "scales": [
@@ -367,7 +384,7 @@
     "nut_outer_diameter": 46.033,
     "nut_inner_diameter": 19.588,
     "fit_variant": "B: native baked chrome nut + sw_lever_* only (no sw_base double contour)",
-    "lever_sprite_size": 80.607,
+    "lever_sprite_size": 96.728,
     "positions": {
       "RAW": "sw_lever_up.png",
       "SMART": "sw_lever_center.png",

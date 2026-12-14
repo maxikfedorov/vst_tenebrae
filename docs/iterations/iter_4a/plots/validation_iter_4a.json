@@ -23,7 +23,7 @@
       "pass": true
     },
     {
-      "id": "assets_budget_le_4p2mb",
+      "id": "assets_budget_le_4p3mb",
       "pass": true
     },
     {
@@ -109,8 +109,8 @@
     "top_bar_overlaps": [],
     "top_bar_contrast": 13.681,
     "meter_air_px": [
-      6,
-      6
+      8.0,
+      8.0
     ],
     "no_overlaps": true,
     "top_bar_ok": true
@@ -200,7 +200,7 @@
         "scenario": "Bubbling Synth-Fuzz Breakdown",
         "pass": true,
         "render": {
-          "peak_db": -7.16080189,
+          "peak_db": -7.16080129,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -284,7 +284,7 @@
         "scenario": "Complex Shoegaze Chords",
         "pass": true,
         "render": {
-          "peak_db": -3.91103238,
+          "peak_db": -3.91103148,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -329,37 +329,37 @@
         2004,
         1608
       ],
-      "bytes": 3519542,
-      "pixel_std": 35.885,
-      "unique_colours": 204241
+      "bytes": 3501455,
+      "pixel_std": 35.637,
+      "unique_colours": 204212
     },
     "knob_3layer_rotation_audit.png": {
       "size": [
         964,
         694
       ],
-      "bytes": 382897,
-      "pixel_std": 25.411,
-      "unique_colours": 9260
+      "bytes": 276567,
+      "pixel_std": 23.726,
+      "unique_colours": 8838
     },
     "hardware_fit_zoom_collage.png": {
       "size": [
         1466,
         1670
       ],
-      "bytes": 1316736,
-      "pixel_std": 36.963,
-      "unique_colours": 117770
+      "bytes": 1313349,
+      "pixel_std": 37.002,
+      "unique_colours": 118042
     },
     "state_mean_abs_diff": [
-      5.7886,
-      4.3191,
-      1.3092
+      5.517,
+      3.9786,
+      1.309
     ],
     "state_art_region_mean_abs_diff": [
-      10.4134,
-      7.7705,
-      2.358
+      9.9243,
+      7.1573,
+      2.3576
     ]
   },
   "artifacts": {

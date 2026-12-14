@@ -35,16 +35,22 @@ public:
     void setEditorScalePercent(int percent);
     juce::String currentArtState() const { return targetState_; }
 
+    /** 4B-fix: the Top Bar's 20 Hz meter timer wakes this 60 FPS artwork timer
+        when fresh audio appears after the faceplate has gone idle. */
+    bool isArtworkAnimationActive() const noexcept { return isTimerRunning(); }
+    void ensureArtworkAnimation();
+
 private:
     struct LookAndFeelHolder;
 
     void timerCallback() override;
     void parameterChanged(const juce::String& parameterID, float newValue) override;
     juce::String computeTargetState() const;
-    void updateArtwork(bool forceRepaint);
-    void buildGlowImages();
     void applyLayout();
     void refreshFromParameters();
+    void drawUnderglow(juce::Graphics&, juce::Rectangle<float>, juce::Colour, float);
+    void drawEmissiveBloom(juce::Graphics&, juce::Rectangle<float>, const juce::String&,
+                           float, float);
 
     TenebraeAudioProcessor& proc;
     const LayoutData& layout;
@@ -59,7 +65,6 @@ private:
     juce::OwnedArray<FootswitchButton> footswitches;
     juce::OwnedArray<GlowLed> leds;
 
-    juce::Image glowAmber, glowOrange, glowCrimson;
     float designScale = 1.0f;
     float fadeProgress = 1.0f;
     juce::String fromState { "v1" }, targetState_ { "v1" };

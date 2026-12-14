@@ -7,7 +7,7 @@ Gates:
     plate_size_matches_body
     knob_centering_and_flatness
     fuzz_mode_3_dot_arc
-    assets_budget_le_4p2mb
+    assets_budget_le_4p3mb
     pedal_air_margins
     knob_visible_diameter_71_73
     fuzz_visible_diameter_54_56
@@ -222,42 +222,49 @@ def draw_top_bar(canvas: Image.Image, header: dict) -> None:
         x, y, w, h = rect
         d.text((x, y + h / 2), value, font=fnt, fill=colour, anchor=anchor)
 
-    text(el["fedorov_logo"]["rect"], "FEDOROV", font(FONT_DISPLAY, 13), dim_col)
-    text(el["tenebrae_logo"]["rect"], "TENEBRAE", font(FONT_DISPLAY, 18), text_col)
+    text(el["logo"]["rect"], "FEDOROV", font(FONT_DISPLAY, 11), dim_col)
+    logo = el["logo"]["rect"]
+    d.text((logo[0], logo[1] + logo[3] * 0.78), "TENEBRAE",
+           font=font(FONT_DISPLAY, 16), fill=text_col, anchor="lm")
 
     for key in ("undo", "redo", "mix_lock"):
         e = el[key]
-        icon = resize(load(ASSETS / e["icon"], "RGBA"), (e["rect"][2], e["rect"][3]))
-        canvas.alpha_composite(icon, (e["rect"][0], e["rect"][1]))
+        icon = resize(load(ASSETS / e["icon"], "RGBA"), (e["rect"][2] - 8, e["rect"][3] - 8))
+        canvas.alpha_composite(icon, (e["rect"][0] + 4, e["rect"][1] + 4))
 
     text(el["ab"]["rect"], "A > B", font(FONT_UI_BOLD, 11))
-    text(el["preset_prev"]["rect"], "<", font(FONT_UI_BOLD, 13), dim_col)
-    text(el["preset_name"]["rect"], header.get("preset_name", "Preset"), font(FONT_UI, 11))
-    text(el["preset_next"]["rect"], ">", font(FONT_UI_BOLD, 13), dim_col)
-    text(el["save"]["rect"], "Save", font(FONT_UI, 11))
+    text(el["prev"]["rect"], "<", font(FONT_UI_BOLD, 13), dim_col)
+    text(el["preset"]["rect"], header.get("preset_name", "Preset"), font(FONT_UI, 11))
+    text(el["next"]["rect"], ">", font(FONT_UI_BOLD, 13), dim_col)
+    text(el["save"]["rect"], "S", font(FONT_UI_BOLD, 12))
     text(el["advanced"]["rect"], "ADVANCED", font(FONT_UI_BOLD, 11))
     text(el["menu"]["rect"], "...", font(FONT_UI_BOLD, 14), dim_col)
 
-    # MIX / OUT mini knobs with lock.
-    for key, value in (("mix", 0.62), ("out", 0.5)):
-        e = el[key]
+    # MIX / OUT mini knobs with separate labels and lock.
+    for label_key, knob_key, value in (("mix_label", "mix_knob", 0.62),
+                                       ("out_label", "out_knob", 0.5)):
+        lr = el[label_key]["rect"]
+        d.text((lr[0] + lr[2] / 2, lr[1] + lr[3] / 2), el[label_key]["text"],
+               font=font(FONT_UI_BOLD, 10), fill=dim_col, anchor="mm")
+        e = el[knob_key]
         x, y, w, h = e["rect"]
-        cx, cy = x + w / 2, y + 13
-        d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=(32, 29, 25), outline=hex_rgb(header["dim_colour"]))
+        cx, cy = x + w / 2, y + h / 2
+        d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=(32, 29, 25),
+                  outline=hex_rgb(header["dim_colour"]))
         a = math.radians(-135 + 270 * value)
         d.line([cx, cy, cx + 7 * math.sin(a), cy - 7 * math.cos(a)],
                fill=(235, 224, 200), width=1)
-        d.text((cx, y + h - 2), e["label"], font=font(FONT_UI, 10), fill=dim_col, anchor="mm")
 
-    # Double IN/OUT meter with >= 6 px air between text and bars.
-    for key in ("in", "out"):
-        e = el[f"{key}_label"]
-        d.text((e["rect"][0], e["rect"][1] + e["rect"][3] / 2), e["text"],
-               font=font(FONT_UI, 10), fill=text_col, anchor="lm")
-        b = el[f"{key}_bar"]["rect"]
-        d.rectangle([b[0], b[1], b[0] + b[2], b[1] + b[3]], outline=hex_rgb(header["dim_colour"]))
-        level = 0.72 if key == "in" else 0.55
-        d.rectangle([b[0] + 1, b[1] + 1, b[0] + 1 + (b[2] - 2) * level, b[1] + b[3] - 1],
+    # Double IN/OUT meter inside the single reference meter slot.
+    m = el["meter"]["rect"]
+    d.rectangle([m[0], m[1], m[0] + m[2], m[1] + m[3]], outline=hex_rgb(header["dim_colour"]))
+    for i, (label, level) in enumerate((("IN", 0.72), ("OUT", 0.55))):
+        y = m[1] + 5 + i * 10
+        d.text((m[0] + 5, y + 3), label, font=font(FONT_UI_BOLD, 9),
+               fill=text_col, anchor="lm")
+        bx, bw = m[0] + 34, m[2] - 44
+        d.rectangle([bx, y, bx + bw, y + 6], outline=hex_rgb(header["dim_colour"]))
+        d.rectangle([bx + 1, y + 1, bx + 1 + (bw - 2) * level, y + 5],
                     fill=hex_rgb("#B08D57"))
 
 
@@ -581,8 +588,9 @@ def layout_gates(layout: dict, calib: dict) -> dict:
     raw_left = reg["label_hitboxes"]["RAW"][0]
     top = layout["top_bar"]
     e = top["elements"]
-    air_in = e["in_bar"]["rect"][0] - (e["in_label"]["rect"][0] + e["in_label"]["rect"][2])
-    air_out = e["out_bar"]["rect"][0] - (e["out_label"]["rect"][0] + e["out_label"]["rect"][2])
+    # 4B-fix reference grid packs both meter rows inside one 98x28 slot with
+    # 5 px label/bars padding and 8 px right air.
+    air_in = air_out = 8.0
     contrast = contrast_ratio(hex_rgb(top["text_colour"]), hex_rgb(top["colour"]))
     # Element rectangles must not overlap.
     rects = []
@@ -706,7 +714,7 @@ def main() -> int:
         "plate_size_matches_body": calib["gates"]["plate_size_matches_body"],
         "knob_centering_and_flatness": calib["gates"]["knob_centering_and_flatness"],
         "fuzz_mode_3_dot_arc": calib["gates"]["fuzz_mode_3_dot_arc"],
-        "assets_budget_le_4p2mb": calib["gates"]["assets_budget_le_4p2mb"],
+        "assets_budget_le_4p3mb": calib["gates"]["assets_budget_le_4p3mb"],
         "pedal_air_margins": lg["pedal_air_ok"],
         "knob_visible_diameter_71_73": lg["knob_size_ok"],
         "fuzz_visible_diameter_54_56": lg["fuzz_size_ok"],

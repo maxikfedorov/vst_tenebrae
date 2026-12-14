@@ -100,11 +100,43 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     const int presetCount = processor.presets().count();
     const bool presetsOk = presetCount >= 14;
 
-    const bool pass = undoOk && abOk && mixOk && presetsOk;
+    // 4B-fix: reactive skull wake-up. Feed silence -> the 60 FPS artwork timer
+    // sleeps; feed a loud block -> the Top Bar's 20 Hz meter tick must restart
+    // it without touching any parameter.
+    auto feed = [&processor](float amplitude)
+    {
+        juce::AudioBuffer<float> buffer(2, 512);
+        for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
+            for (int i = 0; i < buffer.getNumSamples(); ++i)
+                buffer.setSample(ch, i, amplitude * std::sin(
+                    juce::MathConstants<float>::twoPi * 1000.0f * (float) i / 48000.0f));
+        juce::MidiBuffer midi;
+        processor.processBlock(buffer, midi);
+    };
+
+    feed(0.0f);
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(260);
+    std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
+    auto* ten = dynamic_cast<TenebraeAudioProcessorEditor*>(editor.get());
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(360);
+    const bool slept = ten != nullptr && ! ten->isArtworkAnimationActive();
+
+    feed(0.80f);
+    const float reactiveLevel = processor.getReactiveLevel();
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(240);
+    const bool woke = ten != nullptr && ten->isArtworkAnimationActive();
+    const bool skullWakeOk = slept && reactiveLevel > 1.0e-4f && woke;
+    editor.reset();
+
+    const bool pass = undoOk && abOk && mixOk && presetsOk && skullWakeOk;
     std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"self-test\","
               << "\"undo_redo\":" << (undoOk ? "true" : "false") << ","
               << "\"ab_round_trip\":" << (abOk ? "true" : "false") << ","
               << "\"mix_lock\":" << (mixOk ? "true" : "false") << ","
+              << "\"skull_wakeup\":" << (skullWakeOk ? "true" : "false") << ","
+              << "\"timer_slept\":" << (slept ? "true" : "false") << ","
+              << "\"timer_woke\":" << (woke ? "true" : "false") << ","
+              << "\"reactive_level\":" << reactiveLevel << ","
               << "\"preset_count\":" << presetCount << ","
               << "\"after_set\":" << afterSet << ","
               << "\"after_undo\":" << afterUndo << ","

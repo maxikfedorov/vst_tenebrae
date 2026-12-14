@@ -155,34 +155,36 @@ void RotaryKnob::paintSpecular(juce::Graphics& g, juce::Point<float> centre, flo
     g.setColour(juce::Colours::white);
     g.setOpacity(1.0f);
 
-    // Upper-left cone of light on the machined cap.
+    // Upper-left satin sheen on the machined cap (very restrained).
     {
-        juce::ColourGradient light(juce::Colours::white.withAlpha(0.16f),
-                                   centre.x - r * 0.42f, centre.y - r * 0.48f,
+        juce::ColourGradient light(juce::Colours::white.withAlpha(0.075f),
+                                   centre.x - r * 0.38f, centre.y - r * 0.46f,
                                    juce::Colours::white.withAlpha(0.0f),
-                                   centre.x + r * 0.20f, centre.y + r * 0.18f, true);
+                                   centre.x + r * 0.08f, centre.y + r * 0.10f, true);
         g.setGradientFill(light);
-        g.fillEllipse(juce::Rectangle<float>(r * 1.42f, r * 1.42f).withCentre(centre));
+        g.fillEllipse(juce::Rectangle<float>(r * 1.10f, r * 1.10f).withCentre(centre));
     }
 
-    // Thin bright bezel rim, biased to the upper-left.
+    // Thin bright bezel rim, biased to the upper-left, plus a clean chamfer.
     {
-        juce::ColourGradient rim(TenebraeLookAndFeel::cream.withAlpha(0.28f),
+        juce::ColourGradient rim(TenebraeLookAndFeel::cream.withAlpha(0.20f),
                                  centre.x - r * 0.45f, centre.y - r * 0.55f,
-                                 TenebraeLookAndFeel::cream.withAlpha(0.02f),
+                                 TenebraeLookAndFeel::cream.withAlpha(0.015f),
                                  centre.x + r * 0.55f, centre.y + r * 0.55f, true);
         g.setGradientFill(rim);
-        g.drawEllipse(juce::Rectangle<float>(r * 1.86f, r * 1.86f).withCentre(centre), 1.0f);
+        g.drawEllipse(juce::Rectangle<float>(r * 1.86f, r * 1.86f).withCentre(centre), 0.8f);
+        g.setColour(juce::Colours::black.withAlpha(0.10f));
+        g.drawEllipse(juce::Rectangle<float>(r * 1.80f, r * 1.80f).withCentre(centre), 0.7f);
     }
 
-    // Lower-right depth.
+    // Lower-right depth, barely there.
     {
         juce::ColourGradient dark(juce::Colours::black.withAlpha(0.0f),
                                   centre.x - r * 0.25f, centre.y - r * 0.25f,
-                                  juce::Colours::black.withAlpha(0.30f),
+                                  juce::Colours::black.withAlpha(0.16f),
                                   centre.x + r * 0.62f, centre.y + r * 0.66f, true);
         g.setGradientFill(dark);
-        g.fillEllipse(juce::Rectangle<float>(r * 1.55f, r * 1.55f).withCentre(centre));
+        g.fillEllipse(juce::Rectangle<float>(r * 1.30f, r * 1.30f).withCentre(centre));
     }
 }
 
