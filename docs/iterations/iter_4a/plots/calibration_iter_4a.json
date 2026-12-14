@@ -335,20 +335,15 @@
       }
     }
   },
-  "removed_unused_sprites": [
-    "art_boil.jpg",
-    "art_eclipse.jpg",
-    "art_skull.jpg",
-    "art_mask.png"
-  ],
+  "removed_unused_sprites": [],
   "layout_summary": {
     "knobs": 6,
     "knob_gaps_px": [
-      20.526,
-      20.987,
-      41.105,
-      21.063,
-      20.604
+      24.321,
+      24.782,
+      44.9,
+      24.858,
+      24.399
     ],
     "fuzz_mode_angles_deg": [
       -34.055,
@@ -365,18 +360,18 @@
       595.0
     ],
     "knob_visible_diameter_px": [
-      75.905,
-      75.905,
-      75.905,
-      75.905,
-      75.905,
-      75.905
+      72.11,
+      72.11,
+      72.11,
+      72.11,
+      72.11,
+      72.11
     ],
     "fuzz_visible_diameter_px": 54.848
   },
   "assets": {
     "count": 20,
-    "total_bytes": 4168121,
+    "total_bytes": 4168113,
     "total_mb": 3.975,
     "files": [
       {
@@ -429,7 +424,7 @@
       },
       {
         "name": "layout.json",
-        "bytes": 9207
+        "bytes": 9199
       },
       {
         "name": "pedal_body.png",

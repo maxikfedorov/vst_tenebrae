@@ -31,7 +31,7 @@
       "pass": true
     },
     {
-      "id": "knob_visible_diameter_75_78",
+      "id": "knob_visible_diameter_71_73",
       "pass": true
     },
     {
@@ -66,18 +66,18 @@
   "layout": "assets/layout.json",
   "layout_audit": {
     "knob_gaps_px": [
-      20.526,
-      20.987,
-      41.105,
-      21.063,
-      20.604
+      24.321,
+      24.782,
+      44.9,
+      24.858,
+      24.399
     ],
-    "min_knob_gap_px": 20.526,
-    "knob_bottom_y": 269.24,
+    "min_knob_gap_px": 24.321,
+    "knob_bottom_y": 267.343,
     "labels_top_y": 280.426,
     "drawer_top_y": 304.0,
-    "knob_to_label_air_px": 11.185,
-    "knob_to_drawer_air_px": 34.76,
+    "knob_to_label_air_px": 13.083,
+    "knob_to_drawer_air_px": 36.657,
     "fuzz_bottom_y": 411.767,
     "fuzz_label_top_y": 429.788,
     "register_to_label_air_px": 9.417,
@@ -94,12 +94,12 @@
       595.0
     ],
     "knob_visible_diameters_px": [
-      75.905,
-      75.905,
-      75.905,
-      75.905,
-      75.905,
-      75.905
+      72.11,
+      72.11,
+      72.11,
+      72.11,
+      72.11,
+      72.11
     ],
     "fuzz_visible_diameter_px": 54.848,
     "drawer_air_below_labels_px": 10.352,
@@ -329,9 +329,9 @@
         2004,
         1608
       ],
-      "bytes": 3512077,
-      "pixel_std": 35.945,
-      "unique_colours": 204206
+      "bytes": 3519542,
+      "pixel_std": 35.885,
+      "unique_colours": 204241
     },
     "knob_3layer_rotation_audit.png": {
       "size": [
@@ -347,19 +347,19 @@
         1466,
         1670
       ],
-      "bytes": 1315905,
-      "pixel_std": 36.977,
-      "unique_colours": 117738
+      "bytes": 1316736,
+      "pixel_std": 36.963,
+      "unique_colours": 117770
     },
     "state_mean_abs_diff": [
-      5.8315,
-      4.389,
-      1.3037
+      5.7886,
+      4.3191,
+      1.3092
     ],
     "state_art_region_mean_abs_diff": [
-      10.4906,
-      7.8964,
-      2.348
+      10.4134,
+      7.7705,
+      2.358
     ]
   },
   "artifacts": {

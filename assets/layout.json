@@ -269,8 +269,8 @@
         227.931,
         231.202
       ],
-      "visible_diameter": 75.905,
-      "sprite_size": 78.354,
+      "visible_diameter": 72.11,
+      "sprite_size": 74.436,
       "rotation_range_deg": [
         -135.0,
         135.0
@@ -283,8 +283,8 @@
         324.362,
         231.24
       ],
-      "visible_diameter": 75.905,
-      "sprite_size": 78.354,
+      "visible_diameter": 72.11,
+      "sprite_size": 74.436,
       "rotation_range_deg": [
         -135.0,
         135.0
@@ -297,8 +297,8 @@
         421.254,
         231.214
       ],
-      "visible_diameter": 75.905,
-      "sprite_size": 78.354,
+      "visible_diameter": 72.11,
+      "sprite_size": 74.436,
       "rotation_range_deg": [
         -135.0,
         135.0
@@ -311,8 +311,8 @@
         538.264,
         231.288
       ],
-      "visible_diameter": 75.905,
-      "sprite_size": 78.354,
+      "visible_diameter": 72.11,
+      "sprite_size": 74.436,
       "rotation_range_deg": [
         -135.0,
         135.0
@@ -325,8 +325,8 @@
         635.232,
         231.231
       ],
-      "visible_diameter": 75.905,
-      "sprite_size": 78.354,
+      "visible_diameter": 72.11,
+      "sprite_size": 74.436,
       "rotation_range_deg": [
         -135.0,
         135.0
@@ -339,8 +339,8 @@
         731.741,
         231.164
       ],
-      "visible_diameter": 75.905,
-      "sprite_size": 78.354,
+      "visible_diameter": 72.11,
+      "sprite_size": 74.436,
       "rotation_range_deg": [
         -135.0,
         135.0
@@ -348,11 +348,11 @@
     }
   ],
   "knob_gaps": [
-    20.526,
-    20.987,
-    41.105,
-    21.063,
-    20.604
+    24.321,
+    24.782,
+    44.9,
+    24.858,
+    24.399
   ],
   "top_row_labels": {
     "top_y": 280.426,

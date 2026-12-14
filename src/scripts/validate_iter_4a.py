@@ -9,7 +9,7 @@ Gates:
     fuzz_mode_3_dot_arc
     assets_budget_le_4p2mb
     pedal_air_margins
-    knob_visible_diameter_75_78
+    knob_visible_diameter_71_73
     fuzz_visible_diameter_54_56
     layout_no_overlaps
     top_bar_legibility_and_air
@@ -631,7 +631,7 @@ def layout_gates(layout: dict, calib: dict) -> dict:
         "fuzz_visible_diameter_px": round(fuzz_d, 3),
         "drawer_air_below_labels_px": round(drawer_air, 3),
         "pedal_air_ok": bool(32.0 <= air_top <= 42.0 and 32.0 <= air_bottom <= 42.0),
-        "knob_size_ok": bool(all(75.0 <= d <= 78.0 for d in knob_ds)),
+        "knob_size_ok": bool(all(71.0 <= d <= 73.0 for d in knob_ds)),
         "fuzz_size_ok": bool(54.0 <= fuzz_d <= 56.0),
         "top_bar_overlaps": overlaps,
         "top_bar_contrast": round(contrast, 3),
@@ -708,7 +708,7 @@ def main() -> int:
         "fuzz_mode_3_dot_arc": calib["gates"]["fuzz_mode_3_dot_arc"],
         "assets_budget_le_4p2mb": calib["gates"]["assets_budget_le_4p2mb"],
         "pedal_air_margins": lg["pedal_air_ok"],
-        "knob_visible_diameter_75_78": lg["knob_size_ok"],
+        "knob_visible_diameter_71_73": lg["knob_size_ok"],
         "fuzz_visible_diameter_54_56": lg["fuzz_size_ok"],
         "layout_no_overlaps": lg["no_overlaps"],
         "top_bar_legibility_and_air": lg["top_bar_ok"],

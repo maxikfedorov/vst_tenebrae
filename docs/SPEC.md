@@ -157,7 +157,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | Transient Ducking | `BOIL` проседает на `-4..-6 dB` на `12–18 ms` по разнице fast/slow огибающих DI. |
 | Shared Glue | Общий ADAA1 soft-sat `+2.5 dB` с level compensation после суммирования полюсов. |
 | UI assets 4A | Body `1054×972`; 3 full plates `1054×972` JPEG q86 (residual `< 0.1 px`); bg `1440×1080`; knob `512×512`; бюджет `4070 KiB`. |
-| Hardware fit 4A | Body `644.951×595` при воздухе `38.5 px`; крутилки `Ø75.905`; футсвич: родное кольцо + `fs_button` (A); `REGISTER`: гайка + `sw_lever` (B); `FUZZ` углы `-34.06/+0.26/+34.18°`; drawer `y=304`. |
+| Hardware fit 4A | Body `644.951×595` при воздухе `38.5 px`; крутилки `Ø72.110`; футсвич: родное кольцо + `fs_button` (A); `REGISTER`: гайка + `sw_lever` (B); `FUZZ` углы `-34.06/+0.26/+34.18°`; drawer `y=304`. |
 | Presets 4B | `14` полных 48-параметрических снимков в `docs/iterations/iter_4a/presets_4b.json`. |
 
 - `.gitignore` исключает `external/`, `build_*`, `dist`, `.venv/`, `.temp/`, `data/iter_*/` и все WAV/NAM/AIFF/FLAC внутри `user/`.
@@ -180,7 +180,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 - `A1` C++ vs Python: корреляция `> 0.95`, полосы `63 Hz–8 kHz` в пределах `1 dB`; ZDF АЧХ `< 0.05 dB`.
 - 2B NAM: `60` кейсов; Sub-Mud 5150 `<16.5%`; `Presence/Clank <= 0.20` на A1 и A2 (включая Diezel).
 - 3C C++: `SUB <0.5%` энергии `<35 Hz`; FOLD ASR `<= -55 dB`, Ultra-HF `<0.08%`; `STACK_ORDER` spread `<3 dB`; Dead-Control `48/48`; NAM `104` кейса, `0` non-finite; B3 post-cab `Presence/Clank <= 0.22`, centroid `1000–1850 Hz`.
-- 4A UI: 3 full-plate стадии с residual `<0.1 px` и общей альфой корпуса; воздух `38.5 px`; knob `Ø75.905 px`, offset `<1.0 px @512`, angle `<0.3°`; `FUZZ` углы `-34.06/+0.26/+34.18°`; glow peak `<=0.14` только снаружи силуэта; budget `<=4.2 MiB`; `14/14` пресетов без NaN/клиппинга.
+- 4A UI: 3 full-plate стадии с residual `<0.1 px` и общей альфой корпуса; воздух `38.5 px`; knob `Ø72.110 px`, offset `<1.0 px @512`, angle `<0.3°`; `FUZZ` углы `-34.06/+0.26/+34.18°`; glow peak `<=0.14` только снаружи силуэта; budget `<=4.2 MiB`; `14/14` пресетов без NaN/клиппинга.
 - Windows VST3: `0` MinGW DLL, экспорты `GetPluginFactory`, `InitDll`, `ExitDll`.
 - Python используется только через `.venv`.
 

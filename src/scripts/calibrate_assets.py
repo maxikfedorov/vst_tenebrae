@@ -81,7 +81,7 @@ CANVAS_BODY_ORIGIN = (
 )
 
 # Hardware sizes expressed in 2048-frame units, measured relative to the plate.
-KNOB_VISIBLE_FRAME_D = 155.0        # -> ~75.9 px on the 960x720 canvas
+KNOB_VISIBLE_FRAME_D = 147.25       # -> ~72.1 px on the 960x720 canvas (-5% vs 4A-fix)
 FUZZ_VISIBLE_FRAME_D = 112.0        # -> ~54.9 px on the canvas
 FOOTSWITCH_FRAME_D = 114.46         # -> ~56.1 px on the canvas
 LEVER_FRAME_SIZE = 164.6            # -> ~80.6 px on the canvas
