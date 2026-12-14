@@ -8,6 +8,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ### Added
 
+- Iteration 5A — calibrated 7 Caravaggio codex plates from `user/media/codex/*.jpeg` (PNG RGBA containers sniffed via PIL) to `assets/codex_*.jpg`: central square crop, `LANCZOS` to `384×384`, TrueColor RGB JPEG `q=84`, `subsampling=0`, `optimize=True`; audit `mode=RGB`, `std 26.3–44.9`, edge ring luma `14.2–30.4 < 45`.
+- Iteration 5A — calibrated About banner `assets/about_banner.jpg` `930×255` RGB JPEG `q=86` from central vertical strip `3061×839` of `user/media/05_about_banner.jpeg`; aspect `3.647059`, `std 42.65`.
+- Iteration 5A — canonical `assets/advanced_layout.json` (`tenebrae.advanced_layout/1`): drawer `[0,304,960,416]`, 5 tabs (`170×36`), `36/36` registry controls (`35 ADV_* + SYS_MIDI_CHANNEL`) + 3 info cells, card grid `157.5×174` (`Ø56` knob), Codex Canvas `248×248` + caption `96 px`, spotlight `0.42`/hole `44`, `AboutOverlay` `640×430` + banner `620×170`, typography floor and 13 contrast pairs.
+- Iteration 5A — `src/scripts/calibrate_media_5a.py` (media calibration + layout generator + budget audit) and `src/scripts/validate_iter_5a.py` (`8/8` gates: codex, banner, budget `4.5696 MiB <= 4.65`, `36/36` parity, geometry/air/contrast, contract completeness, mockups, Phase-A scope) with 2 collages `mockup_5a_tabs_1_to_3.png` and `mockup_5a_tabs_4_5_and_about.png` (`1976×1586`).
+- Iteration 5A — RFC `docs/iterations/iter_5a/iter_5a_adv_rfc_5b.md`: C++20/JUCE 7 contract for `AdvancedDrawer` (220 ms ease-out, 60 FPS, timer stops at rest, `setVisible` after `addAndMakeVisible`, preset-value double-click), `AboutOverlay`, `MidiCcRouter` (lock-free 128-atomic map, `MIDI_CC_MAP` `ValueTree` outside APVTS), right-click Learn/Clear/Reset and runbook invariants.
+- Iteration 5A — report `docs/iterations/iter_5a/iter_5a_report.md`; `docs/SPEC.md` synced to 245 lines / 7 As-Is sections; Phase A changed no C++ or CMake files.
 - Iteration 4B-fix3 — Undo/Redo lamps now poll `UndoManager::canUndo/canRedo` on the existing 20 Hz Top Bar meter tick, so the first gesture after load or A/B switch lights them without clicking.
 - Iteration 4B-fix3 — immutable `Init` preset inserted first in the preset list (registry defaults, cannot be overwritten); preset count `15`.
 - Iteration 4B-fix3 — double-click on the 6 knobs, `FUZZ MODE`, `MIX`/`OUT`, `REGISTER` and footswitches now resets to the value stored in the currently loaded preset (fallback: registry default), through the existing `ParameterAttachment` gesture path.

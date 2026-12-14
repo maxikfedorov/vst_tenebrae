@@ -7,9 +7,15 @@
 - [ ] Прослушать боевой C++ `A1`/`A2`/`A3` и `B1..B4` в Ableton Live, подтвердить характер и баланс.
 - [ ] Подтвердить у Архитектора калибровочное отклонение A2: `DEHUM_MIX = 50%` и `CLANK = 30%` вместо `100%/15%` — без этого `Presence/Clank` на Diezel превышает `0.20`.
 
-## Итерация 5A / 5B — `Advanced`, Codex-иллюстрации и MIDI CC Learn
+## Итерация 5B — боевые `AdvancedDrawer`, `AboutOverlay`, `MidiCcRouter`
 
-- [ ] Реализовать 5 вкладок `Advanced` при высоте шторки не более `~435 px`, spotlight верхнего ряда, `MidiCcRouter`, `Codex Miniature` и расширенный пресет-пак.
+- [ ] Вшить `assets/advanced_layout.json` в `TenebraeAssets`, поднять версию до `0.5.0`, включить MIDI input (`NEEDS_MIDI_INPUT TRUE`, `acceptsMidi() == true`).
+- [ ] Реализовать `AdvancedDrawer` + `SpotlightOverlay`: 5 вкладок, 36 контролов строго из `advanced_layout.json`, выдвижение `220 ms` ease-out с остановкой таймера в покое, `ParameterAttachment` + `UndoManager`, double-click → значение текущего пресета, плавающий readout.
+- [ ] Реализовать Codex Canvas: 7 полотен из `BinaryData`, рамка `#6E5834`, заголовок/описание; Tab III (`BOIL/SUB/FOLD`) динамически меняет полотно по `CORE_FUZZ_MODE`.
+- [ ] Реализовать info-ячейки: `CLANK READOUT` (Pre-HPF Гц + LINKED/MANUAL), `LIVE BRAIN MONITOR` (4 полосы + f0 из атомиков `RegisterBrain`, сон при `RAW`/тишине), `MIDI CC LEARN MAP`.
+- [ ] Реализовать `MidiCcRouter`: lock-free `CC -> paramIndex` (`128` атомиков, `0` аллокаций в `processBlock`), `MIDI_CC_MAP` в `ValueTree` состояния плагина вне APVTS, `SYS_MIDI_CHANNEL`, right-click меню (`Learn MIDI CC…`, `Clear CC#XX`, `Reset to Preset Value`).
+- [ ] Реализовать `AboutOverlay` (`640×430`, баннер `about_banner.jpg`, `v0.5.0`, закрытие по `Close`/вне/`Esc`) и кликабельный бренд с hover-подчёркиванием в Top Bar.
+- [ ] Добавить `validate_iter_5b.py` и режимы `tenebrae_ui_snapshot` (`--drawer-tab`, `--about`, `--midi-learn`), прогнать 4A/4B/5B, пересобрать и задеплоить Windows x64, синхронизировать `SPEC.md`/`TODO.md`/`CHANGELOG.md` и написать отчёт 5B.
 
 ## Итерация 6 — финальный QA, медиа-витрина, NSIS и релиз `v1.0.0`
 

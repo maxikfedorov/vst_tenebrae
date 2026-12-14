@@ -1,0 +1,404 @@
+{
+  "schema": "tenebrae.iter5a.validation/1",
+  "phase": "A",
+  "gates": {
+    "codex_7_assets_audit": true,
+    "about_banner_audit": true,
+    "assets_budget_5a": true,
+    "registry_36_parity": true,
+    "drawer_geometry_and_air": true,
+    "advanced_contract_completeness": true,
+    "mockup_collages_numeric": true,
+    "phase_a_no_cpp_changes": true
+  },
+  "gate_count": 8,
+  "gates_passed": 8,
+  "pass": true,
+  "metrics": {
+    "codex_7_assets_audit": {
+      "count": 7,
+      "rows": {
+        "codex_tab1_di_sculpt.jpg": {
+          "exists": true,
+          "mode": "RGB",
+          "size": [
+            384,
+            384
+          ],
+          "bytes": 29130,
+          "luma_std": 35.063,
+          "edge_ring_luma": 19.602,
+          "pass": true
+        },
+        "codex_tab2_clank.jpg": {
+          "exists": true,
+          "mode": "RGB",
+          "size": [
+            384,
+            384
+          ],
+          "bytes": 45596,
+          "luma_std": 40.693,
+          "edge_ring_luma": 28.986,
+          "pass": true
+        },
+        "codex_tab3_boil.jpg": {
+          "exists": true,
+          "mode": "RGB",
+          "size": [
+            384,
+            384
+          ],
+          "bytes": 39726,
+          "luma_std": 26.275,
+          "edge_ring_luma": 28.974,
+          "pass": true
+        },
+        "codex_tab3_sub.jpg": {
+          "exists": true,
+          "mode": "RGB",
+          "size": [
+            384,
+            384
+          ],
+          "bytes": 38522,
+          "luma_std": 34.478,
+          "edge_ring_luma": 24.967,
+          "pass": true
+        },
+        "codex_tab3_fold.jpg": {
+          "exists": true,
+          "mode": "RGB",
+          "size": [
+            384,
+            384
+          ],
+          "bytes": 39351,
+          "luma_std": 40.123,
+          "edge_ring_luma": 29.731,
+          "pass": true
+        },
+        "codex_tab4_register.jpg": {
+          "exists": true,
+          "mode": "RGB",
+          "size": [
+            384,
+            384
+          ],
+          "bytes": 38493,
+          "luma_std": 44.948,
+          "edge_ring_luma": 14.211,
+          "pass": true
+        },
+        "codex_tab5_amp_interface.jpg": {
+          "exists": true,
+          "mode": "RGB",
+          "size": [
+            384,
+            384
+          ],
+          "bytes": 42972,
+          "luma_std": 33.67,
+          "edge_ring_luma": 30.388,
+          "pass": true
+        }
+      }
+    },
+    "about_banner_audit": {
+      "mode": "RGB",
+      "size": [
+        930,
+        255
+      ],
+      "bytes": 83657,
+      "aspect": 3.647059,
+      "target_aspect": 3.647059,
+      "luma_std": 42.65,
+      "pass": true
+    },
+    "assets_budget_5a": {
+      "groups_bytes": {
+        "fonts": 150736,
+        "json": 67400,
+        "codex": 273790,
+        "about_banner": 83657,
+        "legacy_raster": 4216018
+      },
+      "total_bytes": 4791601,
+      "total_mib": 4.5696,
+      "limit_mib": 4.65,
+      "pass": true
+    },
+    "registry_36_parity": {
+      "registry_total": 36,
+      "layout_total": 36,
+      "tab_counts": [
+        8,
+        7,
+        8,
+        7,
+        6
+      ],
+      "duplicates": [],
+      "missing": [],
+      "extra": [],
+      "per_tab_ok": true,
+      "sys_midi_channel_count": 1
+    },
+    "drawer_geometry_and_air": {
+      "drawer_bounds": [
+        0.0,
+        304.0,
+        960.0,
+        416.0
+      ],
+      "top_y": 304.0,
+      "air_below_labels_px": 10.352,
+      "tab_rects": [
+        [
+          16.0,
+          305.0,
+          170.0,
+          36.0
+        ],
+        [
+          188.0,
+          305.0,
+          170.0,
+          36.0
+        ],
+        [
+          360.0,
+          305.0,
+          170.0,
+          36.0
+        ],
+        [
+          532.0,
+          305.0,
+          170.0,
+          36.0
+        ],
+        [
+          704.0,
+          305.0,
+          170.0,
+          36.0
+        ]
+      ],
+      "close_rect": [
+        916.0,
+        309.0,
+        28.0,
+        28.0
+      ],
+      "single_cards": 36,
+      "info_cells": 3,
+      "min_top_air_px": 12.0,
+      "min_label_to_control_air_px": 10.0,
+      "min_control_to_value_air_px": 7.0,
+      "min_bottom_air_px": 16.0,
+      "knob_diameter": 56.0,
+      "codex_image": [
+        694.0,
+        350.0,
+        248.0,
+        248.0
+      ],
+      "codex_caption": [
+        694.0,
+        608.0,
+        248.0,
+        96.0
+      ],
+      "about_card": [
+        160.0,
+        145.0,
+        640.0,
+        430.0
+      ],
+      "about_banner": [
+        170.0,
+        155.0,
+        620.0,
+        170.0
+      ],
+      "contrast": [
+        {
+          "role": "card label active",
+          "ratio": 13.301,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "card label dimmed",
+          "ratio": 5.628,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "role": "card value active",
+          "ratio": 12.655,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "card value dimmed",
+          "ratio": 5.628,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "role": "card hint dimmed",
+          "ratio": 5.628,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "role": "info body",
+          "ratio": 9.635,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "caption title",
+          "ratio": 9.901,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "caption body",
+          "ratio": 10.065,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "tab active",
+          "ratio": 10.014,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "tab inactive",
+          "ratio": 9.107,
+          "min": 4.5,
+          "pass": true
+        },
+        {
+          "role": "about title",
+          "ratio": 12.822,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "about body",
+          "ratio": 9.91,
+          "min": 5.5,
+          "pass": true
+        },
+        {
+          "role": "about gold",
+          "ratio": 9.749,
+          "min": 5.5,
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    "advanced_contract_completeness": {
+      "failures": [],
+      "spotlight_tabs": [
+        [
+          "CORE_TIGHT"
+        ],
+        [
+          "CORE_TIGHT",
+          "CORE_CLANK",
+          "CORE_PUSH"
+        ],
+        [
+          "CORE_BOIL",
+          "CORE_WEIGHT",
+          "CORE_CORE"
+        ],
+        [
+          "CORE_TIGHT",
+          "CORE_CLANK",
+          "CORE_BOIL",
+          "CORE_CORE"
+        ],
+        [
+          "CORE_PUSH",
+          "CORE_CORE"
+        ]
+      ],
+      "fuzz_dim_sets": {
+        "BOIL": [
+          "ADV_FOLD_SYM",
+          "ADV_SUB_HPF",
+          "ADV_SUB_OCT_UP"
+        ],
+        "SUB": [
+          "ADV_FOLD_SYM",
+          "ADV_SPUTTER_GATE",
+          "ADV_STARVE_VOLT"
+        ],
+        "FOLD": [
+          "ADV_SPUTTER_GATE",
+          "ADV_STARVE_VOLT",
+          "ADV_SUB_HPF",
+          "ADV_SUB_OCT_UP"
+        ]
+      },
+      "tab3_codex_modes": {
+        "BOIL": "codex_tab3_boil.jpg",
+        "SUB": "codex_tab3_sub.jpg",
+        "FOLD": "codex_tab3_fold.jpg"
+      }
+    },
+    "mockup_collages_numeric": {
+      "collages": {
+        "mockup_5a_tabs_1_to_3.png": {
+          "size": [
+            1976,
+            1586
+          ],
+          "bytes": 1292507,
+          "pixel_std": 26.999,
+          "unique_colours": 78282,
+          "pass": true
+        },
+        "mockup_5a_tabs_4_5_and_about.png": {
+          "size": [
+            1976,
+            1586
+          ],
+          "bytes": 1928751,
+          "pixel_std": 28.458,
+          "unique_colours": 131788,
+          "pass": true
+        }
+      },
+      "tile_mean_diffs": [
+        6.408,
+        7.47,
+        3.913,
+        7.368,
+        8.861,
+        18.828
+      ],
+      "tiles": [
+        "tab1",
+        "tab2",
+        "tab3_boil",
+        "tab3_fold",
+        "tab4",
+        "tab5",
+        "about"
+      ]
+    },
+    "phase_a_no_cpp_changes": {
+      "changed_cpp_or_cmake": []
+    }
+  }
+}

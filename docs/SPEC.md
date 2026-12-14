@@ -1,39 +1,32 @@
 # TENEBRAE — текущая системная спецификация (As-Is)
 
-**Область:** фактическое содержимое репозитория и рабочие контракты.
+**Область:** фактическое содержимое репозитория и рабочие контракты. **Ветка:** `main`.
 
-**Ветка:** `main`.
-
-**C++ runtime:** боевой двухполюсный C++20 движок `v0.4.0` в едином HIIR 4x домене: Полюс A (`DI Sculpt`, `CLANK`, `PUSH`, `Amp Interface`) + Полюс B (`BOIL/SUB/FOLD`, `CORE`) + `RegisterBrain` + Transient Ducking + Shared Glue + `Mono Sum` fast path. Сборка строго SSE2 (`-mfpmath=sse -msse2`, без AVX2). Python-прототипы 2A/3A остаются калибровочными эталонами.
+**C++ runtime:** боевой двухполюсный C++20 движок `v0.4.0` в едином HIIR 4x домене: Полюс A (`DI Sculpt`, `CLANK`, `PUSH`, `Amp Interface`) + Полюс B (`BOIL/SUB/FOLD`, `CORE`) + `RegisterBrain` + Transient Ducking + Shared Glue + `Mono Sum` fast path. Сборка строго SSE2 (`-mfpmath=sse -msse2`, без AVX2). Python-прототипы 2A/3A остаются калибровочными эталонами. 5A: 7 codex-полотен и About-баннер откалиброваны, `assets/advanced_layout.json` и RFC 5B зафиксированы; боевые C++ `AdvancedDrawer`/`AboutOverlay`/`MidiCcRouter` — Не реализовано (5B).
 
 ## 1. Назначение и границы системы
 
-TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI перед хайгейн-усилителем. Репозиторий содержит SDD-контур, контракты параметров, числовой аудит, детерминированные тестовые входы и боевой C++20: `tenebrae_dsp` с единым HIIR 2x/4x, APVTS ровно на `48` ID, боевой JUCE-редактор `960×720` (`85..150%`), Top System Bar, 4-стадийный аудио-реактивный корпус, `Init` + 14 заводских пресетов, Undo/Redo, A/B, Mix Lock, Linux CLI и Windows VST3/Standalone. `Advanced`-шторка, `AboutOverlay` и MIDI CC Learn вынесены в 5A/5B. Полюс A и Полюс B проверены NAM Amp-in-the-Loop.
+TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI перед хайгейн-усилителем. Репозиторий содержит SDD-контур, контракты параметров, числовой аудит, детерминированные тестовые входы и боевой C++20: `tenebrae_dsp` с единым HIIR 2x/4x, APVTS ровно на `48` ID, боевой JUCE-редактор `960×720` (`85..150%`), Top System Bar, 4-стадийный аудио-реактивный корпус, `Init` + 14 заводских пресетов, Undo/Redo, A/B, Mix Lock, Linux CLI и Windows VST3/Standalone. `Advanced`-шторка, `AboutOverlay` и MIDI CC Learn в C++ — **Не реализовано (5B)**; 5A поставила медиа, геометрию и RFC. Полюс A и Полюс B проверены NAM Amp-in-the-Loop.
 
 ## 2. Карта модулей
 
 | Путь | Ответственность |
 | :--- | :--- |
-| `AGENTS.md` | Операционный регламент, SDD-правила, запреты, формат итераций. |
-| `docs/MANIFEST.md` | Целевой продукт и UX. |
-| `docs/SPEC.md` | Текущее состояние репозитория. |
+| `AGENTS.md`, `docs/MANIFEST.md`, `docs/SPEC.md` | Регламент, целевой продукт/UX, текущее состояние (As-Is). |
 | `docs/PARAMETER_REGISTRY.md` | Контракт `48` APVTS ID. |
-| `docs/iterations/` | Подкаталоги итераций: отчёт `iter_<ID>_report.md`, `plots`, RFC/спецификации. |
+| `docs/iterations/` | Подкаталоги итераций: отчёт `iter_<ID>_report.md`, `plots`, RFC (`iter_5a_adv_rfc_5b.md`). |
 | `docs/runbooks/` | Toolchain, DSP/NAM и JUCE UI инварианты. |
-| `CMakeLists.txt` | Граф целей Linux/Windows и флаги сборки. |
-| `cmake/` | MinGW toolchain и `Windows.h` case-shim. |
+| `CMakeLists.txt`, `cmake/` | Граф целей Linux/Windows, флаги сборки, MinGW toolchain/`Windows.h` case-shim. |
 | `src/dsp/parameter_registry.h` | Единый реестр `48` параметров, типы, диапазоны, defaults, `ParameterSnapshot`. |
 | `src/dsp/tenebrae_engine.*` | Два полюса в одном HIIR-домене, `RegisterBrain`, stack routing, Transient Ducking, Shared Glue, hard-bypass, hibernation, `Mono Sum`/`Dual Mono`, `SYS_MIX`, SafetyLimiter. |
-| `src/dsp/hiir_domain.h` | Единый HIIR 2x/4x домен: до трёх предварительно отфильтрованных входов (dry/CLANK/BOIL) и один общий down-sampler. |
-| `src/dsp/zdf_svf.h` | Cytomic TPT/ZDF SVF (LP/HP/BP), RBJ bell/shelf, one-pole TPT, `BiquadPoleZero` для De-Humbucker. |
+| `src/dsp/hiir_domain.h`, `zdf_svf.h` | HIIR 2x/4x домен (`dry/CLANK/BOIL` + down-sampler); TPT/ZDF SVF, RBJ bell/shelf, `BiquadPoleZero`. |
 | `src/dsp/di_sculpt_stage.h` | Stage 0: DC20, Input Trim, Gate, De-Humbucker morph, Guard LPF, Mud Cut, Pick Attack. |
 | `src/dsp/clank_stage.h` | Base-rate Pre-HPF/Mid-Clank, OS ADAA1 clipper, dynamic bias (hold 8), Anti-Fizz. |
 | `src/dsp/boil_stage.h` | Base-rate Pre-HPF/LR4 `CORE`; OS `BOIL` ADAA1 pinch, `SUB` Pre-LPF+adaptive Schmitt+PolyBLEP CD4013, `FOLD` 2 kHz conditioning + sine `k=1.2..3.4` ADAA1; base-rate starve/sputter/tone. |
 | `src/dsp/register_brain.h` | 4 полосы, Tilt/SFM, onset-rate, decimated YIN, октавная коррекция, веса и lock-free телеметрия. |
 | `src/dsp/amp_interface.h` | Четыре линейных профиля Amp Interface и `20 ms` кроссфейд. |
-| `src/dsp/fast_math.h` | Padé `fastTanh` и табличный `log(cosh)` для real-time ADAA. |
 | `src/dsp/pole_a_presets.h` | Заводские пресеты `A1..A3`, `B1`, `B1b`, `B2`, `B3`, `B4`. |
-| `src/dsp/param_smoother.h` | По-сэмпловый one-pole smoother. |
+| `src/dsp/fast_math.h`, `param_smoother.h` | Padé `fastTanh`/`log(cosh)` для real-time ADAA; one-pole smoother. |
 | `src/processor/parameter_layout.*` | Регистрация `48` APVTS ID из общего реестра. |
 | `src/processor/plugin_processor.*` | `AudioProcessor`, APVTS, снимок параметров раз в блок. |
 | `src/processor/plugin_editor.*`, `preset_manager.*` | Редактор `960×720` (кроссфейд, underglow, bloom, череп, readout) + `Init` + 14 заводских и пользовательские пресеты; double-click = значение текущего пресета. |
@@ -41,18 +34,16 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | `src/ui/layout_loader.*`, `sprite_mip_cache.*` | Парсер `layout.json` + синхронный кэш/мипы, full-plate маски по альфе корпуса. |
 | `src/ui/rotary_knob.*`, `toggle_switch_3way.*`, `footswitch_button.*`, `glow_led.*` | v2-крутилки/`FUZZ`, 3-поз. `REGISTER`, футсвичи, LED. |
 | `src/ui/top_system_bar.*` | Top Bar 960 px: бренд, Undo/Redo, A/B flip, слоты пресета `*`/`v`, Save, MIX/OUT, метры, меню. |
-| `src/cli/tenebrae_cli.cpp` | Registry dump, WAV-обработка, 2B/3B-пробы и CPU/Dead-Control аудит. |
-| `src/cli/tenebrae_ui_snapshot.cpp` | Offscreen-рендер редактора в PNG + числовой JSON. |
-| `src/cli/nam_reamp_cli.cpp` | Linux NAM re-amp с калибровкой и OOD-телеметрией. |
-| `src/cli/wav_io.*` | RIFF/WAVE reader/writer PCM 16/24/32 и float32. |
-| `src/scripts/` | Bootstrap, EDA, synth, NAM bench, Python-прототип, валидация, deploy. |
-| `src/scripts/proto_clank_2a.py` | Python-эталон Полюса A и метрик 2A. |
-| `src/scripts/proto_boil_register_3a.py` | Python-эталон Полюса B (`BOIL/SUB/FOLD`), `CORE`, `RegisterBrain`, пресеты `B1..B4`. |
+| `src/cli/tenebrae_cli.cpp`, `tenebrae_ui_snapshot.cpp`, `nam_reamp_cli.cpp`, `wav_io.*` | Registry/пробы/CPU-аудит; offscreen PNG+JSON; Linux NAM re-amp; RIFF/WAVE I/O. |
+| `src/scripts/` | Bootstrap, EDA, synth, NAM bench, Python-прототипы, валидация, deploy. |
+| `src/scripts/proto_clank_2a.py`, `proto_boil_register_3a.py` | Python-эталоны Полюса A и Полюса B (`BOIL/SUB/FOLD`, `CORE`, `RegisterBrain`, `B1..B4`). |
 | `src/scripts/validate_iter_2a/2b/3a/3b/3c.py` | Матрицы 2A–3C: Python-эталоны, C++, NAM, audition, PNG. |
 | `src/scripts/calibrate_assets.py`, `iter_4a_presets.py` | 4A/4B: корпус, стадии, v2-крутилка, `sw_pos_*`, underglow, `layout.json`, 14 пресетов. |
 | `src/scripts/validate_iter_4a.py`, `validate_iter_4b.py` | 4A CV/мокапы и 4B SSE2/UI/пресеты; JSON + 5 PNG. |
+| `src/scripts/calibrate_media_5a.py`, `validate_iter_5a.py` | 5A: калибровка 7 codex + About, генерация `advanced_layout.json`, 8 гейтов и 2 мокапа. |
+| `src/ui/advanced_drawer.*`, `about_overlay.*`, `spotlight_overlay.*`, `src/processor/midi_cc_router.*` | Не реализовано (5B); контракт — `iter_5a_adv_rfc_5b.md`. |
 | `src/scripts/reamp_bench.py` | NAM baseline, pre-cab/post-cab метрики, `post_ir_trim_db=-6.0`. |
-| `assets/` | `4` шрифта, `14` PNG (v2 knob, `sw_pos_*`, underglow, 3 bloom), `4` JPEG, `layout.json`; всё вшито с `presets_4b.json`. |
+| `assets/` | `4` шрифта, `14` PNG, `12` JPEG (4 плиты + 7 codex + About), `layout.json` + `advanced_layout.json`; вшито с `presets_4b.json`. |
 | `external/` | Pinned JUCE 7.0.12, HIIR v1.50, NAM v0.7.0; Git игнорирует каталог. |
 | `data/test_inputs/` | Шесть синтетических WAV и мигрированные DI/IR; WAV игнорируются Git. |
 | `user/` | Read-only исходники Заказчика; аудио и NAM игнорируются Git. |
@@ -70,6 +61,8 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | `src/scripts/calibrate_assets.py` | `user/pedal/*` | `pedal_body.png`, 3 `pedal_*.jpg`, `knob_tenebrae.png`, `sw_pos_*.png`, `pedal_underglow.png`, `layout.json`. |
 | `src/scripts/validate_iter_4a.py` | `assets/*`, `tenebrae_cli` | `validation_iter_4a.json`, 3 PNG-мокапа, `presets_4b.json`. |
 | `src/scripts/validate_iter_4b.py` | `tenebrae_cli`, `tenebrae_ui_snapshot`, `assets/*` | `validation_iter_4b.json`, `ui_4b_states_and_topbar.png`, `ui_4b_controls_and_scales.png`. |
+| `src/scripts/calibrate_media_5a.py` | `user/media/codex/*`, `05_about_banner.jpeg` | `assets/codex_*.jpg` (7), `assets/about_banner.jpg`, `assets/advanced_layout.json`, `calibration_iter_5a.json`. |
+| `src/scripts/validate_iter_5a.py` | `assets/*`, `PARAMETER_REGISTRY.md` | `validation_iter_5a.json`, `mockup_5a_tabs_1_to_3.png`, `mockup_5a_tabs_4_5_and_about.png`. |
 | `src/scripts/reamp_bench.py` | 4 DI × 3 Amp-only NAM + Mesa 4x12 IR | Pre-cab/post-cab JSON и рендеры. |
 | `tenebrae_cli --dump-params` | Реестр C++ | JSON `48` параметров. |
 | `tenebrae_cli` + `--in`/`--out`/`--preset`/`--param` | WAV и значения | Обработанный float32 WAV + JSON. |
@@ -116,6 +109,8 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | 3C validation JSON | `gates[]`, `comparison_3b_vs_3c`, `cpu`, `cases[]`, `audition`, `plots`. |
 | 4A calibration JSON | `gates`, `body`, `art` (full plates), `knob`, `hardware`, `layout_summary`, `assets`. |
 | `assets/layout.json` | `canvas 960×720`: Top Bar, body, full-plate states, 6 knobs, REGISTER, FUZZ MODE, footswitches, LEDs, Advanced/drawer contract. |
+| `assets/advanced_layout.json` | `drawer [0,304,960,416]`, 5 tabs, 36 controls + 3 info cells, codex `[694,350,248,248]` + caption, spotlight, About `[160,145,640,430]`, typography, contrast pairs. |
+| 5A validation JSON | `gates[]` (8), `metrics{codex, banner, budget, registry_36, geometry, contract, mockups, phase_a}`, `pass`. |
 | UI state + A/B | `PropertiesFile` (`uiScale`, tooltips, reactive, mixLocked) + два полных `ValueTree`-снимка; Mix Lock сохраняет `SYS_MIX`. |
 | 4B validation JSON | `gates[]`, `dsp`, `presets`, `ui`, `collages`, `pass`. |
 | Metric domains | `pre_cab.wet_di`, `pre_cab.amp_di`, `post_cab`. |
@@ -157,9 +152,10 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | Stack trim | `Clank->Boil -0.5 dB`, `Boil->Clank +2.2 dB`, `Parallel +0.9 dB`; pure BOIL `0 dB`. |
 | Transient Ducking | `BOIL` проседает на `-4..-6 dB` на `12–18 ms` по разнице fast/slow огибающих DI. |
 | Shared Glue | Общий ADAA1 soft-sat `+2.5 dB` с level compensation после суммирования полюсов. |
-| UI assets 4A/4B | Body `1054×972`; 3 plates `1054×972` q86; 3 bloom `527×486`; underglow `240×180 L`; bg `1440×1080`; v2 knob `512×512`; бюджет `4.1736 MiB`. |
+| UI assets 4A/4B/5A | Body `1054×972`; 3 plates `1054×972` q86; 3 bloom `527×486`; underglow `240×180 L`; bg `1440×1080`; v2 knob `512×512`; 7 codex `384×384` q84 (`273 790 B`); about `930×255` q86 (`83 657 B`); бюджет `4.5696 MiB` (`<=4.65`). |
 | Hardware fit 4A/4B | Body `644.951×595`, воздух `38.5 px`; крутилки `Ø72.110` + readout padding `8 px`; `REGISTER` 3 спрайта `256×256`, nut alignment `0.0 px`; `FUZZ` `-34.06/+0.26/+34.18°`; drawer `y=304` (5B). |
 | Presets 4B | `Init` (registry defaults, immutable, first) + `14` полных 48-параметрических снимков вшиты; пользовательские — `PropertiesFile`. |
+| Advanced 5A contract | `top_y=304` (air `10.352 px`), tabs `5×170×36` (gap `2`), cards `157.5×174` (`Ø56` knob), codex `248×248` + caption `96`, About `640×430` + banner `620×170`, spotlight `0.42`/hole `44`, `36/36` registry parity. |
 
 - `.gitignore` исключает `external/`, `build_*`, `dist`, `.venv/`, `.temp/`, `data/iter_*/` и все WAV/NAM/AIFF/FLAC внутри `user/`.
 - `user/` read-only: ни один скрипт не изменяет его содержимое.
@@ -182,6 +178,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 - 2B NAM: `60` кейсов; Sub-Mud 5150 `<16.5%`; `Presence/Clank <= 0.20` на A1 и A2 (включая Diezel).
 - 3C C++: `SUB <0.5%` энергии `<35 Hz`; FOLD ASR `<= -55 dB`, Ultra-HF `<0.08%`; `STACK_ORDER` spread `<3 dB`; Dead-Control `48/48`; NAM `104` кейса, `0` non-finite; B3 post-cab `Presence/Clank <= 0.22`, centroid `1000–1850 Hz`.
 - 4B-fix2/3 UI: v2-текстура крутилки (`sector_uniformity 15.667`), hover outline `+10% / 1.5 px`, 3-поз. `REGISTER` (`nut_alignment 0.0`), Gaussian underglow `240×180 L` (`max_step 0.0196`), Editor readout без обрезки, dirty `*`/`v` слоты, `Init` + preset reset, Undo/Redo poll; `36/36`; бюджет `4.1736 MiB`.
+- 5A Phase A: 7 codex `384×384 RGB` (edge luma `<45`), About `930×255` (aspect `3.647`), `36/36` parity (`0` дублей/пропусков), `0` overlaps, air `12/10/7/16 px`, Font Floor `>=10/11.5`, contrast active `>=9.64:1` / dim `>=5.63:1`; C++/CMake не менялись; `8/8`.
 - Windows VST3 `v0.4.0`: `0` MinGW DLL, экспорты `GetPluginFactory`, `InitDll`, `ExitDll`, strip.
 - UI: 1 жест = 1 шаг Undo, 20 Hz tick обновляет Undo/Redo и будит 60 FPS анимацию, A/B round-trip, Mix Lock, double-click → значение пресета; `0` не-ASCII raw literal.
 - Python используется только через `.venv`.
@@ -220,6 +217,8 @@ cmake --build build_linux -j4
 .venv/bin/python src/scripts/calibrate_assets.py
 .venv/bin/python src/scripts/validate_iter_4a.py
 .venv/bin/python src/scripts/validate_iter_4b.py
+.venv/bin/python src/scripts/calibrate_media_5a.py
+.venv/bin/python src/scripts/validate_iter_5a.py
 ./build_linux/tenebrae_ui_snapshot --self-test
 ./build_linux/tenebrae_ui_snapshot --state skull_peak --reactive 1 --out /tmp/tenebrae_ui.png
 cmake -S . -B build_win -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-mingw-w64-x86_64.cmake -DCMAKE_BUILD_TYPE=Release
@@ -241,5 +240,6 @@ git status --short
 - `validate_iter_3c.py`: `18/18` гейтов, `104` NAM-кейса, JSON и 3 PNG в `docs/iterations/iter_3c/plots/`.
 - `calibrate_assets.py` + `validate_iter_4a.py`: `12/12` калибровочных и `14/14` валидационных гейтов, `14/14` пресетов, 3 PNG-мокапа в `docs/iterations/iter_4a/plots/`.
 - `validate_iter_4b.py`: `36/36` гейтов, `14/14` пресетов, 2 сводных UI-листа в `docs/iterations/iter_4b/plots/`.
-- `docs/SPEC.md`: не более `250` строк и ровно семь разделов.
+- `calibrate_media_5a.py` + `validate_iter_5a.py`: `8/8` гейтов, `36/36` parity, `4.5696 MiB`, 2 мокап-листа в `docs/iterations/iter_5a/plots/`.
+- `docs/SPEC.md`: не более `245` строк и ровно семь разделов.
 - `git status --short`: пусто после коммита.

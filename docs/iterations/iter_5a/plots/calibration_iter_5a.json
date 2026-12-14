@@ -1,0 +1,280 @@
+{
+  "schema": "tenebrae.iter5a.calibration/1",
+  "phase": "A",
+  "codex": {
+    "rows": {
+      "codex_tab1_di_sculpt.jpg": {
+        "path": "assets/codex_tab1_di_sculpt.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          384,
+          384
+        ],
+        "bytes": 29130,
+        "luma_mean": 30.701,
+        "luma_std": 35.063,
+        "edge_ring_10px_luma": 19.602,
+        "aspect": 1.0,
+        "size_ok": true,
+        "nonblank": true,
+        "source": "user/media/codex/10_codex_tab1_di_sculpt.jpeg",
+        "source_format": "PNG",
+        "source_mode": "RGBA",
+        "source_size": [
+          2048,
+          2048
+        ],
+        "crop_size": [
+          2048,
+          2048
+        ],
+        "pass": true
+      },
+      "codex_tab2_clank.jpg": {
+        "path": "assets/codex_tab2_clank.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          384,
+          384
+        ],
+        "bytes": 45596,
+        "luma_mean": 42.046,
+        "luma_std": 40.693,
+        "edge_ring_10px_luma": 28.986,
+        "aspect": 1.0,
+        "size_ok": true,
+        "nonblank": true,
+        "source": "user/media/codex/11_codex_tab2_clank.jpeg",
+        "source_format": "PNG",
+        "source_mode": "RGBA",
+        "source_size": [
+          2048,
+          2048
+        ],
+        "crop_size": [
+          2048,
+          2048
+        ],
+        "pass": true
+      },
+      "codex_tab3_boil.jpg": {
+        "path": "assets/codex_tab3_boil.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          384,
+          384
+        ],
+        "bytes": 39726,
+        "luma_mean": 33.181,
+        "luma_std": 26.275,
+        "edge_ring_10px_luma": 28.974,
+        "aspect": 1.0,
+        "size_ok": true,
+        "nonblank": true,
+        "source": "user/media/codex/12_codex_tab3_boil.jpeg",
+        "source_format": "PNG",
+        "source_mode": "RGBA",
+        "source_size": [
+          2048,
+          2048
+        ],
+        "crop_size": [
+          2048,
+          2048
+        ],
+        "pass": true
+      },
+      "codex_tab3_sub.jpg": {
+        "path": "assets/codex_tab3_sub.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          384,
+          384
+        ],
+        "bytes": 38522,
+        "luma_mean": 36.724,
+        "luma_std": 34.478,
+        "edge_ring_10px_luma": 24.967,
+        "aspect": 1.0,
+        "size_ok": true,
+        "nonblank": true,
+        "source": "user/media/codex/13_codex_tab3_sub.jpeg",
+        "source_format": "PNG",
+        "source_mode": "RGBA",
+        "source_size": [
+          2048,
+          2048
+        ],
+        "crop_size": [
+          2048,
+          2048
+        ],
+        "pass": true
+      },
+      "codex_tab3_fold.jpg": {
+        "path": "assets/codex_tab3_fold.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          384,
+          384
+        ],
+        "bytes": 39351,
+        "luma_mean": 39.671,
+        "luma_std": 40.123,
+        "edge_ring_10px_luma": 29.731,
+        "aspect": 1.0,
+        "size_ok": true,
+        "nonblank": true,
+        "source": "user/media/codex/14_codex_tab3_fold.jpeg",
+        "source_format": "PNG",
+        "source_mode": "RGBA",
+        "source_size": [
+          2048,
+          2048
+        ],
+        "crop_size": [
+          2048,
+          2048
+        ],
+        "pass": true
+      },
+      "codex_tab4_register.jpg": {
+        "path": "assets/codex_tab4_register.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          384,
+          384
+        ],
+        "bytes": 38493,
+        "luma_mean": 38.994,
+        "luma_std": 44.948,
+        "edge_ring_10px_luma": 14.211,
+        "aspect": 1.0,
+        "size_ok": true,
+        "nonblank": true,
+        "source": "user/media/codex/15_codex_tab4_register.jpeg",
+        "source_format": "PNG",
+        "source_mode": "RGBA",
+        "source_size": [
+          2048,
+          2048
+        ],
+        "crop_size": [
+          2048,
+          2048
+        ],
+        "pass": true
+      },
+      "codex_tab5_amp_interface.jpg": {
+        "path": "assets/codex_tab5_amp_interface.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          384,
+          384
+        ],
+        "bytes": 42972,
+        "luma_mean": 40.187,
+        "luma_std": 33.67,
+        "edge_ring_10px_luma": 30.388,
+        "aspect": 1.0,
+        "size_ok": true,
+        "nonblank": true,
+        "source": "user/media/codex/16_codex_tab5_amp_interface.jpeg",
+        "source_format": "PNG",
+        "source_mode": "RGBA",
+        "source_size": [
+          2048,
+          2048
+        ],
+        "crop_size": [
+          2048,
+          2048
+        ],
+        "pass": true
+      }
+    },
+    "gates": {
+      "codex_codex_tab1_di_sculpt": true,
+      "codex_codex_tab2_clank": true,
+      "codex_codex_tab3_boil": true,
+      "codex_codex_tab3_sub": true,
+      "codex_codex_tab3_fold": true,
+      "codex_codex_tab4_register": true,
+      "codex_codex_tab5_amp_interface": true
+    },
+    "pass": true
+  },
+  "about_banner": {
+    "path": "assets/about_banner.jpg",
+    "format": "JPEG",
+    "mode": "RGB",
+    "size": [
+      930,
+      255
+    ],
+    "bytes": 83657,
+    "luma_mean": 46.423,
+    "luma_std": 42.65,
+    "edge_ring_10px_luma": 29.956,
+    "aspect": 3.647059,
+    "size_ok": true,
+    "nonblank": true,
+    "source": "user/media/05_about_banner.jpeg",
+    "source_format": "PNG",
+    "source_mode": "RGBA",
+    "source_size": [
+      3061,
+      1312
+    ],
+    "crop_size": [
+      3061,
+      839
+    ],
+    "crop_rect": [
+      0,
+      236,
+      3061,
+      839
+    ],
+    "aspect_ok": true,
+    "pass": true
+  },
+  "advanced_layout": {
+    "path": "assets/advanced_layout.json",
+    "schema": "tenebrae.advanced_layout/1",
+    "tabs": 5,
+    "controls": 36
+  },
+  "assets_budget": {
+    "groups_bytes": {
+      "fonts": 150736,
+      "json": 67400,
+      "codex": 273790,
+      "about_banner": 83657,
+      "legacy_raster": 4216018
+    },
+    "total_bytes": 4791601,
+    "total_mib": 4.5696,
+    "limit_mib": 4.65,
+    "pass": true
+  },
+  "gates": {
+    "codex_codex_tab1_di_sculpt": true,
+    "codex_codex_tab2_clank": true,
+    "codex_codex_tab3_boil": true,
+    "codex_codex_tab3_sub": true,
+    "codex_codex_tab3_fold": true,
+    "codex_codex_tab4_register": true,
+    "codex_codex_tab5_amp_interface": true,
+    "about_banner_audit": true,
+    "assets_budget_5a": true
+  },
+  "pass": true
+}
