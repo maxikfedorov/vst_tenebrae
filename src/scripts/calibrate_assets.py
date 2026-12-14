@@ -7,10 +7,9 @@ Inputs (read-only ``user/pedal/``):
 
 Outputs (``assets/``):
     pedal_body.png         cleaned, cropped and 150% HiDPI (1054x972) pedal plate
-    art_boil.jpg           aligned BOIL artwork patch
-    art_eclipse.jpg        aligned ECLIPSE artwork patch
-    art_skull.jpg          aligned ECLIPSE v2 (audio-reactive peak) patch
-    art_mask.png           one shared feathered 8-bit mask for all patches
+    pedal_boil.jpg         full-plate BOIL variant, same crop as pedal_body.png
+    pedal_eclipse.jpg      full-plate ECLIPSE variant, same crop
+    pedal_skull.jpg        full-plate ECLIPSE v2 (audio-reactive peak) variant
     bg_tenebrae.jpg        1440x1080 JPEG window background
     knob_tenebrae.png      512x512 centered flat-lit three-layer knob
     layout.json            canonical 960x720 layout contract
@@ -47,7 +46,6 @@ VARIANTS = {
 KNOB = PEDAL / "knob_tenebrae_flat.png"
 BG = PEDAL / "background_v1.jpeg"
 
-CANVAS_W, CANVAS_H = 960, 720
 TOP_BAR_H = 48
 SIDE_MARGIN = 16
 VERT_MARGIN = 12
@@ -57,21 +55,37 @@ FRAME_SILHOUETTE = (367, 419, 1680, 1630)          # x0, y0, x1, y1 inclusive
 BODY_CROP = (365, 417, 1682, 1632)                 # inclusive -> 1318x1216
 BODY_TARGET = (1054, 972)                           # 150% HiDPI physical body (~1:1 at 150%)
 
-# One compact central artwork rectangle in 2048-frame coordinates.
-ART_RECT = (690, 846, 1430, 1490)                   # x0, y0, x1, y1 (exclusive)
-ART_FEATHER_PX = 22
-LED_CUT_R = 46
-FOOTSWITCH_CUT_R = 86
+# Central knight rectangle in 2048-frame coordinates. Kept only as a *static
+# registration support exclusion*: the artwork itself changes between variants,
+# so it must not drive the sub-pixel alignment any more.
+ART_REGISTRATION_RECT = (690, 846, 1430, 1490)
+
+# Full-plate crossfade target: 960x720 canvas, ~38 px air above and below the
+# pedal plate (Top Bar ends at y=48). Body crop height maps to 595 px, width to
+# ~645 px, i.e. inside the Architect's 630-645 x 580-595 envelope.
+CANVAS_W, CANVAS_H = 960, 720
+BODY_CANVAS_HEIGHT = 595.0
+PLATE_QUALITY = 86
 
 BODY_SCALE_TO_ASSET = BODY_TARGET[0] / (BODY_CROP[2] - BODY_CROP[0])
-UI_SCALE = 648.0 / (FRAME_SILHOUETTE[3] - FRAME_SILHOUETTE[1] + 1)
-CANVAS_BODY_ORIGIN = (128.7, 60.0)
+UI_SCALE = BODY_CANVAS_HEIGHT / float(BODY_CROP[3] - BODY_CROP[1])
 CANVAS_BODY_RECT = (
-    CANVAS_BODY_ORIGIN[0] + (BODY_CROP[0] - FRAME_SILHOUETTE[0]) * UI_SCALE,
-    CANVAS_BODY_ORIGIN[1] + (BODY_CROP[1] - FRAME_SILHOUETTE[1]) * UI_SCALE,
-    (BODY_CROP[2] - BODY_CROP[0]) * UI_SCALE,
-    (BODY_CROP[3] - BODY_CROP[1]) * UI_SCALE,
+    round((CANVAS_W - (BODY_CROP[2] - BODY_CROP[0]) * UI_SCALE) / 2.0, 3),
+    round(TOP_BAR_H + (CANVAS_H - TOP_BAR_H - BODY_CANVAS_HEIGHT) / 2.0, 3),
+    round((BODY_CROP[2] - BODY_CROP[0]) * UI_SCALE, 3),
+    round(BODY_CANVAS_HEIGHT, 3),
 )
+CANVAS_BODY_ORIGIN = (
+    CANVAS_BODY_RECT[0] - (BODY_CROP[0] - FRAME_SILHOUETTE[0]) * UI_SCALE,
+    CANVAS_BODY_RECT[1] - (BODY_CROP[1] - FRAME_SILHOUETTE[1]) * UI_SCALE,
+)
+
+# Hardware sizes expressed in 2048-frame units, measured relative to the plate.
+KNOB_VISIBLE_FRAME_D = 155.0        # -> ~75.9 px on the 960x720 canvas
+FUZZ_VISIBLE_FRAME_D = 112.0        # -> ~54.9 px on the canvas
+FOOTSWITCH_FRAME_D = 114.46         # -> ~56.1 px on the canvas
+LEVER_FRAME_SIZE = 164.6            # -> ~80.6 px on the canvas
+
 
 BAR_RGB = (0x15, 0x13, 0x11)
 BAR_DIVIDER_RGB = (0x8A, 0x6D, 0x3B)
@@ -232,59 +246,24 @@ def build_pedal_body() -> dict:
 # --------------------------------------------------------------------------- #
 # 2. aligned art patches + one shared mask
 # --------------------------------------------------------------------------- #
-def build_art_patches() -> dict:
+def build_plate_variants() -> dict:
+    """Full-plate RGB variants, same crop/size as pedal_body.png, aligned to v1."""
     frame = load_rgba(FRAME)
     ref_lum = frame[..., :3].mean(axis=2)
     ref_alpha = frame[..., 3]
-    x0, y0, x1, y1 = ART_RECT
+    x0, y0, x1, y1 = ART_REGISTRATION_RECT
 
-    # Static registration support: opaque plate minus the central art rectangle.
+    # Static registration support: opaque plate minus the central knight (its art
+    # changes between variants) and minus all baked label/logo bands.
     static = (ref_alpha > 250)
     static[y0 - 30:y1 + 30, x0 - 30:x1 + 30] = False
-    # Remove the baked top-row labels and bottom logo from the support mask.
     static[800:850, :] = False
     static[1495:1635, :] = False
 
-    w, h = x1 - x0, y1 - y0
-    yy, xx = np.mgrid[0:2048, 0:2048]
-    rect_dist = np.minimum.reduce([xx - x0, x1 - 1 - xx, yy - y0, y1 - 1 - yy])
-    mask = np.clip(rect_dist / ART_FEATHER_PX, 0.0, 1.0)
-    mask[(xx < x0) | (xx >= x1) | (yy < y0) | (yy >= y1)] = 0.0
-
-    # Hardware cutouts: baked LED bezels and chrome footswitch rings.
-    cutouts = [((702.5, 1288.0), LED_CUT_R), ((1343.8, 1287.7), LED_CUT_R),
-               ((701.3, 1446.6), FOOTSWITCH_CUT_R), ((1344.8, 1449.2), FOOTSWITCH_CUT_R)]
-    for (cx, cy), cut_r in cutouts:
-        d = np.hypot(xx - cx, yy - cy) - cut_r
-        mask *= np.clip(d / ART_FEATHER_PX, 0.0, 1.0)
-
-    mask_u8 = (mask * 255.0 + 0.5).clip(0, 255).astype(np.uint8)
-
-    patch_w = int(round(w * BODY_SCALE_TO_ASSET))
-    patch_h = int(round(h * BODY_SCALE_TO_ASSET))
-    mask_img = Image.fromarray(mask_u8, mode="L").resize((patch_w, patch_h), Image.LANCZOS)
-    mask_img.save(ASSETS / "art_mask.png", optimize=True)
-
-    # Baked label / hardware exclusion zones, used for the zero-drift gate.
-    zones = {
-        "top_row_labels": (400, 800, 1650, 841),
-        "register_labels": (565, 955, 690, 1090),
-        "fuzz_labels": (1430, 1100, 1660, 1160),
-        "tenebrae_logo": (820, 1540, 1230, 1600),
-        "footswitch_labels": (400, 1525, 1650, 1600),
-        "register_nut": (455, 972, 560, 1077),
-        "fuzz_socket": (1495, 980, 1582, 1072),
-    }
-    zone_stats = {}
-    for name, (zx0, zy0, zx1, zy1) in zones.items():
-        zone = mask_u8[zy0:zy1, zx0:zx1]
-        zone_stats[name] = {"max_alpha": int(zone.max()), "nonzero_px": int((zone > 0).sum())}
-    for name, ((cx, cy), rr) in zip(("led_clank", "led_boil", "fs_clank", "fs_boil"), cutouts):
-        d = np.hypot(xx - cx, yy - cy)
-        zone = mask_u8[(d <= rr)]
-        zone_stats[name] = {"max_alpha": int(zone.max()), "nonzero_px": int((zone > 0).sum())}
-
+    cx0, cy0, cx1, cy1 = BODY_CROP
+    crop_w, crop_h = cx1 - cx0, cy1 - cy0
     registrations = {}
+    plates = {}
     for name, path in VARIANTS.items():
         mov = load_rgba(path)
         mov_lum = mov[..., :3].mean(axis=2)
@@ -293,45 +272,35 @@ def build_art_patches() -> dict:
             ndi.shift(mov[..., c], (dy, dx), order=3, mode="nearest")
             for c in range(3)
         ], axis=2)
-        patch = shifted[y0:y1, x0:x1]
-        # Piecewise-linear scene resampling; the mask stays a single shared asset.
-        pm = premultiplied_resize(np.dstack([patch, np.full((h, w), 255.0)]),
-                                  (patch_w, patch_h), Image.LANCZOS)[..., :3]
+        full = shifted[cy0:cy1, cx0:cx1]
+        # Resize the whole plate exactly like pedal_body.png (opaque alpha tile).
+        pm = premultiplied_resize(np.dstack([full, np.full((crop_h, crop_w), 255.0)]),
+                                  BODY_TARGET, Image.LANCZOS)[..., :3]
+        asset = f"pedal_{name}.jpg"
         Image.fromarray(pm.clip(0, 255).astype(np.uint8), mode="RGB").save(
-            ASSETS / f"art_{name}.jpg", quality=88, subsampling=0, optimize=True)
-        # Re-measure the residual after the applied shift (more meaningful than
-        # the optimiser objective, which is an L1 cost, not a pixel distance).
-        moved = np.stack([
-            ndi.shift(mov[..., c], (dy, dx), order=3, mode="nearest")
-            for c in range(3)
-        ], axis=2).mean(axis=2)
-        probe = static & (np.abs(ref_lum - moved) < 80)
-        registrations[name] = {
-            "dx_px": round(dx, 4), "dy_px": round(dy, 4),
-            "l1_cost": round(residual, 5),
-            "inlier_px": int(probe.sum()),
+            ASSETS / asset, quality=PLATE_QUALITY, subsampling=0, optimize=True)
+        plates[name] = {
+            "asset": asset,
+            "bytes": (ASSETS / asset).stat().st_size,
+            "size": list(BODY_TARGET),
+            "registration": {
+                "dx_px": round(dx, 4), "dy_px": round(dy, 4),
+                "residual_px": round(float(math.hypot(dx, dy)), 4),
+                "l1_cost": round(residual, 5),
+            },
         }
+        registrations[name] = plates[name]["registration"]
 
     return {
-        "rect_2048": list(ART_RECT),
-        "rect_on_canvas": [round(CANVAS_BODY_RECT[0] + (x0 - BODY_CROP[0]) * UI_SCALE, 3),
-                           round(CANVAS_BODY_RECT[1] + (y0 - BODY_CROP[1]) * UI_SCALE, 3),
-                           round(w * UI_SCALE, 3), round(h * UI_SCALE, 3)],
-        "patch_size": [patch_w, patch_h],
-        "feather_px_2048": ART_FEATHER_PX,
-        "cutouts": [{"center": [cx, cy], "zero_radius_px": rr} for (cx, cy), rr in cutouts],
-        "mask_asset": "art_mask.png",
-        "mask_bytes": (ASSETS / "art_mask.png").stat().st_size,
-        "mask_alpha_max_on_labels": max(v["max_alpha"] for v in zone_stats.values()),
-        "zones": zone_stats,
-        "patches": {
-            name: {"asset": f"art_{name}.jpg", "bytes": (ASSETS / f"art_{name}.jpg").stat().st_size,
-                   "registration": registrations[name]}
-            for name in VARIANTS
-        },
-        "registration_residual_max_px": round(max(
-            math.hypot(v["registration"]["dx_px"], v["registration"]["dy_px"])
-            for v in [{"registration": r} for r in registrations.values()]), 4),
+        "full_frame": True,
+        "clip_to_body_alpha": True,
+        "same_crop_as_body": list(BODY_CROP),
+        "plate_size": list(BODY_TARGET),
+        "quality": PLATE_QUALITY,
+        "states": {"v1": None, "boil": "pedal_boil.jpg",
+                   "eclipse": "pedal_eclipse.jpg", "skull_peak": "pedal_skull.jpg"},
+        "plates": plates,
+        "registration_residual_max_px": round(max(r["residual_px"] for r in registrations.values()), 4),
     }
 
 
@@ -592,28 +561,41 @@ def measure_hardware(frame: np.ndarray) -> dict:
     fx, fy = 1537.8, 1025.2
     fuzz_r = radial_transition(lum, fx, fy, 120, 20, 42, True, 40.0)
 
-    # Three white dots above FUZZ MODE.
+    # Three white round indicator dots on the upper arc of FUZZ MODE. Earlier
+    # Iteration-4A code looked at r~109 px and latched onto the letters of the
+    # baked "BOIL / SUB / FOLD" labels, producing a bogus +/-8 deg. The real dots
+    # are compact 10x10 px discs at r~83 px.
     yy, xx = np.mgrid[0:lum.shape[0], 0:lum.shape[1]]
-    dot_region = (xx > fx - 120) & (xx < fx + 120) & (yy > fy - 125) & (yy < fy - 95)
     dot_radius = np.hypot(xx - fx, yy - fy)
-    bright = dot_region & (lum > 145) & (dot_radius > 95) & (dot_radius < 125)
-    lab, n = ndi.label(bright)
-    dots = []
+    dot_angle = np.degrees(np.arctan2(xx - fx, -(yy - fy)))
+    bright = ((lum > 150) & (dot_radius >= 70.0) & (dot_radius <= 120.0)
+              & (np.abs(dot_angle) <= 65.0))
+    lab, n = ndi.label(bright, structure=np.ones((3, 3)))
+    sectors = {"left": (-65.0, -18.0), "center": (-12.0, 12.0), "right": (18.0, 65.0)}
+    found = {k: [] for k in sectors}
     for i in range(1, n + 1):
         ys, xs = np.where(lab == i)
-        if len(ys) < 20 or len(ys) > 500:
+        if len(ys) < 30 or len(ys) > 400:
             continue
         w = xs.max() - xs.min() + 1
         h = ys.max() - ys.min() + 1
-        if w > 22 or h > 22 or h < 10:
+        fill = len(ys) / float(w * h)
+        aspect = min(w, h) / float(max(w, h))
+        if not (6 <= w <= 14 and 6 <= h <= 14 and fill >= 0.6 and aspect >= 0.7):
             continue
         cx, cy = float(xs.mean()), float(ys.mean())
         ang = math.degrees(math.atan2(cx - fx, -(cy - fy)))
-        dots.append({"cx": cx, "cy": cy, "r": float(np.hypot(cx - fx, cy - fy)),
-                     "angle_deg": round(ang, 3)})
-    dots.sort(key=lambda d: d["cx"])
-    if len(dots) != 3:
-        raise RuntimeError(f"expected 3 FUZZ MODE dots, found {len(dots)}")
+        for key, (a0, a1) in sectors.items():
+            if a0 <= ang <= a1:
+                found[key].append({"cx": cx, "cy": cy,
+                                   "r": float(np.hypot(cx - fx, cy - fy)),
+                                   "angle_deg": round(ang, 3), "area": int(len(ys)),
+                                   "fill": round(fill, 3)})
+    dots = []
+    for key in ("left", "center", "right"):
+        if not found[key]:
+            raise RuntimeError(f"no FUZZ MODE dot in {key} sector")
+        dots.append(sorted(found[key], key=lambda d: -d["area"])[0])
 
     # LEDs: coloured lens + chrome bezel.
     leds = {}
@@ -688,7 +670,7 @@ def fr_radius(r_frame: float) -> float:
 def build_layout(hw: dict, art: dict) -> dict:
     knob_names = ["TIGHT", "CLANK", "PUSH", "BOIL", "WEIGHT", "CORE"]
     knobs = []
-    visible_d = 168.0 * UI_SCALE
+    visible_d = KNOB_VISIBLE_FRAME_D * UI_SCALE
     for name, sock in zip(knob_names, hw["knob_sockets"]):
         cx, cy = frame_to_canvas(sock["cx"], sock["cy"])
         knobs.append({
@@ -711,7 +693,7 @@ def build_layout(hw: dict, art: dict) -> dict:
     reg_canvas = frame_to_canvas(reg["cx"], reg["cy"])
     fuzz = hw["fuzz_mode"]
     fuzz_canvas = frame_to_canvas(fuzz["cx"], fuzz["cy"])
-    fuzz_visible_d = 120.0 * UI_SCALE
+    fuzz_visible_d = FUZZ_VISIBLE_FRAME_D * UI_SCALE
     fuzz_angles = [round(a, 3) for a in fuzz["angles_deg"]]
 
     fsw = []
@@ -722,8 +704,8 @@ def build_layout(hw: dict, art: dict) -> dict:
             "center": [round(cx, 3), round(cy, 3)],
             "native_ring_outer_diameter": round(2 * fr_radius(84.0), 3),
             "native_hole_diameter": round(2 * fr_radius(fs["r_eq"]), 3),
-            "button_visible_diameter": round(61.2, 3),
-            "sprite_size": round(61.2 / (228.5 / 256.0), 3),
+            "button_visible_diameter": round(fr_radius(FOOTSWITCH_FRAME_D), 3),
+            "sprite_size": round(fr_radius(FOOTSWITCH_FRAME_D) / (228.5 / 256.0), 3),
             "pressed_scale": 0.955, "pressed_dy": 1.1, "pressed_brightness": 0.84,
             "fit_variant": "A: native baked chrome ring + fs_button only (no fs_base double nut)",
         })
@@ -788,6 +770,10 @@ def build_layout(hw: dict, art: dict) -> dict:
         },
     }
 
+    # Advanced drawer sits strictly below the freshly scaled baked labels with
+    # at least 10 px of air, never touching them.
+    drawer_top = float(math.ceil((label_bottom_y + 10.0) / 2.0) * 2.0)
+
     return {
         "schema": "tenebrae.layout/1",
         "canvas": [CANVAS_W, CANVAS_H],
@@ -801,17 +787,18 @@ def build_layout(hw: dict, art: dict) -> dict:
             "frame_crop_2048": list(BODY_CROP),
             "frame_scale": round(UI_SCALE, 7),
         },
-        "art_patch": {
-            "asset_mask": "art_mask.png",
-            "rect": art["rect_on_canvas"],
-            "states": {
-                "v1": None,
-                "boil": "art_boil.jpg",
-                "eclipse": "art_eclipse.jpg",
-                "skull_peak": "art_skull.jpg",
-            },
+        "plate_states": {
+            "full_frame": True,
+            "clip_to_body_alpha": True,
+            "asset_mask": None,
+            "states": art["states"],
+            "plate_size": art["plate_size"],
             "transition_ms": 380,
             "backlight": {
+                "mode": "silhouette_edge_outside",
+                "max_alpha": 0.14,
+                "interior_alpha": 0.0,
+                "band_px": 26.0,
                 "attack_ms": 35, "decay_ms": 180,
                 "colours": {"clank": "#E9AB45", "boil": "#E0662A", "eclipse": "#C8241C"},
                 "reactive_skull_threshold_db": -12.0,
@@ -826,7 +813,7 @@ def build_layout(hw: dict, art: dict) -> dict:
             "nut_outer_diameter": round(2 * fr_radius(reg["nut_outer_radius_px"]), 3),
             "nut_inner_diameter": round(2 * fr_radius(reg["nut_inner_radius_px"]), 3),
             "fit_variant": "B: native baked chrome nut + sw_lever_* only (no sw_base double contour)",
-            "lever_sprite_size": 88.0,
+            "lever_sprite_size": round(fr_radius(LEVER_FRAME_SIZE), 3),
             "positions": {"RAW": "sw_lever_up.png", "SMART": "sw_lever_center.png",
                           "CHORD": "sw_lever_down.png"},
             "label_hitboxes": register_labels,
@@ -845,11 +832,15 @@ def build_layout(hw: dict, art: dict) -> dict:
             "positions": {"BOIL": fuzz_angles[0], "SUB": fuzz_angles[1], "FOLD": fuzz_angles[2]},
             "drag_px_per_step": 26.0,
             "animation_ms": 0,
+            "labels_top_y": round(frame_to_canvas(0, 1118)[1], 3),
         },
         "footswitches": fsw,
         "leds": leds,
         "advanced_drawer": {
-            "top_y": 296, "height": 424, "bottom_y": 720,
+            "top_y": drawer_top,
+            "height": round(CANVAS_H - drawer_top, 3),
+            "bottom_y": CANVAS_H,
+            "air_below_labels_px": round(drawer_top - label_bottom_y, 3),
             "keeps_visible": ["top_bar", "6 knobs", "baked labels"],
             "spotlight_knobs": True,
         },
@@ -861,7 +852,7 @@ def build_layout(hw: dict, art: dict) -> dict:
 # --------------------------------------------------------------------------- #
 def main() -> int:
     body = build_pedal_body()
-    art = build_art_patches()
+    art = build_plate_variants()
     background = build_background()
     knob = build_knob()
     frame = load_rgba(FRAME)
@@ -873,7 +864,8 @@ def main() -> int:
     # donor fs_base.png / sw_base.png would create a second contour and are no
     # longer referenced by the layout; dropping them keeps the budget honest.
     removed_unused = []
-    for name in ("fs_base.png", "sw_base.png"):
+    for name in ("fs_base.png", "sw_base.png", "art_boil.jpg", "art_eclipse.jpg",
+                 "art_skull.jpg", "art_mask.png"):
         p = ASSETS / name
         if p.exists():
             p.unlink()
@@ -881,18 +873,21 @@ def main() -> int:
 
     asset_files = sorted(p for p in ASSETS.iterdir() if p.is_file())
     total_bytes = sum(p.stat().st_size for p in asset_files)
+    fz_angles = layout["fuzz_mode"]["fuzz_mode_angles_deg"]
+    fz_ok = (len(fz_angles) == 3
+             and -55.0 <= fz_angles[0] <= -25.0
+             and abs(fz_angles[1]) <= 3.0
+             and 25.0 <= fz_angles[2] <= 55.0
+             and abs(abs(fz_angles[0]) - abs(fz_angles[2])) < 4.0)
     gates = {
         "pedal_alpha_clean": body["stray_matte_px"] == 0,
-        "art_patches_zero_label_drift": art["mask_alpha_max_on_labels"] == 0,
-        "art_registration_residual_lt_0p5": art["registration_residual_max_px"] < 0.5,
+        "plate_registration_residual_lt_0p1": art["registration_residual_max_px"] < 0.1,
+        "plate_size_matches_body": all(p["size"] == list(BODY_TARGET) for p in art["plates"].values()),
         "knob_centering_and_flatness": (knob["hole_pixels"] == 0
                                         and knob["centering"]["center_offset_px_512"] < 1.0
                                         and knob["angle_error_deg"] < 0.3),
-        "fuzz_mode_3_dot_alignment": (len(layout["fuzz_mode"]["dots"]) == 3
-                                      and max(abs(a - b) for a, b in zip(
-                                          layout["fuzz_mode"]["fuzz_mode_angles_deg"],
-                                          [d["angle_deg"] for d in layout["fuzz_mode"]["dots"]])) < 1.0),
-        "assets_budget_le_3p8mb": total_bytes <= int(3.8 * 1024 * 1024),
+        "fuzz_mode_3_dot_arc": fz_ok,
+        "assets_budget_le_4p2mb": total_bytes <= int(4.2 * 1024 * 1024),
         "background_1440x1080": background["size"] == [1440, 1080],
     }
     report = {
@@ -910,6 +905,10 @@ def main() -> int:
             "fuzz_mode_angles_deg": layout["fuzz_mode"]["fuzz_mode_angles_deg"],
             "drawer_top_y": layout["advanced_drawer"]["top_y"],
             "labels_bottom_y": layout["top_row_labels"]["bottom_y"],
+            "drawer_air_px": layout["advanced_drawer"]["air_below_labels_px"],
+            "body_bounds": layout["pedal_body"]["bounds"],
+            "knob_visible_diameter_px": [k["visible_diameter"] for k in layout["knobs"]],
+            "fuzz_visible_diameter_px": layout["fuzz_mode"]["visible_diameter"],
         },
         "assets": {"count": len(asset_files), "total_bytes": total_bytes,
                    "total_mb": round(total_bytes / (1024 * 1024), 3),

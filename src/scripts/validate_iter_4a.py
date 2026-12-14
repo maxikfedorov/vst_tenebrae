@@ -3,13 +3,17 @@
 
 Gates:
     pedal_alpha_clean
-    art_patches_zero_label_drift
-    art_registration_residual_lt_0p5
+    plate_registration_residual_lt_0p1
+    plate_size_matches_body
     knob_centering_and_flatness
-    fuzz_mode_3_dot_alignment
-    assets_budget_le_3p8mb
+    fuzz_mode_3_dot_arc
+    assets_budget_le_4p2mb
+    pedal_air_margins
+    knob_visible_diameter_75_78
+    fuzz_visible_diameter_54_56
     layout_no_overlaps
     top_bar_legibility_and_air
+    glow_no_art_blur
     presets_14_valid
     mockups_numeric_nonblank
 
@@ -269,9 +273,10 @@ class Renderer:
         self.body = resize(load(ASSETS / "pedal_body.png", "RGBA"), (b[2], b[3]))
         self.body_rect = b
         self.knob = load(ASSETS / "knob_tenebrae.png", "RGBA")
-        self.mask = load(ASSETS / "art_mask.png", "L")
-        self.patches = {name: load(ASSETS / path, "RGB")
-                        for name, path in layout["art_patch"]["states"].items() if path}
+        self.body_size = (int(round(b[2])), int(round(b[3])))
+        self.body_alpha = self.body.getchannel("A")
+        self.plates = {name: load(ASSETS / path, "RGB")
+                       for name, path in layout["plate_states"]["states"].items() if path}
         self.fs_button = load(ASSETS / "fs_button.png", "RGBA")
         self.levers = {name: load(ASSETS / f"sw_lever_{name}.png", "RGBA")
                        for name in ("up", "center", "down")}
@@ -288,15 +293,29 @@ class Renderer:
         tile = np.dstack([rgb, (a * 255).clip(0, 255).astype(np.uint8)])
         return Image.fromarray(tile, mode="RGBA")
 
-    def art_patch_image(self, state: str, size: tuple[int, int]) -> Image.Image:
-        if state == "v1" or state not in self.patches:
-            return None
-        key = ("patch", state, size)
+    def edge_glow_alpha(self, peak: float = 0.14, band_px: float = 26.0) -> np.ndarray:
+        """Alpha of a thin halo strictly *outside* the plate silhouette."""
+        solid = np.asarray(self.body_alpha) > 128
+        dist = ndi.distance_transform_edt(~solid)
+        alpha = np.exp(-((dist / max(1.0, band_px / 2.0)) ** 2)) * peak
+        alpha[solid] = 0.0
+        return alpha
+
+    def plate_image(self, state: str, reactive: float = 0.0) -> Image.Image:
+        """Full-frame plate state clipped by the body alpha channel."""
+        if state in (None, "v1") or state not in self.plates:
+            return self.body.copy()
+        mix = max(0.0, min(1.0, reactive)) if state == "skull_peak" else 1.0
+        key = ("plate", state, round(mix, 2))
         if key not in self.render_cache:
-            patch = resize(self.patches[state], size).convert("RGBA")
-            mask = resize(self.mask, size)
-            patch.putalpha(mask)
-            self.render_cache[key] = patch
+            base_state = "eclipse" if state == "skull_peak" else state
+            rgb = resize(self.plates[base_state], self.body_size).convert("RGB")
+            if state == "skull_peak":
+                over = resize(self.plates["skull_peak"], self.body_size).convert("RGB")
+                rgb = Image.blend(rgb, over, mix)
+            img = rgb.convert("RGBA")
+            img.putalpha(self.body_alpha)
+            self.render_cache[key] = img
         return self.render_cache[key]
 
     def render(self, preset_key: str, art_state: str = "v1", reactive: float = 0.0,
@@ -309,22 +328,20 @@ class Renderer:
             return self.render_cache[key].copy()
         snap = self.snapshots[preset_key]
         canvas = self.bg.copy().convert("RGBA")
-        canvas.alpha_composite(self.body, (int(round(self.body_rect[0])), int(round(self.body_rect[1]))))
-
-        art = self.layout["art_patch"]
-        ax, ay, aw, ah = art["rect"]
-        art_center = (ax + aw / 2.0, ay + ah / 2.0)
-        back = art["backlight"]
+        back = self.layout["plate_states"]["backlight"]
         if art_state in ("boil", "eclipse", "skull_peak"):
+            # Delicate edge-only halo: strictly outside the silhouette, capped at
+            # alpha 0.14. The knight / skull artwork itself is never blurred or
+            # washed out by a red disc.
             col = hex_rgb(back["colours"]["boil" if art_state == "boil" else "eclipse"])
-            g = self.glow(art_center, aw * 0.62, col, 0.30 + 0.35 * reactive, 1.7)
-            canvas.alpha_composite(g, (int(art_center[0] - g.width / 2),
-                                       int(art_center[1] - g.height / 2)))
-            patch = self.art_patch_image(art_state, (int(round(aw)), int(round(ah))))
-            canvas.alpha_composite(patch, (int(round(ax)), int(round(ay))))
-            bloom = self.glow(art_center, aw * 0.55, col, 0.10 + 0.25 * reactive, 2.2)
-            canvas.alpha_composite(bloom, (int(art_center[0] - bloom.width / 2),
-                                           int(art_center[1] - bloom.height / 2)))
+            a = (self.edge_glow_alpha(back["max_alpha"], back["band_px"]) * 255.0)
+            tile = np.dstack([np.full(a.shape + (3,), col, dtype=np.uint8),
+                              a.clip(0, 255).astype(np.uint8)])
+            g = Image.fromarray(tile, mode="RGBA")
+            canvas.alpha_composite(g, (int(round(self.body_rect[0])),
+                                       int(round(self.body_rect[1]))))
+        canvas.alpha_composite(self.plate_image(art_state, reactive),
+                               (int(round(self.body_rect[0])), int(round(self.body_rect[1]))))
 
         # Front hardware: top knobs.
         for k in self.layout["knobs"]:
@@ -490,10 +507,24 @@ def make_hardware_collage(renderer: Renderer) -> Path:
     tiles = []
     k = renderer.layout["knobs"][1]  # CLANK knob
     tiles.append(("Top knob + baked label (3×)", crop(base, k["center"][0], k["center"][1] + 6, 130, 150, 3)))
+    fz = renderer.layout["fuzz_mode"]
+    dots_by_pos = {pos: fz["dots"][i] for i, pos in enumerate(("BOIL", "SUB", "FOLD"))}
     for pos in ("BOIL", "SUB", "FOLD"):
         img = renderer.render("B3", "eclipse", 0.4, fuzz_position=pos, register="SMART", preset_name="B3")
-        fz = renderer.layout["fuzz_mode"]
-        tiles.append((f"FUZZ MODE = {pos} (3×)", crop(img, fz["center"][0], fz["center"][1] - 4, 160, 180, 3)))
+        c = crop(img, fz["center"][0], fz["center"][1] - 4, 160, 180, 3)
+        # Thin control line from the knob centre straight through the dot, so the
+        # eye can verify the marker really lands on the white disc.
+        d = ImageDraw.Draw(c)
+        dot = dots_by_pos[pos]
+        dx = (dot["center"][0] - fz["center"][0]) * 3
+        dy = (dot["center"][1] - (fz["center"][1] - 4)) * 3
+        d.line([c.width / 2.0, c.height / 2.0, c.width / 2.0 + dx, c.height / 2.0 + dy],
+               fill=(80, 255, 140), width=2)
+        d.ellipse([c.width / 2.0 + dx - 5, c.height / 2.0 + dy - 5,
+                   c.width / 2.0 + dx + 5, c.height / 2.0 + dy + 5],
+                  outline=(80, 255, 140), width=1)
+        tiles.append((f"FUZZ MODE = {pos} · {dot['angle_deg']:+.1f}° (3×, marker line)",
+                      c))
     for rel in ("RAW", "SMART", "CHORD"):
         img = renderer.render("A1", "v1", register=rel, preset_name="A1")
         rg = renderer.layout["register"]
@@ -544,8 +575,7 @@ def layout_gates(layout: dict, calib: dict) -> dict:
     knob_bottom = max(k["center"][1] + k["visible_diameter"] / 2.0 for k in knobs)
     fz = layout["fuzz_mode"]
     fuzz_bottom = fz["center"][1] + fz["visible_diameter"] / 2.0
-    scale = layout["pedal_body"]["frame_scale"]
-    fuzz_label_top = 60.0 + (1118.0 - 419.0) * scale
+    fuzz_label_top = fz["labels_top_y"]
     reg = layout["register"]
     reg_right = reg["center"][0] + reg["nut_outer_diameter"] / 2.0
     raw_left = reg["label_hitboxes"]["RAW"][0]
@@ -568,12 +598,19 @@ def layout_gates(layout: dict, calib: dict) -> dict:
                 overlaps.append([rects[i][0], rects[j][0]])
     fs_margins = [f["button_visible_diameter"] * f["pressed_scale"]
                   - f["native_hole_diameter"] for f in layout["footswitches"]]
+    body = layout["pedal_body"]["bounds"]
+    air_top = body[1] - layout["top_bar"]["bounds"][3]
+    air_bottom = layout["canvas"][1] - (body[1] + body[3])
+    knob_ds = [k["visible_diameter"] for k in knobs]
+    fuzz_d = fz["visible_diameter"]
+    drawer_air = drawer_top - layout["top_row_labels"]["bottom_y"]
     no_overlaps = (all(g >= 0.0 for g in gaps)
                    and knob_bottom <= label_top - 1.0
                    and knob_bottom <= drawer_top - 1.0
                    and fuzz_bottom <= fuzz_label_top - 1.0
                    and reg_right <= raw_left - 1.0
                    and min(fs_margins) >= 0.8
+                   and drawer_air >= 10.0
                    and not overlaps)
     return {
         "knob_gaps_px": gaps,
@@ -587,6 +624,15 @@ def layout_gates(layout: dict, calib: dict) -> dict:
         "fuzz_label_top_y": round(fuzz_label_top, 3),
         "register_to_label_air_px": round(raw_left - reg_right, 3),
         "footswitch_pressed_margin_px": [round(v, 3) for v in fs_margins],
+        "body_air_top_px": round(air_top, 3),
+        "body_air_bottom_px": round(air_bottom, 3),
+        "body_bounds": [round(v, 3) for v in body],
+        "knob_visible_diameters_px": [round(v, 3) for v in knob_ds],
+        "fuzz_visible_diameter_px": round(fuzz_d, 3),
+        "drawer_air_below_labels_px": round(drawer_air, 3),
+        "pedal_air_ok": bool(32.0 <= air_top <= 42.0 and 32.0 <= air_bottom <= 42.0),
+        "knob_size_ok": bool(all(75.0 <= d <= 78.0 for d in knob_ds)),
+        "fuzz_size_ok": bool(54.0 <= fuzz_d <= 56.0),
         "top_bar_overlaps": overlaps,
         "top_bar_contrast": round(contrast, 3),
         "meter_air_px": [air_in, air_out],
@@ -628,7 +674,9 @@ def main() -> int:
                   renderer.render("B1", "boil", 0.25, "BOIL", "SMART", preset_name="B1"),
                   renderer.render("B3", "eclipse", 0.65, "FOLD", "SMART", preset_name="B3"),
                   renderer.render("B3", "skull_peak", 1.0, "FOLD", "SMART", preset_name="B3")]
-    ax, ay, aw, ah = (int(round(v)) for v in layout["art_patch"]["rect"])
+    bb = layout["pedal_body"]["bounds"]
+    ax, ay = int(round(bb[0])), int(round(bb[1]))
+    aw, ah = int(round(bb[2])), int(round(bb[3]))
     diffs, art_diffs = [], []
     for i in range(3):
         a = np.asarray(state_imgs[i], dtype=np.float64)
@@ -643,15 +691,28 @@ def main() -> int:
     mockups["state_art_region_mean_abs_diff"] = [round(d, 4) for d in art_diffs]
 
     lg = layout_gates(layout, calib)
+
+    # Edge halo audit: nothing inside the silhouette, cap <= 0.14.
+    glow_alpha = renderer.edge_glow_alpha(layout["plate_states"]["backlight"]["max_alpha"],
+                                          layout["plate_states"]["backlight"]["band_px"])
+    body_mask = np.asarray(renderer.body_alpha) > 128
+    glow_peak = float(glow_alpha.max())
+    glow_inside = float(glow_alpha[body_mask].max()) if body_mask.any() else 0.0
+    glow_ok = (glow_peak <= 0.14 + 1e-6 and glow_inside == 0.0)
+
     gates = {
         "pedal_alpha_clean": calib["gates"]["pedal_alpha_clean"],
-        "art_patches_zero_label_drift": calib["gates"]["art_patches_zero_label_drift"],
-        "art_registration_residual_lt_0p5": calib["gates"]["art_registration_residual_lt_0p5"],
+        "plate_registration_residual_lt_0p1": calib["gates"]["plate_registration_residual_lt_0p1"],
+        "plate_size_matches_body": calib["gates"]["plate_size_matches_body"],
         "knob_centering_and_flatness": calib["gates"]["knob_centering_and_flatness"],
-        "fuzz_mode_3_dot_alignment": calib["gates"]["fuzz_mode_3_dot_alignment"],
-        "assets_budget_le_3p8mb": calib["gates"]["assets_budget_le_3p8mb"],
+        "fuzz_mode_3_dot_arc": calib["gates"]["fuzz_mode_3_dot_arc"],
+        "assets_budget_le_4p2mb": calib["gates"]["assets_budget_le_4p2mb"],
+        "pedal_air_margins": lg["pedal_air_ok"],
+        "knob_visible_diameter_75_78": lg["knob_size_ok"],
+        "fuzz_visible_diameter_54_56": lg["fuzz_size_ok"],
         "layout_no_overlaps": lg["no_overlaps"],
         "top_bar_legibility_and_air": lg["top_bar_ok"],
+        "glow_no_art_blur": bool(glow_ok),
         "presets_14_valid": bool(len(presets) == 14 and all(p["pass"] for p in presets)),
         "mockups_numeric_nonblank": bool(mockup_ok),
     }
@@ -665,6 +726,9 @@ def main() -> int:
         "calibration": str((PLOTS / "calibration_iter_4a.json").relative_to(ROOT)),
         "layout": str((ASSETS / "layout.json").relative_to(ROOT)),
         "layout_audit": lg,
+        "glow_audit": {"peak_alpha": round(glow_peak, 5),
+                       "alpha_inside_silhouette": round(glow_inside, 5),
+                       "mode": layout["plate_states"]["backlight"]["mode"]},
         "presets": {
             "count": len(presets),
             "all_pass": bool(all(p["pass"] for p in presets)),

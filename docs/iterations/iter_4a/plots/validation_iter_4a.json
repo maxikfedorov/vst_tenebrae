@@ -7,11 +7,11 @@
       "pass": true
     },
     {
-      "id": "art_patches_zero_label_drift",
+      "id": "plate_registration_residual_lt_0p1",
       "pass": true
     },
     {
-      "id": "art_registration_residual_lt_0p5",
+      "id": "plate_size_matches_body",
       "pass": true
     },
     {
@@ -19,11 +19,23 @@
       "pass": true
     },
     {
-      "id": "fuzz_mode_3_dot_alignment",
+      "id": "fuzz_mode_3_dot_arc",
       "pass": true
     },
     {
-      "id": "assets_budget_le_3p8mb",
+      "id": "assets_budget_le_4p2mb",
+      "pass": true
+    },
+    {
+      "id": "pedal_air_margins",
+      "pass": true
+    },
+    {
+      "id": "knob_visible_diameter_75_78",
+      "pass": true
+    },
+    {
+      "id": "fuzz_visible_diameter_54_56",
       "pass": true
     },
     {
@@ -32,6 +44,10 @@
     },
     {
       "id": "top_bar_legibility_and_air",
+      "pass": true
+    },
+    {
+      "id": "glow_no_art_blur",
       "pass": true
     },
     {
@@ -44,31 +60,52 @@
     }
   ],
   "pass": true,
-  "gate_count": 10,
-  "gates_passed": 10,
+  "gate_count": 14,
+  "gates_passed": 14,
   "calibration": "docs/iterations/iter_4a/plots/calibration_iter_4a.json",
   "layout": "assets/layout.json",
   "layout_audit": {
     "knob_gaps_px": [
-      15.458,
-      15.962,
-      37.927,
-      16.045,
-      15.543
+      20.526,
+      20.987,
+      41.105,
+      21.063,
+      20.604
     ],
-    "min_knob_gap_px": 15.458,
-    "knob_bottom_y": 261.917,
-    "labels_top_y": 270.653,
-    "drawer_top_y": 296,
-    "knob_to_label_air_px": 8.736,
-    "knob_to_drawer_air_px": 34.083,
-    "fuzz_bottom_y": 416.186,
-    "fuzz_label_top_y": 433.723,
-    "register_to_label_air_px": 10.649,
+    "min_knob_gap_px": 20.526,
+    "knob_bottom_y": 269.24,
+    "labels_top_y": 280.426,
+    "drawer_top_y": 304.0,
+    "knob_to_label_air_px": 11.185,
+    "knob_to_drawer_air_px": 34.76,
+    "fuzz_bottom_y": 411.767,
+    "fuzz_label_top_y": 429.788,
+    "register_to_label_air_px": 9.417,
     "footswitch_pressed_margin_px": [
-      1.187,
-      2.333
+      1.084,
+      2.134
     ],
+    "body_air_top_px": 38.5,
+    "body_air_bottom_px": 38.5,
+    "body_bounds": [
+      157.525,
+      86.5,
+      644.951,
+      595.0
+    ],
+    "knob_visible_diameters_px": [
+      75.905,
+      75.905,
+      75.905,
+      75.905,
+      75.905,
+      75.905
+    ],
+    "fuzz_visible_diameter_px": 54.848,
+    "drawer_air_below_labels_px": 10.352,
+    "pedal_air_ok": true,
+    "knob_size_ok": true,
+    "fuzz_size_ok": true,
     "top_bar_overlaps": [],
     "top_bar_contrast": 13.681,
     "meter_air_px": [
@@ -77,6 +114,11 @@
     ],
     "no_overlaps": true,
     "top_bar_ok": true
+  },
+  "glow_audit": {
+    "peak_alpha": 0.13917,
+    "alpha_inside_silhouette": 0.0,
+    "mode": "silhouette_edge_outside"
   },
   "presets": {
     "count": 14,
@@ -287,9 +329,9 @@
         2004,
         1608
       ],
-      "bytes": 2931478,
-      "pixel_std": 37.88,
-      "unique_colours": 244064
+      "bytes": 3512077,
+      "pixel_std": 35.945,
+      "unique_colours": 204206
     },
     "knob_3layer_rotation_audit.png": {
       "size": [
@@ -305,19 +347,19 @@
         1466,
         1670
       ],
-      "bytes": 1348539,
-      "pixel_std": 37.771,
-      "unique_colours": 119597
+      "bytes": 1315905,
+      "pixel_std": 36.977,
+      "unique_colours": 117738
     },
     "state_mean_abs_diff": [
-      3.3147,
-      2.4665,
-      0.4891
+      5.8315,
+      4.389,
+      1.3037
     ],
     "state_art_region_mean_abs_diff": [
-      10.7261,
-      6.1069,
-      2.3987
+      10.4906,
+      7.8964,
+      2.348
     ]
   },
   "artifacts": {
