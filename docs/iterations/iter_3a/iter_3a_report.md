@@ -3,7 +3,7 @@
 **Итерация:** `3A` (фаза `A`, боевой C++ не изменялся)  
 **Дата:** 2026-12-14  
 **Ветка:** `main`  
-**Commit:** `<FILL>`  
+**Commit:** `31b1f244d2045f50dc009bd302bf0b2b7852f0dc` — `feat(iter-3a): prototype and NAM-calibrate Pole B (BOIL/SUB/FOLD, CORE) and RegisterBrain`  
 **Статус:** `14/14` гейтов `PASS`, `60/60` NAM-кейсов, `12` audition WAV, `3` PNG; C++ остаётся на уровне `2B`.
 
 ## 1. Executive Summary
