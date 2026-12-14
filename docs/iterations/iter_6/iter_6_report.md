@@ -209,7 +209,7 @@ ASR real measurements (`two_tone_asr_db`, 4x HIIR + ADAA1): `B1 -75.674 dB`, `B2
 - `CHANGELOG.md` — секция `## [1.0.0] - 2026-12-14` с резюме всего продукта и записями Итерации 6 (`Added` 6, `Changed` 5, `Fixed` 4), история 5B/5C сохранена.
 - `docs/iterations/iter_6/release_v1_0_0_notes.md` — черновик GitHub Release с SHA256 и примечанием по видео.
 - `docs/iterations/iter_6/iter_6_pole_b_trim_history.md` — отдельный отчёт об эволюции Pole B Unity Trim: статический trim `BoilStage` → запрос на отключение → кнопка `out_trim` `22×28` в Top Bar, состояния, проверки и деплой.
-- Рабочее дерево чистое после релизного коммита; `git push`, тег `v1.0.0` и `gh release create` **не выполнялись** — ждут подтверждения Заказчика.
+- Релиз опубликован: `main` и тег `v1.0.0` (`8301b1c552faf5703f1b05124f1f468fef00775e`) отправлены в `origin`; GitHub Release: https://github.com/maxikfedorov/vst_tenebrae/releases/tag/v1.0.0 (`Setup.exe`, `Portable.zip`, `SHA256SUMS.txt` приложены).
 
 ### 5.2 Команды публикации для Заказчика (после приёмки)
 

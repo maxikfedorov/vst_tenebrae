@@ -1,10 +1,10 @@
 # История Pole B Unity Trim: от статического trim в `BoilStage` до кнопки `out_trim` в Top System Bar
 
 **Проект:** TENEBRAE by FEDOROV  
-**Итерация:** 6 (`v1.0.0`, предрелизная фиксация, тег ещё не поставлен)  
+**Итерация:** 6 (`v1.0.0`, релиз опубликован)  
 **Дата:** 2026-12-15  
 **Коммиты:** код и релизная сборка — `ccce97080b50a5c5764b0ff3fa87159e219cbd27`; данный отчёт — отдельный docs-коммит (`main`, дерево чистое)  
-**Статус:** реализовано, проверено, задеплоено в `C:\Program Files\Common Files\VST3\Tenebrae.vst3`; публикация (тег / push / GitHub Release) не выполнялась.
+**Статус:** реализовано, проверено, задеплоено в `C:\Program Files\Common Files\VST3\Tenebrae.vst3`; релиз опубликован: тег `v1.0.0` и GitHub Release https://github.com/maxikfedorov/vst_tenebrae/releases/tag/v1.0.0.
 
 ---
 
@@ -136,4 +136,4 @@ gainLin_ = detail::exp10Db(gainDb_ - b_ * poleBTrimDb);
 2. **Размер кнопки.** Первый рендер использовал `22×22`; после замечания «идентично замочку» кнопка приведена к `22×28` (`[800,10,22,28]`), проверка сравнивает размеры с `mix_lock`.
 3. **Иконка без PNG-слоёв/цветовая тонировка.** Исходный `user/pedal/icon_trim.png` — `2048×2048` RGBA; в ассет сохранён нормализованный `256×256` белый glyph по альфа-каналу, а цвет задаётся в `BarButton::drawTintedIcon` (`#F0C76E` ON / `#7A6E5C` OFF), поэтому иконка читается на тёмном фоне и не зависит от исходного оттенка.
 4. **Сохранение вне APVTS.** `poleBUnityTrim` добавлен в корневой `ValueTree` рядом с `uiScale/tooltips/reactiveArtwork/mixLocked` и удаляется из копии перед `apvts_.replaceState()`; старые состояния без свойства получают default `true`.
-5. **Статус релиза.** Локальный коммит `ccce97080b50a5c5764b0ff3fa87159e219cbd27` (`release(v1.0.0): ...`) содержит все изменения кода/сборки; тег `v1.0.0`, `git push` и GitHub Release **не выполнялись** — ждут финальной приёмки Заказчика.
+5. **Статус релиза.** Локальный коммит `ccce97080b50a5c5764b0ff3fa87159e219cbd27` (`release(v1.0.0): ...`) содержит все изменения кода/сборки; тег `v1.0.0` и GitHub Release опубликованы: https://github.com/maxikfedorov/vst_tenebrae/releases/tag/v1.0.0.
