@@ -51,6 +51,9 @@ class PoleAPreset:
     pick_attack: float = 35.0
     mud_cut: float = 35.0
     tight_freq_link: bool = True
+    # "2a" keeps the historical 2A calibration reference; "2b" selects the
+    # production TIGHT curve `50 + 500*t^1.42` plus the >65% lower-mid dip.
+    tight_curve: str = "2a"
     hpf_manual_hz: float = 180.0
     clank_freq_hz: float = 1700.0
     clank_asym: float = 35.0
@@ -378,9 +381,21 @@ def stage0_fr(fs: float, voice: int, dehum_mix: float = 100.0, core_tight: float
 
 def pre_hpf_fc(p: PoleAPreset) -> float:
     if p.tight_freq_link:
+        t = np.clip(p.core_tight, 0.0, 100.0) / 100.0
+        if getattr(p, "tight_curve", "2a") == "2b":
+            # Iteration 2B production curve: 50..550 Hz, A1 321 Hz, A2 447 Hz.
+            return 50.0 + 500.0 * t**1.42
         # 60..360 Hz, progressive taper: 65% -> ~280 Hz, 100% -> 360 Hz.
-        return 60.0 + 300.0 * (np.clip(p.core_tight, 0.0, 100.0) / 100.0) ** 0.30
+        return 60.0 + 300.0 * t**0.30
     return p.hpf_manual_hz
+
+
+def tight_dip_db(p: PoleAPreset) -> float:
+    """2B lower-mid dip: -2 dB @250 Hz only above TIGHT 65%."""
+    if getattr(p, "tight_curve", "2a") != "2b":
+        return 0.0
+    tight = float(np.clip(p.core_tight, 0.0, 100.0))
+    return -2.0 * (tight - 65.0) / 35.0 if tight > 65.0 else 0.0
 
 
 def _anti_fizz_sos(fc: float, fs: float) -> np.ndarray:
@@ -421,6 +436,9 @@ def clank_oversampled(
         y = x
     else:
         y = signal.sosfilt(one_pole_hpf_sos(pre_hpf_fc(p), fs), x)
+        dip = tight_dip_db(p)
+        if dip != 0.0:
+            y = signal.sosfilt(peaking_sos(250.0, 1.0, dip, fs), y)
         y = signal.sosfilt(peaking_sos(p.clank_freq_hz, 1.0, 12.0 * c, fs), y)
 
     if os_factor not in (1, 4):

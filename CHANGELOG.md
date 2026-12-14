@@ -51,6 +51,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 2B — recalibrated `A2 Modern Tight Boost` against the NAM bench: `TIGHT 85`, `CLANK 30`, `PUSH +14`, `DEHUM Single 50%`, `MUD 65`, `PICK 45`, `FIZZ 5.7 kHz`; this brings Diezel `Presence/Clank` below `0.20` while keeping 5150 Sub-Mud `<16.5%`.
 - Iteration 2B — `src/scripts/validate_iter_2b.py`: production-C++ gates for null/silence/phase/ASR/tight/De-Humbucker/ZDF parity/A1 parity/`24/24` Dead-Control/Multi-SR/CPU plus the 60-case NAM matrix, 18 audition WAVs and three PNG dashboards.
 
+- Iteration 3A — phase-A Python prototype `src/scripts/proto_boil_register_3a.py`: `BOIL` starved voltage-sag/sputter with Zero-Point Law, `SUB` register-safe sub-octave with 4-pole `ADV_SUB_HPF` guard and harmonic weight, `FOLD` Lockhart and bounded-sine comparison, LR4 `CORE`, three `ADV_STACK_ORDER` topologies and `RegisterBrain` two-contour sidechain.
+- Iteration 3A — `RegisterBrain` calibration: 4-band energies, SFM/Tilt, decimated YIN CMNDF, pick-transient blanking and continuous weights; an octave-root correction plus slow rolling minimum recovers the weak fundamentals of live Customer DI (`Fast Riff dop F` ~43.7 Hz, `Riff C#` ~34.5 Hz).
+- Iteration 3A — `src/scripts/validate_iter_3a.py`: 14/14 gates including silence/Zero-Point, CORE/BOIL phase, `SUB < 35 Hz` guard, Lockhart-vs-sine head-to-head, stack-order balance, register classification, pick blanking, musical-effect proof and the 60-case NAM matrix with 12 audition WAVs and three PNG dashboards.
+- Iteration 3A — calibrated production choices for 3B: bounded-sine `FOLD` (ASR `-80.93 dB` vs Lockhart `-53.97 dB`, `9` vs `28` ops/sample), fixed stack trims `{-2.5, +7.5, +4.3} dB`, per-preset trims and full CPU budget plan in `docs/iterations/iter_3a/iter_3a_rfc_3b.md`.
+
 ### Changed
 
 - `docs/SPEC.md` now contains only current repository state, existing contracts and working commands; history, plans and code internals were removed.

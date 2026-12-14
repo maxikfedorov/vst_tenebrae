@@ -8,12 +8,14 @@
 - [ ] Прослушать боевой C++ `A1`/`A2`/`A3` в Ableton Live и подтвердить сохранение характера A1.
 - [ ] Подтвердить у Архитектора калибровочное отклонение A2: `DEHUM_MIX = 50%` и `CLANK = 30%` вместо `100%/15%` — без этого `Presence/Clank` на Diezel превышает `0.20`.
 
-## Итерация 3A / 3B — DSP Полюс B (`BOIL / SUB / FOLD` + `CORE`) и `REGISTER BRAIN`
+## Итерация 3B — боевой C++20 Полюс B, `CORE`, `RegisterBrain`
 
-- [ ] Спроектировать и откалибровать через NAM-стенд: Starved Voltage-Sag Fuzz (`BOIL`), Analog Sub-Octave Fuzz (`SUB`), Lockhart Wavefolder (`FOLD`), фазово-согласованный `CORE` и порядок стека.
-- [ ] Провести CPU-бенчмарк Lockhart+ADAA1 против `sin(k·pi·tanh(g·x))` по `ns/sample`, RMS error, THD и aliasing.
-- [ ] Реализовать и откалибровать `Register Brain` на 4 регистрах: ультраниз, низ, аккорды, лид.
-- [ ] Перенести в C++20, пройти 100% `Dead-Control Audit`, проверить 6 Benchmark Scenarios через 5150 / Diezel / Marshall.
+- [ ] Перенести в C++20 `boil_stage.h` (`BOIL` starved rail/sputter, `SUB` register-safe flip-flop + 4-pole HPF/LPF, `FOLD` bounded sine + ADAA1) и `register_brain.h` (4 полосы, SFM/Tilt, YIN, blanking, веса).
+- [ ] Интегрировать `CLANK + BOIL + CORE + routing` в единый 4x-домен `tenebrae_engine`, сохранив hard-bypass и `SYS_MIX`.
+- [ ] Реализовать `Mono-Sum Single-Channel Fast Path` (дефолт) и подтвердить `RTF < 0.025 @ 96 kHz/4x/stereo`.
+- [ ] Пройти `Dead-Control 48/48` (Tab III/IV/V и `SYS_MIDI_CHANNEL` через CC-маршрутизацию).
+- [ ] Проверить `B1..B4` через NAM `5150/Diezel/Marshall`, `0` non-finite, `OOD <= 0.15`, отсутствие `<35 Hz` blocking distortion.
+- [ ] Собрать Windows x64 `Tenebrae_VST3`/`Tenebrae_Standalone`, проверить `0` MinGW DLL и 3 экспорта, задеплоить и прослушать оба полюса в Ableton Live.
 
 ## Итерация 4A / 4B — лицевой UI (`1590DD`, `3+3`, `REGISTER`, `FUZZ MODE`, Top Bar)
 

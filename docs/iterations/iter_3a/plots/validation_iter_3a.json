@@ -1,0 +1,4732 @@
+{
+  "schema": "tenebrae.validation.3a",
+  "generated_by": "src/scripts/validate_iter_3a.py",
+  "phase": "A",
+  "post_ir_trim_db": -6.0,
+  "gates": [
+    {
+      "id": "prototype_modules",
+      "pass": true,
+      "detail": {
+        "presets": [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ],
+        "modes": [
+          "BOIL",
+          "SUB",
+          "FOLD"
+        ]
+      }
+    },
+    {
+      "id": "silence_zero_point",
+      "pass": true,
+      "detail": {
+        "peak_dbfs": -1000.0,
+        "dc_abs": 0.0,
+        "pass": true
+      }
+    },
+    {
+      "id": "phase_comb_core_boil",
+      "pass": true,
+      "detail": {
+        "clank_ripple_db": 0.2509,
+        "core_reconstruction_ripple_db": 0.0304,
+        "ripple_db": 0.2509,
+        "pass": true
+      }
+    },
+    {
+      "id": "sub_blocking_guard",
+      "pass": true,
+      "detail": {
+        "synth_ultralow_E1_48k.wav": {
+          "file": "synth_ultralow_E1_48k.wav",
+          "f0_hz": 41.2,
+          "kind": "guard",
+          "energy_below_35_pct": 0.0002,
+          "naive_energy_below_35_pct": 80.6533,
+          "suppression_db": 56.247,
+          "suboctave_band_pct": 0.0,
+          "pass": true
+        },
+        "live_riff_cs.wav": {
+          "file": "live_riff_cs.wav",
+          "f0_hz": 34.5,
+          "kind": "guard",
+          "energy_below_35_pct": 0.034,
+          "naive_energy_below_35_pct": 12.7779,
+          "suppression_db": 25.753,
+          "suboctave_band_pct": 0.0002,
+          "pass": true
+        },
+        "synth_riff_A1_48k.wav": {
+          "file": "synth_riff_A1_48k.wav",
+          "f0_hz": 82.4,
+          "kind": "sub_present",
+          "energy_below_35_pct": 0.3177,
+          "naive_energy_below_35_pct": 61.9293,
+          "suppression_db": 22.899,
+          "suboctave_band_pct": 4.0891,
+          "pass": true
+        },
+        "pass": true
+      }
+    },
+    {
+      "id": "fold_head_to_head",
+      "pass": true,
+      "detail": {
+        "lockhart": {
+          "asr_db": -53.966,
+          "ultra_hf_pct": 0.0106,
+          "rms_dbfs": 4.224,
+          "ops_per_sample": 28,
+          "peak": 3.5397073610254646
+        },
+        "sine": {
+          "asr_db": -80.926,
+          "ultra_hf_pct": 0.0202,
+          "rms_dbfs": 1.499,
+          "ops_per_sample": 9,
+          "peak": 2.8390106162777604
+        },
+        "winner": "sine",
+        "pass": true
+      }
+    },
+    {
+      "id": "stack_order_balance",
+      "pass": true,
+      "detail": {
+        "rms_dbfs": {
+          "0": -5.631,
+          "1": -5.505,
+          "2": -5.464
+        },
+        "max_abs_diff": {
+          "0v1": 1.1878139876073783,
+          "0v2": 1.5005725005357267,
+          "1v2": 1.7554637035287697
+        },
+        "spread_db": 0.167,
+        "pass": true
+      }
+    },
+    {
+      "id": "register_classification",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "checks": {
+          "Fast Riff dop F": true,
+          "Riff C#": true,
+          "two_chords_delta": 0.286,
+          "two_chords_chord_dominant": true,
+          "high_solo_lead_dominant": true,
+          "synth_chord_delta": 0.689,
+          "synth_chord_chord_priority": true,
+          "synth_lead_dominant": true
+        },
+        "rows": {
+          "synth_ultralow": {
+            "f0_hz": 33.33,
+            "aperiodicity": 0.0,
+            "onset_rate": 25.38,
+            "w_sub": 0.259,
+            "w_riff": 0.761,
+            "w_chord": 0.061,
+            "w_lead": 0.026
+          },
+          "synth_riff": {
+            "f0_hz": 66.67,
+            "aperiodicity": 0.001,
+            "onset_rate": 10.76,
+            "w_sub": 0.218,
+            "w_riff": 0.565,
+            "w_chord": 0.457,
+            "w_lead": 0.062
+          },
+          "synth_chord": {
+            "f0_hz": 50.0,
+            "aperiodicity": 0.088,
+            "onset_rate": 12.58,
+            "w_sub": 0.07,
+            "w_riff": 0.288,
+            "w_chord": 0.69,
+            "w_lead": 0.056
+          },
+          "synth_lead": {
+            "f0_hz": 874.34,
+            "aperiodicity": 0.019,
+            "onset_rate": 0.08,
+            "w_sub": 0.017,
+            "w_riff": 0.048,
+            "w_chord": 0.001,
+            "w_lead": 0.936
+          },
+          "Fast Riff dop F": {
+            "f0_hz": 58.33,
+            "aperiodicity": 0.05,
+            "onset_rate": 19.3,
+            "w_sub": 0.085,
+            "w_riff": 0.667,
+            "w_chord": 0.275,
+            "w_lead": 0.093
+          },
+          "Riff C#": {
+            "f0_hz": 50.0,
+            "aperiodicity": 0.068,
+            "onset_rate": 36.19,
+            "w_sub": 0.002,
+            "w_riff": 0.999,
+            "w_chord": 0.0,
+            "w_lead": 0.002
+          },
+          "Two Chords": {
+            "f0_hz": 50.0,
+            "aperiodicity": 0.09,
+            "onset_rate": 17.78,
+            "w_sub": 0.066,
+            "w_riff": 0.313,
+            "w_chord": 0.633,
+            "w_lead": 0.077
+          },
+          "High SOLO": {
+            "f0_hz": 410.1,
+            "aperiodicity": 0.022,
+            "onset_rate": 3.11,
+            "w_sub": 0.144,
+            "w_riff": 0.172,
+            "w_chord": 0.347,
+            "w_lead": 0.688
+          }
+        }
+      }
+    },
+    {
+      "id": "pick_transient_blanking",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "cases": {
+          "no_click_blank0": {
+            "w_chord_max": 0.206,
+            "w_lead_max": 0.09
+          },
+          "no_click_blank6": {
+            "w_chord_max": 0.2,
+            "w_lead_max": 0.081
+          },
+          "with_click_blank0": {
+            "w_chord_max": 0.353,
+            "w_lead_max": 0.218
+          },
+          "with_click_blank6": {
+            "w_chord_max": 0.306,
+            "w_lead_max": 0.193
+          }
+        }
+      }
+    },
+    {
+      "id": "musical_effect_proof",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "two_chords": {
+          "RAW": {
+            "roughness": 0.5348,
+            "clank_band_percent": 3.315,
+            "centroid_hz": 410.9
+          },
+          "SMART": {
+            "roughness": 0.5301,
+            "clank_band_percent": 3.015,
+            "centroid_hz": 400.0
+          },
+          "CHORD": {
+            "roughness": 0.5275,
+            "clank_band_percent": 3.321,
+            "centroid_hz": 402.5
+          }
+        },
+        "high_solo": {
+          "modes": {
+            "RAW": {
+              "hf_2500_4500_pct": 1.203
+            },
+            "SMART": {
+              "hf_2500_4500_pct": 0.73
+            }
+          },
+          "hf_reduction": 0.3932,
+          "pass": true
+        },
+        "sustain": {
+          "modes": {
+            "RAW": {
+              "rms_std_db": 0.296,
+              "hf_2500_4500_pct": 3.986
+            },
+            "SMART": {
+              "rms_std_db": 0.118,
+              "hf_2500_4500_pct": 3.226
+            }
+          },
+          "pass": true
+        }
+      }
+    },
+    {
+      "id": "nam_matrix_complete",
+      "pass": true,
+      "detail": {
+        "ok": 60,
+        "total": 60
+      }
+    },
+    {
+      "id": "nam_finite_ood",
+      "pass": true,
+      "detail": {
+        "non_finite": 0,
+        "max_ood": 0.0479
+      }
+    },
+    {
+      "id": "nam_modes_distinct",
+      "pass": true,
+      "detail": {
+        "max_abs_diff": {
+          "fast_5150_6505_B1vB2": 5.1755,
+          "fast_5150_6505_B1vB3": 1.9288,
+          "fast_5150_6505_B2vB3": 4.7799,
+          "fast_5150_6505_B3vB4": 1.3316,
+          "fast_Diezel_B1vB2": 5.3039,
+          "fast_Diezel_B1vB3": 1.9088,
+          "fast_Diezel_B2vB3": 4.8613,
+          "fast_Diezel_B3vB4": 1.1764,
+          "fast_Marshall_B1vB2": 7.93,
+          "fast_Marshall_B1vB3": 3.3288,
+          "fast_Marshall_B2vB3": 7.4262,
+          "fast_Marshall_B3vB4": 2.3181,
+          "riff_5150_6505_B1vB2": 2.2411,
+          "riff_5150_6505_B1vB3": 2.4944,
+          "riff_5150_6505_B2vB3": 1.9228,
+          "riff_5150_6505_B3vB4": 1.6734,
+          "riff_Diezel_B1vB2": 2.2588,
+          "riff_Diezel_B1vB3": 2.5491,
+          "riff_Diezel_B2vB3": 1.866,
+          "riff_Diezel_B3vB4": 1.604,
+          "riff_Marshall_B1vB2": 3.4219,
+          "riff_Marshall_B1vB3": 4.3413,
+          "riff_Marshall_B2vB3": 2.975,
+          "riff_Marshall_B3vB4": 2.8229,
+          "two_5150_6505_B1vB2": 1.1972,
+          "two_5150_6505_B1vB3": 0.989,
+          "two_5150_6505_B2vB3": 1.4412,
+          "two_5150_6505_B3vB4": 0.839,
+          "two_Diezel_B1vB2": 1.3256,
+          "two_Diezel_B1vB3": 0.9509,
+          "two_Diezel_B2vB3": 1.2796,
+          "two_Diezel_B3vB4": 0.8318,
+          "two_Marshall_B1vB2": 2.4083,
+          "two_Marshall_B1vB3": 1.7597,
+          "two_Marshall_B2vB3": 2.3112,
+          "two_Marshall_B3vB4": 1.4569,
+          "high_5150_6505_B1vB2": 1.7943,
+          "high_5150_6505_B1vB3": 1.793,
+          "high_5150_6505_B2vB3": 1.2157,
+          "high_5150_6505_B3vB4": 1.0498,
+          "high_Diezel_B1vB2": 1.6226,
+          "high_Diezel_B1vB3": 1.834,
+          "high_Diezel_B2vB3": 0.9832,
+          "high_Diezel_B3vB4": 1.0063,
+          "high_Marshall_B1vB2": 3.0208,
+          "high_Marshall_B1vB3": 3.3636,
+          "high_Marshall_B2vB3": 1.9468,
+          "high_Marshall_B3vB4": 1.9675
+        }
+      }
+    },
+    {
+      "id": "nam_preset_loudness",
+      "pass": true,
+      "detail": {
+        "rms_spread_db": {
+          "fast_5150_6505": 0.82,
+          "fast_Diezel": 0.82,
+          "fast_Marshall": 0.8,
+          "riff_5150_6505": 5.19,
+          "riff_Diezel": 4.56,
+          "riff_Marshall": 4.99,
+          "two_5150_6505": 3.11,
+          "two_Diezel": 3.64,
+          "two_Marshall": 3.33,
+          "high_5150_6505": 0.87,
+          "high_Diezel": 0.85,
+          "high_Marshall": 0.84
+        },
+        "limit_db": 6.0
+      }
+    },
+    {
+      "id": "nam_sub_guard_b2",
+      "pass": true,
+      "detail": {
+        "energy_below_35_pct": {
+          "fast_5150_6505": 0.0007,
+          "fast_Diezel": 0.026,
+          "fast_Marshall": 0.0044,
+          "riff_5150_6505": 0.0018,
+          "riff_Diezel": 0.0639,
+          "riff_Marshall": 0.011,
+          "two_5150_6505": 0.0001,
+          "two_Diezel": 0.0049,
+          "two_Marshall": 0.0008,
+          "high_5150_6505": 0.0,
+          "high_Diezel": 0.0009,
+          "high_Marshall": 0.0001
+        }
+      }
+    }
+  ],
+  "pass": true,
+  "gate_count": 14,
+  "gates_passed": 14,
+  "register": {
+    "pass": true,
+    "checks": {
+      "Fast Riff dop F": true,
+      "Riff C#": true,
+      "two_chords_delta": 0.286,
+      "two_chords_chord_dominant": true,
+      "high_solo_lead_dominant": true,
+      "synth_chord_delta": 0.689,
+      "synth_chord_chord_priority": true,
+      "synth_lead_dominant": true
+    },
+    "rows": {
+      "synth_ultralow": {
+        "f0_hz": 33.33,
+        "aperiodicity": 0.0,
+        "onset_rate": 25.38,
+        "w_sub": 0.259,
+        "w_riff": 0.761,
+        "w_chord": 0.061,
+        "w_lead": 0.026
+      },
+      "synth_riff": {
+        "f0_hz": 66.67,
+        "aperiodicity": 0.001,
+        "onset_rate": 10.76,
+        "w_sub": 0.218,
+        "w_riff": 0.565,
+        "w_chord": 0.457,
+        "w_lead": 0.062
+      },
+      "synth_chord": {
+        "f0_hz": 50.0,
+        "aperiodicity": 0.088,
+        "onset_rate": 12.58,
+        "w_sub": 0.07,
+        "w_riff": 0.288,
+        "w_chord": 0.69,
+        "w_lead": 0.056
+      },
+      "synth_lead": {
+        "f0_hz": 874.34,
+        "aperiodicity": 0.019,
+        "onset_rate": 0.08,
+        "w_sub": 0.017,
+        "w_riff": 0.048,
+        "w_chord": 0.001,
+        "w_lead": 0.936
+      },
+      "Fast Riff dop F": {
+        "f0_hz": 58.33,
+        "aperiodicity": 0.05,
+        "onset_rate": 19.3,
+        "w_sub": 0.085,
+        "w_riff": 0.667,
+        "w_chord": 0.275,
+        "w_lead": 0.093
+      },
+      "Riff C#": {
+        "f0_hz": 50.0,
+        "aperiodicity": 0.068,
+        "onset_rate": 36.19,
+        "w_sub": 0.002,
+        "w_riff": 0.999,
+        "w_chord": 0.0,
+        "w_lead": 0.002
+      },
+      "Two Chords": {
+        "f0_hz": 50.0,
+        "aperiodicity": 0.09,
+        "onset_rate": 17.78,
+        "w_sub": 0.066,
+        "w_riff": 0.313,
+        "w_chord": 0.633,
+        "w_lead": 0.077
+      },
+      "High SOLO": {
+        "f0_hz": 410.1,
+        "aperiodicity": 0.022,
+        "onset_rate": 3.11,
+        "w_sub": 0.144,
+        "w_riff": 0.172,
+        "w_chord": 0.347,
+        "w_lead": 0.688
+      }
+    }
+  },
+  "musical_effect": {
+    "pass": true,
+    "two_chords": {
+      "RAW": {
+        "roughness": 0.5348,
+        "clank_band_percent": 3.315,
+        "centroid_hz": 410.9
+      },
+      "SMART": {
+        "roughness": 0.5301,
+        "clank_band_percent": 3.015,
+        "centroid_hz": 400.0
+      },
+      "CHORD": {
+        "roughness": 0.5275,
+        "clank_band_percent": 3.321,
+        "centroid_hz": 402.5
+      }
+    },
+    "high_solo": {
+      "modes": {
+        "RAW": {
+          "hf_2500_4500_pct": 1.203
+        },
+        "SMART": {
+          "hf_2500_4500_pct": 0.73
+        }
+      },
+      "hf_reduction": 0.3932,
+      "pass": true
+    },
+    "sustain": {
+      "modes": {
+        "RAW": {
+          "rms_std_db": 0.296,
+          "hf_2500_4500_pct": 3.986
+        },
+        "SMART": {
+          "rms_std_db": 0.118,
+          "hf_2500_4500_pct": 3.226
+        }
+      },
+      "pass": true
+    }
+  },
+  "cases": [
+    {
+      "di": "Fast Riff dop F",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -6.602525461970069,
+        "rms_dbfs": -18.77125375746093,
+        "crest_db": 12.16872829549086,
+        "dc_offset": -4.161788914930875e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 410.91457171705815,
+        "sfm": 1.4078703196532246e-05,
+        "sub_mud_percent": 31.836744106277497,
+        "fizz_percent": 0.0010300081508050345,
+        "clank_band_percent": 7.108916720382756,
+        "post_cab_fizz_percent": 1.196025896751397,
+        "presence_clank_ratio": 0.1682430592163416,
+        "roughness_vassilakis": 0.3298060231174349
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": 0,
+        "dc_offset": 0.000137318669,
+        "max_abs_out": 0.306546137,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.7163567575769285,
+        "rms_dbfs": -20.44213965234595,
+        "crest_db": 12.725782894769022,
+        "dc_offset": -3.3268721855738886e-06,
+        "ood_fraction": 0.000719166667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 645.1849985693883,
+        "sfm": 3.98497080227968e-05,
+        "sub_mud_percent": 15.473150961170948,
+        "fizz_percent": 0.0029790156834508265,
+        "clank_band_percent": 13.042665968651521,
+        "post_cab_fizz_percent": 2.37006723461382,
+        "presence_clank_ratio": 0.18171647118084255,
+        "roughness_vassilakis": 0.35446922955552235
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.00019567951128225482,
+          "dc_offset": 2.0995125380698217e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 2.6244943909209146
+        },
+        "amp": {
+          "ultra_hf_percent": 3.186072866746798,
+          "dc_offset": 2.309631349902261e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.000719166667,
+          "peak_dbfs": -10.60883450799895
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.000719166667,
+        "peak_in_dbfs": 2.62449439,
+        "dc_offset": 2.30962932e-06,
+        "max_abs_out": 0.294820909,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_5150_6505_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.472322987735063,
+        "rms_dbfs": -18.961596789732237,
+        "crest_db": 11.489273801997175,
+        "dc_offset": -9.176441472137088e-06,
+        "ood_fraction": 0.0050975,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 410.10338031433366,
+        "sfm": 2.0923289070870884e-05,
+        "sub_mud_percent": 25.944735133738167,
+        "fizz_percent": 0.0015118246521532484,
+        "clank_band_percent": 6.74794093548165,
+        "post_cab_fizz_percent": 1.2615208426571316,
+        "presence_clank_ratio": 0.1869490048473709,
+        "roughness_vassilakis": 0.32429918501824445
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 5.26465737183156e-05,
+          "dc_offset": 2.3157259130624534e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 14.245694478234679
+        },
+        "amp": {
+          "ultra_hf_percent": 1.7515098190348448,
+          "dc_offset": 0.0002681853423291371,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0050975,
+          "peak_dbfs": -9.65878996855393
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.0050975,
+        "peak_in_dbfs": 14.2456945,
+        "dc_offset": 0.00026818534,
+        "max_abs_out": 0.328897445,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_5150_6505_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.905859994794061,
+        "rms_dbfs": -20.68836636492621,
+        "crest_db": 12.78250637013215,
+        "dc_offset": -1.4990829445230953e-06,
+        "ood_fraction": 0.00896416667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 726.1274548765325,
+        "sfm": 4.680166934969151e-05,
+        "sub_mud_percent": 15.126289637015669,
+        "fizz_percent": 0.0035056402228153018,
+        "clank_band_percent": 15.204205117726111,
+        "post_cab_fizz_percent": 2.7725824408544075,
+        "presence_clank_ratio": 0.1823562902096039,
+        "roughness_vassilakis": 0.36037242329502567
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.018555729265123555,
+          "dc_offset": 3.1575195283997872e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 8.355080843244842
+        },
+        "amp": {
+          "ultra_hf_percent": 3.5578136247329297,
+          "dc_offset": -0.00014868989014251048,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00896416667,
+          "peak_dbfs": -9.846883033294944
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00896416667,
+        "peak_in_dbfs": 8.35508084,
+        "dc_offset": -0.000148689889,
+        "max_abs_out": 0.321851722,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_5150_6505_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.09643713056721,
+        "rms_dbfs": -20.234589695108426,
+        "crest_db": 12.138152564541215,
+        "dc_offset": -5.601849428943047e-06,
+        "ood_fraction": 0.00730166667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 584.4707145372732,
+        "sfm": 3.350187609908243e-05,
+        "sub_mud_percent": 17.506591326452213,
+        "fizz_percent": 0.00252709356305656,
+        "clank_band_percent": 11.263963431094957,
+        "post_cab_fizz_percent": 2.04677005336006,
+        "presence_clank_ratio": 0.18170957903767765,
+        "roughness_vassilakis": 0.35445918971698887
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 3.9368298157293796e-05,
+          "dc_offset": 2.336028686601604e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 4.839228539531551
+        },
+        "amp": {
+          "ultra_hf_percent": 2.568704139523079,
+          "dc_offset": 0.00021097839250651474,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00730166667,
+          "peak_dbfs": -10.216748093690434
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00730166667,
+        "peak_in_dbfs": 4.83922854,
+        "dc_offset": 0.000210978393,
+        "max_abs_out": 0.308434262,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_5150_6505_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.131247000313488,
+        "rms_dbfs": -20.17744242826418,
+        "crest_db": 15.04619542795069,
+        "dc_offset": 6.435208083521123e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 702.1735319468428,
+        "sfm": 1.185752703566209e-05,
+        "sub_mud_percent": 5.636889036224881,
+        "fizz_percent": 0.0006929423041982651,
+        "clank_band_percent": 16.123097884795133,
+        "post_cab_fizz_percent": 1.4118186173918257,
+        "presence_clank_ratio": 0.08756497215856014,
+        "roughness_vassilakis": 0.3916600326919918
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": 0,
+        "dc_offset": -4.06599329e-05,
+        "max_abs_out": 0.793226553,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.904067395826225,
+        "rms_dbfs": -18.171346989662414,
+        "crest_db": 14.26727959383619,
+        "dc_offset": -5.5390694085255545e-08,
+        "ood_fraction": 7.75e-05,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1476.6791312409664,
+        "sfm": 8.423210010887092e-05,
+        "sub_mud_percent": 3.193129421127293,
+        "fizz_percent": 0.007139964242135375,
+        "clank_band_percent": 34.544515633411585,
+        "post_cab_fizz_percent": 6.583092460080866,
+        "presence_clank_ratio": 0.19056838225613082,
+        "roughness_vassilakis": 0.3706235937941708
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 7.256349987064224e-05,
+          "dc_offset": 3.0721562644140625e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 1.585092013730126
+        },
+        "amp": {
+          "ultra_hf_percent": 5.483905530521783,
+          "dc_offset": -0.0012414906269995491,
+          "two_tone_asr_db": null,
+          "ood_fraction": 7.75e-05,
+          "peak_dbfs": -2.175936760094647
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 7.75e-05,
+        "peak_in_dbfs": 1.58509201,
+        "dc_offset": -0.00124149062,
+        "max_abs_out": 0.77840062,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Diezel_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": 2.6621044955567283,
+        "rms_dbfs": -17.858775335241933,
+        "crest_db": 20.520879830798663,
+        "dc_offset": -4.110086440188864e-06,
+        "ood_fraction": 0.00309333333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 989.7299796604133,
+        "sfm": 4.018087844722977e-05,
+        "sub_mud_percent": 9.338878330239265,
+        "fizz_percent": 0.00316188243073574,
+        "clank_band_percent": 22.577096338486644,
+        "post_cab_fizz_percent": 3.6580324114356237,
+        "presence_clank_ratio": 0.16202404226799805,
+        "roughness_vassilakis": 0.35187728413385405
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.4983027853346637e-05,
+          "dc_offset": 1.8918936094882946e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 14.35740614047755
+        },
+        "amp": {
+          "ultra_hf_percent": 2.873535815667227,
+          "dc_offset": -0.0017510946111596434,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00309333333,
+          "peak_dbfs": 4.680645793268494
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00309333333,
+        "peak_in_dbfs": 14.3574061,
+        "dc_offset": -0.00175109461,
+        "max_abs_out": 1.71408473,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Diezel_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.527837652360181,
+        "rms_dbfs": -17.660499959744243,
+        "crest_db": 14.132662307384063,
+        "dc_offset": -1.5869129297329005e-06,
+        "ood_fraction": 0.00916166667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1539.1174102150035,
+        "sfm": 9.841050289814712e-05,
+        "sub_mud_percent": 4.662696951522605,
+        "fizz_percent": 0.008682327540307996,
+        "clank_band_percent": 35.217454342476785,
+        "post_cab_fizz_percent": 7.273521746075493,
+        "presence_clank_ratio": 0.20653172927671518,
+        "roughness_vassilakis": 0.3611677767598608
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.005863607723295265,
+          "dc_offset": 3.824240888177345e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 8.337644466698112
+        },
+        "amp": {
+          "ultra_hf_percent": 6.509997819505238,
+          "dc_offset": -0.0020141427580653466,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00916166667,
+          "peak_dbfs": -0.8489622100883865
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00916166667,
+        "peak_in_dbfs": 8.33764447,
+        "dc_offset": -0.00201414276,
+        "max_abs_out": 0.906884335,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Diezel_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -2.9269235968073906,
+        "rms_dbfs": -17.992210191334458,
+        "crest_db": 15.065286594527066,
+        "dc_offset": 4.4281408031574763e-07,
+        "ood_fraction": 0.00656083333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1243.8518729192995,
+        "sfm": 6.013894265252647e-05,
+        "sub_mud_percent": 5.926782811474282,
+        "fizz_percent": 0.00494146882269811,
+        "clank_band_percent": 28.769946619901766,
+        "post_cab_fizz_percent": 5.272631482403832,
+        "presence_clank_ratio": 0.18326872663560873,
+        "roughness_vassilakis": 0.36093206804330336
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.488334662867387e-05,
+          "dc_offset": 2.5180053506395814e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.74977459996057
+        },
+        "amp": {
+          "ultra_hf_percent": 4.096596211634037,
+          "dc_offset": -0.0016845432483403077,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00656083333,
+          "peak_dbfs": -1.9885783134113246
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00656083333,
+        "peak_in_dbfs": 5.7497746,
+        "dc_offset": -0.00168454325,
+        "max_abs_out": 0.795373458,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Diezel_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.230702875685651,
+        "rms_dbfs": -22.392803674419895,
+        "crest_db": 13.162100798734244,
+        "dc_offset": -4.826224170348022e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1310.228516008387,
+        "sfm": 4.901210332092761e-05,
+        "sub_mud_percent": 2.6895120386326035,
+        "fizz_percent": 0.004427903705323143,
+        "clank_band_percent": 30.80247221953915,
+        "post_cab_fizz_percent": 5.146919124887655,
+        "presence_clank_ratio": 0.16709435165476016,
+        "roughness_vassilakis": 0.391593708901949
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -1,
+        "dc_offset": -6.86453514e-05,
+        "max_abs_out": 0.252369414,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.40915518841086,
+        "rms_dbfs": -22.124663915793505,
+        "crest_db": 12.715508727382645,
+        "dc_offset": -4.2190702219998125e-06,
+        "ood_fraction": 0.0221516667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1437.5318262551853,
+        "sfm": 5.4195769517996774e-05,
+        "sub_mud_percent": 4.237327783304075,
+        "fizz_percent": 0.004789335100323329,
+        "clank_band_percent": 38.07632596498266,
+        "post_cab_fizz_percent": 5.732051885247333,
+        "presence_clank_ratio": 0.15054109712473,
+        "roughness_vassilakis": 0.3808172583022367
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 2.4658618563083496e-05,
+          "dc_offset": 4.71505449510951e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 7.0136177176766035
+        },
+        "amp": {
+          "ultra_hf_percent": 3.3006805938972166,
+          "dc_offset": -0.000922845324290902,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0221516667,
+          "peak_dbfs": -10.438353079072522
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0221516667,
+        "peak_in_dbfs": 6.01361772,
+        "dc_offset": -0.000922845324,
+        "max_abs_out": 0.300664624,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Marshall_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.6047025109875905,
+        "rms_dbfs": -21.68532607554433,
+        "crest_db": 16.080623564556742,
+        "dc_offset": -4.2240172817130756e-06,
+        "ood_fraction": 0.0296625,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1095.868415861293,
+        "sfm": 3.7962293621911554e-05,
+        "sub_mud_percent": 4.988799236770425,
+        "fizz_percent": 0.0031984820054031054,
+        "clank_band_percent": 26.584117286205323,
+        "post_cab_fizz_percent": 3.904122914164619,
+        "presence_clank_ratio": 0.14685922696370643,
+        "roughness_vassilakis": 0.3717446890456879
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 5.4192254960203465e-06,
+          "dc_offset": 2.9696736041313207e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 17.571438901883333
+        },
+        "amp": {
+          "ultra_hf_percent": 2.583844311495951,
+          "dc_offset": -0.0015292207816512743,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0296625,
+          "peak_dbfs": -4.276862021493698
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0296625,
+        "peak_in_dbfs": 16.5714389,
+        "dc_offset": -0.00152922078,
+        "max_abs_out": 0.61116277,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Marshall_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.846910779976055,
+        "rms_dbfs": -21.96309620980101,
+        "crest_db": 14.116185429824954,
+        "dc_offset": -4.623787532106947e-06,
+        "ood_fraction": 0.0235508333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1515.0355261277584,
+        "sfm": 5.617135171043057e-05,
+        "sub_mud_percent": 3.3095167962798753,
+        "fizz_percent": 0.004862587763138191,
+        "clank_band_percent": 40.69706589360524,
+        "post_cab_fizz_percent": 5.839006094263506,
+        "presence_clank_ratio": 0.1434748664566748,
+        "roughness_vassilakis": 0.37854779877020894
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0019281845728639,
+          "dc_offset": 7.090602859126705e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 13.025757232968878
+        },
+        "amp": {
+          "ultra_hf_percent": 3.362100629929432,
+          "dc_offset": -0.00145820016980072,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0235508333,
+          "peak_dbfs": -8.246257752991635
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0235508333,
+        "peak_in_dbfs": 12.0257572,
+        "dc_offset": -0.00145820017,
+        "max_abs_out": 0.386978756,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Marshall_fast_wet.wav"
+    },
+    {
+      "di": "Fast Riff dop F",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.232518548835365,
+        "rms_dbfs": -21.943843965424822,
+        "crest_db": 13.711325416589457,
+        "dc_offset": -5.181152929519859e-06,
+        "ood_fraction": 0.0346191667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1269.4041176546014,
+        "sfm": 4.594157889502469e-05,
+        "sub_mud_percent": 3.98319050965679,
+        "fizz_percent": 0.003984419808154512,
+        "clank_band_percent": 32.65554523546485,
+        "post_cab_fizz_percent": 4.849139023283223,
+        "presence_clank_ratio": 0.14849358625979764,
+        "roughness_vassilakis": 0.3697111717723625
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 5.283738428333276e-06,
+          "dc_offset": 5.650064396117062e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 10.006634013247325
+        },
+        "amp": {
+          "ultra_hf_percent": 2.9436676996667637,
+          "dc_offset": -0.0015755211029140543,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0346191667,
+          "peak_dbfs": -10.016745636111363
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0346191667,
+        "peak_in_dbfs": 9.00663401,
+        "dc_offset": -0.0015755211,
+        "max_abs_out": 0.315618681,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Marshall_fast_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.2351872889814475,
+        "rms_dbfs": -18.788749461917952,
+        "crest_db": 11.553562172936505,
+        "dc_offset": 1.5440658242114877e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 427.07838201352547,
+        "sfm": 1.1752210906888557e-05,
+        "sub_mud_percent": 26.00192821316015,
+        "fizz_percent": 0.0007867148420357431,
+        "clank_band_percent": 7.57320072231176,
+        "post_cab_fizz_percent": 1.0921151124652826,
+        "presence_clank_ratio": 0.14420786567134702,
+        "roughness_vassilakis": 0.34621495323401286
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -2.99999952,
+        "dc_offset": -0.000346774601,
+        "max_abs_out": 0.344485519,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C#",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.704874349421813,
+        "rms_dbfs": -20.21989507072996,
+        "crest_db": 12.515020721308149,
+        "dc_offset": -6.616774883768119e-06,
+        "ood_fraction": 0.000256666667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 730.4405032807016,
+        "sfm": 3.7574522719233115e-05,
+        "sub_mud_percent": 8.11952703974263,
+        "fizz_percent": 0.0027523183089691724,
+        "clank_band_percent": 16.778555855300837,
+        "post_cab_fizz_percent": 2.451735580751296,
+        "presence_clank_ratio": 0.14612315874472123,
+        "roughness_vassilakis": 0.308442774532257
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0006373874879231964,
+          "dc_offset": 2.932601441656931e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 2.5156902620841954
+        },
+        "amp": {
+          "ultra_hf_percent": 2.880819670609185,
+          "dc_offset": 0.0004142123733258102,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.000256666667,
+          "peak_dbfs": -10.400126402367693
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.000256666667,
+        "peak_in_dbfs": 2.51569026,
+        "dc_offset": 0.000414212372,
+        "max_abs_out": 0.301990766,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_5150_6505_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -6.55550678054909,
+        "rms_dbfs": -18.432233087713144,
+        "crest_db": 11.876726307164054,
+        "dc_offset": -2.6441966783775578e-06,
+        "ood_fraction": 0.000563333333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 508.428815910859,
+        "sfm": 2.474287637669655e-05,
+        "sub_mud_percent": 16.921274625061375,
+        "fizz_percent": 0.0018160940228736525,
+        "clank_band_percent": 9.504588873646554,
+        "post_cab_fizz_percent": 1.592318550281183,
+        "presence_clank_ratio": 0.1675315546468524,
+        "roughness_vassilakis": 0.32776047922075435
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0001450875743872439,
+          "dc_offset": 2.280108067876944e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 7.833144314736343
+        },
+        "amp": {
+          "ultra_hf_percent": 2.117633765485322,
+          "dc_offset": 0.0008333794144072264,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.000563333333,
+          "peak_dbfs": -9.6082103896745
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.000563333333,
+        "peak_in_dbfs": 7.83314431,
+        "dc_offset": 0.000833379416,
+        "max_abs_out": 0.330818268,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_5150_6505_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.420834729059502,
+        "rms_dbfs": -19.854174905693917,
+        "crest_db": 12.433340176634415,
+        "dc_offset": -5.535239780507925e-06,
+        "ood_fraction": 0.0026875,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 826.4093698415203,
+        "sfm": 5.017622512393704e-05,
+        "sub_mud_percent": 6.5137864402202625,
+        "fizz_percent": 0.0038034015123438025,
+        "clank_band_percent": 18.36381876810487,
+        "post_cab_fizz_percent": 3.1088806205567723,
+        "presence_clank_ratio": 0.16929379775607564,
+        "roughness_vassilakis": 0.32138502303216065
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.02384599690392221,
+          "dc_offset": 1.6996413884851808e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 9.39759235302451
+        },
+        "amp": {
+          "ultra_hf_percent": 4.071794082657497,
+          "dc_offset": 0.00029071488776619673,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0026875,
+          "peak_dbfs": -9.911969946919829
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.0026875,
+        "peak_in_dbfs": 9.39759235,
+        "dc_offset": 0.000290714886,
+        "max_abs_out": 0.319448967,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_5150_6505_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.764586726482202,
+        "rms_dbfs": -19.534584140116273,
+        "crest_db": 11.769997413634071,
+        "dc_offset": -7.933053573506715e-06,
+        "ood_fraction": 0.0076025,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 601.0149046393642,
+        "sfm": 3.239534321083095e-05,
+        "sub_mud_percent": 7.505536244589978,
+        "fizz_percent": 0.002355294840258637,
+        "clank_band_percent": 11.912917094672986,
+        "post_cab_fizz_percent": 2.039474442953736,
+        "presence_clank_ratio": 0.1711985760285122,
+        "roughness_vassilakis": 0.3131610718340702
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.00013359562945614156,
+          "dc_offset": 1.4139921798861366e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 7.001350410014008
+        },
+        "amp": {
+          "ultra_hf_percent": 2.680580980167523,
+          "dc_offset": 0.0006512961085056257,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0076025,
+          "peak_dbfs": -10.486583304972118
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.0076025,
+        "peak_in_dbfs": 7.00135041,
+        "dc_offset": 0.000651296108,
+        "max_abs_out": 0.298999769,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_5150_6505_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.566052616282289,
+        "rms_dbfs": -21.715964995757666,
+        "crest_db": 17.149912379475378,
+        "dc_offset": 2.4004133721905686e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1062.3227058401271,
+        "sfm": 2.1339254776952326e-05,
+        "sub_mud_percent": 2.6872103422029907,
+        "fizz_percent": 0.001434776907119863,
+        "clank_band_percent": 19.346099981140725,
+        "post_cab_fizz_percent": 3.5110251879905046,
+        "presence_clank_ratio": 0.18148490865927389,
+        "roughness_vassilakis": 0.34096921582392886
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -2.99999952,
+        "dc_offset": 6.72362626e-05,
+        "max_abs_out": 0.743497048,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.3501307734072445,
+        "rms_dbfs": -18.605839786536567,
+        "crest_db": 15.255709013129323,
+        "dc_offset": -3.6041397754314654e-06,
+        "ood_fraction": 0.000104166667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1852.79529567195,
+        "sfm": 9.417797530175235e-05,
+        "sub_mud_percent": 2.3747865328636375,
+        "fizz_percent": 0.007879102614009132,
+        "clank_band_percent": 45.56852423375081,
+        "post_cab_fizz_percent": 7.150193854018985,
+        "presence_clank_ratio": 0.15691080574259894,
+        "roughness_vassilakis": 0.3515312287464695
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0002441619370657344,
+          "dc_offset": -1.5746279309963493e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 1.3736098979258444
+        },
+        "amp": {
+          "ultra_hf_percent": 6.0940916305580535,
+          "dc_offset": -0.000552822863200807,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.000104166667,
+          "peak_dbfs": -1.9848728020563569
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.000104166667,
+        "peak_in_dbfs": 1.3736099,
+        "dc_offset": -0.000552822864,
+        "max_abs_out": 0.795712855,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Diezel_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -1.4059454953536943,
+        "rms_dbfs": -17.754397788607967,
+        "crest_db": 16.348452293254272,
+        "dc_offset": -7.4035431005558234e-06,
+        "ood_fraction": 0.000468333333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1244.3214559947821,
+        "sfm": 4.499505670799022e-05,
+        "sub_mud_percent": 6.0706858236110435,
+        "fizz_percent": 0.0035006639486021506,
+        "clank_band_percent": 28.85843690468467,
+        "post_cab_fizz_percent": 3.8103862513064723,
+        "presence_clank_ratio": 0.13203716694329767,
+        "roughness_vassilakis": 0.32735612100609773
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 4.907166080986824e-05,
+          "dc_offset": -1.6348817245366506e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 8.256471734017982
+        },
+        "amp": {
+          "ultra_hf_percent": 3.2665952302565824,
+          "dc_offset": -0.0003418627277225001,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.000468333333,
+          "peak_dbfs": 0.5406143119834412
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.000468333333,
+        "peak_in_dbfs": 8.25647173,
+        "dc_offset": -0.000341862725,
+        "max_abs_out": 1.06421824,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Diezel_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -0.7645324464500426,
+        "rms_dbfs": -17.039617610034615,
+        "crest_db": 16.27508516358457,
+        "dc_offset": -6.234658643232181e-06,
+        "ood_fraction": 0.00282833333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1898.1853743449785,
+        "sfm": 0.00010749125633251333,
+        "sub_mud_percent": 1.9024828025104843,
+        "fizz_percent": 0.009283890161221097,
+        "clank_band_percent": 44.51951556251629,
+        "post_cab_fizz_percent": 7.857708595618912,
+        "presence_clank_ratio": 0.17650031668886348,
+        "roughness_vassilakis": 0.345074264935386
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.007742872353190583,
+          "dc_offset": -5.342596811075021e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 9.643771173785277
+        },
+        "amp": {
+          "ultra_hf_percent": 7.241773470627097,
+          "dc_offset": -0.0009329568803719947,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00282833333,
+          "peak_dbfs": 1.8067906509876106
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00282833333,
+        "peak_in_dbfs": 9.64377117,
+        "dc_offset": -0.000932956878,
+        "max_abs_out": 1.23123096,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Diezel_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.6081364245282117,
+        "rms_dbfs": -17.751613560572057,
+        "crest_db": 14.143477136043845,
+        "dc_offset": -8.185628894930341e-06,
+        "ood_fraction": 0.00788083333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1569.0667618864532,
+        "sfm": 8.157212636001185e-05,
+        "sub_mud_percent": 3.6172590731503416,
+        "fizz_percent": 0.006628054285594064,
+        "clank_band_percent": 38.39819571797217,
+        "post_cab_fizz_percent": 6.071096016866993,
+        "presence_clank_ratio": 0.1581088877575941,
+        "roughness_vassilakis": 0.33715643513044197
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 5.20472066549907e-05,
+          "dc_offset": -2.5560104611074644e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.9327364708669545
+        },
+        "amp": {
+          "ultra_hf_percent": 5.645346777952142,
+          "dc_offset": -0.0015566861204008122,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00788083333,
+          "peak_dbfs": -1.7128060128602132
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00788083333,
+        "peak_in_dbfs": 5.93273647,
+        "dc_offset": -0.00155668612,
+        "max_abs_out": 0.821031297,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Diezel_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.437030520067001,
+        "rms_dbfs": -22.008130029411426,
+        "crest_db": 12.571099509344425,
+        "dc_offset": 1.0140895414694147e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1692.3131137464047,
+        "sfm": 5.352381916366615e-05,
+        "sub_mud_percent": 1.8763277569147407,
+        "fizz_percent": 0.0049529776546088,
+        "clank_band_percent": 36.14375221706228,
+        "post_cab_fizz_percent": 6.094289220604613,
+        "presence_clank_ratio": 0.16861252213121633,
+        "roughness_vassilakis": 0.36404863424936984
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -3.99999952,
+        "dc_offset": -9.49814366e-05,
+        "max_abs_out": 0.257085429,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.447321374067613,
+        "rms_dbfs": -21.980238094119247,
+        "crest_db": 12.532916720051634,
+        "dc_offset": -1.3664427837816742e-06,
+        "ood_fraction": 0.017945,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1892.1844473762171,
+        "sfm": 6.789797785417249e-05,
+        "sub_mud_percent": 1.4316391465654843,
+        "fizz_percent": 0.00631586827615988,
+        "clank_band_percent": 54.790946283415074,
+        "post_cab_fizz_percent": 6.661346384641674,
+        "presence_clank_ratio": 0.12157750206000782,
+        "roughness_vassilakis": 0.37544743434597183
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 8.046563629737493e-05,
+          "dc_offset": 2.2283664480853875e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 7.000369978510505
+        },
+        "amp": {
+          "ultra_hf_percent": 4.142182696168835,
+          "dc_offset": -0.0005794820979120118,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.017945,
+          "peak_dbfs": -9.810589314820849
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.017945,
+        "peak_in_dbfs": 6.00036998,
+        "dc_offset": -0.000579482097,
+        "max_abs_out": 0.323199379,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Marshall_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.573965223744597,
+        "rms_dbfs": -21.37293703052872,
+        "crest_db": 12.798971806784124,
+        "dc_offset": 2.3702975442468415e-06,
+        "ood_fraction": 0.0044525,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1454.0322079648697,
+        "sfm": 5.555299837722821e-05,
+        "sub_mud_percent": 3.402793059112464,
+        "fizz_percent": 0.00490501565018931,
+        "clank_band_percent": 36.46114115987384,
+        "post_cab_fizz_percent": 5.035058574161842,
+        "presence_clank_ratio": 0.13809382849769433,
+        "roughness_vassilakis": 0.3471429311712375
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.8745033139418358e-05,
+          "dc_offset": 5.450929801839344e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 11.934186663323434
+        },
+        "amp": {
+          "ultra_hf_percent": 3.915521796191722,
+          "dc_offset": -0.00016614336701143123,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0044525,
+          "peak_dbfs": -8.883093635515024
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0044525,
+        "peak_in_dbfs": 10.9341867,
+        "dc_offset": -0.000166143368,
+        "max_abs_out": 0.359621221,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Marshall_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.701565081990775,
+        "rms_dbfs": -21.66911360488055,
+        "crest_db": 12.967548522889775,
+        "dc_offset": -9.912606753991979e-07,
+        "ood_fraction": 0.0131075,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1845.7073696416255,
+        "sfm": 6.968534866452772e-05,
+        "sub_mud_percent": 1.2437113435851392,
+        "fizz_percent": 0.00635501659966446,
+        "clank_band_percent": 50.076164984933826,
+        "post_cab_fizz_percent": 6.587199894787305,
+        "presence_clank_ratio": 0.13154361754278035,
+        "roughness_vassilakis": 0.36964872003553756
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0025203492299148526,
+          "dc_offset": 2.943592923810575e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 14.075450293034756
+        },
+        "amp": {
+          "ultra_hf_percent": 4.39425313851366,
+          "dc_offset": -0.0007060031300638553,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0131075,
+          "peak_dbfs": -7.243208572130642
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0131075,
+        "peak_in_dbfs": 13.0754503,
+        "dc_offset": -0.000706003127,
+        "max_abs_out": 0.43434976,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Marshall_riff_wet.wav"
+    },
+    {
+      "di": "Riff C#",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.8108620772662,
+        "rms_dbfs": -21.58500328052096,
+        "crest_db": 12.77414120325476,
+        "dc_offset": -1.6926283350020118e-06,
+        "ood_fraction": 0.0478658333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1644.089053865984,
+        "sfm": 5.721781779429376e-05,
+        "sub_mud_percent": 1.5668535570185684,
+        "fizz_percent": 0.005091434724216409,
+        "clank_band_percent": 44.65182695968705,
+        "post_cab_fizz_percent": 5.747365566691078,
+        "presence_clank_ratio": 0.1287151267490122,
+        "roughness_vassilakis": 0.3444976208595573
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.8111110383498166e-05,
+          "dc_offset": 7.08188869719392e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 11.167632826163478
+        },
+        "amp": {
+          "ultra_hf_percent": 3.695406853727818,
+          "dc_offset": -0.001616551717281734,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0478658333,
+          "peak_dbfs": -7.708026573002584
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0478658333,
+        "peak_in_dbfs": 10.1676328,
+        "dc_offset": -0.00161655172,
+        "max_abs_out": 0.411716882,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Marshall_riff_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.620155174995267,
+        "rms_dbfs": -18.983974772127496,
+        "crest_db": 11.36381959713223,
+        "dc_offset": 1.585232873117311e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 415.35821784784065,
+        "sfm": 1.3505050109646391e-05,
+        "sub_mud_percent": 16.9111876072185,
+        "fizz_percent": 0.0009912084722846313,
+        "clank_band_percent": 6.579124381320331,
+        "post_cab_fizz_percent": 1.1365465898602682,
+        "presence_clank_ratio": 0.17275043364238396,
+        "roughness_vassilakis": 0.3698097715126645
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.09377003,
+        "dc_offset": 0.000196228869,
+        "max_abs_out": 0.292084584,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.002378093993237,
+        "rms_dbfs": -20.778514457248495,
+        "crest_db": 11.776136363255258,
+        "dc_offset": -9.780582619747495e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 595.2061217032546,
+        "sfm": 3.292365274609253e-05,
+        "sub_mud_percent": 9.425846879957593,
+        "fizz_percent": 0.0024433092126096003,
+        "clank_band_percent": 11.084455638832054,
+        "post_cab_fizz_percent": 2.0267691505412753,
+        "presence_clank_ratio": 0.18284787422856533,
+        "roughness_vassilakis": 0.40592785643917434
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 4.6957133651519517e-05,
+          "dc_offset": 7.708133630820842e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.33523384030830294
+        },
+        "amp": {
+          "ultra_hf_percent": 2.674339182479822,
+          "dc_offset": 0.0002532642520189546,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.533285232856342
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.33523384,
+        "dc_offset": 0.000253264251,
+        "max_abs_out": 0.297396428,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_5150_6505_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -7.484915374110315,
+        "rms_dbfs": -19.288831129354367,
+        "crest_db": 11.803915755244052,
+        "dc_offset": 8.748301091470966e-06,
+        "ood_fraction": 0.0011025,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 388.7743104822346,
+        "sfm": 1.7738572594274287e-05,
+        "sub_mud_percent": 14.50619270415113,
+        "fizz_percent": 0.0012896751102967755,
+        "clank_band_percent": 5.619775524601992,
+        "post_cab_fizz_percent": 1.070982609330756,
+        "presence_clank_ratio": 0.19057391254192593,
+        "roughness_vassilakis": 0.36712432403701434
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 7.863665662269815e-07,
+          "dc_offset": -3.428896104810549e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.366107476508446
+        },
+        "amp": {
+          "ultra_hf_percent": 1.5339620125053421,
+          "dc_offset": 0.0002754940220331785,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0011025,
+          "peak_dbfs": -10.638238303010334
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.0011025,
+        "peak_in_dbfs": 5.36610748,
+        "dc_offset": 0.000275494021,
+        "max_abs_out": 0.293824559,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_5150_6505_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.405819522782451,
+        "rms_dbfs": -20.909347935767613,
+        "crest_db": 12.503528412985162,
+        "dc_offset": 8.935261535534267e-07,
+        "ood_fraction": 6.83333333e-05,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 651.5771213641825,
+        "sfm": 3.887179744673643e-05,
+        "sub_mud_percent": 8.986594017997207,
+        "fizz_percent": 0.002952326234005723,
+        "clank_band_percent": 12.337652618442066,
+        "post_cab_fizz_percent": 2.3447966502596236,
+        "presence_clank_ratio": 0.19005208873806922,
+        "roughness_vassilakis": 0.4159293972401201
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0009306111687299659,
+          "dc_offset": -8.123851591818128e-08,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 2.8143658398371145
+        },
+        "amp": {
+          "ultra_hf_percent": 3.1460526508509306,
+          "dc_offset": 6.260991651188124e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 6.83333333e-05,
+          "peak_dbfs": -11.27860472871049
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 6.83333333e-05,
+        "peak_in_dbfs": 2.81436584,
+        "dc_offset": 6.26099174e-05,
+        "max_abs_out": 0.272941617,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_5150_6505_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.001731364681369,
+        "rms_dbfs": -20.398092257467297,
+        "crest_db": 11.396360892785928,
+        "dc_offset": 1.789831559648915e-06,
+        "ood_fraction": 3.08333333e-05,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 555.9338441491237,
+        "sfm": 2.9580666412960176e-05,
+        "sub_mud_percent": 9.27300241714935,
+        "fizz_percent": 0.00222352554286517,
+        "clank_band_percent": 9.834145291448184,
+        "post_cab_fizz_percent": 1.8317587358471639,
+        "presence_clank_ratio": 0.1862651691184662,
+        "roughness_vassilakis": 0.3997432543710546
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.3306833851503273e-05,
+          "dc_offset": 4.5827444660546076e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.569356505115298
+        },
+        "amp": {
+          "ultra_hf_percent": 2.4554224039136816,
+          "dc_offset": 0.0004372393029672363,
+          "two_tone_asr_db": null,
+          "ood_fraction": 3.08333333e-05,
+          "peak_dbfs": -10.786937641636523
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 3.08333333e-05,
+        "peak_in_dbfs": 0.569356505,
+        "dc_offset": 0.000437239303,
+        "max_abs_out": 0.288837199,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_5150_6505_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.7264163672910104,
+        "rms_dbfs": -20.18968540866965,
+        "crest_db": 14.46326904137864,
+        "dc_offset": 1.997208624677158e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 481.36858831581947,
+        "sfm": 3.980875972027009e-06,
+        "sub_mud_percent": 3.4426272916291114,
+        "fizz_percent": 0.00021835348416132604,
+        "clank_band_percent": 9.221880682260277,
+        "post_cab_fizz_percent": 0.6349065131508174,
+        "presence_clank_ratio": 0.06884783430045445,
+        "roughness_vassilakis": 0.42993384999278017
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.09377003,
+        "dc_offset": 6.15870114e-05,
+        "max_abs_out": 0.663319938,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.838282734647161,
+        "rms_dbfs": -19.41069290075148,
+        "crest_db": 15.572410166104321,
+        "dc_offset": -5.248409273364545e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1089.2648435781239,
+        "sfm": 3.521692556146581e-05,
+        "sub_mud_percent": 2.136359979359585,
+        "fizz_percent": 0.002632980185603464,
+        "clank_band_percent": 25.57894156912161,
+        "post_cab_fizz_percent": 3.836099977050019,
+        "presence_clank_ratio": 0.14997102075876675,
+        "roughness_vassilakis": 0.4310540865298431
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.670133396843005e-05,
+          "dc_offset": -9.962542775451055e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.14556239629611864
+        },
+        "amp": {
+          "ultra_hf_percent": 2.1909842097650456,
+          "dc_offset": -0.0005951706003641827,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.7777703442079265
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.145562396,
+        "dc_offset": -0.000595170597,
+        "max_abs_out": 0.726292365,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Diezel_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.466094172329159,
+        "rms_dbfs": -18.489136287323138,
+        "crest_db": 14.023042114993979,
+        "dc_offset": -3.034495408582149e-06,
+        "ood_fraction": 0.00027,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 741.7661074217478,
+        "sfm": 2.2056291046220348e-05,
+        "sub_mud_percent": 4.758485461055154,
+        "fizz_percent": 0.001571410276622611,
+        "clank_band_percent": 15.511126469592723,
+        "post_cab_fizz_percent": 2.401025296645281,
+        "presence_clank_ratio": 0.1547937412122928,
+        "roughness_vassilakis": 0.4040936502410429
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 2.4649279989177965e-07,
+          "dc_offset": -1.9238401116931817e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 3.578385431666417
+        },
+        "amp": {
+          "ultra_hf_percent": 1.5471009560013465,
+          "dc_offset": -0.0014538232843154342,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00027,
+          "peak_dbfs": -2.322979738870741
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00027,
+        "peak_in_dbfs": 3.57838543,
+        "dc_offset": -0.00145382328,
+        "max_abs_out": 0.765334015,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Diezel_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.8913096757389636,
+        "rms_dbfs": -18.762563204693457,
+        "crest_db": 14.871253528954494,
+        "dc_offset": -4.43717297738946e-06,
+        "ood_fraction": 8.75e-05,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1224.929629966776,
+        "sfm": 5.18000005957107e-05,
+        "sub_mud_percent": 1.899475319621885,
+        "fizz_percent": 0.0041180826569799265,
+        "clank_band_percent": 28.343245541120073,
+        "post_cab_fizz_percent": 4.961228540533198,
+        "presence_clank_ratio": 0.17504094699865974,
+        "roughness_vassilakis": 0.4169998956072132
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.00030680580833065236,
+          "dc_offset": -1.5002935689994868e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 3.5027770880527163
+        },
+        "amp": {
+          "ultra_hf_percent": 3.3514182813378914,
+          "dc_offset": -0.0006140308505168915,
+          "two_tone_asr_db": null,
+          "ood_fraction": 8.75e-05,
+          "peak_dbfs": -2.2038541987257383
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 8.75e-05,
+        "peak_in_dbfs": 3.50277709,
+        "dc_offset": -0.000614030851,
+        "max_abs_out": 0.775902735,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Diezel_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -3.9874060404489207,
+        "rms_dbfs": -19.02269281450301,
+        "crest_db": 15.03528677405409,
+        "dc_offset": -6.814011141806882e-06,
+        "ood_fraction": 5.5e-05,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 964.1502135902784,
+        "sfm": 2.7101709865950486e-05,
+        "sub_mud_percent": 2.610417765893921,
+        "fizz_percent": 0.0019842139136942195,
+        "clank_band_percent": 22.22686498197906,
+        "post_cab_fizz_percent": 3.168471082044215,
+        "presence_clank_ratio": 0.14255141625295,
+        "roughness_vassilakis": 0.4171293042278891
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 4.8350870069890975e-06,
+          "dc_offset": -1.0735631821055295e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 1.08746107084167
+        },
+        "amp": {
+          "ultra_hf_percent": 1.7374896597359908,
+          "dc_offset": -0.0006553129278401509,
+          "two_tone_asr_db": null,
+          "ood_fraction": 5.5e-05,
+          "peak_dbfs": -2.618891598060827
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 5.5e-05,
+        "peak_in_dbfs": 1.08746107,
+        "dc_offset": -0.000655312929,
+        "max_abs_out": 0.739699681,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Diezel_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.91156658678081,
+        "rms_dbfs": -22.84160631391558,
+        "crest_db": 12.930039727134771,
+        "dc_offset": -1.2650278995964836e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1125.3539158546505,
+        "sfm": 4.027074874925304e-05,
+        "sub_mud_percent": 2.1625005209548163,
+        "fizz_percent": 0.00354037975878661,
+        "clank_band_percent": 24.60296335428843,
+        "post_cab_fizz_percent": 4.383242941896115,
+        "presence_clank_ratio": 0.17815914606612182,
+        "roughness_vassilakis": 0.4506694408959644
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -7.09377003,
+        "dc_offset": -0.000130336703,
+        "max_abs_out": 0.253313067,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.484418397189494,
+        "rms_dbfs": -22.834219681878565,
+        "crest_db": 12.349801284689072,
+        "dc_offset": 7.84256481458867e-08,
+        "ood_fraction": 0.0028575,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1387.8771691718068,
+        "sfm": 5.401762444358409e-05,
+        "sub_mud_percent": 2.415530136230835,
+        "fizz_percent": 0.004734964640542094,
+        "clank_band_percent": 34.35105407152703,
+        "post_cab_fizz_percent": 5.71494894862818,
+        "presence_clank_ratio": 0.16636895440612398,
+        "roughness_vassilakis": 0.4482839833337994
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 5.693642059129131e-06,
+          "dc_offset": -6.494560185551072e-07,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.0158913900619915
+        },
+        "amp": {
+          "ultra_hf_percent": 3.330509720413061,
+          "dc_offset": -0.00030546393439888055,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0028575,
+          "peak_dbfs": -11.168706355482012
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0028575,
+        "peak_in_dbfs": 4.01589139,
+        "dc_offset": -0.000305463933,
+        "max_abs_out": 0.276416958,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Marshall_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.122056840068097,
+        "rms_dbfs": -22.155278507890213,
+        "crest_db": 13.033221667822115,
+        "dc_offset": -2.276461370572608e-06,
+        "ood_fraction": 0.0193075,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 982.9156785925554,
+        "sfm": 3.2512999935361776e-05,
+        "sub_mud_percent": 3.2646304544861544,
+        "fizz_percent": 0.002650584139039522,
+        "clank_band_percent": 22.089667305786733,
+        "post_cab_fizz_percent": 3.504476451789109,
+        "presence_clank_ratio": 0.15864776971408062,
+        "roughness_vassilakis": 0.4461647851765684
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 9.295616106755125e-08,
+          "dc_offset": -4.787255458435791e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 10.320482207635155
+        },
+        "amp": {
+          "ultra_hf_percent": 2.2109715305763555,
+          "dc_offset": -0.0016389588457237088,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0193075,
+          "peak_dbfs": -10.03031028377604
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0193075,
+        "peak_in_dbfs": 9.32048221,
+        "dc_offset": -0.00163895885,
+        "max_abs_out": 0.315126194,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Marshall_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.076740925382559,
+        "rms_dbfs": -22.77871421031235,
+        "crest_db": 12.701973284929792,
+        "dc_offset": -1.6714815880706927e-07,
+        "ood_fraction": 0.00157833333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1398.1778876261362,
+        "sfm": 5.579289633667711e-05,
+        "sub_mud_percent": 2.0973981037964258,
+        "fizz_percent": 0.004915396696196316,
+        "clank_band_percent": 34.40757346793207,
+        "post_cab_fizz_percent": 5.68034550914032,
+        "presence_clank_ratio": 0.165089976903905,
+        "roughness_vassilakis": 0.44100313024737364
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.00010284538765354114,
+          "dc_offset": -2.154194703997687e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 7.770687927560234
+        },
+        "amp": {
+          "ultra_hf_percent": 3.4631668436848466,
+          "dc_offset": -0.0005145455691727228,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00157833333,
+          "peak_dbfs": -10.39595637807199
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.00157833333,
+        "peak_in_dbfs": 6.77068793,
+        "dc_offset": -0.000514545567,
+        "max_abs_out": 0.302135803,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Marshall_two_wet.wav"
+    },
+    {
+      "di": "Two Chords",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.853929490552567,
+        "rms_dbfs": -22.615197110214975,
+        "crest_db": 12.761267619662409,
+        "dc_offset": 3.754212498205926e-07,
+        "ood_fraction": 0.00265,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1273.2862678771512,
+        "sfm": 5.010608509452736e-05,
+        "sub_mud_percent": 2.110849637993671,
+        "fizz_percent": 0.004357782519740478,
+        "clank_band_percent": 30.694607671946056,
+        "post_cab_fizz_percent": 5.117196422417165,
+        "presence_clank_ratio": 0.16671320503940268,
+        "roughness_vassilakis": 0.42777839782393834
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.7007940945048768e-06,
+          "dc_offset": -1.3111412666598158e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.944495102895652
+        },
+        "amp": {
+          "ultra_hf_percent": 3.2702921130357714,
+          "dc_offset": -0.00040927053677757117,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00265,
+          "peak_dbfs": -11.15610482579347
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.00265,
+        "peak_in_dbfs": 4.9444951,
+        "dc_offset": -0.000409270538,
+        "max_abs_out": 0.276818272,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Marshall_two_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.495254979914346,
+        "rms_dbfs": -26.093452216033924,
+        "crest_db": 16.598197236119578,
+        "dc_offset": 6.721868401273329e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1597.6247570426144,
+        "sfm": 5.2811885927042135e-05,
+        "sub_mud_percent": 3.2046170834260286,
+        "fizz_percent": 0.006374557544868136,
+        "clank_band_percent": 42.5301574486907,
+        "post_cab_fizz_percent": 6.26768727574141,
+        "presence_clank_ratio": 0.14737042258314897,
+        "roughness_vassilakis": 0.2878519417480989
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -5.29044868,
+        "dc_offset": 0.000329062442,
+        "max_abs_out": 0.316461636,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.184605587514557,
+        "rms_dbfs": -26.765284783369797,
+        "crest_db": 18.58067919585524,
+        "dc_offset": 3.654381024450189e-07,
+        "ood_fraction": 6.66666667e-06,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1928.268285384815,
+        "sfm": 9.077316678276839e-05,
+        "sub_mud_percent": 1.4746971415923331,
+        "fizz_percent": 0.011010463530103397,
+        "clank_band_percent": 53.749159451817874,
+        "post_cab_fizz_percent": 8.550530936984563,
+        "presence_clank_ratio": 0.15908213308246202,
+        "roughness_vassilakis": 0.29049312729513377
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.00015438601636803096,
+          "dc_offset": -3.965823571705701e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.7824140880209336
+        },
+        "amp": {
+          "ultra_hf_percent": 5.79194878921315,
+          "dc_offset": 0.00017813825340830199,
+          "two_tone_asr_db": null,
+          "ood_fraction": 6.66666667e-06,
+          "peak_dbfs": -10.231219929837748
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 6.66666667e-06,
+        "peak_in_dbfs": 0.782414088,
+        "dc_offset": 0.000178138253,
+        "max_abs_out": 0.307920771,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_5150_6505_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -9.37172934110843,
+        "rms_dbfs": -25.467049929258245,
+        "crest_db": 16.095320588149814,
+        "dc_offset": -1.0604391708466193e-07,
+        "ood_fraction": 0.00188833333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1619.1373311453904,
+        "sfm": 8.283400747146819e-05,
+        "sub_mud_percent": 3.810674747512159,
+        "fizz_percent": 0.008545460308718588,
+        "clank_band_percent": 40.63517333468795,
+        "post_cab_fizz_percent": 7.220157924603461,
+        "presence_clank_ratio": 0.1776824689570112,
+        "roughness_vassilakis": 0.3234280732673977
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 3.470193189496043e-06,
+          "dc_offset": 2.6579159643994403e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 6.017758722483966
+        },
+        "amp": {
+          "ultra_hf_percent": 5.045927641636851,
+          "dc_offset": -5.203936199855124e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00188833333,
+          "peak_dbfs": -10.4704139936314
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00188833333,
+        "peak_in_dbfs": 6.01775872,
+        "dc_offset": -5.20393629e-05,
+        "max_abs_out": 0.299556896,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_5150_6505_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.1698226835855,
+        "rms_dbfs": -25.386045457828658,
+        "crest_db": 15.216222774243159,
+        "dc_offset": -7.652406460738839e-08,
+        "ood_fraction": 0.00286333333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1829.557925373599,
+        "sfm": 9.257887564332018e-05,
+        "sub_mud_percent": 2.1062651012826548,
+        "fizz_percent": 0.010661567040981073,
+        "clank_band_percent": 47.763409643656864,
+        "post_cab_fizz_percent": 8.461646558634454,
+        "presence_clank_ratio": 0.17715750658848092,
+        "roughness_vassilakis": 0.3401476073080874
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.016246302926526106,
+          "dc_offset": 3.3229705258831092e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.990983561476164
+        },
+        "amp": {
+          "ultra_hf_percent": 5.9412012466166875,
+          "dc_offset": -3.7628246709816096e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00286333333,
+          "peak_dbfs": -10.622710454821044
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00286333333,
+        "peak_in_dbfs": 5.99098356,
+        "dc_offset": -3.76282487e-05,
+        "max_abs_out": 0.2943503,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_5150_6505_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "5150_6505",
+      "amp_label": "5150",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -8.348503919974913,
+        "rms_dbfs": -26.26521697868315,
+        "crest_db": 17.916713058708236,
+        "dc_offset": 2.033906061874108e-07,
+        "ood_fraction": 0.000370833333,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1806.8466249917026,
+        "sfm": 8.193044062834637e-05,
+        "sub_mud_percent": 1.675373316014896,
+        "fizz_percent": 0.009710934610401548,
+        "clank_band_percent": 46.53039021802995,
+        "post_cab_fizz_percent": 7.680722906527404,
+        "presence_clank_ratio": 0.16506895537599034,
+        "roughness_vassilakis": 0.2953641112821979
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 4.870585380504992e-05,
+          "dc_offset": 8.524956434319268e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 2.014617293953171
+        },
+        "amp": {
+          "ultra_hf_percent": 5.184835999702299,
+          "dc_offset": 9.902645668235623e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.000370833333,
+          "peak_dbfs": -10.328280026539957
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Peavey 5150/Peavey 5150 ~ Green ~ doubleyoud ~ t87953.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 2.242424,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.000370833333,
+        "peak_in_dbfs": 2.01461729,
+        "dc_offset": 9.90264571e-05,
+        "max_abs_out": 0.304499078,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Peavey 5150 Blockletter 5150 Green",
+          "input_level_dbu": null,
+          "output_level_dbu": 20,
+          "loudness": -20.242424,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_5150_6505_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -6.435223127728759,
+        "rms_dbfs": -23.803864318605072,
+        "crest_db": 17.368641190876314,
+        "dc_offset": -5.7358304784868816e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1786.7606000078063,
+        "sfm": 2.679254999293792e-05,
+        "sub_mud_percent": 0.03953165445896069,
+        "fizz_percent": 0.003351541632763616,
+        "clank_band_percent": 52.382928200899684,
+        "post_cab_fizz_percent": 6.31809534945646,
+        "presence_clank_ratio": 0.12061363437387881,
+        "roughness_vassilakis": 0.24562904080783168
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -5.29044868,
+        "dc_offset": -2.80912996e-05,
+        "max_abs_out": 0.752434724,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.393820372663301,
+        "rms_dbfs": -21.821357626113983,
+        "crest_db": 16.42753725345068,
+        "dc_offset": 3.718271634972647e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2299.489305183238,
+        "sfm": 0.00011157165834506498,
+        "sub_mud_percent": 0.04342098122464944,
+        "fizz_percent": 0.017164440979772697,
+        "clank_band_percent": 56.080982504045366,
+        "post_cab_fizz_percent": 12.609357523100071,
+        "presence_clank_ratio": 0.22484195105159763,
+        "roughness_vassilakis": 0.3135117142201712
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 5.835605967981412e-05,
+          "dc_offset": 6.127426263380243e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.32198698742548376
+        },
+        "amp": {
+          "ultra_hf_percent": 9.164821848992569,
+          "dc_offset": 0.00018142216851582378,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.6531142845830225
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -0.321986987,
+        "dc_offset": 0.000181422166,
+        "max_abs_out": 0.736790957,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Diezel_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.2811453753547895,
+        "rms_dbfs": -21.585521039893422,
+        "crest_db": 16.304375664538632,
+        "dc_offset": -1.8773050342485523e-06,
+        "ood_fraction": 0.00136666667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1992.1455452782955,
+        "sfm": 9.123959524318018e-05,
+        "sub_mud_percent": 0.2580028272245892,
+        "fizz_percent": 0.011433626113089321,
+        "clank_band_percent": 50.56212166676867,
+        "post_cab_fizz_percent": 9.853019141296784,
+        "presence_clank_ratio": 0.19486957462413132,
+        "roughness_vassilakis": 0.3226844160445325
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.3629590561881474e-06,
+          "dc_offset": -2.4636277578415845e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.597591822166707
+        },
+        "amp": {
+          "ultra_hf_percent": 6.249419708589698,
+          "dc_offset": -0.0009166070647216465,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00136666667,
+          "peak_dbfs": -2.4259095246050832
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00136666667,
+        "peak_in_dbfs": 5.59759182,
+        "dc_offset": -0.00091660707,
+        "max_abs_out": 0.756318182,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Diezel_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -4.826220683883812,
+        "rms_dbfs": -20.599340032890602,
+        "crest_db": 15.773119349006791,
+        "dc_offset": -1.3326951462903391e-06,
+        "ood_fraction": 0.00268,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2182.2468506673663,
+        "sfm": 0.00012075766827545752,
+        "sub_mud_percent": 0.10746095268818626,
+        "fizz_percent": 0.01600348510092858,
+        "clank_band_percent": 53.33818200227747,
+        "post_cab_fizz_percent": 11.7976843239008,
+        "presence_clank_ratio": 0.2211864724485183,
+        "roughness_vassilakis": 0.3472571553535299
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0056131978633064735,
+          "dc_offset": 4.74855943864541e-13,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 6.49990541202826
+        },
+        "amp": {
+          "ultra_hf_percent": 9.583308603055963,
+          "dc_offset": -0.0006507278220794332,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00268,
+          "peak_dbfs": -2.3699385880457062
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.00268,
+        "peak_in_dbfs": 6.49990541,
+        "dc_offset": -0.000650727826,
+        "max_abs_out": 0.761207519,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Diezel_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Diezel",
+      "amp_label": "Diezel",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -5.689339230375854,
+        "rms_dbfs": -21.721754267678833,
+        "crest_db": 16.03241503730298,
+        "dc_offset": -1.1244062456239102e-06,
+        "ood_fraction": 0.000239166667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2078.3328400155765,
+        "sfm": 9.185401522033783e-05,
+        "sub_mud_percent": 0.12262263416016994,
+        "fizz_percent": 0.014173121695689806,
+        "clank_band_percent": 53.343891335924695,
+        "post_cab_fizz_percent": 10.375274988154363,
+        "presence_clank_ratio": 0.19449790272737535,
+        "roughness_vassilakis": 0.3233129540489666
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.8825087441134008e-05,
+          "dc_offset": -6.025229089649859e-13,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 1.4283614867572365
+        },
+        "amp": {
+          "ultra_hf_percent": 7.683300105203945,
+          "dc_offset": -0.0005490409120663471,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.000239166667,
+          "peak_dbfs": -2.654727759971745
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Diezel Herbert/Diezel Herbert ~ (Ch 2-) EOB bal [18dBu] ~ kenazmusic ~ t57816.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": 0,
+        "effective_gain_out_db": 4.259529,
+        "calibration_source": "metadata",
+        "calibration_fallback": true,
+        "calibration_fallback_reasons": [
+          "missing input_level_dbu",
+          "input gain left at 0 dB"
+        ],
+        "ood_fraction": 0.000239166667,
+        "peak_in_dbfs": 1.42836149,
+        "dc_offset": -0.000549040916,
+        "max_abs_out": 0.736654108,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "Diezel - Herbert MK3 (Ch 2-) EOB bal [18dBu]",
+          "input_level_dbu": null,
+          "output_level_dbu": null,
+          "loudness": -22.259529,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Diezel_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "baseline",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -12.315201126356799,
+        "rms_dbfs": -25.626127184941364,
+        "crest_db": 13.310926058584565,
+        "dc_offset": -6.322876393165575e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1949.6380654844686,
+        "sfm": 5.5630212923431004e-05,
+        "sub_mud_percent": 0.21966124795186898,
+        "fizz_percent": 0.007085173450320358,
+        "clank_band_percent": 54.416907600120915,
+        "post_cab_fizz_percent": 8.035899102606265,
+        "presence_clank_ratio": 0.14767283656869193,
+        "roughness_vassilakis": 0.3570611633834368
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0,
+        "peak_in_dbfs": -6.29044868,
+        "dc_offset": -0.000308476344,
+        "max_abs_out": 0.26592364,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      }
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B1",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -12.446066922442022,
+        "rms_dbfs": -25.321494823568614,
+        "crest_db": 12.875427901126592,
+        "dc_offset": -1.5687960846055408e-06,
+        "ood_fraction": 0.00914,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 2054.0164795149717,
+        "sfm": 5.548485859296673e-05,
+        "sub_mud_percent": 0.13305149386030884,
+        "fizz_percent": 0.0072279648891997415,
+        "clank_band_percent": 61.90683335447276,
+        "post_cab_fizz_percent": 8.692179595525838,
+        "presence_clank_ratio": 0.14040743363103758,
+        "roughness_vassilakis": 0.34252206962416204
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 1.709214924977424e-05,
+          "dc_offset": -7.906931996390784e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 5.56208270546785
+        },
+        "amp": {
+          "ultra_hf_percent": 3.614130430004895,
+          "dc_offset": -0.0007654548252933027,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.00914,
+          "peak_dbfs": -10.612247177655432
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.00914,
+        "peak_in_dbfs": 4.56208271,
+        "dc_offset": -0.000765454825,
+        "max_abs_out": 0.294705086,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B1_Marshall_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B2",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -11.194919966770463,
+        "rms_dbfs": -24.46916166817045,
+        "crest_db": 13.274241701399987,
+        "dc_offset": -3.0762851658234134e-06,
+        "ood_fraction": 0.0167575,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1786.833217309768,
+        "sfm": 5.3068663834569475e-05,
+        "sub_mud_percent": 0.38227031195781785,
+        "fizz_percent": 0.006082485848962724,
+        "clank_band_percent": 51.5272699883574,
+        "post_cab_fizz_percent": 7.149945525684289,
+        "presence_clank_ratio": 0.13876041807182526,
+        "roughness_vassilakis": 0.34282746323762425
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 3.9907348991971747e-07,
+          "dc_offset": 1.1447258831131376e-11,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 10.697534674527827
+        },
+        "amp": {
+          "ultra_hf_percent": 3.2811757833308377,
+          "dc_offset": -0.0015014140330662246,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0167575,
+          "peak_dbfs": -10.493789351228962
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0167575,
+        "peak_in_dbfs": 9.69753467,
+        "dc_offset": -0.00150141403,
+        "max_abs_out": 0.298751813,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B2_Marshall_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B3",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -10.003451491666432,
+        "rms_dbfs": -24.290485266010595,
+        "crest_db": 14.287033774344163,
+        "dc_offset": -2.537699950110406e-06,
+        "ood_fraction": 0.0101825,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1984.71094709641,
+        "sfm": 5.788131355627547e-05,
+        "sub_mud_percent": 0.17158471262226663,
+        "fizz_percent": 0.007063722537851362,
+        "clank_band_percent": 58.433841593341086,
+        "post_cab_fizz_percent": 8.542918437916653,
+        "presence_clank_ratio": 0.1461981311680554,
+        "roughness_vassilakis": 0.3601804548758979
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 0.0016300006522550691,
+          "dc_offset": 1.6548750603066995e-11,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 11.513270540874272
+        },
+        "amp": {
+          "ultra_hf_percent": 3.7402699957773273,
+          "dc_offset": -0.0012384749423887933,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0101825,
+          "peak_dbfs": -9.377796107570258
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0101825,
+        "peak_in_dbfs": 10.5132705,
+        "dc_offset": -0.00123847494,
+        "max_abs_out": 0.339711444,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B3_Marshall_high_wet.wav"
+    },
+    {
+      "di": "High SOLO",
+      "amp": "Marshall",
+      "amp_label": "Marshall",
+      "variant": "B4",
+      "status": "OK",
+      "post": {
+        "peak_dbfs": -11.624219885886022,
+        "rms_dbfs": -24.824381142363112,
+        "crest_db": 13.20016125647709,
+        "dc_offset": -3.096183707510386e-06,
+        "ood_fraction": 0.0145316667,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1918.236181081652,
+        "sfm": 5.087033111925752e-05,
+        "sub_mud_percent": 0.1452279874573613,
+        "fizz_percent": 0.006563554547286119,
+        "clank_band_percent": 56.33284237362541,
+        "post_cab_fizz_percent": 7.417172940547944,
+        "presence_clank_ratio": 0.1316669393557994,
+        "roughness_vassilakis": 0.3353580887760806
+      },
+      "pre": {
+        "wet": {
+          "ultra_hf_percent": 5.614252506319447e-06,
+          "dc_offset": -6.3794349420079595e-12,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 7.140163609635587
+        },
+        "amp": {
+          "ultra_hf_percent": 3.3904292226420933,
+          "dc_offset": -0.0015111274332358768,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0.0145316667,
+          "peak_dbfs": -11.197288894685684
+        }
+      },
+      "telemetry": {
+        "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
+        "output_mode": "normalized",
+        "di_dbu": 12,
+        "out_dbu": 12,
+        "effective_gain_in_db": -1,
+        "effective_gain_out_db": -8.549091,
+        "calibration_source": "metadata",
+        "calibration_fallback": false,
+        "calibration_fallback_reasons": [],
+        "ood_fraction": 0.0145316667,
+        "peak_in_dbfs": 6.14016361,
+        "dc_offset": -0.00151112743,
+        "max_abs_out": 0.275508857,
+        "non_finite_count": 0,
+        "input_sample_rate": 48000,
+        "model_sample_rate": 48000,
+        "resampled": false,
+        "resampler": "none",
+        "frames": 1200000,
+        "block_size": 64,
+        "metadata": {
+          "name": "APP-JVM-OD1-Orange-IV",
+          "input_level_dbu": 13,
+          "output_level_dbu": null,
+          "loudness": -9.450909,
+          "version": "0.7.0",
+          "architecture": "SlimmableContainer",
+          "sample_rate": 48000
+        }
+      },
+      "wet_path": "data/iter_3a/work/B4_Marshall_high_wet.wav"
+    }
+  ],
+  "audition": [
+    "data/iter_3a/audition/B1_fast_riff_core0__5150.wav",
+    "data/iter_3a/audition/B1_fast_riff_core45__5150.wav",
+    "data/iter_3a/audition/B2_drop_f__5150.wav",
+    "data/iter_3a/audition/B2_riff_cs__5150.wav",
+    "data/iter_3a/audition/B3_riff_cs_lockhart__5150.wav",
+    "data/iter_3a/audition/B3_riff_cs_sine__5150.wav",
+    "data/iter_3a/audition/B4_two_chords_raw__5150.wav",
+    "data/iter_3a/audition/B4_two_chords_smart__5150.wav",
+    "data/iter_3a/audition/B4_two_chords_chord__5150.wav",
+    "data/iter_3a/audition/B4_high_solo_raw__5150.wav",
+    "data/iter_3a/audition/B4_high_solo_smart__5150.wav",
+    "data/iter_3a/audition/B4_high_solo_chord__5150.wav"
+  ],
+  "plots": [
+    "docs/iterations/iter_3a/plots/boil_sub_fold_physics_3a.png",
+    "docs/iterations/iter_3a/plots/register_brain_trajectories_3a.png",
+    "docs/iterations/iter_3a/plots/nam_pole_b_comparison_3a.png"
+  ],
+  "production_cpp_touched": false
+}

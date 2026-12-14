@@ -8,7 +8,7 @@
 
 ## 1. Назначение и границы системы
 
-TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI перед хайгейн-усилителем. Репозиторий содержит SDD-контур, контракты параметров, числовой аудит, детерминированные тестовые входы и боевой C++20-каркас: `tenebrae_dsp` с HIIR 2x/4x, APVTS ровно на `48` ID, минимальный JUCE-редактор `960×720`, Linux CLI и Windows VST3/Standalone. Полюс A (`Stage 0 DI Sculpt & Gate`, `CLANK`, `PUSH`, `Amp Interface`) реализован в C++20 и проверен NAM Amp-in-the-Loop; `BOIL/SUB/FOLD/CORE/RegisterBrain` остаются на Итерации `3B`.
+TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI перед хайгейн-усилителем. Репозиторий содержит SDD-контур, контракты параметров, числовой аудит, детерминированные тестовые входы и боевой C++20-каркас: `tenebrae_dsp` с HIIR 2x/4x, APVTS ровно на `48` ID, минимальный JUCE-редактор `960×720`, Linux CLI и Windows VST3/Standalone. Полюс A (`Stage 0 DI Sculpt & Gate`, `CLANK`, `PUSH`, `Amp Interface`) реализован в C++20 и проверен NAM Amp-in-the-Loop; `BOIL/SUB/FOLD`, `CORE` и `RegisterBrain` существуют пока только как Python-прототип Итерации 3A и переносятся в C++ на `3B`.
 
 ## 2. Карта модулей
 
@@ -41,8 +41,10 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | `src/cli/wav_io.*` | RIFF/WAVE reader/writer PCM 16/24/32 и float32. |
 | `src/scripts/` | Bootstrap, EDA, synth, NAM bench, Python-прототип, валидация, deploy. |
 | `src/scripts/proto_clank_2a.py` | Python-эталон Полюса A и метрик 2A. |
+| `src/scripts/proto_boil_register_3a.py` | Python-эталон Полюса B (`BOIL/SUB/FOLD`), `CORE`, `RegisterBrain`, пресеты `B1..B4`. |
 | `src/scripts/validate_iter_2a.py` | Матрица 2A (Python + NAM). |
 | `src/scripts/validate_iter_2b.py` | Матрица 2B: боевой C++ + NAM + audition + PNG. |
+| `src/scripts/validate_iter_3a.py` | Матрица 3A: Python-прототип Полюса B + `RegisterBrain` + NAM + audition + PNG. |
 | `src/scripts/reamp_bench.py` | NAM baseline, pre-cab/post-cab метрики, `post_ir_trim_db=-6.0`. |
 | `assets/` | `4` шрифта и `11` PNG-спрайтов, вшиваются в `TenebraeAssets`. |
 | `external/` | Pinned JUCE 7.0.12, HIIR v1.50, NAM v0.7.0; Git игнорирует каталог. |
@@ -57,6 +59,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | `src/scripts/validate_iter_1b.py` | Собранные CLI | `validation_iter_1b.json`. |
 | `src/scripts/validate_iter_2a.py` | Python-прототип + NAM CLI | `validation_iter_2a.json`, 3 PNG, audition WAV. |
 | `src/scripts/validate_iter_2b.py` | `tenebrae_cli` + `nam_reamp_cli` | `validation_iter_2b.json`, 3 PNG, 18 audition WAV. |
+| `src/scripts/validate_iter_3a.py` | `proto_boil_register_3a.py` + `nam_reamp_cli` | `validation_iter_3a.json`, 3 PNG, audition WAV Полюса B. |
 | `src/scripts/reamp_bench.py` | 4 DI × 3 Amp-only NAM + Mesa 4x12 IR | Pre-cab/post-cab JSON и рендеры. |
 | `tenebrae_cli --dump-params` | Реестр C++ | JSON `48` параметров. |
 | `tenebrae_cli` + `--in`/`--out`/`--preset`/`--param` | WAV и значения | Обработанный float32 WAV + JSON. |
@@ -91,6 +94,8 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | Amp Interface state | Два банка ZDF-секций на канал и `20 ms` линейный кроссфейд. |
 | Validation JSON | `schema`, `gates[]`, `pass`, `gate_count`, `gates_passed`. |
 | 2B validation JSON | `gates[]`, `cases[]`, `a1_parity`, `alias`, `cpu`, `twotone_probe`, `audition`, `plots`. |
+| 3A prototype | `PoleBParams`, `PoleBPreset` (`B1`–`B4`), `RegisterControls`; все 4x-состояния в `double`. |
+| 3A validation JSON | `gates[]`, `register`, `musical_effect`, `cases[]`, `audition`, `plots`; `phase: "A"`. |
 | Metric domains | `pre_cab.wet_di`, `pre_cab.amp_di`, `post_cab`. |
 | NAM baseline JSON | `selector`, `ir`, `di_files[]`, `cases[]`, `all_complete`. |
 | Snapshot JSON | `width`, `height`, `resizable`, `pixel_mean`, `pixel_std`, `title`, `status_utf8`, `fonts`. |
@@ -124,6 +129,10 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 | A2 preset | `TIGHT 85`, `CLANK 30`, `PUSH +14`, `Single 50%`, `MUD 65`, `PICK 45`, `FIZZ 5.7k`, `30/50/45`. |
 | A3 preset | `TIGHT 75`, `CLANK 80`, `PUSH +18`, `P90 100%`, `MUD 50`, `PICK 45`, `FIZZ 6.0k`, `60/70/70`. |
 | Amp Interface | Modern `HPF130 + shelf -1.5@110 + bell +1.8@2.2k`; Dark `HPF60 + shelf +2@90 + bell +2.2@3.2k + LPF8.2k`; Crunch `HPF85 + bell +3@1.2k + LPF6.2k +4 dB`; Flat unity. |
+| Pole B prototype | `BOIL` starved rail/sputter; `SUB` sub-octave + 4-pole `ADV_SUB_HPF` + harmonic weight; `FOLD` bounded sine `sin(kπ·tanh(g·x+sym))`, `k=0.8+0.7w`. |
+| RegisterBrain | 4 полосы `20–65/65–180/180–650/650–4000 Hz`, Tilt `350 Hz`, YIN `30..1000 Hz`, hop `4 ms`; октавная коррекция корня при `f0 60..160` и `r_sub < 0.12`. |
+| B1–B4 presets | `B1 BOIL`: core `45`, SMART; `B2 SUB`: weight `70`, core `50`; `B3 FOLD`: weight `60`, core `45`; `B4 CHORD`: core `65`, register `CHORD`. |
+| Stack trim | `Clank->Boil -2.5 dB`, `Boil->Clank +7.5 dB`, `Parallel +4.3 dB` (калибровка 3A). |
 
 - `.gitignore` исключает `external/`, `build_*`, `dist`, `.venv/`, `.temp/`, `data/iter_*/` и все WAV/NAM/AIFF/FLAC внутри `user/`.
 - `user/` read-only: ни один скрипт не изменяет его содержимое.
@@ -144,6 +153,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 - `Dead-Control`: `24/24` активных параметров Полюса A дают `max_abs_diff > 1e-4`.
 - `A1` C++ vs Python: корреляция `> 0.95`, полосы `63 Hz–8 kHz` в пределах `1 dB`; ZDF АЧХ `< 0.05 dB`.
 - 2B NAM: `60` кейсов; Sub-Mud 5150 `<16.5%`; `Presence/Clank <= 0.20` на A1 и A2 (включая Diezel).
+- 3A prototype: `SUB` даёт `<2%` энергии `<35 Hz` и подавление `>=20 dB` против наивного делителя; `BOIL/SUB/FOLD` на цифровом нуле дают `0.0`; переключение `STACK_ORDER` меняет сигнал и держит RMS в пределах `3 dB`.
 - Windows VST3: `0` MinGW DLL, экспорты `GetPluginFactory`, `InitDll`, `ExitDll`.
 - Python используется только через `.venv`.
 
@@ -169,6 +179,7 @@ cmake --build build_linux -j4
 .venv/bin/python src/scripts/validate_iter_1b.py
 .venv/bin/python src/scripts/validate_iter_2a.py
 .venv/bin/python src/scripts/validate_iter_2b.py
+.venv/bin/python src/scripts/validate_iter_3a.py
 cmake -S . -B build_win -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-mingw-w64-x86_64.cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build_win -j4 --target Tenebrae_VST3 Tenebrae_Standalone
 x86_64-w64-mingw32-objdump -p build_win/Tenebrae_artefacts/Release/VST3/Tenebrae.vst3/Contents/x86_64-win/Tenebrae.vst3
@@ -183,5 +194,6 @@ git status --short
 - `validate_iter_1b.py`: все гейты `PASS`.
 - `validate_iter_2a.py`: `13` из `13` гейтов, `64` из `64` NAM-кейсов.
 - `validate_iter_2b.py`: все гейты `PASS`, `60` NAM-кейсов, JSON и 3 PNG в `docs/iterations/iter_2b/plots/`.
+- `validate_iter_3a.py`: все гейты `PASS`, `60` NAM-кейсов, JSON и 3 PNG в `docs/iterations/iter_3a/plots/`; боевой C++ не меняется.
 - `docs/SPEC.md`: не более `250` строк и ровно семь разделов.
 - `git status --short`: пусто после коммита.
