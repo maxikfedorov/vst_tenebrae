@@ -24,8 +24,8 @@
 | Исторические валидаторы | `PASS` | 4A `14/14`, 4B `36/36`, 5B `27/27`, 5C `29/29` |
 | Windows x64 сборка | `PASS` | VST3 `12 053 482 B` MD5 `105fabe644e9c763f0149ab927ef237d`; Standalone `13 630 552 B` MD5 `63bf53b569b29ec99a5bb7e9014a8e4e` |
 | Системный деплой | `PASS` | `C:\Program Files\Common Files\VST3\Tenebrae.vst3`; source/dest MD5 совпал; per-user дубль отсутствует |
-| Коллаж состояний педали 2×2 | `PASS` | `docs/iterations/iter_6/plots/ui_pedal_states_2x2.png` (`1976×1592`, `3 600 680 B`) |
-| Коллаж Advanced 2×2 | `PASS` | `docs/iterations/iter_6/plots/ui_advanced_tabs_2x2.png` (`1976×1592`, `1 716 955 B`) |
+| Коллаж состояний педали 2×2 | `PASS` | `docs/iterations/iter_6/plots/ui_pedal_states_2x2.png` (`2948×2342`  `6 806 336` B) |
+| Коллаж Advanced 2×2 | `PASS` | `docs/iterations/iter_6/plots/ui_advanced_tabs_2x2.png` (`2948×2342`  `3 227 372` B) |
 | SDD синхронизация | `PASS` | `TODO.md` — открытых релизных задач нет; `SPEC.md` `171` строка / `7` разделов; `CHANGELOG.md` содержит `## [1.0.0]` |
 
 **Итог:** `TENEBRAE v1.0.0` опубликован на GitHub Releases с Windows x64 установщиком, портативным архивом и контрольными суммами; исходный код и документация отправлены в `main`, тег `v1.0.0` создан и отправлен. Рабочее дерево перед формированием отчёта чистое.
@@ -69,9 +69,9 @@
 
 ## 4. Коллажи 2×2
 
-Все панели получены реальными offscreen-рендерами `tenebrae_ui_snapshot` при `100%` (`960×720`) без vision-анализа; численная проверка — `docs/iterations/iter_6/plots/collages_v1_publication.json`.
+Все панели получены реальными offscreen-рендерами `tenebrae_ui_snapshot` при `150%` (`1440×1080`, HiDPI native, PNG lossless) без vision-анализа; численная проверка — `docs/iterations/iter_6/plots/collages_v1_publication.json`.
 
-Отдельные рендеры всех 8 панелей (`960×720` PNG) сохранены в `docs/iterations/iter_6/plots/renders/`:
+Отдельные рендеры всех 8 панелей (`1440×1080`, `150%`, PNG lossless) сохранены в `docs/iterations/iter_6/plots/renders/`:
 
 - педаль: `pedal_v1_clank_loathe.png`, `pedal_boil_bubbling_breakdown.png`, `pedal_boil_peak_boil_v2.png`, `pedal_eclipse_peak_skull.png`;
 - Advanced: `advanced_tab1_di_sculpt.png`, `advanced_tab3_boil_fold.png`, `advanced_tab4_register_brain.png`, `advanced_tab5_amp_midi.png`.
@@ -83,9 +83,9 @@
 | Метрика | Значение |
 | :--- | ---: |
 | Файл | `docs/iterations/iter_6/plots/ui_pedal_states_2x2.png` |
-| Размер | `1976×1592` |
-| Вес | `3 600 680 B` |
-| `std` / уникальных цветов | `35.521` / `216 368` |
+| Размер | `2948×2342` |
+| Вес | `6 806 336 B` |
+| `std` / уникальных цветов | `35.462` / `321 723` |
 
 Панели:
 1. **CLANK only — `Loathe Clank`** (`v1`, янтарный корпус, BOIL OFF);
@@ -100,9 +100,9 @@
 | Метрика | Значение |
 | :--- | ---: |
 | Файл | `docs/iterations/iter_6/plots/ui_advanced_tabs_2x2.png` |
-| Размер | `1976×1592` |
-| Вес | `1 716 955 B` |
-| `std` / уникальных цветов | `27.005` / `81 998` |
+| Размер | `2948×2342` |
+| Вес | `3 227 372 B` |
+| `std` / уникальных цветов | `26.948` / `129 463` |
 
 Панели:
 1. **I. DI SCULPT & GATE** — `Loathe Clank`, карточки Stage-0/RLC/Codex;

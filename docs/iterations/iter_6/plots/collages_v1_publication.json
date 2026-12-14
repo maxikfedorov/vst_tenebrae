@@ -1,73 +1,102 @@
 {
+  "scale": 150,
+  "panel_size": [
+    1440,
+    1080
+  ],
   "pedal_states_2x2": {
     "path": "docs/iterations/iter_6/plots/ui_pedal_states_2x2.png",
     "size": [
-      1976,
-      1592
+      2948,
+      2342
     ],
-    "bytes": 3600680,
-    "std": 35.521,
-    "unique_colours": 216368,
+    "bytes": 6806336,
+    "std": 35.462,
+    "unique_colours": 321723,
     "panels": [
       {
         "label": "1 \u00b7 CLANK only \u2014 Loathe Clank (v1, amber body)",
-        "file": "data/iter_6_collages/pedal_v1.png",
-        "unique": 91038,
-        "std": 36.2
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 36.222,
+        "unique_colours": 139622
       },
       {
-        "label": "2 \u00b7 BOIL only \u2014 Bubbling Breakdown (boil plate, boil_v2 ready)",
-        "file": "data/iter_6_collages/pedal_boil.png",
-        "unique": 89780,
-        "std": 34.87
+        "label": "2 \u00b7 BOIL only \u2014 Bubbling Breakdown (boil plate)",
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 34.871,
+        "unique_colours": 140104
       },
       {
         "label": "3 \u00b7 BOIL only peak \u2014 cracked helmet boil_v2 + bloom",
-        "file": "data/iter_6_collages/pedal_boil_peak.png",
-        "unique": 101790,
-        "std": 35.89
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 35.894,
+        "unique_colours": 157416
       },
       {
         "label": "4 \u00b7 CLANK + BOIL peak \u2014 eclipse + burning skull",
-        "file": "data/iter_6_collages/pedal_eclipse_peak.png",
-        "unique": 100007,
-        "std": 35.98
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 35.96,
+        "unique_colours": 154362
       }
     ]
   },
   "advanced_tabs_2x2": {
     "path": "docs/iterations/iter_6/plots/ui_advanced_tabs_2x2.png",
     "size": [
-      1976,
-      1592
+      2948,
+      2342
     ],
-    "bytes": 1716955,
-    "std": 27.005,
-    "unique_colours": 81998,
+    "bytes": 3227372,
+    "std": 26.948,
+    "unique_colours": 129463,
     "panels": [
       {
         "label": "I \u00b7 DI SCULPT & GATE \u2014 Stage-0 and RLC controls",
-        "file": "data/iter_6_collages/adv_tab1.png",
-        "unique": 30199,
-        "std": 25.56
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 25.723,
+        "unique_colours": 44560
       },
       {
         "label": "III \u00b7 BOIL & FUZZ \u2014 FOLD mode codex and controls",
-        "file": "data/iter_6_collages/adv_tab3.png",
-        "unique": 37807,
-        "std": 25.29
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 25.404,
+        "unique_colours": 60148
       },
       {
         "label": "IV \u00b7 REGISTER BRAIN \u2014 live monitor mock + Caravaggio codex",
-        "file": "data/iter_6_collages/adv_tab4.png",
-        "unique": 38776,
-        "std": 27.98
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 28.202,
+        "unique_colours": 61186
       },
       {
         "label": "V \u00b7 AMP & MIDI \u2014 Amp profile, stack order, MIDI CC map",
-        "file": "data/iter_6_collages/adv_tab5.png",
-        "unique": 40521,
-        "std": 26.18
+        "size": [
+          1440,
+          1080
+        ],
+        "std": 26.348,
+        "unique_colours": 63451
       }
     ]
   },
@@ -75,82 +104,90 @@
     "pedal_v1_clank_loathe.png": {
       "path": "docs/iterations/iter_6/plots/renders/pedal_v1_clank_loathe.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 1041416,
-      "std": 36.204,
-      "unique_colours": 91038
+      "bytes": 2029286,
+      "std": 36.222,
+      "unique_colours": 139622,
+      "scale": 150
     },
     "pedal_boil_bubbling_breakdown.png": {
       "path": "docs/iterations/iter_6/plots/renders/pedal_boil_bubbling_breakdown.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 1007316,
+      "bytes": 1930248,
       "std": 34.871,
-      "unique_colours": 89780
+      "unique_colours": 140104,
+      "scale": 150
     },
     "pedal_boil_peak_boil_v2.png": {
       "path": "docs/iterations/iter_6/plots/renders/pedal_boil_peak_boil_v2.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 1004919,
+      "bytes": 1921778,
       "std": 35.894,
-      "unique_colours": 101790
+      "unique_colours": 157416,
+      "scale": 150
     },
     "pedal_eclipse_peak_skull.png": {
       "path": "docs/iterations/iter_6/plots/renders/pedal_eclipse_peak_skull.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 1007927,
-      "std": 35.98,
-      "unique_colours": 100007
+      "bytes": 1938051,
+      "std": 35.96,
+      "unique_colours": 154362,
+      "scale": 150
     },
     "advanced_tab1_di_sculpt.png": {
       "path": "docs/iterations/iter_6/plots/renders/advanced_tab1_di_sculpt.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 466638,
-      "std": 25.562,
-      "unique_colours": 30199
+      "bytes": 887836,
+      "std": 25.723,
+      "unique_colours": 44560,
+      "scale": 150
     },
     "advanced_tab3_boil_fold.png": {
       "path": "docs/iterations/iter_6/plots/renders/advanced_tab3_boil_fold.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 497063,
-      "std": 25.294,
-      "unique_colours": 37807
+      "bytes": 948768,
+      "std": 25.404,
+      "unique_colours": 60148,
+      "scale": 150
     },
     "advanced_tab4_register_brain.png": {
       "path": "docs/iterations/iter_6/plots/renders/advanced_tab4_register_brain.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 488437,
-      "std": 27.98,
-      "unique_colours": 38776
+      "bytes": 929608,
+      "std": 28.202,
+      "unique_colours": 61186,
+      "scale": 150
     },
     "advanced_tab5_amp_midi.png": {
       "path": "docs/iterations/iter_6/plots/renders/advanced_tab5_amp_midi.png",
       "size": [
-        960,
-        720
+        1440,
+        1080
       ],
-      "bytes": 490285,
-      "std": 26.179,
-      "unique_colours": 40521
+      "bytes": 927787,
+      "std": 26.348,
+      "unique_colours": 63451,
+      "scale": 150
     }
   }
 }
