@@ -8,7 +8,7 @@
 
 ## 1. Назначение и границы системы
 
-TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI перед хайгейн-усилителем. Репозиторий содержит SDD-контур, контракты параметров, числовой аудит, детерминированные тестовые входы и боевой C++20: `tenebrae_dsp` с единым HIIR 2x/4x, APVTS ровно на `48` ID, боевой JUCE-редактор `960×720` (`85..150%`), Top System Bar, 4-стадийный аудио-реактивный корпус, 14 заводских пресетов, Undo/Redo, A/B, Mix Lock, Linux CLI и Windows VST3/Standalone. `Advanced`-шторка, `AboutOverlay` и MIDI CC Learn вынесены в 5A/5B. Полюс A и Полюс B проверены NAM Amp-in-the-Loop.
+TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI перед хайгейн-усилителем. Репозиторий содержит SDD-контур, контракты параметров, числовой аудит, детерминированные тестовые входы и боевой C++20: `tenebrae_dsp` с единым HIIR 2x/4x, APVTS ровно на `48` ID, боевой JUCE-редактор `960×720` (`85..150%`), Top System Bar, 4-стадийный аудио-реактивный корпус, `Init` + 14 заводских пресетов, Undo/Redo, A/B, Mix Lock, Linux CLI и Windows VST3/Standalone. `Advanced`-шторка, `AboutOverlay` и MIDI CC Learn вынесены в 5A/5B. Полюс A и Полюс B проверены NAM Amp-in-the-Loop.
 
 ## 2. Карта модулей
 
@@ -181,7 +181,7 @@ TENEBRAE — pre-amp DI Sculptor и synth-fuzz для гитарного DI пе
 - `A1` C++ vs Python: корреляция `> 0.95`, полосы `63 Hz–8 kHz` в пределах `1 dB`; ZDF АЧХ `< 0.05 dB`.
 - 2B NAM: `60` кейсов; Sub-Mud 5150 `<16.5%`; `Presence/Clank <= 0.20` на A1 и A2 (включая Diezel).
 - 3C C++: `SUB <0.5%` энергии `<35 Hz`; FOLD ASR `<= -55 dB`, Ultra-HF `<0.08%`; `STACK_ORDER` spread `<3 dB`; Dead-Control `48/48`; NAM `104` кейса, `0` non-finite; B3 post-cab `Presence/Clank <= 0.22`, centroid `1000–1850 Hz`.
-- 4B-fix2 UI: v2-текстура крутилки (`sector_uniformity 15.667`), hover outline `+10% / 1.5 px`, 3-поз. `REGISTER` (`nut_alignment 0.0`), Gaussian underglow `240×180 L` (`max_step 0.0196`), Editor readout без обрезки, dirty `*`/`v` слоты; `34/34`; бюджет `4.1736 MiB`.
+- 4B-fix2/3 UI: v2-текстура крутилки (`sector_uniformity 15.667`), hover outline `+10% / 1.5 px`, 3-поз. `REGISTER` (`nut_alignment 0.0`), Gaussian underglow `240×180 L` (`max_step 0.0196`), Editor readout без обрезки, dirty `*`/`v` слоты, `Init` + preset reset, Undo/Redo poll; `36/36`; бюджет `4.1736 MiB`.
 - Windows VST3 `v0.4.0`: `0` MinGW DLL, экспорты `GetPluginFactory`, `InitDll`, `ExitDll`, strip.
 - UI: 1 жест = 1 шаг Undo, 20 Hz tick обновляет Undo/Redo и будит 60 FPS анимацию, A/B round-trip, Mix Lock, double-click → значение пресета; `0` не-ASCII raw literal.
 - Python используется только через `.venv`.
@@ -240,6 +240,6 @@ git status --short
 - `validate_iter_3b.py`: `16/16` гейтов, `84` NAM-кейса, JSON и 3 PNG в `docs/iterations/iter_3b/plots/`.
 - `validate_iter_3c.py`: `18/18` гейтов, `104` NAM-кейса, JSON и 3 PNG в `docs/iterations/iter_3c/plots/`.
 - `calibrate_assets.py` + `validate_iter_4a.py`: `12/12` калибровочных и `14/14` валидационных гейтов, `14/14` пресетов, 3 PNG-мокапа в `docs/iterations/iter_4a/plots/`.
-- `validate_iter_4b.py`: `34/34` гейтов, `14/14` пресетов, 2 сводных UI-листа в `docs/iterations/iter_4b/plots/`.
+- `validate_iter_4b.py`: `36/36` гейтов, `14/14` пресетов, 2 сводных UI-листа в `docs/iterations/iter_4b/plots/`.
 - `docs/SPEC.md`: не более `250` строк и ровно семь разделов.
 - `git status --short`: пусто после коммита.
