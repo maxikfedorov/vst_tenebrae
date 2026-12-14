@@ -2,20 +2,72 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
+#include "layout_loader.h"
+#include "sprite_mip_cache.h"
+
 namespace tenebrae
 {
-class TenebraeAudioProcessorEditor : public juce::AudioProcessorEditor
+class TenebraeAudioProcessor;
+class RotaryKnob;
+class ToggleSwitch3Way;
+class FootswitchButton;
+class GlowLed;
+class TopSystemBar;
+
+class TenebraeAudioProcessorEditor : public juce::AudioProcessorEditor,
+                                    private juce::Timer,
+                                    private juce::AudioProcessorValueTreeState::Listener
 {
 public:
-    explicit TenebraeAudioProcessorEditor(juce::AudioProcessor& processor);
+    explicit TenebraeAudioProcessorEditor(TenebraeAudioProcessor& processor);
     ~TenebraeAudioProcessorEditor() override;
 
-    void paint(juce::Graphics& g) override;
+    void paint(juce::Graphics&) override;
+    void resized() override;
+
+    // Snapshot / numeric-audit hooks (no live user interaction).
+    void setSnapshotState(const juce::String& state, float reactive01);
+    void setSnapshotFuzz(int index);
+    void setSnapshotRegister(int index);
+    void setSnapshotFootswitchPressed(bool pressed);
+    void setSnapshotPresetName(const juce::String& name);
+    void setSnapshotMeters(float inDb, float outDb);
+    void setEditorScalePercent(int percent);
+    juce::String currentArtState() const { return targetState_; }
 
 private:
     struct LookAndFeelHolder;
 
+    void timerCallback() override;
+    void parameterChanged(const juce::String& parameterID, float newValue) override;
+    juce::String computeTargetState() const;
+    void updateArtwork(bool forceRepaint);
+    void buildGlowImages();
+    void applyLayout();
+    void refreshFromParameters();
+
+    TenebraeAudioProcessor& proc;
+    const LayoutData& layout;
+    SpriteMipCache mips;
     std::unique_ptr<LookAndFeelHolder> lookAndFeel_;
+    std::unique_ptr<TopSystemBar> topBar;
+    std::unique_ptr<juce::TooltipWindow> tooltipWindow;
+
+    juce::OwnedArray<RotaryKnob> knobs;
+    std::unique_ptr<RotaryKnob> fuzzKnob;
+    std::unique_ptr<ToggleSwitch3Way> toggle;
+    juce::OwnedArray<FootswitchButton> footswitches;
+    juce::OwnedArray<GlowLed> leds;
+
+    juce::Image glowAmber, glowOrange, glowCrimson;
+    float designScale = 1.0f;
+    float fadeProgress = 1.0f;
+    juce::String fromState { "v1" }, targetState_ { "v1" };
+    float smoothedReactive = 0.0f;
+    double lastTimerMs = 0.0;
+
+    juce::String forcedState;
+    float forcedReactive01 = -1.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(TenebraeAudioProcessorEditor)
 };

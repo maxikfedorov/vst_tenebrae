@@ -1,0 +1,677 @@
+#include "top_system_bar.h"
+
+#include "plugin_processor.h"
+#include "tenebrae_look_and_feel.h"
+
+#include <cmath>
+
+namespace tenebrae
+{
+namespace
+{
+using Lnf = TenebraeLookAndFeel;
+
+float dbToNorm(float db)
+{
+    const float t = juce::jlimit(0.0f, 1.0f, (db + 48.0f) / 48.0f);
+    return std::pow(t, 1.45f);
+}
+
+void drawChevron(juce::Graphics& g, juce::Rectangle<float> r, bool left, juce::Colour colour)
+{
+    const float cx = r.getCentreX(), cy = r.getCentreY(), w = r.getHeight() * 0.22f;
+    juce::Path p;
+    if (left)
+    {
+        p.startNewSubPath(cx + w * 0.55f, cy - w);
+        p.lineTo(cx - w * 0.55f, cy);
+        p.lineTo(cx + w * 0.55f, cy + w);
+    }
+    else
+    {
+        p.startNewSubPath(cx - w * 0.55f, cy - w);
+        p.lineTo(cx + w * 0.55f, cy);
+        p.lineTo(cx - w * 0.55f, cy + w);
+    }
+    g.setColour(colour);
+    g.strokePath(p, juce::PathStrokeType(1.5f, juce::PathStrokeType::curved,
+                                         juce::PathStrokeType::rounded));
+}
+} // namespace
+
+//==============================================================================
+MiniKnob::MiniKnob(juce::AudioProcessorValueTreeState& state, const juce::String& paramId,
+                   const juce::String& labelText, int decimalsToShow,
+                   const juce::String& suffixText, bool sign)
+    : apvts(state), id(paramId), label(labelText), suffix(suffixText),
+      decimals(decimalsToShow), showSign(sign),
+      attachment(*state.getParameter(paramId),
+                 [this](float v)
+                 {
+                     value = v;
+                     norm = param != nullptr ? param->convertTo0to1(v) : v;
+                     repaint();
+                 },
+                 state.undoManager)
+{
+    param = state.getParameter(paramId);
+    setMouseCursor(juce::MouseCursor::PointingHandCursor);
+    attachment.sendInitialUpdate();
+}
+
+juce::String MiniKnob::displayText() const
+{
+    float v = value;
+    if (decimals == 0)
+        v = std::round(v);
+    juce::String num(v, decimals);
+    if (showSign && v > 0.0f)
+        num = "+" + num;
+    return label + ": " + num + suffix;
+}
+
+void MiniKnob::paint(juce::Graphics& g)
+{
+    const auto r = getLocalBounds().toFloat();
+    const auto centre = juce::Point<float>(r.getCentreX(), r.getY() + r.getHeight() * 0.42f);
+    const float radius = juce::jmin(r.getWidth(), r.getHeight()) * 0.27f;
+    const float start = juce::degreesToRadians(-135.0f);
+    const float end = juce::degreesToRadians(135.0f);
+    const float angle = start + norm * (end - start);
+
+    juce::Path track;
+    track.addCentredArc(centre.x, centre.y, radius, radius, 0.0f, start, end, true);
+    g.setColour(juce::Colour(0xFF3A3020));
+    g.strokePath(track, juce::PathStrokeType(1.1f));
+
+    juce::Path val;
+    val.addCentredArc(centre.x, centre.y, radius, radius, 0.0f, start, angle, true);
+    g.setColour(Lnf::gold);
+    g.strokePath(val, juce::PathStrokeType(1.5f));
+
+    g.setColour(juce::Colour(0xFF14110D));
+    g.fillEllipse(juce::Rectangle<float>(radius * 1.1f, radius * 1.1f).withCentre(centre));
+    const auto tip = centre.getPointOnCircumference(radius * 0.55f, angle);
+    g.setColour(Lnf::cream);
+    g.drawLine({ centre, tip }, 1.2f);
+
+    g.setColour(Lnf::dim);
+    g.setFont(Lnf::boldFont(10.0f));
+    g.drawText(label, juce::Rectangle<float>(r.getX(), r.getBottom() - 13.0f,
+                                             r.getWidth(), 12.0f),
+               juce::Justification::centred, false);
+
+    if (hover || dragging)
+    {
+        const auto text = displayText();
+        const auto font = Lnf::boldFont(12.0f);
+        const float w = font.getStringWidthFloat(text) + 10.0f;
+        juce::Rectangle<float> box(w, 15.0f);
+        box.setCentre({ centre.x, r.getBottom() + 9.0f });
+        box = box.constrainedWithin(getParentComponent() != nullptr
+                                        ? getParentComponent()->getLocalBounds().toFloat()
+                                        : r);
+        g.setColour(juce::Colour(0xF0181510));
+        g.fillRoundedRectangle(box, 3.0f);
+        g.setColour(Lnf::gold.withAlpha(0.55f));
+        g.drawRoundedRectangle(box, 3.0f, 1.0f);
+        g.setColour(Lnf::cream);
+        g.setFont(font);
+        g.drawText(text, box, juce::Justification::centred, false);
+    }
+}
+
+void MiniKnob::setNorm(float newNorm, bool partOfGesture)
+{
+    if (param == nullptr)
+        return;
+    const float denorm = param->convertFrom0to1(juce::jlimit(0.0f, 1.0f, newNorm));
+    if (partOfGesture)
+        attachment.setValueAsPartOfGesture(denorm);
+    else
+        attachment.setValueAsCompleteGesture(denorm);
+}
+
+void MiniKnob::mouseDown(const juce::MouseEvent&)
+{
+    dragging = true;
+    dragStart = norm;
+    attachment.beginGesture();
+    repaint();
+}
+
+void MiniKnob::mouseDrag(const juce::MouseEvent& e)
+{
+    const float dy = (float) (e.getMouseDownY() - e.y);
+    setNorm(dragStart + dy / 130.0f, true);
+    repaint();
+}
+
+void MiniKnob::mouseUp(const juce::MouseEvent&)
+{
+    if (dragging)
+    {
+        dragging = false;
+        attachment.endGesture();
+        apvts.copyState();
+        repaint();
+    }
+}
+
+void MiniKnob::mouseDoubleClick(const juce::MouseEvent&)
+{
+    if (param != nullptr)
+    {
+        attachment.setValueAsCompleteGesture(param->getDefaultValue());
+        apvts.copyState();
+    }
+}
+
+void MiniKnob::mouseEnter(const juce::MouseEvent&) { hover = true; repaint(); }
+void MiniKnob::mouseExit(const juce::MouseEvent&) { hover = false; repaint(); }
+
+//==============================================================================
+class TopSystemBar::PresetBox : public juce::ComboBox
+{
+public:
+    PresetBox(TenebraeAudioProcessor& p, TopSystemBar& owner)
+        : processor(p), bar(owner)
+    {
+        setJustificationType(juce::Justification::centredLeft);
+        setColour(juce::ComboBox::backgroundColourId, juce::Colours::transparentBlack);
+        setColour(juce::ComboBox::outlineColourId, juce::Colours::transparentBlack);
+        setColour(juce::ComboBox::textColourId, Lnf::cream);
+        setColour(juce::ComboBox::arrowColourId, Lnf::gold);
+        setColour(juce::PopupMenu::backgroundColourId, juce::Colour(0xFF151311));
+        setColour(juce::PopupMenu::textColourId, Lnf::cream);
+        setColour(juce::PopupMenu::highlightedBackgroundColourId, juce::Colour(0xFF3A3020));
+        setTextWhenNothingSelected("Preset");
+        onChange = [this]
+        {
+            const int index = getSelectedItemIndex();
+            if (index >= 0)
+            {
+                processor.loadPreset(index);
+                if (bar.onStateChanged)
+                    bar.onStateChanged();
+            }
+        };
+    }
+
+    void refresh()
+    {
+        const auto names = processor.presets().names();
+        if (getNumItems() != names.size())
+        {
+            clear(juce::dontSendNotification);
+            addItemList(names, 1);
+        }
+        setSelectedItemIndex(processor.presets().currentIndex(), juce::dontSendNotification);
+    }
+
+private:
+    TenebraeAudioProcessor& processor;
+    TopSystemBar& bar;
+};
+
+//==============================================================================
+class TopSystemBar::BarButton : public juce::Button
+{
+public:
+    enum class Kind { Undo, Redo, ABA, Copy, ABB, Prev, Next, Save, Advanced, Lock, Menu };
+
+    BarButton(Kind k, const juce::String& text) : juce::Button(text), kind(k)
+    {
+        setMouseCursor(juce::MouseCursor::PointingHandCursor);
+    }
+
+    void setCache(SpriteMipCache* c) { cache = c; }
+    void setActive(bool a) { active = a; repaint(); }
+    bool isActiveVisual() const noexcept { return active; }
+    void setEnabledVisual(bool e) { enabledVisual = e; repaint(); }
+
+    void paintButton(juce::Graphics& g, bool highlighted, bool down) override
+    {
+        auto area = getLocalBounds().toFloat().reduced(0.5f);
+        const bool hot = highlighted || down;
+        const bool bare = kind == Kind::ABA || kind == Kind::ABB || kind == Kind::Copy;
+        const auto col = active ? Lnf::cream
+                                : (enabledVisual ? Lnf::gold : Lnf::gold.withAlpha(0.35f));
+
+        if (bare)
+        {
+            if (hot)
+            {
+                g.setColour(juce::Colour(0x22E8DCC8));
+                g.fillRoundedRectangle(area, 2.0f);
+            }
+        }
+        else
+        {
+            g.setColour(active ? juce::Colour(0xFF3A3020)
+                               : (hot ? juce::Colour(0xFF2A241C) : juce::Colour(0xFF1D1915)));
+            g.fillRoundedRectangle(area, 3.0f);
+            g.setColour(Lnf::gold.withAlpha(0.45f));
+            g.drawRoundedRectangle(area, 3.0f, 1.0f);
+        }
+
+        switch (kind)
+        {
+            case Kind::Undo:
+            case Kind::Redo:
+                drawIcon(g, kind == Kind::Undo ? "icon_undo.png" : "icon_redo.png", col);
+                break;
+            case Kind::Lock:
+                drawIcon(g, active ? "icon_lock_closed.png" : "icon_lock_open.png", col);
+                break;
+            case Kind::ABA:
+            case Kind::ABB:
+                g.setFont(Lnf::boldFont(juce::jmax(11.0f, (float) getHeight() * 0.48f)));
+                g.setColour(active ? Lnf::cream : Lnf::gold.withAlpha(0.85f));
+                g.drawText(kind == Kind::ABA ? "A" : "B", getLocalBounds(),
+                           juce::Justification::centred, false);
+                break;
+            case Kind::Copy:
+            {
+                const auto r = getLocalBounds().toFloat();
+                const float cx = r.getCentreX(), cy = r.getCentreY();
+                const float hh = r.getHeight() * 0.15f, hw = r.getWidth() * 0.30f;
+                juce::Path p;
+                p.startNewSubPath(cx - hw, cy - hh);
+                p.lineTo(cx + hw, cy);
+                p.lineTo(cx - hw, cy + hh);
+                g.setColour(col);
+                g.strokePath(p, juce::PathStrokeType(1.5f));
+                break;
+            }
+            case Kind::Prev:
+                drawChevron(g, getLocalBounds().toFloat(), true, col);
+                break;
+            case Kind::Next:
+                drawChevron(g, getLocalBounds().toFloat(), false, col);
+                break;
+            case Kind::Save:
+                g.setColour(col);
+                {
+                    auto body = getLocalBounds().toFloat();
+                    body = body.withSizeKeepingCentre(body.getWidth() * 0.52f,
+                                                      body.getHeight() * 0.58f);
+                    g.drawRoundedRectangle(body, 1.0f, 1.4f);
+                    g.fillRect(body.withHeight(body.getHeight() * 0.30f)
+                                   .translated(0.0f, body.getHeight() * 0.10f));
+                }
+                break;
+            case Kind::Advanced:
+                g.setColour(enabledVisual ? col : Lnf::gold.withAlpha(0.35f));
+                g.setFont(Lnf::boldFont(juce::jmax(10.5f, (float) getHeight() * 0.44f)));
+                g.drawText("ADVANCED", getLocalBounds().reduced(3, 0),
+                           juce::Justification::centred, false);
+                break;
+            case Kind::Menu:
+                g.setColour(col);
+                for (int i = -1; i <= 1; ++i)
+                    g.fillEllipse(juce::Rectangle<float>(2.6f, 2.6f)
+                                      .withCentre({ (float) getWidth() * 0.5f + (float) i * 5.2f,
+                                                    (float) getHeight() * 0.5f }));
+                break;
+        }
+    }
+
+private:
+    void drawIcon(juce::Graphics& g, const char* file, juce::Colour col)
+    {
+        juce::ignoreUnused(col);
+        if (cache == nullptr)
+            return;
+        const float target = (float) getHeight() * 0.72f;
+        const float psf = juce::jmax(1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
+        auto img = cache->get(file, target, psf, 2.0f);
+        if (! img.isValid())
+            img = cache->getSource(file);
+        if (! img.isValid())
+            return;
+        g.setColour(juce::Colours::white);
+        g.setOpacity(enabledVisual ? 1.0f : 0.40f);
+        g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+        g.drawImage(img, juce::Rectangle<float>((float) getWidth(), (float) getHeight())
+                             .withSizeKeepingCentre(target, target));
+        g.setOpacity(1.0f);
+    }
+
+    Kind kind;
+    SpriteMipCache* cache = nullptr;
+    bool active = false;
+    bool enabledVisual = true;
+};
+
+//==============================================================================
+TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, SpriteMipCache& c)
+    : processor(p), layout(l), mips(c)
+{
+    auto make = [this](BarButton::Kind kind, const juce::String& text)
+    {
+        auto* b = new BarButton(kind, text);
+        b->setCache(&mips);
+        buttons.add(b);
+        addAndMakeVisible(b);
+        return b;
+    };
+
+    undoBtn = make(BarButton::Kind::Undo, "Undo");
+    redoBtn = make(BarButton::Kind::Redo, "Redo");
+    abA = make(BarButton::Kind::ABA, "A");
+    abButton = make(BarButton::Kind::Copy, "Copy A to B");
+    abB = make(BarButton::Kind::ABB, "B");
+    auto* prev = make(BarButton::Kind::Prev, "Previous preset");
+    auto* next = make(BarButton::Kind::Next, "Next preset");
+    auto* save = make(BarButton::Kind::Save, "Save preset");
+    advancedBtn = make(BarButton::Kind::Advanced, "Advanced");
+    lockBtn = make(BarButton::Kind::Lock, "Mix lock");
+    auto* menu = make(BarButton::Kind::Menu, "Settings");
+
+    undoBtn->onClick = [this] { processor.undoManager().undo(); refreshState(); };
+    redoBtn->onClick = [this] { processor.undoManager().redo(); refreshState(); };
+    abA->onClick = [this] { if (processor.isShowingB()) processor.toggleAB(); refreshState(); };
+    abB->onClick = [this] { if (! processor.isShowingB()) processor.toggleAB(); refreshState(); };
+    abButton->onClick = [this] { processor.copyActiveSlotToOther(); refreshState(); };
+    prev->onClick = [this] { processor.loadPreviousPreset(); refreshState(); };
+    next->onClick = [this] { processor.loadNextPreset(); refreshState(); };
+    save->onClick = [this]
+    {
+        juce::Component::SafePointer<TopSystemBar> safe(this);
+        auto* aw = new juce::AlertWindow("Save preset", "Name for the user preset:",
+                                         juce::MessageBoxIconType::NoIcon);
+        aw->addTextEditor("name", processor.currentPresetName() + " Edit");
+        aw->addButton("Save", 1);
+        aw->addButton("Cancel", 0);
+        aw->enterModalState(true, juce::ModalCallbackFunction::create(
+            [safe, aw](int result)
+            {
+                if (result == 1 && safe != nullptr)
+                {
+                    const auto name = aw->getTextEditorContents("name");
+                    safe->processor.saveUserPreset(name);
+                    safe->refreshState();
+                }
+                delete aw;
+            }), false);
+    };
+    advancedBtn->onClick = [this]
+    {
+        juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::InfoIcon,
+                                               "Advanced",
+                                               "The 5-tab Advanced drawer arrives in Iteration 5B.");
+    };
+    advancedBtn->setTooltip("Advanced drawer: available in Iteration 5B");
+    lockBtn->onClick = [this]
+    {
+        processor.setMixLocked(! processor.isMixLocked());
+        refreshState();
+        if (onStateChanged) onStateChanged();
+    };
+    menu->onClick = [this] { showSettingsMenu(); };
+
+    undoBtn->setTooltip("Undo (Ctrl+Z)");
+    redoBtn->setTooltip("Redo (Ctrl+Shift+Z)");
+    abA->setTooltip("Compare slot A");
+    abB->setTooltip("Compare slot B");
+    abButton->setTooltip("Copy active slot to the other slot");
+    prev->setTooltip("Previous preset");
+    next->setTooltip("Next preset");
+    save->setTooltip("Save user preset");
+    lockBtn->setTooltip("Lock Mix across presets and A/B");
+    menu->setTooltip("Settings");
+
+    presetBox = std::make_unique<PresetBox>(processor, *this);
+    addAndMakeVisible(*presetBox);
+
+    mixKnob = std::make_unique<MiniKnob>(processor.parameters(), "SYS_MIX", "MIX", 0, "%", false);
+    outKnob = std::make_unique<MiniKnob>(processor.parameters(), "SYS_OUTPUT", "OUT", 1, " dB", true);
+    addAndMakeVisible(*mixKnob);
+    addAndMakeVisible(*outKnob);
+
+    lastMeterMs = juce::Time::getMillisecondCounterHiRes();
+    refreshState();
+    startTimerHz(20);
+}
+
+TopSystemBar::~TopSystemBar() = default;
+
+juce::Rectangle<float> TopSystemBar::scaled(const juce::String& id) const
+{
+    if (const auto* e = layout.findTopBar(id))
+        return e->rect * designScale;
+    return {};
+}
+
+void TopSystemBar::setDesignScale(float scale)
+{
+    designScale = scale;
+    resized();
+    repaint();
+}
+
+void TopSystemBar::resized()
+{
+    auto place = [this](juce::Component& c, const juce::String& id)
+    {
+        c.setBounds(scaled(id).toNearestInt());
+    };
+
+    place(*undoBtn, "undo");
+    place(*redoBtn, "redo");
+
+    const auto ab = scaled("ab");
+    const float cW = 11.0f * designScale;
+    const float aW = (ab.getWidth() - cW) * 0.5f;
+    abA->setBounds(juce::Rectangle<float>(ab.getX(), ab.getY(), aW, ab.getHeight()).toNearestInt());
+    abButton->setBounds(juce::Rectangle<float>(ab.getX() + aW, ab.getY(), cW, ab.getHeight()).toNearestInt());
+    abB->setBounds(juce::Rectangle<float>(ab.getX() + aW + cW, ab.getY(), aW, ab.getHeight()).toNearestInt());
+
+    place(*buttons[5], "preset_prev");
+    place(*presetBox, "preset_name");
+    place(*buttons[6], "preset_next");
+    place(*buttons[7], "save");
+    place(*buttons[8], "advanced");
+    place(*mixKnob, "mix");
+    place(*lockBtn, "mix_lock");
+    place(*outKnob, "out");
+    place(*buttons[10], "menu");
+}
+
+void TopSystemBar::refreshState()
+{
+    presetBox->refresh();
+    undoBtn->setEnabledVisual(processor.undoManager().canUndo());
+    redoBtn->setEnabledVisual(processor.undoManager().canRedo());
+    abA->setActive(! processor.isShowingB());
+    abB->setActive(processor.isShowingB());
+    lockBtn->setActive(processor.isMixLocked());
+    repaint();
+    if (onStateChanged) onStateChanged();
+}
+
+void TopSystemBar::setPresetNameOverrideForSnapshot(const juce::String& name)
+{
+    presetOverride = name;
+    if (presetBox != nullptr && name.isNotEmpty())
+        presetBox->setText(name, juce::dontSendNotification);
+    repaint();
+}
+
+void TopSystemBar::setLevels(float inDb, float outDb)
+{
+    const double now = juce::Time::getMillisecondCounterHiRes();
+    const float dt = (float) juce::jlimit(0.002, 0.2, (now - lastMeterMs) / 1000.0);
+    lastMeterMs = now;
+    const float attack = 1.0f - std::exp(-dt / 0.02f);
+    const float release = 1.0f - std::exp(-dt / 0.28f);
+
+    auto ballistics = [&](float& meter, float target)
+    {
+        target = juce::jlimit(-60.0f, 6.0f, target);
+        meter += (target - meter) * (target > meter ? attack : release);
+    };
+    ballistics(meterIn, inDb);
+    ballistics(meterOut, outDb);
+    holdIn = meterIn > holdIn ? meterIn : juce::jmax(meterIn, holdIn - 12.0f * dt);
+    holdOut = meterOut > holdOut ? meterOut : juce::jmax(meterOut, holdOut - 12.0f * dt);
+    repaint();
+}
+
+void TopSystemBar::snapMetersForSnapshot(float inDb, float outDb)
+{
+    meterIn = holdIn = inDb;
+    meterOut = holdOut = outDb;
+    lastMeterMs = juce::Time::getMillisecondCounterHiRes();
+    repaint();
+}
+
+void TopSystemBar::timerCallback()
+{
+    if (processor.isShowingB() != abB->isActiveVisual())
+        refreshState();
+    setLevels(processor.inputPeakDb(), processor.outputPeakDb());
+}
+
+void TopSystemBar::paint(juce::Graphics& g)
+{
+    const auto bounds = getLocalBounds().toFloat();
+    juce::ColourGradient bg(juce::Colour(0xFF151311), 0.0f, 0.0f,
+                             juce::Colour(0xFF100E0C), 0.0f, bounds.getBottom(), false);
+    g.setGradientFill(bg);
+    g.fillRect(bounds);
+    g.setColour(juce::Colour(0xFF8A6D3B));
+    g.fillRect(0.0f, bounds.getBottom() - 1.0f, bounds.getWidth(), 1.0f);
+
+    // Soft 12 px shadow under the bar.
+    for (int i = 0; i < juce::roundToInt(12.0f * designScale); ++i)
+    {
+        const float a = 0.55f * (1.0f - (float) i / juce::jmax(1.0f, 12.0f * designScale));
+        g.setColour(juce::Colours::black.withAlpha(a * 0.28f));
+        g.fillRect(0.0f, bounds.getBottom() + (float) i, bounds.getWidth(), 1.0f);
+    }
+
+    // A > B shared frame.
+    const auto ab = scaled("ab").reduced(0.5f);
+    g.setColour(Lnf::gold.withAlpha(0.55f));
+    g.drawRoundedRectangle(ab, 3.0f, 1.0f);
+
+    drawBrand(g);
+    drawMeters(g);
+}
+
+void TopSystemBar::drawBrand(juce::Graphics& g)
+{
+    const auto fed = scaled("fedorov_logo");
+    const auto ten = scaled("tenebrae_logo");
+    if (fed.isEmpty() || ten.isEmpty())
+        return;
+
+    auto small = Lnf::boldFont(juce::jmax(9.5f, 10.0f * designScale));
+    small.setExtraKerningFactor(0.16f);
+    g.setFont(small);
+    g.setColour(Lnf::dim);
+    g.drawText("FEDOROV", fed, juce::Justification::centredLeft, false);
+
+    auto title = Lnf::displayFont(juce::jmax(14.0f, 17.0f * designScale));
+    g.setFont(title);
+    g.setColour(Lnf::cream);
+    g.drawText("TENEBRAE", ten, juce::Justification::centredLeft, false);
+}
+
+void TopSystemBar::drawMeters(juce::Graphics& g)
+{
+    const auto inLabel = scaled("in_label");
+    const auto inBar = scaled("in_bar");
+    const auto outLabel = scaled("out_label");
+    const auto outBar = scaled("out_bar");
+    if (inBar.isEmpty() || outBar.isEmpty())
+        return;
+
+    auto drawRow = [&](juce::Rectangle<float> labelR, juce::Rectangle<float> barR,
+                       const char* label, float db, float hold)
+    {
+        g.setColour(Lnf::cream.withAlpha(0.92f));
+        g.setFont(Lnf::boldFont(juce::jmax(9.5f, 10.0f * designScale)));
+        g.drawText(label, labelR, juce::Justification::centredLeft, false);
+
+        g.setColour(juce::Colour(0xFF2A2118));
+        g.fillRoundedRectangle(barR, 1.5f);
+        const float fillW = barR.getWidth() * dbToNorm(db);
+        if (fillW > 0.5f)
+        {
+            juce::ColourGradient grad(juce::Colour(0xFF4A3A22), barR.getX(), barR.getY(),
+                                       juce::Colour(0xFFB8322A), barR.getRight(), barR.getY(), false);
+            grad.addColour(0.60, juce::Colour(0xFFC9A24B));
+            g.setGradientFill(grad);
+            g.fillRoundedRectangle(barR.withWidth(fillW), 1.5f);
+        }
+        const float hx = barR.getX() + barR.getWidth() * dbToNorm(hold);
+        g.setColour(Lnf::cream.withAlpha(0.95f));
+        g.fillRect(juce::Rectangle<float>(juce::jmax(1.5f, 2.0f * designScale), barR.getHeight())
+                       .withCentre({ hx, barR.getCentreY() }));
+        g.setColour(Lnf::gold.withAlpha(0.40f));
+        g.drawRoundedRectangle(barR, 1.5f, 0.8f);
+    };
+
+    drawRow(inLabel, inBar, "IN", meterIn, holdIn);
+    drawRow(outLabel, outBar, "OUT", meterOut, holdOut);
+}
+
+void TopSystemBar::drawMiniReadouts(juce::Graphics& g)
+{
+    juce::ignoreUnused(g);
+}
+
+void TopSystemBar::paintOverChildren(juce::Graphics& g)
+{
+    // Dirty star at the right edge of the preset field.
+    if (processor.isPresetDirty())
+    {
+        const auto r = scaled("preset_name");
+        g.setColour(Lnf::cream);
+        g.setFont(Lnf::boldFont(juce::jmax(13.0f, 15.0f * designScale)));
+        g.drawText("*", r.withTrimmedRight(2.0f).withWidth(14.0f * designScale),
+                   juce::Justification::centredRight, false);
+    }
+
+    // Snapshot/readout for MIX and OUT are drawn by the child MiniKnobs.
+    juce::ignoreUnused(copyFlashSnapshot);
+    drawMiniReadouts(g);
+}
+
+void TopSystemBar::showSettingsMenu()
+{
+    juce::PopupMenu scales;
+    const int current = processor.uiScalePercent();
+    for (const int pct : layout.uiScales)
+        scales.addItem("Scale " + juce::String(pct) + " %", true, pct == current,
+                       [this, pct] { if (onScaleRequested) onScaleRequested(pct); });
+
+    juce::PopupMenu menu;
+    menu.addSubMenu("UI Scale", scales);
+    menu.addItem("Tooltips", true, processor.tooltipsEnabled(),
+                 [this]
+                 {
+                     processor.setTooltipsEnabled(! processor.tooltipsEnabled());
+                     if (onTooltipsToggled) onTooltipsToggled(processor.tooltipsEnabled());
+                     if (onStateChanged) onStateChanged();
+                 });
+    menu.addItem("Reactive Artwork", true, processor.reactiveArtworkEnabled(),
+                 [this]
+                 {
+                     processor.setReactiveArtworkEnabled(! processor.reactiveArtworkEnabled());
+                     if (onStateChanged) onStateChanged();
+                 });
+    menu.addSeparator();
+    menu.addItem("Reset to Init", [this]
+    {
+        processor.presets().resetToInit();
+        refreshState();
+    });
+
+    menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(buttons[10])
+                            .withMinimumWidth(170));
+}
+} // namespace tenebrae

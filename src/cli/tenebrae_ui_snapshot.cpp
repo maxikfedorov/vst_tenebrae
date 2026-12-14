@@ -1,7 +1,8 @@
-// Offline 960x720 editor renderer for numeric UI audits (no vision model).
+// Offline editor renderer + UI self-test for numeric audits (no vision model).
 #include <juce_gui_basics/juce_gui_basics.h>
 
 #include "plugin_editor.h"
+#include "sprite_mip_cache.h"
 #include "plugin_processor.h"
 
 #include <cmath>
@@ -23,22 +24,126 @@ std::string jsonEscape(const std::string& s)
     }
     return out;
 }
+
+struct Options
+{
+    std::string out = "ui_snapshot.png";
+    std::string json;
+    std::string state;
+    std::string presetName;
+    float reactive = 0.0f;
+    int fuzz = -1;
+    int reg = -1;
+    int scale = 0;
+    int presetIndex = -1;
+    bool pressed = false;
+    bool selfTest = false;
+    bool cacheAudit = false;
+};
+
+bool writePng(juce::Image& image, const std::string& path)
+{
+    juce::File file(juce::File::getCurrentWorkingDirectory().getChildFile(juce::String(path)));
+    file.deleteFile();
+    juce::FileOutputStream stream(file);
+    if (! stream.openedOk())
+        return false;
+    juce::PNGImageFormat png;
+    if (! png.writeImageToStream(image, stream))
+        return false;
+    stream.flush();
+    return true;
+}
+
+int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
+{
+    using namespace tenebrae;
+    auto* tight = processor.parameters().getParameter("CORE_TIGHT");
+    auto* mix = processor.parameters().getParameter("SYS_MIX");
+    const float defaultTight = tight != nullptr ? tight->convertFrom0to1(tight->getValue()) : 0.0f;
+
+    // 1 gesture = 1 undo step, through the same ParameterAttachment path the
+    // custom knobs use.
+    juce::ParameterAttachment attachment(*tight, [](float) {}, &processor.undoManager());
+    attachment.beginGesture();
+    attachment.setValueAsPartOfGesture(73.0f);
+    attachment.endGesture();
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(700);
+    const float afterSet = tight->convertFrom0to1(tight->getValue());
+    processor.undoManager().undo();
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(700);
+    const float afterUndo = tight->convertFrom0to1(tight->getValue());
+    processor.undoManager().redo();
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(700);
+    const float afterRedo = tight->convertFrom0to1(tight->getValue());
+    const bool undoOk = std::abs(afterSet - 73.0f) < 0.01f
+                        && std::abs(afterUndo - defaultTight) < 0.01f
+                        && std::abs(afterRedo - 73.0f) < 0.01f;
+
+    // A/B round trip.
+    const float savedA = tight->convertFrom0to1(tight->getValue());
+    processor.toggleAB();  // shows B
+    const float bValue = tight->convertFrom0to1(tight->getValue());
+    processor.toggleAB();  // shows A again
+    const float backA = tight->convertFrom0to1(tight->getValue());
+    const bool abOk = std::abs(bValue - defaultTight) < 0.01f
+                      && std::abs(backA - savedA) < 0.01f;
+
+    // Mix lock survives a factory preset change.
+    processor.setMixLocked(true);
+    mix->setValueNotifyingHost(mix->convertTo0to1(42.0f));
+    const bool presetOk = processor.loadPreset(0);
+    const float lockedMix = mix->convertFrom0to1(mix->getValue());
+    const bool mixOk = presetOk && std::abs(lockedMix - 42.0f) < 0.01f;
+
+    // Factory preset contract.
+    const int presetCount = processor.presets().count();
+    const bool presetsOk = presetCount >= 14;
+
+    const bool pass = undoOk && abOk && mixOk && presetsOk;
+    std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"self-test\","
+              << "\"undo_redo\":" << (undoOk ? "true" : "false") << ","
+              << "\"ab_round_trip\":" << (abOk ? "true" : "false") << ","
+              << "\"mix_lock\":" << (mixOk ? "true" : "false") << ","
+              << "\"preset_count\":" << presetCount << ","
+              << "\"after_set\":" << afterSet << ","
+              << "\"after_undo\":" << afterUndo << ","
+              << "\"after_redo\":" << afterRedo << ","
+              << "\"default_tight\":" << defaultTight << ","
+              << "\"pass\":" << (pass ? "true" : "false") << "}" << std::endl;
+    return pass ? 0 : 1;
+}
 } // namespace
 
 int main(int argc, char** argv)
 {
-    std::string out = "ui_snapshot.png";
-    std::string json;
+    Options opt;
     for (int i = 1; i < argc; ++i)
     {
         const std::string a = argv[i];
-        if (a == "--out" && i + 1 < argc)
-            out = argv[++i];
-        else if (a == "--json" && i + 1 < argc)
-            json = argv[++i];
+        auto next = [&](std::string& target)
+        {
+            if (i + 1 < argc)
+                target = argv[++i];
+        };
+        if (a == "--out") next(opt.out);
+        else if (a == "--json") next(opt.json);
+        else if (a == "--state") next(opt.state);
+        else if (a == "--preset-name") next(opt.presetName);
+        else if (a == "--reactive" && i + 1 < argc) opt.reactive = std::stof(argv[++i]);
+        else if (a == "--fuzz" && i + 1 < argc) opt.fuzz = std::stoi(argv[++i]);
+        else if (a == "--register" && i + 1 < argc) opt.reg = std::stoi(argv[++i]);
+        else if (a == "--scale" && i + 1 < argc) opt.scale = std::stoi(argv[++i]);
+        else if (a == "--preset-index" && i + 1 < argc) opt.presetIndex = std::stoi(argv[++i]);
+        else if (a == "--pressed") opt.pressed = true;
+        else if (a == "--self-test") opt.selfTest = true;
+        else if (a == "--cache-audit") opt.cacheAudit = true;
         else if (a == "--help" || a == "-h")
         {
-            std::cout << "tenebrae_ui_snapshot [--out file.png] [--json file.json]" << std::endl;
+            std::cout << "tenebrae_ui_snapshot [--out file.png] [--json file.json] "
+                         "[--state v1|boil|eclipse|skull_peak] [--reactive 0..1] "
+                         "[--fuzz 0..2] [--register 0..2] [--scale 85..150] "
+                         "[--preset-index N] [--pressed] [--self-test]" << std::endl;
             return 0;
         }
     }
@@ -47,76 +152,127 @@ int main(int argc, char** argv)
     tenebrae::TenebraeAudioProcessor processor;
     processor.prepareToPlay(48000.0, 512);
 
+    if (opt.selfTest)
+        return runSelfTest(processor);
+
+    if (opt.cacheAudit)
+    {
+        tenebrae::SpriteMipCache cache;
+        cache.loadAll();
+        std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"cache-audit\",\"assets\":{";
+        bool first = true;
+        for (const char* name : { "pedal_body.png", "pedal_boil.jpg", "pedal_eclipse.jpg",
+                                  "pedal_skull.jpg", "knob_tenebrae.png" })
+        {
+            auto img = cache.get(name, 645.0f, 1.0f, 2.0f);
+            double sum = 0.0;
+            int n = 0;
+            if (img.isValid())
+            {
+                juce::Image::BitmapData bd(img, juce::Image::BitmapData::readOnly);
+                for (int y = 0; y < img.getHeight(); y += 4)
+                    for (int x = 0; x < img.getWidth(); x += 4)
+                    {
+                        const auto c = bd.getPixelColour(x, y);
+                        if (c.getAlpha() > 8)
+                        {
+                            sum += 255.0 * (0.2126 * c.getFloatRed() + 0.7152 * c.getFloatGreen()
+                                            + 0.0722 * c.getFloatBlue());
+                            ++n;
+                        }
+                    }
+            }
+            if (! first) std::cout << ",";
+            first = false;
+            std::cout << "\"" << name << "\":{\"valid\":" << (img.isValid() ? "true" : "false")
+                      << ",\"mean\":" << (n > 0 ? sum / n : 0.0) << ",\"w\":" << img.getWidth()
+                      << ",\"h\":" << img.getHeight() << "}";
+        }
+        std::cout << "}}" << std::endl;
+        return 0;
+    }
+
+    if (opt.presetIndex >= 0)
+        processor.loadPreset(opt.presetIndex);
+
     std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
-    if (!editor)
+    auto* ten = dynamic_cast<tenebrae::TenebraeAudioProcessorEditor*>(editor.get());
+    if (editor == nullptr || ten == nullptr)
     {
         std::cerr << "editor creation failed" << std::endl;
         return 2;
     }
-    editor->setSize(960, 720);
 
-    juce::Image image(juce::Image::RGB, 960, 720, true);
+    if (opt.scale > 0)
+        ten->setEditorScalePercent(opt.scale);
+    else
+        ten->setEditorScalePercent(100);
+    if (opt.fuzz >= 0)
+        ten->setSnapshotFuzz(opt.fuzz);
+    if (opt.reg >= 0)
+        ten->setSnapshotRegister(opt.reg);
+    if (opt.pressed)
+        ten->setSnapshotFootswitchPressed(true);
+    if (! opt.state.empty())
+        ten->setSnapshotState(juce::String(opt.state), opt.reactive);
+    if (! opt.presetName.empty())
+        ten->setSnapshotPresetName(juce::String(opt.presetName));
+    ten->setSnapshotMeters(-18.0f, -12.0f);
+
+    const int W = editor->getWidth();
+    const int H = editor->getHeight();
+    juce::Image image(juce::Image::RGB, W, H, true);
     {
         juce::Graphics g(image);
         editor->paintEntireComponent(g, true);
     }
 
-    juce::File file(juce::File::getCurrentWorkingDirectory().getChildFile(juce::String(out)));
-    file.deleteFile();
-    juce::FileOutputStream stream(file);
-    if (!stream.openedOk())
-    {
-        std::cerr << "cannot open output: " << out << std::endl;
-        return 2;
-    }
-    juce::PNGImageFormat png;
-    if (!png.writeImageToStream(image, stream))
+    if (! writePng(image, opt.out))
     {
         std::cerr << "PNG write failed" << std::endl;
         return 2;
     }
-    stream.flush();
 
-    double sum = 0.0;
-    double sumSq = 0.0;
-    double minLum = 255.0;
-    double maxLum = 0.0;
-    for (int y = 0; y < image.getHeight(); ++y)
-    {
-        for (int x = 0; x < image.getWidth(); ++x)
+    double sum = 0.0, sumSq = 0.0, minLum = 255.0, maxLum = 0.0;
+    for (int y = 0; y < H; ++y)
+        for (int x = 0; x < W; ++x)
         {
-            const auto colour = image.getPixelAt(x, y);
-            const double lum = 255.0 * (0.2126 * colour.getFloatRed() + 0.7152 * colour.getFloatGreen() +
-                                         0.0722 * colour.getFloatBlue());
+            const auto c = image.getPixelAt(x, y);
+            const double lum = 255.0 * (0.2126 * c.getFloatRed() + 0.7152 * c.getFloatGreen()
+                                         + 0.0722 * c.getFloatBlue());
             sum += lum;
             sumSq += lum * lum;
             minLum = std::min(minLum, lum);
             maxLum = std::max(maxLum, lum);
         }
-    }
-    const double pixels = 960.0 * 720.0;
+    const double pixels = (double) W * (double) H;
     const double mean = sum / pixels;
     const double stddev = std::sqrt(std::max(0.0, sumSq / pixels - mean * mean));
 
-    const std::string title = "TENEBRAE";
-    std::string result = "{";
-    result += "\"tool\":\"tenebrae_ui_snapshot\",";
-    result += "\"width\":960,\"height\":720,";
-    result += "\"resizable\":" + std::string(editor->isResizable() ? "true" : "false") + ",";
-    result += "\"pixel_mean\":" + std::to_string(mean) + ",";
-    result += "\"pixel_std\":" + std::to_string(stddev) + ",";
-    result += "\"min_luminance\":" + std::to_string(minLum) + ",";
-    result += "\"max_luminance\":" + std::to_string(maxLum) + ",";
-    result += "\"title\":\"" + jsonEscape(title) + "\",";
-    result += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.3.5 \xc2\xb7 Single-HIIR DSP") + "\",";
-    result += "\"fonts\":[\"EBGaramond12-Bold\",\"UISans-Regular\"],";
-    result += "\"pass\":" + std::string((stddev > 5.0 && image.getWidth() == 960 && image.getHeight() == 720) ? "true" : "false");
-    result += "}";
+    const std::string result = [&]()
+    {
+        std::string r = "{";
+        r += "\"tool\":\"tenebrae_ui_snapshot\",";
+        r += "\"width\":" + std::to_string(W) + ",\"height\":" + std::to_string(H) + ",";
+        r += "\"scale\":" + std::to_string(opt.scale > 0 ? opt.scale : 100) + ",";
+        r += "\"state\":\"" + jsonEscape(opt.state) + "\",";
+        r += "\"editor_state\":\"" + jsonEscape(ten->currentArtState().toStdString()) + "\",";
+        r += "\"resizable\":" + std::string(editor->isResizable() ? "true" : "false") + ",";
+        r += "\"pixel_mean\":" + std::to_string(mean) + ",";
+        r += "\"pixel_std\":" + std::to_string(stddev) + ",";
+        r += "\"min_luminance\":" + std::to_string(minLum) + ",";
+        r += "\"max_luminance\":" + std::to_string(maxLum) + ",";
+        r += "\"title\":\"" + jsonEscape(editor->getName().toStdString()) + "\",";
+        r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.4.0 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
+        r += "\"fonts\":[\"EBGaramond12-Bold\",\"UISans-Regular\",\"UISans-Bold\"],";
+        r += "\"pass\":";
+        r += (stddev > 5.0 && W >= 800 && H >= 600) ? "true" : "false";
+        r += "}";
+        return r;
+    }();
 
     std::cout << result << std::endl;
-    if (!json.empty())
-    {
-        std::ofstream(json) << result;
-    }
+    if (! opt.json.empty())
+        std::ofstream(opt.json) << result;
     return (stddev > 5.0) ? 0 : 1;
 }

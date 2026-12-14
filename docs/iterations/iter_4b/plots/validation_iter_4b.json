@@ -1,0 +1,332 @@
+{
+  "schema": "tenebrae.iter4b.validation/1",
+  "vision_used": false,
+  "pass": true,
+  "gate_count": 21,
+  "gates_passed": 21,
+  "gates": [
+    {
+      "id": "sse2_null_test_zero",
+      "pass": true
+    },
+    {
+      "id": "sse2_silence_lt_minus120",
+      "pass": true
+    },
+    {
+      "id": "sse2_hiir_phase_comb_lt_0p5",
+      "pass": true
+    },
+    {
+      "id": "sse2_dead_control_48_48",
+      "pass": true
+    },
+    {
+      "id": "sse2_multi_sr_block_25_25",
+      "pass": true
+    },
+    {
+      "id": "sse2_cpu_rtf_mono_lt_0p032",
+      "pass": true
+    },
+    {
+      "id": "sse2_cpu_rtf_dual_lt_0p07",
+      "pass": true
+    },
+    {
+      "id": "sse2_hibernation_ge_3x",
+      "pass": true
+    },
+    {
+      "id": "presets_14_load",
+      "pass": true
+    },
+    {
+      "id": "utf8_source_audit",
+      "pass": true
+    },
+    {
+      "id": "undo_redo_one_step",
+      "pass": true
+    },
+    {
+      "id": "ab_round_trip",
+      "pass": true
+    },
+    {
+      "id": "mix_lock_preserved",
+      "pass": true
+    },
+    {
+      "id": "first_frame_fonts",
+      "pass": true
+    },
+    {
+      "id": "four_states_distinct",
+      "pass": true
+    },
+    {
+      "id": "fuzz_positions_distinct",
+      "pass": true
+    },
+    {
+      "id": "register_positions_distinct",
+      "pass": true
+    },
+    {
+      "id": "footswitch_press_visible",
+      "pass": true
+    },
+    {
+      "id": "first_frame_all_scales",
+      "pass": true
+    },
+    {
+      "id": "assets_budget_le_4p2mb",
+      "pass": true
+    },
+    {
+      "id": "collages_numeric_nonblank",
+      "pass": true
+    }
+  ],
+  "dsp": {
+    "null_max_abs_diff": 0,
+    "silence_worst_db": -1000,
+    "hiir_comb_db": 0.056242,
+    "dead_control": 48,
+    "multi_sr_cases": 25,
+    "rtf_mono": 0.027794824,
+    "rtf_dual": 0.053618546,
+    "hibernation_speedup": 100.804475
+  },
+  "presets": {
+    "rows": [
+      {
+        "name": "Loathe Clank",
+        "peak_db": -7.36627221,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Loathe Clank Bright",
+        "peak_db": -4.80325758,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Fortin Tight",
+        "peak_db": -0.115910238,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Fortin Tight Extreme",
+        "peak_db": -0.100599574,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Bubbling Synth-Fuzz",
+        "peak_db": -4.03075039,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Bubbling Breakdown",
+        "peak_db": -7.16080129,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Sub-Weight Wall",
+        "peak_db": -6.34400547,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Sub-Weight Doom",
+        "peak_db": -5.21838307,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Metallic Wavefold",
+        "peak_db": -0.150193935,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Metallic Wavefold Lead",
+        "peak_db": -0.100650378,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Shoegaze Chords",
+        "peak_db": -1.30398467,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Shoegaze Cathedral",
+        "peak_db": -3.91103148,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "Singing Lead",
+        "peak_db": -5.13041854,
+        "non_finite": 0,
+        "pass": true
+      },
+      {
+        "name": "JCM800 Crusher",
+        "peak_db": -0.0999999046,
+        "non_finite": 0,
+        "pass": true
+      }
+    ],
+    "peaks": [
+      -7.36627221,
+      -4.80325758,
+      -0.115910238,
+      -0.100599574,
+      -4.03075039,
+      -7.16080129,
+      -6.34400547,
+      -5.21838307,
+      -0.150193935,
+      -0.100650378,
+      -1.30398467,
+      -3.91103148,
+      -5.13041854,
+      -0.0999999046
+    ]
+  },
+  "ui": {
+    "utf8_violations": [],
+    "self_test": {
+      "tool": "tenebrae_ui_snapshot",
+      "mode": "self-test",
+      "undo_redo": true,
+      "ab_round_trip": true,
+      "mix_lock": true,
+      "preset_count": 14,
+      "after_set": 73,
+      "after_undo": 50,
+      "after_redo": 73,
+      "default_tight": 50,
+      "pass": true
+    },
+    "state_diffs_body": [
+      8.7341,
+      5.7501,
+      2.3069
+    ],
+    "fuzz_diffs": [
+      0.102433,
+      0.136807
+    ],
+    "register_diffs": [
+      0.152339,
+      0.134263
+    ],
+    "footswitch_diff": 0.303613,
+    "scale_info": {
+      "85": {
+        "tool": "tenebrae_ui_snapshot",
+        "width": 816,
+        "height": 612,
+        "scale": 85,
+        "state": "eclipse",
+        "editor_state": "eclipse",
+        "resizable": false,
+        "pixel_mean": 36.857435,
+        "pixel_std": 36.52885,
+        "min_luminance": 0.0,
+        "max_luminance": 255.0,
+        "title": "TENEBRAE",
+        "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
+        "fonts": [
+          "EBGaramond12-Bold",
+          "UISans-Regular",
+          "UISans-Bold"
+        ],
+        "pass": true
+      },
+      "100": {
+        "tool": "tenebrae_ui_snapshot",
+        "width": 960,
+        "height": 720,
+        "scale": 100,
+        "state": "eclipse",
+        "editor_state": "eclipse",
+        "resizable": false,
+        "pixel_mean": 36.611631,
+        "pixel_std": 36.035696,
+        "min_luminance": 0.0,
+        "max_luminance": 255.0,
+        "title": "TENEBRAE",
+        "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
+        "fonts": [
+          "EBGaramond12-Bold",
+          "UISans-Regular",
+          "UISans-Bold"
+        ],
+        "pass": true
+      },
+      "150": {
+        "tool": "tenebrae_ui_snapshot",
+        "width": 1440,
+        "height": 1080,
+        "scale": 150,
+        "state": "eclipse",
+        "editor_state": "eclipse",
+        "resizable": false,
+        "pixel_mean": 36.221999,
+        "pixel_std": 35.220528,
+        "min_luminance": 0.0,
+        "max_luminance": 255.0,
+        "title": "TENEBRAE",
+        "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
+        "fonts": [
+          "EBGaramond12-Bold",
+          "UISans-Regular",
+          "UISans-Bold"
+        ],
+        "pass": true
+      }
+    },
+    "assets_bytes": 4168113,
+    "assets_mib": 3.975
+  },
+  "collages": {
+    "ui_4b_states_and_topbar.png": {
+      "size": [
+        3202513
+      ],
+      "pixels": [
+        1996,
+        1590
+      ],
+      "pixel_std": 35.479,
+      "unique_colours": 188985
+    },
+    "ui_4b_controls_and_scales.png": {
+      "size": [
+        1166775
+      ],
+      "pixels": [
+        1466,
+        1704
+      ],
+      "pixel_std": 32.973,
+      "unique_colours": 95338
+    }
+  },
+  "artifacts": {
+    "states_and_topbar": "docs/iterations/iter_4b/plots/ui_4b_states_and_topbar.png",
+    "controls_and_scales": "docs/iterations/iter_4b/plots/ui_4b_controls_and_scales.png"
+  }
+}

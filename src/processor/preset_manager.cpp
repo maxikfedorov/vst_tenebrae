@@ -1,0 +1,199 @@
+#include "preset_manager.h"
+
+#include "parameter_registry.h"
+
+#include <BinaryData.h>
+
+#include <cstring>
+
+namespace tenebrae
+{
+namespace
+{
+constexpr const char* kUserPrefix = "userPreset::";
+} // namespace
+
+PresetManager::PresetManager(juce::AudioProcessorValueTreeState& state,
+                             juce::PropertiesFile* properties)
+    : apvts(state), props(properties)
+{
+    load();
+}
+
+void PresetManager::load()
+{
+    presets.clear();
+    parseFactory(juce::String::fromUTF8(BinaryData::presets_4b_json,
+                                        (int) BinaryData::presets_4b_jsonSize));
+    loadUserPresets();
+}
+
+void PresetManager::parseFactory(const juce::String& json)
+{
+    juce::var root;
+    if (juce::JSON::parse(json, root).failed() || ! root.isObject())
+        return;
+
+    const auto* presetsVar = root.getProperty("presets", {}).getArray();
+    if (presetsVar == nullptr)
+        return;
+
+    for (const auto& p : *presetsVar)
+    {
+        Preset preset;
+        preset.factory = true;
+        preset.name = p.getProperty("name", {}).toString();
+        if (preset.name.isEmpty())
+            continue;
+        const auto snapshot = p.getProperty("snapshot", {});
+        if (auto* obj = snapshot.getDynamicObject())
+            for (const auto& prop : obj->getProperties())
+                preset.values[prop.name.toString()] = (float) (double) prop.value;
+        if (! preset.values.empty())
+            presets.push_back(std::move(preset));
+    }
+}
+
+void PresetManager::loadUserPresets()
+{
+    if (props == nullptr)
+        return;
+    const auto keys = props->getAllProperties().getAllKeys();
+    for (const auto& key : keys)
+    {
+        if (! key.startsWith(kUserPrefix))
+            continue;
+        juce::var parsed;
+        if (juce::JSON::parse(props->getValue(key), parsed).failed() || ! parsed.isObject())
+            continue;
+        Preset preset;
+        preset.name = key.substring((int) std::strlen(kUserPrefix));
+        preset.factory = false;
+        if (auto* obj = parsed.getDynamicObject())
+            for (const auto& prop : obj->getProperties())
+                preset.values[prop.name.toString()] = (float) (double) prop.value;
+        if (! preset.values.empty())
+            presets.push_back(std::move(preset));
+    }
+}
+
+juce::StringArray PresetManager::names() const
+{
+    juce::StringArray out;
+    for (const auto& p : presets)
+        out.add(p.name);
+    return out;
+}
+
+juce::String PresetManager::currentName() const
+{
+    if (current >= 0 && current < (int) presets.size())
+        return presets[(size_t) current].name;
+    return "Init";
+}
+
+void PresetManager::apply(const Preset& preset)
+{
+    for (const auto& spec : kParamSpecs)
+    {
+        const auto it = preset.values.find(juce::String(spec.id));
+        if (it == preset.values.end())
+            continue;
+        if (auto* parameter = apvts.getParameter(spec.id))
+        {
+            const float normalised = parameter->convertTo0to1(it->second);
+            parameter->setValueNotifyingHost(juce::jlimit(0.0f, 1.0f, normalised));
+        }
+    }
+}
+
+bool PresetManager::loadIndex(int index, bool preserveMix)
+{
+    if (index < 0 || index >= (int) presets.size())
+        return false;
+
+    const float mix = apvts.getRawParameterValue("SYS_MIX") != nullptr
+                          ? apvts.getRawParameterValue("SYS_MIX")->load()
+                          : 100.0f;
+
+    apply(presets[(size_t) index]);
+
+    if (preserveMix)
+        if (auto* parameter = apvts.getParameter("SYS_MIX"))
+            parameter->setValueNotifyingHost(parameter->convertTo0to1(mix));
+
+    current = index;
+    apvts.copyState();
+    return true;
+}
+
+bool PresetManager::loadPrevious(bool preserveMix)
+{
+    if (presets.empty())
+        return false;
+    const int next = (current <= 0 ? (int) presets.size() : current) - 1;
+    return loadIndex(next, preserveMix);
+}
+
+bool PresetManager::loadNext(bool preserveMix)
+{
+    if (presets.empty())
+        return false;
+    const int next = (current + 1) % (int) presets.size();
+    return loadIndex(next, preserveMix);
+}
+
+juce::String PresetManager::serialiseCurrent() const
+{
+    juce::DynamicObject::Ptr obj = new juce::DynamicObject();
+    for (const auto& spec : kParamSpecs)
+        if (auto* raw = apvts.getRawParameterValue(spec.id))
+            obj->setProperty(spec.id, raw->load());
+    return juce::JSON::toString(juce::var(obj.get()));
+}
+
+bool PresetManager::saveUserPreset(const juce::String& name)
+{
+    if (props == nullptr || name.trim().isEmpty())
+        return false;
+
+    const auto trimmed = name.trim();
+    props->setValue(juce::String(kUserPrefix) + trimmed, serialiseCurrent());
+    props->saveIfNeeded();
+
+    for (auto& p : presets)
+        if (! p.factory && p.name == trimmed)
+        {
+            juce::var parsed;
+            if (! juce::JSON::parse(serialiseCurrent(), parsed).failed())
+                if (auto* obj = parsed.getDynamicObject())
+                {
+                    p.values.clear();
+                    for (const auto& prop : obj->getProperties())
+                        p.values[prop.name.toString()] = (float) (double) prop.value;
+                }
+            return true;
+        }
+
+    Preset preset;
+    preset.name = trimmed;
+    preset.factory = false;
+    juce::var parsed;
+    if (! juce::JSON::parse(serialiseCurrent(), parsed).failed())
+        if (auto* obj = parsed.getDynamicObject())
+            for (const auto& prop : obj->getProperties())
+                preset.values[prop.name.toString()] = (float) (double) prop.value;
+    presets.push_back(std::move(preset));
+    current = (int) presets.size() - 1;
+    return true;
+}
+
+void PresetManager::resetToInit()
+{
+    for (const auto& spec : kParamSpecs)
+        if (auto* parameter = apvts.getParameter(spec.id))
+            parameter->setValueNotifyingHost(parameter->convertTo0to1(spec.defaultValue));
+    current = -1;
+    apvts.copyState();
+}
+} // namespace tenebrae

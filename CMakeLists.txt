@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Tenebrae VERSION 0.3.5 LANGUAGES C CXX)
+project(Tenebrae VERSION 0.4.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,7 +13,7 @@ endif()
 
 set(TENEBRAE_ARCH_FLAGS "")
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64" OR CMAKE_CROSSCOMPILING)
-    set(TENEBRAE_ARCH_FLAGS -O3 -fno-math-errno -ffp-contract=fast -march=x86-64-v3 -mfpmath=sse -msse2)
+    set(TENEBRAE_ARCH_FLAGS -O3 -fno-math-errno -ffp-contract=fast -mfpmath=sse -msse2)
 endif()
 
 if(CMAKE_CROSSCOMPILING)
@@ -56,15 +56,34 @@ target_include_directories(tenebrae_wavio PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/sr
 # ---------------------------------------------------------------------------
 # Embedded assets.
 # ---------------------------------------------------------------------------
-file(GLOB TENEBRAE_ASSET_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.ttf"
-     "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.png")
-juce_add_binary_data(TenebraeAssets SOURCES ${TENEBRAE_ASSET_FILES})
+file(GLOB TENEBRAE_ASSET_FILES CONFIGURE_DEPENDS
+     "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.ttf"
+     "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.png"
+     "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.jpg"
+     "${CMAKE_CURRENT_SOURCE_DIR}/assets/layout.json")
+juce_add_binary_data(TenebraeAssets SOURCES ${TENEBRAE_ASSET_FILES}
+     "${CMAKE_CURRENT_SOURCE_DIR}/docs/iterations/iter_4a/presets_4b.json")
 
 # ---------------------------------------------------------------------------
 # tenebrae_ui — look and feel and shared UI resources.
 # ---------------------------------------------------------------------------
-add_library(tenebrae_ui STATIC src/ui/tenebrae_look_and_feel.cpp)
-target_include_directories(tenebrae_ui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/ui")
+add_library(tenebrae_ui STATIC
+    src/ui/tenebrae_look_and_feel.cpp
+    src/ui/layout_loader.cpp
+    src/ui/sprite_mip_cache.cpp
+    src/ui/rotary_knob.cpp
+    src/ui/toggle_switch_3way.cpp
+    src/ui/footswitch_button.cpp
+    src/ui/glow_led.cpp
+    src/ui/top_system_bar.cpp
+    src/processor/preset_manager.cpp
+)
+target_include_directories(tenebrae_ui PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/ui"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/processor"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/dsp"
+    "${HIIR_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/external")
 target_link_libraries(tenebrae_ui
     PUBLIC TenebraeAssets
            juce::juce_gui_basics
@@ -160,6 +179,7 @@ if(NOT CMAKE_CROSSCOMPILING)
     add_executable(tenebrae_ui_snapshot src/cli/tenebrae_ui_snapshot.cpp)
     target_link_libraries(tenebrae_ui_snapshot PRIVATE TenebraePlugin juce::juce_audio_utils juce::juce_gui_extra)
     target_compile_options(tenebrae_ui_snapshot PRIVATE ${TENEBRAE_ARCH_FLAGS})
+    target_compile_definitions(tenebrae_ui_snapshot PRIVATE JUCE_MODAL_LOOPS_PERMITTED=1)
 
     # NAM is Linux-only and never linked into the plugin or Windows targets.
     if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND EXISTS "${NAM_DIR}/NAM/get_dsp.cpp")

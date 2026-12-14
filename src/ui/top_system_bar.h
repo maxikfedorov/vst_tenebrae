@@ -1,0 +1,102 @@
+#pragma once
+
+#include <juce_audio_processors/juce_audio_processors.h>
+
+#include "layout_loader.h"
+#include "sprite_mip_cache.h"
+
+namespace tenebrae
+{
+class TenebraeAudioProcessor;
+
+/** 28 px MIX / OUT mini knob with hover readout (no second TooltipWindow). */
+class MiniKnob : public juce::Component
+{
+public:
+    MiniKnob(juce::AudioProcessorValueTreeState&, const juce::String& paramId,
+             const juce::String& label, int decimals, const juce::String& suffix,
+             bool showSign);
+
+    void paint(juce::Graphics&) override;
+    void mouseDown(const juce::MouseEvent&) override;
+    void mouseDrag(const juce::MouseEvent&) override;
+    void mouseUp(const juce::MouseEvent&) override;
+    void mouseDoubleClick(const juce::MouseEvent&) override;
+    void mouseEnter(const juce::MouseEvent&) override;
+    void mouseExit(const juce::MouseEvent&) override;
+
+    bool active() const noexcept { return hover || dragging; }
+    juce::String displayText() const;
+
+private:
+    void setNorm(float, bool partOfGesture);
+    juce::AudioProcessorValueTreeState& apvts;
+    juce::RangedAudioParameter* param = nullptr;
+    juce::ParameterAttachment attachment;
+    juce::String id, label, suffix;
+    int decimals = 0;
+    bool showSign = false;
+    float norm = 0.0f, value = 0.0f, dragStart = 0.0f;
+    bool dragging = false, hover = false;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MiniKnob)
+};
+
+/** 960 x 48 Top System Bar, FEDOROV grid, TENEBRAE palette. */
+class TopSystemBar : public juce::Component, private juce::Timer
+{
+public:
+    TopSystemBar(TenebraeAudioProcessor&, const LayoutData&, SpriteMipCache&);
+    ~TopSystemBar() override;
+
+    void paint(juce::Graphics&) override;
+    void paintOverChildren(juce::Graphics&) override;
+    void resized() override;
+
+    void setDesignScale(float scale);
+    void refreshState();
+    void setLevels(float inDb, float outDb);
+    void snapMetersForSnapshot(float inDb, float outDb);
+    void setPresetNameOverrideForSnapshot(const juce::String& name);
+    void setCopyFlashForSnapshot(float progress) { copyFlashSnapshot = progress; repaint(); }
+
+    std::function<void()> onStateChanged;
+    std::function<void(int)> onScaleRequested;
+    std::function<void(bool)> onTooltipsToggled;
+
+private:
+    class BarButton;
+    class PresetBox;
+
+    juce::Rectangle<float> scaled(const juce::String& id) const;
+    void drawBrand(juce::Graphics&);
+    void drawMeters(juce::Graphics&);
+    void drawMiniReadouts(juce::Graphics&);
+    void showSettingsMenu();
+    void timerCallback() override;
+
+    TenebraeAudioProcessor& processor;
+    const LayoutData& layout;
+    SpriteMipCache& mips;
+
+    juce::OwnedArray<BarButton> buttons;
+    std::unique_ptr<PresetBox> presetBox;
+    std::unique_ptr<MiniKnob> mixKnob, outKnob;
+    BarButton* undoBtn = nullptr;
+    BarButton* redoBtn = nullptr;
+    BarButton* abA = nullptr;
+    BarButton* abButton = nullptr;
+    BarButton* abB = nullptr;
+    BarButton* lockBtn = nullptr;
+    BarButton* advancedBtn = nullptr;
+
+    float designScale = 1.0f;
+    float meterIn = -100.0f, meterOut = -100.0f;
+    float holdIn = -100.0f, holdOut = -100.0f;
+    double lastMeterMs = 0.0;
+    juce::String presetOverride;
+    float copyFlashSnapshot = -1.0f;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(TopSystemBar)
+};
+} // namespace tenebrae

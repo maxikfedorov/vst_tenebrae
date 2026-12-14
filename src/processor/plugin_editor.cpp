@@ -1,90 +1,445 @@
 #include "plugin_editor.h"
 
-#include "parameter_registry.h"
+#include "footswitch_button.h"
+#include "glow_led.h"
+#include "plugin_processor.h"
+#include "rotary_knob.h"
 #include "tenebrae_look_and_feel.h"
+#include "toggle_switch_3way.h"
+#include "top_system_bar.h"
+
+#include <cmath>
 
 namespace tenebrae
 {
+namespace
+{
+float smoothstep(float edge0, float edge1, float x)
+{
+    if (edge0 == edge1)
+        return x < edge0 ? 0.0f : 1.0f;
+    const float t = juce::jlimit(0.0f, 1.0f, (x - edge0) / (edge1 - edge0));
+    return t * t * (3.0f - 2.0f * t);
+}
+
+const char* stateName(const juce::String& s)
+{
+    if (s == "boil") return "BOIL";
+    if (s == "eclipse") return "ECLIPSE";
+    if (s == "skull_peak") return "SKULL PEAK";
+    return "V1";
+}
+} // namespace
 
 struct TenebraeAudioProcessorEditor::LookAndFeelHolder
 {
     TenebraeLookAndFeel lookAndFeel;
 };
 
-TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(juce::AudioProcessor& processor)
-    : juce::AudioProcessorEditor(processor)
+TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcessor& processor)
+    : juce::AudioProcessorEditor(processor), proc(processor), layout(LayoutData::instance())
 {
+    setName("TENEBRAE");
     lookAndFeel_ = std::make_unique<LookAndFeelHolder>();
     setLookAndFeel(&lookAndFeel_->lookAndFeel);
     setOpaque(true);
 
+    mips.loadAll();
+    jassert(mips.isLoaded());
+    if (! mips.isLoaded())
+        return;
+
+    buildGlowImages();
+
+    topBar = std::make_unique<TopSystemBar>(proc, layout, mips);
+    topBar->onStateChanged = [this] { repaint(); };
+    topBar->onTooltipsToggled = [this](bool enabled)
+    {
+        if (enabled)
+            tooltipWindow = std::make_unique<juce::TooltipWindow>(this, 700);
+        else
+            tooltipWindow.reset();
+    };
+    topBar->onScaleRequested = [this](int percent)
+    {
+        proc.setUiScalePercent(percent);
+        setEditorScalePercent(percent);
+    };
+    addAndMakeVisible(*topBar);
+
+    for (const auto& spec : layout.knobs)
+    {
+        auto* knob = new RotaryKnob(proc.parameters(), spec, mips);
+        knobs.add(knob);
+        addAndMakeVisible(knob);
+    }
+
+    fuzzKnob = std::make_unique<RotaryKnob>(proc.parameters(), layout.fuzz, mips);
+    addAndMakeVisible(*fuzzKnob);
+
+    toggle = std::make_unique<ToggleSwitch3Way>(proc.parameters(), layout.toggle, mips);
+    addAndMakeVisible(*toggle);
+
+    for (const auto& spec : layout.footswitches)
+    {
+        const bool latchAlways = spec.id == "CORE_CLANK_ON";
+        auto* fs = new FootswitchButton(proc.parameters(), spec, mips, latchAlways,
+                                        latchAlways ? juce::String() : juce::String("ADV_BOIL_LATCH"));
+        footswitches.add(fs);
+        addAndMakeVisible(fs);
+    }
+
+    for (const auto& spec : layout.leds)
+    {
+        auto* led = new GlowLed(spec);
+        leds.add(led);
+        addAndMakeVisible(led);
+    }
+
+    if (proc.tooltipsEnabled())
+        tooltipWindow = std::make_unique<juce::TooltipWindow>(this, 700);
+
+    proc.parameters().addParameterListener("CORE_BOIL_ON", this);
+    proc.parameters().addParameterListener("CORE_CLANK_ON", this);
+    proc.parameters().addParameterListener("CORE_FUZZ_MODE", this);
+    proc.parameters().addParameterListener("CORE_REGISTER", this);
+
+    refreshFromParameters();
+    fromState = targetState_ = computeTargetState();
+    fadeProgress = 1.0f;
+
+    setEditorScalePercent(proc.uiScalePercent());
+
     // JUCE 7 fixed-window contract (docs/runbooks/ui_juce7_hidpi_rules.md).
     setConstrainer(nullptr);
     setResizable(false, false);
-    setSize(960, 720);
-    jassert(!isResizable());
+    setSize(juce::roundToInt(960.0 * designScale), juce::roundToInt(720.0 * designScale));
+    jassert(! isResizable());
+
+    lastTimerMs = juce::Time::getMillisecondCounterHiRes();
+    startTimerHz(60);
 }
 
 TenebraeAudioProcessorEditor::~TenebraeAudioProcessorEditor()
 {
+    stopTimer();
+    proc.parameters().removeParameterListener("CORE_BOIL_ON", this);
+    proc.parameters().removeParameterListener("CORE_CLANK_ON", this);
+    proc.parameters().removeParameterListener("CORE_FUZZ_MODE", this);
+    proc.parameters().removeParameterListener("CORE_REGISTER", this);
     setLookAndFeel(nullptr);
+}
+
+void TenebraeAudioProcessorEditor::buildGlowImages()
+{
+    const auto body = mips.getSource("pedal_body.png");
+    if (! body.isValid())
+        return;
+
+    auto build = [&body](juce::Colour colour)
+    {
+        juce::Image out(juce::Image::ARGB, body.getWidth(), body.getHeight(), true);
+        juce::Image::BitmapData src(body, juce::Image::BitmapData::readOnly);
+        juce::Image::BitmapData dst(out, juce::Image::BitmapData::writeOnly);
+        for (int y = 0; y < out.getHeight(); ++y)
+            for (int x = 0; x < out.getWidth(); ++x)
+            {
+                const auto a = src.getPixelColour(x, y).getAlpha();
+                dst.setPixelColour(x, y, colour.withAlpha((juce::uint8) juce::jlimit(
+                    0, 36, juce::roundToInt(0.14f * 255.0f * (float) a / 255.0f))));
+            }
+        return out;
+    };
+    glowAmber = build(TenebraeLookAndFeel::amber);
+    glowOrange = build(TenebraeLookAndFeel::orange);
+    glowCrimson = build(TenebraeLookAndFeel::crimson);
+}
+
+juce::String TenebraeAudioProcessorEditor::computeTargetState() const
+{
+    const auto boilOn = proc.parameters().getRawParameterValue("CORE_BOIL_ON")->load() > 0.5f;
+    if (! boilOn)
+        return "v1";
+    const auto clankOn = proc.parameters().getRawParameterValue("CORE_CLANK_ON")->load() > 0.5f;
+    const int fuzz = juce::roundToInt(proc.parameters().getRawParameterValue("CORE_FUZZ_MODE")->load());
+    return (! clankOn && fuzz == 0) ? "boil" : "eclipse";
+}
+
+void TenebraeAudioProcessorEditor::refreshFromParameters()
+{
+    if (leds.size() >= 2)
+    {
+        leds[0]->setOn(proc.parameters().getRawParameterValue("CORE_CLANK_ON")->load() > 0.5f);
+        leds[1]->setOn(proc.parameters().getRawParameterValue("CORE_BOIL_ON")->load() > 0.5f);
+    }
+    if (toggle != nullptr)
+        toggle->snapAnimationToTarget();
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::parameterChanged(const juce::String&, float)
+{
+    refreshFromParameters();
+    if (forcedState.isEmpty())
+    {
+        const auto target = computeTargetState();
+        if (target != targetState_)
+        {
+            fromState = targetState_;
+            targetState_ = target;
+            fadeProgress = 0.0f;
+        }
+        if (! isTimerRunning())
+        {
+            lastTimerMs = juce::Time::getMillisecondCounterHiRes();
+            startTimerHz(60);
+        }
+    }
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::timerCallback()
+{
+    if (forcedState.isNotEmpty())
+    {
+        if (isTimerRunning())
+            stopTimer();
+        return;
+    }
+
+    const double now = juce::Time::getMillisecondCounterHiRes();
+    const float dt = (float) juce::jlimit(0.001, 0.1, (now - lastTimerMs) / 1000.0);
+    lastTimerMs = now;
+
+    const auto target = computeTargetState();
+    if (target != targetState_)
+    {
+        fromState = targetState_;
+        targetState_ = target;
+        fadeProgress = 0.0f;
+    }
+    if (fadeProgress < 1.0f)
+        fadeProgress = juce::jmin(1.0f, fadeProgress + dt / (layout.plateTransitionMs / 1000.0f));
+
+    const float rawDb = proc.reactiveLevelDb();
+    const float skullTarget = (proc.reactiveArtworkEnabled() && rawDb > layout.skullThresholdDb)
+                                  ? smoothstep(-24.0f, -8.0f, rawDb)
+                                  : 0.0f;
+    const float tau = skullTarget > smoothedReactive ? 0.035f : 0.180f;
+    smoothedReactive += (skullTarget - smoothedReactive) * (1.0f - std::exp(-dt / tau));
+
+    const bool settled = fadeProgress >= 1.0f && smoothedReactive < 1.0e-4f
+                         && std::abs(skullTarget) < 1.0e-4f;
+    if (settled)
+        stopTimer();
+    else
+        repaint();
 }
 
 void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
 {
-    using Lnf = TenebraeLookAndFeel;
-    const auto bounds = getLocalBounds();
-    g.fillAll(Lnf::background);
+    const float W = (float) getWidth(), H = (float) getHeight();
+    g.fillAll(TenebraeLookAndFeel::background);
 
-    // Top bar with the mandatory gold separator and soft shadow.
-    constexpr int topBar = 48;
-    g.setColour(juce::Colour(0xFF171512));
-    g.fillRect(0, 0, bounds.getWidth(), topBar);
-    g.setColour(Lnf::gold.withAlpha(0.85f));
-    g.fillRect(0, topBar - 1, bounds.getWidth(), 1);
-    g.setColour(juce::Colours::black.withAlpha(0.35f));
-    g.fillRect(0, topBar, bounds.getWidth(), 2);
+    const float psf = juce::jmax(1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
+    g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
 
-    g.setColour(Lnf::cream);
-    g.setFont(Lnf::displayFont(30.0f));
-    g.drawText("TENEBRAE", juce::Rectangle<int>(0, 6, bounds.getWidth(), 34), juce::Justification::centred);
-
-    g.setColour(Lnf::dim);
-    g.setFont(Lnf::uiFont(11.5f));
-    g.drawText("PRE-AMP DI SCULPTOR", juce::Rectangle<int>(0, 30, bounds.getWidth(), 14),
-               juce::Justification::centred);
-
-    // Skeleton faceplate placeholders: six sockets in the 3+3 layout.
-    const int centreY = 330;
-    const int startX = bounds.getWidth() / 2 - 300;
-    for (int i = 0; i < 6; ++i)
+    auto bg = mips.get(layout.plateStates.empty() ? "pedal_body.png" : "bg_tenebrae.jpg",
+                       W, psf, 1.0f);
+    if (bg.isValid())
     {
-        const int cx = startX + i * 120;
-        g.setColour(Lnf::gold.withAlpha(0.55f));
-        g.drawEllipse(static_cast<float>(cx - 34), static_cast<float>(centreY - 34), 68.0f, 68.0f, 1.5f);
-        g.setColour(Lnf::gold.withAlpha(0.18f));
-        g.fillEllipse(static_cast<float>(cx - 22), static_cast<float>(centreY - 22), 44.0f, 44.0f);
+        g.setColour(juce::Colours::white);
+        g.setOpacity(1.0f);
+        g.drawImage(bg, juce::Rectangle<float>(0.0f, 0.0f, W, H));
     }
 
-    g.setColour(Lnf::cream.withAlpha(0.92f));
-    g.setFont(Lnf::displayFont(22.0f));
-    g.drawText("SKELETON", juce::Rectangle<int>(0, 410, bounds.getWidth(), 30), juce::Justification::centred);
+    auto bodyRect = layout.bodyRect * designScale;
+    if (bodyRect.isEmpty())
+        return;
 
-    g.setColour(Lnf::dim);
-    g.setFont(Lnf::uiFont(12.0f));
-    juce::String status;
-    status << "v0.3.5  -  48 APVTS parameters  -  Single-HIIR DSP";
+    // Edge-only backlit glow: a slightly expanded tinted silhouette drawn
+    // behind the plate. The opaque body hides the interior completely, leaving
+    // only a thin halo outside the contour (max alpha 0.14).
+    const bool boilOn = proc.parameters().getRawParameterValue("CORE_BOIL_ON")->load() > 0.5f;
+    const bool clankOn = proc.parameters().getRawParameterValue("CORE_CLANK_ON")->load() > 0.5f;
+    const juce::String visualState = forcedState.isNotEmpty() ? forcedState : targetState_;
+    const juce::Image* glow = visualState == "eclipse" || visualState == "skull_peak"
+                                  ? &glowCrimson
+                              : visualState == "boil" ? &glowOrange
+                              : clankOn ? &glowAmber : nullptr;
+    if (glow != nullptr && glow->isValid())
+    {
+        auto gr = bodyRect.expanded(bodyRect.getWidth() * 0.012f, bodyRect.getHeight() * 0.012f);
+        g.setColour(juce::Colours::white);
+        g.setOpacity(1.0f);
+        g.drawImage(*glow, gr);
+    }
 
-    // Non-ASCII (the middle dot) goes through fromUTF8 exactly as the runbook
-    // requires; this string is built at runtime, not a raw narrow literal.
-    juce::String decorated;
-    decorated << juce::String::fromUTF8("TENEBRAE v0.3.5 \xc2\xb7 Skeleton \xc2\xb7 48 APVTS \xc2\xb7 HIIR 4x");
-    g.drawText(decorated, juce::Rectangle<int>(0, 452, bounds.getWidth(), 18), juce::Justification::centred);
-    g.setColour(Lnf::dim.withAlpha(0.6f));
-    g.drawText(status, juce::Rectangle<int>(0, 474, bounds.getWidth(), 18), juce::Justification::centred);
+    auto plateImage = [&](const juce::String& state)
+    {
+        const juce::String asset = state == "boil" ? "pedal_boil.jpg"
+                                  : state == "eclipse" ? "pedal_eclipse.jpg"
+                                  : state == "skull_peak" ? "pedal_skull.jpg"
+                                  : "pedal_body.png";
+        auto image = mips.get(asset, bodyRect.getWidth(), psf, 2.0f);
+        if (! image.isValid())
+            image = mips.getSource(asset);
+        return image;
+    };
 
-    g.setColour(Lnf::gold.withAlpha(0.30f));
-    g.drawRect(bounds.reduced(18), 1);
+    auto drawPlate = [&](const juce::String& state, float alpha)
+    {
+        if (alpha <= 0.001f)
+            return;
+        auto image = plateImage(state);
+        if (! image.isValid())
+            return;
+        g.setColour(juce::Colours::white);
+        g.setOpacity(alpha);
+        g.drawImage(image, bodyRect);
+        g.setOpacity(1.0f);
+    };
+
+    drawPlate(fromState, 1.0f);
+    if (targetState_ != fromState)
+        drawPlate(targetState_, fadeProgress);
+
+    const float reactive = forcedState.isNotEmpty() && forcedReactive01 >= 0.0f
+                               ? forcedReactive01
+                               : (proc.reactiveArtworkEnabled() ? smoothedReactive : 0.0f);
+    const bool boilVisual = forcedState.isNotEmpty() ? forcedState != "v1" : boilOn;
+    if (boilVisual && reactive > 0.001f)
+        drawPlate("skull_peak", reactive);
+
+    // Snapshot-only diagnostic caption in the empty lower air? No: keep the
+    // plate clean. The state is reported numerically by tenebrae_ui_snapshot.
+    juce::ignoreUnused(stateName(targetState_));
 }
 
+void TenebraeAudioProcessorEditor::resized()
+{
+    designScale = juce::jmax(0.5f, (float) getWidth() / 960.0f);
+    applyLayout();
+}
+
+void TenebraeAudioProcessorEditor::applyLayout()
+{
+    const float s = designScale;
+    if (topBar != nullptr)
+    {
+        topBar->setDesignScale(s);
+        topBar->setBounds(0, 0, getWidth(), juce::roundToInt(48.0f * s));
+    }
+
+    for (int i = 0; i < knobs.size() && i < (int) layout.knobs.size(); ++i)
+    {
+        const auto& spec = layout.knobs[(size_t) i];
+        const float d = spec.spriteSize * s;
+        const float cx = spec.center.x * s, cy = spec.center.y * s;
+        knobs[i]->setDesignScale(s);
+        knobs[i]->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
+                            juce::roundToInt(d), juce::roundToInt(d));
+    }
+
+    if (fuzzKnob != nullptr)
+    {
+        const float d = layout.fuzz.spriteSize * s;
+        const float cx = layout.fuzz.center.x * s, cy = layout.fuzz.center.y * s;
+        fuzzKnob->setDesignScale(s);
+        fuzzKnob->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
+                            juce::roundToInt(d), juce::roundToInt(d));
+    }
+
+    if (toggle != nullptr)
+    {
+        float left = layout.toggle.center.x - layout.toggle.leverSize * 0.5f;
+        float top = layout.toggle.center.y - layout.toggle.leverSize * 0.5f;
+        float right = left + layout.toggle.leverSize;
+        float bottom = top + layout.toggle.leverSize;
+        for (const auto& [name, r] : layout.toggle.labelHitboxes)
+        {
+            juce::ignoreUnused(name);
+            right = juce::jmax(right, r.getRight());
+            bottom = juce::jmax(bottom, r.getBottom());
+        }
+        toggle->setDesignScale(s);
+        toggle->setBounds(juce::roundToInt(left * s), juce::roundToInt(top * s),
+                          juce::roundToInt((right - left) * s), juce::roundToInt((bottom - top) * s));
+    }
+
+    for (int i = 0; i < footswitches.size() && i < (int) layout.footswitches.size(); ++i)
+    {
+        const auto& spec = layout.footswitches[(size_t) i];
+        const float d = spec.spriteSize * s;
+        const float cx = spec.center.x * s, cy = spec.center.y * s;
+        footswitches[i]->setDesignScale(s);
+        footswitches[i]->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
+                                   juce::roundToInt(d), juce::roundToInt(d));
+    }
+
+    for (int i = 0; i < leds.size() && i < (int) layout.leds.size(); ++i)
+    {
+        const auto& spec = layout.leds[(size_t) i];
+        const float d = 2.0f * spec.glowZeroRadius * s;
+        const float cx = spec.center.x * s, cy = spec.center.y * s;
+        leds[i]->setDesignScale(s);
+        leds[i]->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
+                           juce::roundToInt(d), juce::roundToInt(d));
+    }
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotState(const juce::String& state, float reactive01)
+{
+    stopTimer();
+    forcedState = state;
+    forcedReactive01 = juce::jlimit(0.0f, 1.0f, reactive01);
+    fromState = targetState_ = state;
+    fadeProgress = 1.0f;
+    smoothedReactive = forcedReactive01;
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotFuzz(int index)
+{
+    if (auto* p = proc.parameters().getParameter("CORE_FUZZ_MODE"))
+        p->setValueNotifyingHost(p->convertTo0to1((float) juce::jlimit(0, 2, index)));
+    if (fuzzKnob != nullptr)
+        fuzzKnob->repaint();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotRegister(int index)
+{
+    if (auto* p = proc.parameters().getParameter("CORE_REGISTER"))
+        p->setValueNotifyingHost(p->convertTo0to1((float) juce::jlimit(0, 2, index)));
+    if (toggle != nullptr)
+        toggle->snapAnimationToTarget();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotFootswitchPressed(bool pressed)
+{
+    for (auto* fs : footswitches)
+        fs->setPressedForSnapshot(pressed);
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotPresetName(const juce::String& name)
+{
+    if (topBar != nullptr)
+        topBar->setPresetNameOverrideForSnapshot(name);
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotMeters(float inDb, float outDb)
+{
+    if (topBar != nullptr)
+        topBar->snapMetersForSnapshot(inDb, outDb);
+}
+
+void TenebraeAudioProcessorEditor::setEditorScalePercent(int percent)
+{
+    const float p = juce::jlimit(85, 150, percent) / 100.0f;
+    const int w = juce::roundToInt(960.0f * p);
+    const int h = juce::roundToInt(720.0f * p);
+    setSize(w, h);
+    resized();
+    jassert(! isResizable());
+}
 } // namespace tenebrae

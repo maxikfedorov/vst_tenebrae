@@ -8,6 +8,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ### Added
 
+- Iteration 4B — build rollback from AVX2 to strict SSE2 (`-O3 -fno-math-errno -ffp-contract=fast -mfpmath=sse -msse2`), project version `0.4.0`; CMake now embeds `assets/*.jpg`, `assets/layout.json` and `presets_4b.json` into `TenebraeAssets`.
+- Iteration 4B — live JUCE faceplate: `SpriteMipCache` (synchronous full-plate alpha masks), `LayoutData`, 3-layer knobs, discrete `FUZZ MODE`, `REGISTER` spring lever, variant-A footswitches with momentary/latch, amber/ruby LEDs and full 4-stage crossfade with edge-only glow and audio-reactive skull.
+- Iteration 4B — Top System Bar: FEDOROV/TENEBRAE, Undo/Redo, A/B snapshots, 14 factory presets + user presets in `PropertiesFile`, Save, inactive ADVANCED status, MIX + Mix Lock, OUT, IN/OUT meters, UI scale `85/100/115/130/150%`, Tooltips and Reactive Artwork flags.
+- Iteration 4B — `tenebrae_ui_snapshot` state/fuzz/register/scale/pressed render flags and `--self-test` for Undo/Redo, A/B and Mix Lock.
+- Iteration 4B — `src/scripts/validate_iter_4b.py`: `21/21` gates, `14/14` presets, SSE2 CPU `RTF 0.0287` mono / `0.0537` dual, hibernation `>100x`, two UI collages in `docs/iterations/iter_4b/plots/`.
 - Iteration 4A — reproducible CV pipeline `src/scripts/calibrate_assets.py` (no vision model): cleaned `pedal_body.png` `1054×972`, three **full-plate** variants `pedal_boil/eclipse/skull.jpg` `1054×972` q86 (sub-pixel registration residual `0.046 px`, same crop, clipped by the body alpha) and `assets/layout.json`.
 - Iteration 4A — 3-layer black knob: `knob_tenebrae.png` `512×512`, RANSAC-style circle fit, marker angle error `0.2553°`, centre offset `0.5306 px`, soft angular light equalisation (skew `30.334 → 24.667`), static specular Layer 3 contract.
 - Iteration 4A — measured hardware fit and `960×720` layout: body `644.951×595.000` with `38.5 px` air above/below, 6 knobs `Ø72.110 px` (min gap `24.321 px`, −5% vs first `4A-fix`), `REGISTER` native nut `Ø46.033 px` + lever, `FUZZ MODE` dots `-34.055/+0.260/+34.175°` (asymmetry `0.12°`), footswitch variant A `Ø56.052 px`, LED `R_bounds=45.543 px`, Top Bar `13.681:1`, Advanced drawer `y=304`.
