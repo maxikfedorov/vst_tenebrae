@@ -34,6 +34,13 @@ public:
         presetValueProvider = std::move(provider);
     }
     void snapAnimationToTarget();
+    void setMidiVisualState(bool mapped, bool learning)
+    {
+        midiMapped = mapped;
+        midiLearning = learning;
+        repaint();
+    }
+    std::function<void(const juce::String&)> onContextMenu;
     juce::Point<float> nutCentreLocal() const;
 
 private:
@@ -55,6 +62,8 @@ private:
     float transitionT = 1.0f;
     bool transitioning = false;
     bool ready = false;
+    bool midiMapped = false;
+    bool midiLearning = false;
     float designScale = 1.0f;
     std::function<bool(const juce::String&, float&)> presetValueProvider;
 

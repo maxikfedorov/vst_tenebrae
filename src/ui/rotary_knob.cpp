@@ -122,6 +122,21 @@ void RotaryKnob::paint(juce::Graphics& g)
         g.drawEllipse(juce::Rectangle<float>(d * outlineScale, d * outlineScale)
                           .withCentre(centre), outlineThickness);
     }
+    if (midiLearning)
+    {
+        g.setColour(TenebraeLookAndFeel::amber.withAlpha(0.95f));
+        g.drawEllipse(juce::Rectangle<float>(d * 1.16f, d * 1.16f).withCentre(centre), 2.0f);
+        g.setColour(TenebraeLookAndFeel::amber);
+        g.setFont(TenebraeLookAndFeel::boldFont(10.0f));
+        g.drawText("LEARN", getLocalBounds().removeFromTop(juce::roundToInt(12.0f * s)),
+                   juce::Justification::centred, false);
+    }
+    if (midiMapped)
+    {
+        g.setColour(juce::Colour(0xFFE54640));
+        g.fillEllipse(juce::Rectangle<float>(4.0f * s, 4.0f * s)
+                          .withCentre({ (float) getWidth() - 7.0f * s, 7.0f * s }));
+    }
 }
 
 void RotaryKnob::paintSpecular(juce::Graphics& g, juce::Point<float> centre, float diameter) const
@@ -203,8 +218,14 @@ void RotaryKnob::setDiscreteIndex(int index, bool complete)
     repaint();
 }
 
-void RotaryKnob::mouseDown(const juce::MouseEvent&)
+void RotaryKnob::mouseDown(const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu())
+    {
+        if (onContextMenu)
+            onContextMenu(paramId);
+        return;
+    }
     dragging = true;
     movedDuringDrag = false;
     fineDrag = false;

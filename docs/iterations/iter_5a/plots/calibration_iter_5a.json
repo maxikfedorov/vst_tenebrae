@@ -255,13 +255,13 @@
   "assets_budget": {
     "groups_bytes": {
       "fonts": 150736,
-      "json": 67400,
+      "json": 39073,
       "codex": 273790,
       "about_banner": 83657,
       "legacy_raster": 4216018
     },
-    "total_bytes": 4791601,
-    "total_mib": 4.5696,
+    "total_bytes": 4763274,
+    "total_mib": 4.5426,
     "limit_mib": 4.65,
     "pass": true
   },

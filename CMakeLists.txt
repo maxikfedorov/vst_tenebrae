@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Tenebrae VERSION 0.4.0 LANGUAGES C CXX)
+project(Tenebrae VERSION 0.5.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -60,7 +60,8 @@ file(GLOB TENEBRAE_ASSET_FILES CONFIGURE_DEPENDS
      "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.ttf"
      "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.png"
      "${CMAKE_CURRENT_SOURCE_DIR}/assets/*.jpg"
-     "${CMAKE_CURRENT_SOURCE_DIR}/assets/layout.json")
+     "${CMAKE_CURRENT_SOURCE_DIR}/assets/layout.json"
+     "${CMAKE_CURRENT_SOURCE_DIR}/assets/advanced_layout.json")
 juce_add_binary_data(TenebraeAssets SOURCES ${TENEBRAE_ASSET_FILES}
      "${CMAKE_CURRENT_SOURCE_DIR}/docs/iterations/iter_4a/presets_4b.json")
 
@@ -76,6 +77,12 @@ add_library(tenebrae_ui STATIC
     src/ui/footswitch_button.cpp
     src/ui/glow_led.cpp
     src/ui/top_system_bar.cpp
+    src/ui/advanced_layout.cpp
+    src/ui/spotlight_overlay.cpp
+    src/ui/adv_controls.cpp
+    src/ui/advanced_drawer.cpp
+    src/ui/about_overlay.cpp
+    src/processor/midi_cc_router.cpp
     src/processor/preset_manager.cpp
 )
 target_include_directories(tenebrae_ui PUBLIC
@@ -91,6 +98,7 @@ target_link_libraries(tenebrae_ui
            juce::juce_audio_processors
 )
 target_compile_definitions(tenebrae_ui PUBLIC
+    JUCE_MODAL_LOOPS_PERMITTED=1
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
@@ -131,7 +139,7 @@ juce_add_plugin(Tenebrae
     COMPANY_NAME "FEDOROV"
     BUNDLE_ID "com.fedorov.tenebrae"
     IS_SYNTH FALSE
-    NEEDS_MIDI_INPUT FALSE
+    NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE

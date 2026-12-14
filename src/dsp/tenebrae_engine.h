@@ -60,6 +60,7 @@ public:
     ClankStage& clankForTest() noexcept { return clank_; }
     BoilStage& boilForTest() noexcept { return boil_; }
     RegisterBrain& brainForTest() noexcept { return brain_; }
+    const RegisterTelemetry& registerTelemetry() const noexcept { return brain_.telemetry(); }
     AmpInterface& ampForTest() noexcept { return amp_; }
 
     // Validation-only switches for the 3C A/B probes.

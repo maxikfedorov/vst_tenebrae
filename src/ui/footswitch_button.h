@@ -38,6 +38,13 @@ public:
     }
     void setPressedForSnapshot(bool pressed);
     void snapAnimationToTarget();
+    void setMidiVisualState(bool mapped, bool learning)
+    {
+        midiMapped = mapped;
+        midiLearning = learning;
+        repaint();
+    }
+    std::function<void(const juce::String&)> onContextMenu;
 
 private:
     bool latchMode() const;
@@ -58,6 +65,8 @@ private:
     bool snapshotPressed = false;
     bool snapshotMode = false;
     bool gestureOpen = false;
+    bool midiMapped = false;
+    bool midiLearning = false;
     float press = 0.0f;
     float targetPress = 0.0f;
     double lastMs = 0.0;

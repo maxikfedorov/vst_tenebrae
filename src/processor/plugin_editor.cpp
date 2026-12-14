@@ -1,11 +1,16 @@
 #include "plugin_editor.h"
 
+#include "about_overlay.h"
+#include "advanced_drawer.h"
+#include "advanced_layout.h"
 #include "footswitch_button.h"
 #include "glow_led.h"
 #include "plugin_processor.h"
 #include "rotary_knob.h"
 #include "tenebrae_look_and_feel.h"
 #include "toggle_switch_3way.h"
+#include "midi_cc_router.h"
+#include "spotlight_overlay.h"
 #include "top_system_bar.h"
 
 #include <cmath>
@@ -122,11 +127,35 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
 
     topBar = std::make_unique<TopSystemBar>(proc, layout, mips);
     topBar->onStateChanged = [this] { repaint(); };
-    topBar->onReactiveWake = [this] { ensureArtworkAnimation(); };
+    topBar->onReactiveWake = [this]
+    {
+        ensureArtworkAnimation();
+        if (drawer != nullptr)
+            drawer->audioActivityTick();
+    };
+    topBar->onBrandClicked = [this]
+    {
+        if (aboutOverlay != nullptr)
+        {
+            if (aboutOverlay->isOpen())
+                aboutOverlay->close();
+            else
+                aboutOverlay->open();
+        }
+    };
+    topBar->onAdvancedClicked = [this]
+    {
+        if (drawer != nullptr)
+            drawer->toggle();
+    };
+    topBar->onMidiContextMenu = [this](const juce::String& id) { showMidiContextMenu(id); };
     topBar->onTooltipsToggled = [this](bool enabled)
     {
         if (enabled)
+        {
             tooltipWindow = std::make_unique<juce::TooltipWindow>(this, 700);
+            tooltipWindow->setOpaque(false);
+        }
         else
             tooltipWindow.reset();
     };
@@ -166,6 +195,20 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
         addAndMakeVisible(led);
     }
 
+    spotlightOverlay = std::make_unique<SpotlightOverlay>(AdvancedLayoutData::instance());
+    addAndMakeVisible(*spotlightOverlay);
+    spotlightOverlay->setVisible(false);
+
+    drawer = std::make_unique<AdvancedDrawer>(proc, proc.midiCcRouter(), mips);
+    addAndMakeVisible(*drawer);
+    drawer->setVisible(false);
+    drawer->onOpenStateChanged = [this] { updateDrawerVisibilityState(); };
+
+    aboutOverlay = std::make_unique<AboutOverlay>(mips);
+    addAndMakeVisible(*aboutOverlay);
+    aboutOverlay->setVisible(false);
+    aboutOverlay->onDismiss = [this] { repaint(); };
+
     readoutOverlay = std::make_unique<KnobReadoutOverlay>();
     addAndMakeVisible(*readoutOverlay);
     readoutOverlay->hideReadout();
@@ -185,8 +228,25 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
     for (auto* fs : footswitches)
         fs->setPresetValueProvider(presetProvider);
 
+    auto contextMenu = [this](const juce::String& id) { showMidiContextMenu(id); };
+    for (auto* knob : knobs)
+        knob->onContextMenu = contextMenu;
+    if (fuzzKnob != nullptr)
+        fuzzKnob->onContextMenu = contextMenu;
+    if (toggle != nullptr)
+        toggle->onContextMenu = contextMenu;
+    for (auto* fs : footswitches)
+        fs->onContextMenu = contextMenu;
+
+    proc.midiCcRouter().onChanged = [this] { refreshMidiVisuals(); };
+    refreshMidiVisuals();
+    setWantsKeyboardFocus(true);
+
     if (proc.tooltipsEnabled())
+    {
         tooltipWindow = std::make_unique<juce::TooltipWindow>(this, 700);
+        tooltipWindow->setOpaque(false);
+    }
 
     proc.parameters().addParameterListener("CORE_BOIL_ON", this);
     proc.parameters().addParameterListener("CORE_CLANK_ON", this);
@@ -212,6 +272,7 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
 TenebraeAudioProcessorEditor::~TenebraeAudioProcessorEditor()
 {
     stopTimer();
+    proc.midiCcRouter().onChanged = nullptr;
     proc.parameters().removeParameterListener("CORE_BOIL_ON", this);
     proc.parameters().removeParameterListener("CORE_CLANK_ON", this);
     proc.parameters().removeParameterListener("CORE_FUZZ_MODE", this);
@@ -439,6 +500,18 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     // Snapshot-only diagnostic caption in the empty lower air? No: keep the
     // plate clean. The state is reported numerically by tenebrae_ui_snapshot.
     juce::ignoreUnused(stateName(targetState_));
+
+    if (drawer != nullptr && drawer->visibilityProgress() > 0.001f)
+    {
+        const float p = drawer->visibilityProgress();
+        for (int i = 0; i < 10; ++i)
+        {
+            const float a = 0.45f * p * std::pow((10.0f - (float) i) / 10.0f, 1.5f);
+            g.setColour(juce::Colour(0xFF0D0B0A).withAlpha(a));
+            g.fillRect(0.0f, (294.0f + (float) i) * designScale,
+                       (float) getWidth(), designScale + 0.5f);
+        }
+    }
 }
 
 void TenebraeAudioProcessorEditor::resized()
@@ -517,6 +590,16 @@ void TenebraeAudioProcessorEditor::applyLayout()
         leds[i]->setBounds(juce::roundToInt(cx - d * 0.5f), juce::roundToInt(cy - d * 0.5f),
                            juce::roundToInt(d), juce::roundToInt(d));
     }
+
+    if (spotlightOverlay != nullptr)
+    {
+        spotlightOverlay->setDesignScale(s);
+        spotlightOverlay->setBounds(0, 0, getWidth(), getHeight());
+    }
+    if (drawer != nullptr)
+        drawer->setDesignScale(s);
+    if (aboutOverlay != nullptr)
+        aboutOverlay->setBounds(0, 0, getWidth(), getHeight());
 }
 
 void TenebraeAudioProcessorEditor::ensureArtworkAnimation()
@@ -531,6 +614,12 @@ void TenebraeAudioProcessorEditor::updateReadoutOverlay()
 {
     if (readoutOverlay == nullptr)
         return;
+    if (drawer != nullptr && drawer->isOpen() && drawer->hoverReadoutActive())
+    {
+        readoutOverlay->showReadout(drawer->hoverReadoutText(),
+                                    drawer->hoverReadoutBoundsInEditor(), false, designScale);
+        return;
+    }
     for (auto* knob : knobs)
         if (knob->readoutActive())
         {
@@ -652,5 +741,210 @@ void TenebraeAudioProcessorEditor::setEditorScalePercent(int percent)
     setSize(w, h);
     resized();
     jassert(! isResizable());
+}
+
+bool TenebraeAudioProcessorEditor::keyPressed(const juce::KeyPress& key)
+{
+    if (key.getKeyCode() == juce::KeyPress::escapeKey)
+    {
+        if (aboutOverlay != nullptr && aboutOverlay->isOpen())
+        {
+            aboutOverlay->close();
+            repaint();
+            return true;
+        }
+        if (proc.midiCcRouter().isLearning(proc.midiCcRouter().getLearnParamIndex()))
+        {
+            proc.midiCcRouter().cancelLearn();
+            refreshMidiVisuals();
+            return true;
+        }
+        if (drawer != nullptr && drawer->isOpen())
+        {
+            drawer->close(true);
+            return true;
+        }
+    }
+    return false;
+}
+
+void TenebraeAudioProcessorEditor::updateDrawerVisibilityState()
+{
+    const bool open = drawer != nullptr && drawer->isOpen();
+    if (topBar != nullptr)
+        topBar->setAdvancedActive(open);
+    if (spotlightOverlay != nullptr)
+    {
+        spotlightOverlay->setActiveTab(drawer != nullptr ? drawer->getActiveTab() : 0);
+        spotlightOverlay->setSpotlightEnabled(open);
+        spotlightOverlay->setVisible(open);
+    }
+    if (open && (aboutOverlay == nullptr || ! aboutOverlay->isOpen()))
+        grabKeyboardFocus();
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotDrawerTab(int tab)
+{
+    if (drawer == nullptr)
+        return;
+    drawer->setOpenImmediate(true);
+    drawer->setActiveTab(tab);
+    if (spotlightOverlay != nullptr)
+    {
+        spotlightOverlay->setActiveTab(tab);
+        spotlightOverlay->setSpotlightEnabled(true);
+        spotlightOverlay->setVisible(true);
+    }
+    updateDrawerVisibilityState();
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotDrawerOpen(bool open)
+{
+    if (drawer == nullptr)
+        return;
+    drawer->setOpenImmediate(open);
+    updateDrawerVisibilityState();
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotAbout(bool show)
+{
+    if (aboutOverlay == nullptr)
+        return;
+    if (show)
+        aboutOverlay->open();
+    else
+        aboutOverlay->close();
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::setSnapshotBrainMock(bool on)
+{
+    if (drawer != nullptr)
+        drawer->setSnapshotBrainMock(on);
+}
+
+bool TenebraeAudioProcessorEditor::isDrawerAnimationActive() const
+{
+    return drawer != nullptr && drawer->isAnimationActive();
+}
+
+bool TenebraeAudioProcessorEditor::isBrainMonitorActive() const
+{
+    return drawer != nullptr && drawer->isBrainMonitorActive();
+}
+
+bool TenebraeAudioProcessorEditor::isDrawerOpen() const
+{
+    return drawer != nullptr && drawer->isOpen();
+}
+
+bool TenebraeAudioProcessorEditor::isAboutOpen() const
+{
+    return aboutOverlay != nullptr && aboutOverlay->isOpen();
+}
+
+void TenebraeAudioProcessorEditor::startDrawerTransitionForTest(bool open)
+{
+    if (drawer == nullptr)
+        return;
+    if (open)
+        drawer->open(true);
+    else
+        drawer->close(true);
+    updateDrawerVisibilityState();
+}
+
+void TenebraeAudioProcessorEditor::drawerAudioTickForTest()
+{
+    if (drawer != nullptr)
+        drawer->audioActivityTick();
+}
+
+int TenebraeAudioProcessorEditor::drawerControlCount() const
+{
+    return drawer != nullptr ? drawer->registryControlCount() : 0;
+}
+
+bool TenebraeAudioProcessorEditor::runAdvancedSelfTest(int& passed, int& total,
+                                                       juce::String& failure)
+{
+    if (drawer == nullptr)
+    {
+        failure = "drawer missing";
+        return false;
+    }
+    return drawer->runControlSelfTest(passed, total, failure);
+}
+
+void TenebraeAudioProcessorEditor::refreshMidiVisuals()
+{
+    const auto& router = proc.midiCcRouter();
+    auto apply = [&router](auto* control, const juce::String& id)
+    {
+        if (control == nullptr)
+            return;
+        const int index = router.getParamIndexForId(id);
+        control->setMidiVisualState(index >= 0 && router.getCcForParam(index) >= 0,
+                                    index >= 0 && router.isLearning(index));
+    };
+    for (int i = 0; i < knobs.size() && i < (int) layout.knobs.size(); ++i)
+        apply(knobs[i], layout.knobs[(size_t) i].id);
+    apply(fuzzKnob.get(), layout.fuzz.id);
+    apply(toggle.get(), layout.toggle.id);
+    for (int i = 0; i < footswitches.size() && i < (int) layout.footswitches.size(); ++i)
+        apply(footswitches[i], layout.footswitches[(size_t) i].id);
+    if (topBar != nullptr)
+        topBar->refreshMidiVisuals(router);
+    if (drawer != nullptr)
+        drawer->refreshFromState();
+    repaint();
+}
+
+void TenebraeAudioProcessorEditor::showMidiContextMenu(const juce::String& paramId)
+{
+    if (proc.parameters().getParameter(paramId) == nullptr)
+        return;
+    auto& router = proc.midiCcRouter();
+    const int index = router.getParamIndexForId(paramId);
+    if (index < 0)
+        return;
+    const int cc = router.getCcForParam(index);
+    juce::PopupMenu menu;
+    menu.addItem(1, "Learn MIDI CC...");
+    if (cc >= 0)
+        menu.addItem(2, "Clear CC#" + juce::String(cc));
+    else
+        menu.addItem(2, "Clear CC#--", false, false);
+    menu.addSeparator();
+    menu.addItem(3, "Reset to Preset Value");
+    juce::Component::SafePointer<TenebraeAudioProcessorEditor> safe(this);
+    menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this),
+        [safe, paramId, index](int result)
+        {
+            if (safe == nullptr)
+                return;
+            auto& p = safe->proc;
+            auto& r = p.midiCcRouter();
+            if (result == 1)
+                r.armLearnForId(paramId);
+            else if (result == 2)
+                r.clearParam(index);
+            else if (result == 3)
+            {
+                if (auto* param = p.parameters().getParameter(paramId))
+                {
+                    float presetValue = 0.0f;
+                    if (! p.presets().valueForParameter(paramId, presetValue))
+                        presetValue = param->convertFrom0to1(param->getDefaultValue());
+                    juce::ParameterAttachment attachment(*param, [](float) {}, &p.undoManager());
+                    attachment.setValueAsCompleteGesture(presetValue);
+                    p.parameters().copyState();
+                }
+            }
+            safe->refreshMidiVisuals();
+        });
 }
 } // namespace tenebrae

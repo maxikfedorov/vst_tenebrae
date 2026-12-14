@@ -8,6 +8,7 @@
 namespace tenebrae
 {
 class TenebraeAudioProcessor;
+class MidiCcRouter;
 
 /** 28 px MIX / OUT mini knob with hover readout (no second TooltipWindow). */
 class MiniKnob : public juce::Component
@@ -33,6 +34,13 @@ public:
     {
         presetValueProvider = std::move(provider);
     }
+    void setMidiVisualState(bool mapped, bool learning)
+    {
+        midiMapped = mapped;
+        midiLearning = learning;
+        repaint();
+    }
+    std::function<void(const juce::String&)> onContextMenu;
 
 private:
     void setNorm(float, bool partOfGesture);
@@ -44,6 +52,7 @@ private:
     bool showSign = false;
     float norm = 0.0f, value = 0.0f, dragStart = 0.0f;
     bool dragging = false, hover = false, forceReadout = false;
+    bool midiMapped = false, midiLearning = false;
     float designScale = 1.0f;
     std::function<bool(const juce::String&, float&)> presetValueProvider;
 
@@ -60,6 +69,11 @@ public:
     void paint(juce::Graphics&) override;
     void paintOverChildren(juce::Graphics&) override;
     void resized() override;
+    void mouseMove(const juce::MouseEvent&) override;
+    void mouseDown(const juce::MouseEvent&) override;
+    void mouseExit(const juce::MouseEvent&) override;
+    void setAdvancedActive(bool active);
+    void refreshMidiVisuals(const MidiCcRouter&);
 
     void setDesignScale(float scale);
     void refreshState();
@@ -81,6 +95,9 @@ public:
     std::function<void(int)> onScaleRequested;
     std::function<void(bool)> onTooltipsToggled;
     std::function<void()> onReactiveWake;
+    std::function<void()> onBrandClicked;
+    std::function<void()> onAdvancedClicked;
+    std::function<void(const juce::String&)> onMidiContextMenu;
 
 private:
     class BarButton;
@@ -120,6 +137,7 @@ private:
     bool copyFlashToB = false;
     bool copyFlashSnapshot = false;
     float copyFlashSnapshotProgress = 0.0f;
+    bool brandHover = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(TopSystemBar)
 };

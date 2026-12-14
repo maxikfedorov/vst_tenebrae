@@ -50,8 +50,12 @@ CODEX_SOURCES = [
 ]
 
 
-def save_json(path: Path, data: dict) -> None:
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+def save_json(path: Path, data: dict, compact: bool = False) -> None:
+    if compact:
+        path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n",
+                        encoding="utf-8")
+    else:
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def load_composited(path: Path) -> Image.Image:
@@ -241,19 +245,20 @@ def parse_registry() -> dict[str, dict]:
 HEADER_H = 48
 DRAWER = {"x": 0.0, "y": 304.0, "w": 960.0, "h": 416.0, "bottom_y": 720.0}
 TOP_LABELS = {"top_y": 280.426, "bottom_y": 293.648}
-CARD_W, CARD_H, GAP = 157.5, 174.0, 10.0
-GRID_X, GRID_Y = 16.0, 350.0
+CARD_W, CARD_H, GAP = 157.5, 162.0, 10.0
+GRID_X, GRID_Y = 16.0, 358.0
 TAB_X, TAB_Y, TAB_W, TAB_H, TAB_GAP = 16.0, 305.0, 170.0, 36.0, 2.0
-CODEX_IMG = [694.0, 350.0, 248.0, 248.0]
-CODEX_FRAME = [693.0, 349.0, 250.0, 250.0]
-CODEX_CAPTION = [694.0, 608.0, 248.0, 96.0]
+CODEX_CARD = [692.0, 358.0, 252.0, 334.0]
+CODEX_IMG = [700.0, 366.0, 236.0, 236.0]
+CODEX_FRAME = [699.0, 365.0, 238.0, 238.0]
+CODEX_CAPTION = [700.0, 606.0, 236.0, 80.0]
 
 CARD_LABEL_OFFSETS = {"dx": 8.0, "dy": 12.0, "w": CARD_W - 16.0, "h": 16.0}
 KNOB_D = 56.0
-KNOB_TOP = 38.0
-VALUE_TOP = 101.0
-HINT_TOP = 132.0
-BAR_TOP = 154.0
+CONTROL_TOP = 40.0
+VALUE_TOP = 104.0
+HINT_TOP = 134.0
+BAR_TOP = 138.0
 
 SHORT_LABELS = {
     "ADV_INPUT_TRIM": "INPUT TRIM",
@@ -351,6 +356,26 @@ CARD_HINTS = {
     "SYS_MIDI_CHANNEL": "Omni / 1..16",
 }
 
+SHORT_HINTS = {
+    "ADV_GATE_ENABLE": "noise gate",
+    "ADV_DEHUM_VOICE": "RLC voicing",
+    "ADV_TIGHT_FREQ_LINK": "follow TIGHT",
+    "ADV_AMP_PROFILE": "amp voicing",
+    "ADV_STACK_ORDER": "channel route",
+    "ADV_BOIL_LATCH": "footswitch mode",
+    "ADV_OVERSAMPLING": "HIIR domain",
+    "ADV_STEREO_MODE": "output bus",
+    "SYS_MIDI_CHANNEL": "incoming CC",
+}
+
+DISPLAY_NAMES_CORE = {
+    "CORE_TIGHT": "TIGHT", "CORE_CLANK": "CLANK", "CORE_PUSH": "PUSH",
+    "CORE_BOIL": "BOIL", "CORE_WEIGHT": "WEIGHT", "CORE_CORE": "CORE",
+    "CORE_REGISTER": "REGISTER", "CORE_FUZZ_MODE": "FUZZ MODE",
+    "CORE_CLANK_ON": "CLANK ON", "CORE_BOIL_ON": "BOIL ON",
+    "SYS_MIX": "SYS MIX", "SYS_OUTPUT": "OUT", "SYS_MIDI_CHANNEL": "MIDI CHANNEL",
+}
+
 DIM_WHEN = {
     "ADV_GATE_THRESH": {"param": "ADV_GATE_ENABLE", "op": "eq", "value": False},
     "ADV_GATE_RELEASE": {"param": "ADV_GATE_ENABLE", "op": "eq", "value": False},
@@ -392,7 +417,10 @@ TABS = [
         "info": [{
             "id": "info_clank_readout", "type": "info", "title": "CLANK READOUT",
             "cell": 7, "span": 1,
-            "lines": ["Pre-HPF: 237 Hz", "Mode: LINKED (TIGHT 50 %)", "Formula: 50 + 500*(T/100)^1.42"],
+            "lines": ["Pre-HPF: 237 Hz", "Mode: LINKED (TIGHT 50%)", "Slope: 6 dB/oct · TPT"],
+            "line_sizes": [12.0, 10.5, 10.5],
+            "line_colours": ["#F0C76E", "#E8DCC8", "#C8BCAA"],
+            "line_wrap": [False, False, False],
         }],
     },
     {
@@ -491,8 +519,8 @@ TABS = [
             "hint": "Right-click any control to Learn CC",
             "buttons": ["Clear", "Clear All"],
             "mock_bindings": [
-                ["CORE_TIGHT", 1], ["CORE_CLANK", 2], ["CORE_PUSH", 11],
-                ["CORE_BOIL", 20], ["CORE_FUZZ_MODE", 22], ["SYS_MIX", 7],
+                ["TIGHT", 1], ["CLANK", 2], ["PUSH", 11],
+                ["BOIL", 20], ["FUZZ MODE", 22], ["SYS MIX", 7],
             ],
         }],
     },
@@ -524,6 +552,7 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
                 widget = "toggle"
             else:
                 widget = WIDGETS.get(pid, "segmented")
+            is_float = reg["type"] == "Float"
             card = {
                 "id": pid,
                 "type": reg["type"],
@@ -535,21 +564,24 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
                 "bounds": bounds,
                 "label_rect": [x + CARD_LABEL_OFFSETS["dx"], y + CARD_LABEL_OFFSETS["dy"],
                                CARD_LABEL_OFFSETS["w"], CARD_LABEL_OFFSETS["h"]],
-                "control_rect": [x + 14.0, y + KNOB_TOP, w - 28.0, KNOB_D],
-                "knob_diameter": KNOB_D if widget == "knob" else 0.0,
-                "value_rect": [x + 6.0, y + VALUE_TOP, w - 12.0, 17.0],
-                "hint_rect": [x + 6.0, y + HINT_TOP, w - 12.0, 14.0],
-                "bar_rect": [x + 20.0, y + BAR_TOP, w - 40.0, 4.0],
-                "hint": CARD_HINTS[pid],
+                "control_rect": [x + 14.0, y + CONTROL_TOP, w - 28.0, 56.0],
+                "knob_diameter": KNOB_D if is_float else 0.0,
+                "value_rect": [x + 4.0, y + VALUE_TOP, w - 8.0, 18.0] if is_float else None,
+                "hint_rect": None if is_float else [x + 8.0, y + HINT_TOP, w - 16.0, 14.0],
+                "bar_rect": [x + 20.0, y + BAR_TOP, w - 40.0, 4.0] if is_float else None,
+                "hint": None if is_float else SHORT_HINTS[pid],
+                "button_padding_min": 8.0,
                 "default": reg["default"],
                 "dim_when": DIM_WHEN.get(pid),
             }
-            if reg["type"] == "Float":
+            if is_float:
                 card["range"] = [reg["min"], reg["max"]]
                 card["logarithmic"] = reg["logarithmic"]
             elif reg["type"] == "Choice":
                 card["choices"] = reg["choices"]
                 card["seg_labels"] = SEG_LABELS.get(pid, reg["choices"])
+                if pid == "ADV_STEREO_MODE":
+                    card["layout"] = "stack"
             controls.append(card)
             cell_index += 1
 
@@ -593,43 +625,43 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
     ]
 
     about = {
-        "card_bounds": [160.0, 145.0, 640.0, 430.0],
+        "card_bounds": [160.0, 158.0, 640.0, 404.0],
         "backdrop_alpha": 0.72,
         "backdrop_colour": "#0D0B0A",
         "bg_colour": "#151311",
         "frame_outer": {"colour": "#8A6D3B", "width": 1.2, "inset": 0.0},
         "frame_inner": {"colour": "#8A6D3B", "alpha": 0.40, "width": 0.8, "inset": 6.0},
-        "banner": {"asset": "about_banner.jpg", "bounds": [170.0, 155.0, 620.0, 170.0]},
+        "banner": {"asset": "about_banner.jpg", "bounds": [170.0, 168.0, 620.0, 170.0]},
         "elements": {
             "title": {
                 "text": "TENEBRAE", "font": "EBGaramond12-Bold", "size": 24.0,
-                "colour": "#E8D5AA", "bounds": [170.0, 336.0, 620.0, 28.0],
+                "colour": "#E8D5AA", "bounds": [170.0, 352.0, 620.0, 28.0],
                 "align": "center",
             },
             "subtitle": {
                 "text": "Pre-Amp DI Sculptor & Synth Fuzz",
                 "font": "UISans-Regular", "size": 12.5, "colour": "#C4B498",
-                "bounds": [170.0, 366.0, 620.0, 16.0], "align": "center",
+                "bounds": [170.0, 385.0, 620.0, 16.0], "align": "center",
             },
-            "divider": {"bounds": [170.0, 388.0, 620.0, 1.0], "colour": "#3A3020"},
+            "divider": {"bounds": [170.0, 411.0, 620.0, 1.0], "colour": "#3A3020"},
             "version": {
                 "text": "Version v0.5.0  ·  Maxim Fedorov (FEDOROV Audio)",
                 "font": "UISans-Regular", "size": 11.5, "colour": "#C8BCAA",
-                "bounds": [170.0, 397.0, 620.0, 16.0], "align": "center",
+                "bounds": [170.0, 421.0, 620.0, 16.0], "align": "center",
             },
             "stack": {
                 "text": "4x HIIR SSE2 · ADAA1 · PolyBLEP · RegisterBrain",
                 "font": "UISans-Regular", "size": 11.5, "colour": "#C8BCAA",
-                "bounds": [170.0, 415.0, 620.0, 16.0], "align": "center",
+                "bounds": [170.0, 442.0, 620.0, 16.0], "align": "center",
             },
             "license": {
                 "text": "GNU GPLv3  ·  github.com/fedorov/tenebrae",
                 "font": "UISans-Regular", "size": 11.5, "colour": "#D8B878",
-                "bounds": [170.0, 433.0, 620.0, 16.0], "align": "center",
+                "bounds": [170.0, 463.0, 620.0, 16.0], "align": "center",
             },
             "close": {
                 "text": "Close", "font": "UISans-Bold", "size": 11.5,
-                "colour": "#E8DCC8", "bounds": [434.0, 518.0, 92.0, 26.0],
+                "colour": "#E8DCC8", "bounds": [434.0, 505.0, 92.0, 26.0],
                 "align": "center",
             },
         },
@@ -649,15 +681,30 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             "bg_colour": "#14110D",
             "panel_colour": "#191613",
             "tabs_bounds": [16.0, 305.0, 858.0, 36.0],
+            "tab_style": {
+                "underline_colour": "#D8B878",
+                "underline_h": 2.0,
+                "glow_colour": "#D8B878",
+                "glow_alpha": 0.18,
+                "glow_height": 28.0,
+                "active_text": "#F0C76E",
+                "inactive_text": "#C4B498",
+                "divider": "#2E271C",
+            },
             "close": {"bounds": [916.0, 309.0, 28.0, 28.0], "glyph": "×"},
             "work": [16.0, 342.0, 928.0, 378.0],
-            "left_zone": [16.0, 350.0, 660.0, 358.0],
-            "right_zone": [692.0, 342.0, 252.0, 378.0],
+            "left_zone": [16.0, 358.0, 660.0, 334.0],
+            "right_zone": [692.0, 358.0, 252.0, 334.0],
+            "air_top_px": 17.0,
+            "air_bottom_px": 28.0,
             "grid": {
-                "origin": [16.0, 350.0], "cols": 4, "rows": 2,
+                "origin": [16.0, 358.0], "cols": 4, "rows": 2,
                 "card_w": CARD_W, "card_h": CARD_H, "gap_x": GAP, "gap_y": GAP,
-                "cards": 8,
+                "grid_h": 334.0, "cards": 8,
             },
+            "codex_card": CODEX_CARD,
+            "codex_card_colour": "#191613",
+            "codex_card_border": "#3A3020",
             "codex_frame": CODEX_FRAME,
             "codex_image": CODEX_IMG,
             "codex_caption": CODEX_CAPTION,
@@ -673,7 +720,8 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             "colour": "#0D0B09",
             "veil_bounds": [0.0, 48.0, 960.0, 256.0],
             "hole_radius": 44.0,
-            "label_band_cutout": [0.0, 274.0, 960.0, 24.0],
+            "label_band_cutout": [0.0, 276.0, 960.0, 22.0],
+            "glow_radius": 40.0,
             "glow_colour": "#D8B878",
             "glow_width_px": 2.0,
         },
@@ -682,18 +730,21 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             "floor_control_px": 11.5,
             "tab_label_px": 11.5,
             "card_label_px": 11.5,
-            "card_value_px": 11.5,
-            "card_hint_px": 10.0,
+            "card_value_px": 12.0,
+            "control_button_px": 11.5,
+            "card_hint_px": 10.5,
             "info_title_px": 12.0,
-            "info_body_px": 11.0,
-            "caption_title_px": 15.0,
-            "caption_body_px": 11.5,
+            "info_body_px": 10.5,
+            "caption_title_px": 15.5,
+            "caption_body_px": 12.0,
+            "caption_line_height_px": 15.5,
             "about_title_px": 24.0,
             "about_body_px": 11.5,
         },
         "tabs": tabs_out,
         "about": about,
         "contrast_pairs": contrast_pairs,
+        "param_display_names": {**DISPLAY_NAMES_CORE, **SHORT_LABELS},
         "assets": {
             "codex": [dst for _, dst in CODEX_SOURCES],
             "about_banner": "about_banner.jpg",
@@ -731,7 +782,7 @@ def main() -> None:
         "codex_7": groups["codex"],
         "about_banner": groups["about_banner"],
     }
-    save_json(ASSETS / "advanced_layout.json", layout)
+    save_json(ASSETS / "advanced_layout.json", layout, compact=True)
 
     # Recalculate json group after writing the layout file for a stable total.
     groups["json"] = sum(p.stat().st_size for p in ASSETS.iterdir()

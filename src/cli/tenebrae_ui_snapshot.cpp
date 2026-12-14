@@ -4,6 +4,8 @@
 #include "plugin_editor.h"
 #include "sprite_mip_cache.h"
 #include "plugin_processor.h"
+#include "midi_cc_router.h"
+#include "parameter_registry.h"
 
 #include <cmath>
 #include <cstdio>
@@ -41,11 +43,109 @@ struct Options
     float outlineRadius = 0.0f;
     float outlineThickness = 0.0f;
     std::string abSlot;
+    int drawerTab = -1;
+    int drawerFuzzMode = -1;
     bool fuzzHover = false;
     bool pressed = false;
+    bool about = false;
+    bool brainMock = false;
+    bool midiSelfTest = false;
+    bool midiMock = false;
     bool selfTest = false;
     bool cacheAudit = false;
 };
+
+struct MidiTestResult
+{
+    bool learn = false;
+    bool snapshotUpdate = false;
+    bool apvtsUpdate = false;
+    bool stateRoundtrip = false;
+    bool channelFilter = false;
+    bool params48 = false;
+    int ccForTight = -1;
+    float snapshotValue = 0.0f;
+    float apvtsValue = 0.0f;
+    bool pass() const
+    {
+        return learn && snapshotUpdate && apvtsUpdate && stateRoundtrip
+               && channelFilter && params48;
+    }
+};
+
+MidiTestResult runMidiSelfTest(tenebrae::TenebraeAudioProcessor& processor)
+{
+    using namespace tenebrae;
+    MidiTestResult res;
+    auto& router = processor.midiCcRouter();
+    auto& apvts = processor.parameters();
+    const int idx = findParamIndex("CORE_TIGHT");
+    auto* tight = apvts.getParameter("CORE_TIGHT");
+    auto* midiCh = apvts.getParameter("SYS_MIDI_CHANNEL");
+    if (idx < 0 || tight == nullptr)
+        return res;
+
+    router.clearAll();
+    tight->setValueNotifyingHost(tight->convertTo0to1(0.0f));
+    if (midiCh != nullptr)
+        midiCh->setValueNotifyingHost(0.0f);
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(140);
+
+    auto send = [&processor](int channel, int cc, int value)
+    {
+        juce::AudioBuffer<float> buffer(2, 64);
+        buffer.clear();
+        juce::MidiBuffer midi;
+        midi.addEvent(juce::MidiMessage::controllerEvent(channel, cc, value), 0);
+        processor.processBlock(buffer, midi);
+    };
+
+    router.armLearnForId("CORE_TIGHT");
+    send(1, 20, 100);
+    res.ccForTight = router.getCcForParam(idx);
+    res.learn = res.ccForTight == 20 && ! router.isLearning(idx);
+
+    send(1, 20, 127);
+    res.snapshotValue = processor.snapshotValueForTest(idx);
+    res.snapshotUpdate = std::abs(res.snapshotValue - 100.0f) < 0.05f;
+
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(180);
+    res.apvtsValue = tight->convertFrom0to1(tight->getValue());
+    res.apvtsUpdate = std::abs(res.apvtsValue - 100.0f) < 0.05f;
+
+    res.params48 = apvts.processor.getParameters().size() == 48;
+
+    // Channel filter: SYS_MIDI_CHANNEL = 2 (normalized 2/16 = 0.125).
+    if (midiCh != nullptr)
+        midiCh->setValueNotifyingHost(midiCh->convertTo0to1(2.0f));
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(140);
+    send(1, 20, 64);
+    const float afterCh1 = processor.snapshotValueForTest(idx);
+    send(2, 20, 0);
+    const float afterCh2 = processor.snapshotValueForTest(idx);
+    res.channelFilter = std::abs(afterCh1 - 100.0f) < 0.05f
+                        && std::abs(afterCh2 - 0.0f) < 0.05f;
+    if (midiCh != nullptr)
+        midiCh->setValueNotifyingHost(midiCh->convertTo0to1(0.0f));
+    juce::MessageManager::getInstance()->runDispatchLoopUntil(60);
+
+    // MIDI_CC_MAP state round trip (outside APVTS, global to the instance).
+    juce::MemoryBlock block;
+    processor.getStateInformation(block);
+    router.clearAll();
+    const bool cleared = router.getCcForParam(idx) == -1;
+    processor.setStateInformation(block.getData(), (int) block.getSize());
+    res.stateRoundtrip = cleared && router.getCcForParam(idx) == 20;
+    {
+        TenebraeAudioProcessor second;
+        second.setStateInformation(block.getData(), (int) block.getSize());
+        res.stateRoundtrip = res.stateRoundtrip
+                             && second.midiCcRouter().getCcForParam(idx) == 20
+                             && second.parameters().processor.getParameters().size() == 48;
+    }
+    router.clearAll();
+    return res;
+}
 
 bool writePng(juce::Image& image, const std::string& path)
 {
@@ -68,8 +168,6 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     auto* mix = processor.parameters().getParameter("SYS_MIX");
     const float defaultTight = tight != nullptr ? tight->convertFrom0to1(tight->getValue()) : 0.0f;
 
-    // 1 gesture = 1 undo step, through the same ParameterAttachment path the
-    // custom knobs use.
     juce::ParameterAttachment attachment(*tight, [](float) {}, &processor.undoManager());
     attachment.beginGesture();
     attachment.setValueAsPartOfGesture(73.0f);
@@ -86,23 +184,20 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
                         && std::abs(afterUndo - defaultTight) < 0.01f
                         && std::abs(afterRedo - 73.0f) < 0.01f;
 
-    // A/B round trip.
     const float savedA = tight->convertFrom0to1(tight->getValue());
-    processor.toggleAB();  // shows B
+    processor.toggleAB();
     const float bValue = tight->convertFrom0to1(tight->getValue());
-    processor.toggleAB();  // shows A again
+    processor.toggleAB();
     const float backA = tight->convertFrom0to1(tight->getValue());
     const bool abOk = std::abs(bValue - defaultTight) < 0.01f
                       && std::abs(backA - savedA) < 0.01f;
 
-    // Mix lock survives a factory preset change.
     processor.setMixLocked(true);
     mix->setValueNotifyingHost(mix->convertTo0to1(42.0f));
     const bool presetOk = processor.loadPreset(0);
     const float lockedMix = mix->convertFrom0to1(mix->getValue());
     const bool mixOk = presetOk && std::abs(lockedMix - 42.0f) < 0.01f;
 
-    // Factory preset contract + immutable Init entry + preset-value lookup.
     const int presetCount = processor.presets().count();
     const auto presetNames = processor.presets().names();
     const bool initFirst = presetCount >= 15 && ! presetNames.isEmpty()
@@ -115,9 +210,6 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     const float currentTight = tight->convertFrom0to1(tight->getValue());
     const bool presetValueOk = hasStoredTight && std::abs(currentTight - storedTight) < 0.01f;
 
-    // 4B-fix: reactive skull wake-up. Feed silence -> the 60 FPS artwork timer
-    // sleeps; feed a loud block -> the Top Bar's 20 Hz meter tick must restart
-    // it without touching any parameter.
     auto feed = [&processor](float amplitude)
     {
         juce::AudioBuffer<float> buffer(2, 512);
@@ -129,7 +221,13 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
         processor.processBlock(buffer, midi);
     };
 
-    feed(0.0f);
+    auto feedSilence = [&feed]
+    {
+        for (int i = 0; i < 64; ++i)
+            feed(0.0f);
+    };
+
+    feedSilence();
     juce::MessageManager::getInstance()->runDispatchLoopUntil(260);
     std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
     auto* ten = dynamic_cast<TenebraeAudioProcessorEditor*>(editor.get());
@@ -141,9 +239,51 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     juce::MessageManager::getInstance()->runDispatchLoopUntil(240);
     const bool woke = ten != nullptr && ten->isArtworkAnimationActive();
     const bool skullWakeOk = slept && reactiveLevel > 1.0e-4f && woke;
+
+    // 5B: all 36 Advanced controls -- set, 1-step undo, redo, preset reset.
+    int advPassed = 0, advTotal = 0;
+    juce::String advFailure;
+    const bool advancedOk = ten != nullptr
+                            && ten->runAdvancedSelfTest(advPassed, advTotal, advFailure);
+    const int drawerControls = ten != nullptr ? ten->drawerControlCount() : 0;
+
+    // 5B: drawer animation timer stops at rest; brain monitor sleeps in silence.
+    bool drawerSleepOk = false;
+    bool brainSleepOk = false;
+    bool brainSilentSleep = false, brainMonitorWoke = false, brainMonitorSlept = false;
+    if (ten != nullptr)
+    {
+        ten->setSnapshotDrawerTab(0);
+        ten->setSnapshotDrawerOpen(false);
+        const bool idleSleep = ! ten->isDrawerAnimationActive();
+        ten->startDrawerTransitionForTest(true);
+        const bool started = ten->isDrawerAnimationActive();
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(340);
+        const bool settled = ! ten->isDrawerAnimationActive() && ten->isDrawerOpen();
+        ten->setSnapshotDrawerOpen(false);
+        const bool closedIdle = ! ten->isDrawerAnimationActive() && ! ten->isDrawerOpen();
+        drawerSleepOk = idleSleep && started && settled && closedIdle;
+
+        feedSilence();
+        ten->setSnapshotDrawerTab(3);  // Tab IV REGISTER BRAIN
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(160);
+        brainSilentSleep = ! ten->isBrainMonitorActive();
+        feed(0.80f);
+        ten->drawerAudioTickForTest();
+        brainMonitorWoke = ten->isBrainMonitorActive();
+        feedSilence();
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(160);
+        brainMonitorSlept = ! ten->isBrainMonitorActive();
+        brainSleepOk = brainSilentSleep && brainMonitorWoke && brainMonitorSlept;
+        ten->setSnapshotDrawerOpen(false);
+    }
+
+    const MidiTestResult mt = runMidiSelfTest(processor);
     editor.reset();
 
-    const bool pass = undoOk && abOk && mixOk && presetsOk && presetValueOk && skullWakeOk;
+    const bool pass = undoOk && abOk && mixOk && presetsOk && presetValueOk && skullWakeOk
+                      && advancedOk && advTotal == 36 && advPassed == 36
+                      && mt.pass() && drawerSleepOk && brainSleepOk;
     std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"self-test\","
               << "\"undo_redo\":" << (undoOk ? "true" : "false") << ","
               << "\"ab_round_trip\":" << (abOk ? "true" : "false") << ","
@@ -151,6 +291,25 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
               << "\"skull_wakeup\":" << (skullWakeOk ? "true" : "false") << ","
               << "\"init_preset\":" << (initFirst ? "true" : "false") << ","
               << "\"preset_value_reset\":" << (presetValueOk ? "true" : "false") << ","
+              << "\"advanced_controls_passed\":" << advPassed << ","
+              << "\"advanced_controls_total\":" << advTotal << ","
+              << "\"advanced_controls_ok\":" << (advancedOk ? "true" : "false") << ","
+              << "\"drawer_controls\":" << drawerControls << ","
+              << "\"advanced_failure\":\"" << jsonEscape(advFailure.toStdString()) << "\","
+              << "\"drawer_timer_sleep\":" << (drawerSleepOk ? "true" : "false") << ","
+              << "\"brain_silent_sleep\":" << (brainSilentSleep ? "true" : "false") << ","
+              << "\"brain_monitor_woke\":" << (brainMonitorWoke ? "true" : "false") << ","
+              << "\"brain_monitor_slept\":" << (brainMonitorSlept ? "true" : "false") << ","
+              << "\"brain_timer_sleep\":" << (brainSleepOk ? "true" : "false") << ","
+              << "\"midi_learn\":" << (mt.learn ? "true" : "false") << ","
+              << "\"midi_snapshot\":" << (mt.snapshotUpdate ? "true" : "false") << ","
+              << "\"midi_apvts\":" << (mt.apvtsUpdate ? "true" : "false") << ","
+              << "\"midi_state_roundtrip\":" << (mt.stateRoundtrip ? "true" : "false") << ","
+              << "\"midi_channel_filter\":" << (mt.channelFilter ? "true" : "false") << ","
+              << "\"midi_48_params\":" << (mt.params48 ? "true" : "false") << ","
+              << "\"midi_cc\":" << mt.ccForTight << ","
+              << "\"midi_snapshot_value\":" << mt.snapshotValue << ","
+              << "\"midi_apvts_value\":" << mt.apvtsValue << ","
               << "\"timer_slept\":" << (slept ? "true" : "false") << ","
               << "\"timer_woke\":" << (woke ? "true" : "false") << ","
               << "\"reactive_level\":" << reactiveLevel << ","
@@ -189,8 +348,14 @@ int main(int argc, char** argv)
         else if (a == "--outline-radius" && i + 1 < argc) opt.outlineRadius = std::stof(argv[++i]);
         else if (a == "--outline-thickness" && i + 1 < argc) opt.outlineThickness = std::stof(argv[++i]);
         else if (a == "--ab") next(opt.abSlot);
+        else if (a == "--drawer-tab" && i + 1 < argc) opt.drawerTab = std::stoi(argv[++i]);
+        else if (a == "--drawer-fuzz-mode" && i + 1 < argc) opt.drawerFuzzMode = std::stoi(argv[++i]);
         else if (a == "--fuzz-hover") opt.fuzzHover = true;
         else if (a == "--pressed") opt.pressed = true;
+        else if (a == "--about") opt.about = true;
+        else if (a == "--brain-mock") opt.brainMock = true;
+        else if (a == "--midi-self-test") opt.midiSelfTest = true;
+        else if (a == "--midi-mock") opt.midiMock = true;
         else if (a == "--self-test") opt.selfTest = true;
         else if (a == "--cache-audit") opt.cacheAudit = true;
         else if (a == "--help" || a == "-h")
@@ -200,7 +365,9 @@ int main(int argc, char** argv)
                          "[--fuzz 0..2] [--register 0..2] [--scale 85..150] "
                          "[--preset-index N] [--preset-name NAME] [--readout ID] "
                          "[--outline-knob ID --outline-radius 1.03..1.15 --outline-thickness 1.0..2.0] "
-                         "[--ab A|B] [--fuzz-hover] [--pressed] [--self-test]" << std::endl;
+                         "[--ab A|B] [--drawer-tab 0..4] [--drawer-fuzz-mode 0..2] "
+                         "[--fuzz-hover] [--pressed] [--about] [--brain-mock] [--midi-mock] "
+                         "[--midi-self-test] [--self-test]" << std::endl;
             return 0;
         }
     }
@@ -212,6 +379,24 @@ int main(int argc, char** argv)
     if (opt.selfTest)
         return runSelfTest(processor);
 
+    if (opt.midiSelfTest)
+    {
+        const auto mt = runMidiSelfTest(processor);
+        const bool pass = mt.pass();
+        std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"midi-self-test\","
+                  << "\"learn\":" << (mt.learn ? "true" : "false") << ","
+                  << "\"snapshot_update\":" << (mt.snapshotUpdate ? "true" : "false") << ","
+                  << "\"apvts_update\":" << (mt.apvtsUpdate ? "true" : "false") << ","
+                  << "\"state_roundtrip\":" << (mt.stateRoundtrip ? "true" : "false") << ","
+                  << "\"channel_filter\":" << (mt.channelFilter ? "true" : "false") << ","
+                  << "\"params_48\":" << (mt.params48 ? "true" : "false") << ","
+                  << "\"cc_for_tight\":" << mt.ccForTight << ","
+                  << "\"snapshot_value\":" << mt.snapshotValue << ","
+                  << "\"apvts_value\":" << mt.apvtsValue << ","
+                  << "\"pass\":" << (pass ? "true" : "false") << "}" << std::endl;
+        return pass ? 0 : 1;
+    }
+
     if (opt.cacheAudit)
     {
         tenebrae::SpriteMipCache cache;
@@ -219,9 +404,11 @@ int main(int argc, char** argv)
         std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"cache-audit\",\"assets\":{";
         bool first = true;
         for (const char* name : { "pedal_body.png", "pedal_boil.jpg", "pedal_eclipse.jpg",
-                                  "pedal_skull.jpg", "knob_tenebrae.png" })
+                                  "pedal_skull.jpg", "knob_tenebrae.png",
+                                  "codex_tab1_di_sculpt.jpg", "codex_tab5_amp_interface.jpg",
+                                  "about_banner.jpg" })
         {
-            auto img = cache.get(name, 645.0f, 1.0f, 2.0f);
+            auto img = cache.get(name, 236.0f, 1.0f, 2.0f);
             double sum = 0.0;
             int n = 0;
             if (img.isValid())
@@ -252,6 +439,17 @@ int main(int argc, char** argv)
     if (opt.presetIndex >= 0)
         processor.loadPreset(opt.presetIndex);
 
+    if (opt.midiMock)
+    {
+        auto& r = processor.midiCcRouter();
+        r.setMapping("CORE_TIGHT", 1);
+        r.setMapping("CORE_CLANK", 2);
+        r.setMapping("CORE_PUSH", 11);
+        r.setMapping("CORE_BOIL", 20);
+        r.setMapping("CORE_FUZZ_MODE", 22);
+        r.setMapping("SYS_MIX", 7);
+    }
+
     std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
     auto* ten = dynamic_cast<tenebrae::TenebraeAudioProcessorEditor*>(editor.get());
     if (editor == nullptr || ten == nullptr)
@@ -266,6 +464,8 @@ int main(int argc, char** argv)
         ten->setEditorScalePercent(100);
     if (opt.fuzz >= 0)
         ten->setSnapshotFuzz(opt.fuzz);
+    if (opt.drawerFuzzMode >= 0)
+        ten->setSnapshotFuzz(opt.drawerFuzzMode);
     if (opt.reg >= 0)
         ten->setSnapshotRegister(opt.reg);
     if (opt.pressed)
@@ -279,6 +479,12 @@ int main(int argc, char** argv)
         ten->setSnapshotFuzzHover(true);
     if (! opt.abSlot.empty())
         ten->setSnapshotAB(juce::String(opt.abSlot).toLowerCase() == "b");
+    if (opt.brainMock)
+        ten->setSnapshotBrainMock(true);
+    if (opt.drawerTab >= 0)
+        ten->setSnapshotDrawerTab(opt.drawerTab);
+    if (opt.about)
+        ten->setSnapshotAbout(true);
     if (! opt.state.empty())
         ten->setSnapshotState(juce::String(opt.state), opt.reactive);
     if (! opt.presetName.empty())
@@ -329,7 +535,7 @@ int main(int argc, char** argv)
         r += "\"min_luminance\":" + std::to_string(minLum) + ",";
         r += "\"max_luminance\":" + std::to_string(maxLum) + ",";
         r += "\"title\":\"" + jsonEscape(editor->getName().toStdString()) + "\",";
-        r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.4.0 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
+        r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.5.0 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
         r += "\"fonts\":[\"EBGaramond12-Bold\",\"UISans-Regular\",\"UISans-Bold\"],";
         const auto rb = ten->readoutBoundsForSnapshot();
         r += "\"readout\":{\"visible\":" + std::string(ten->readoutVisibleForSnapshot() ? "true" : "false")
@@ -337,6 +543,13 @@ int main(int argc, char** argv)
              + "\"bounds\":[" + std::to_string(rb.getX()) + "," + std::to_string(rb.getY()) + ","
              + std::to_string(rb.getWidth()) + "," + std::to_string(rb.getHeight()) + "]},";
         r += "\"ab_slot\":\"" + jsonEscape(opt.abSlot) + "\",";
+        r += "\"drawer_tab\":" + std::to_string(opt.drawerTab) + ",";
+        r += "\"drawer_open\":" + std::string(ten->isDrawerOpen() ? "true" : "false") + ",";
+        r += "\"drawer_controls\":" + std::to_string(ten->drawerControlCount()) + ",";
+        r += "\"drawer_animation_active\":" + std::string(ten->isDrawerAnimationActive() ? "true" : "false") + ",";
+        r += "\"brain_monitor_active\":" + std::string(ten->isBrainMonitorActive() ? "true" : "false") + ",";
+        r += "\"about_visible\":" + std::string(ten->isAboutOpen() ? "true" : "false") + ",";
+        r += "\"midi_mapped\":" + std::to_string(processor.midiCcRouter().getMappedCount()) + ",";
         r += "\"pass\":";
         r += (stddev > 5.0 && W >= 800 && H >= 600) ? "true" : "false";
         r += "}";

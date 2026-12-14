@@ -1,5 +1,6 @@
 #include "top_system_bar.h"
 
+#include "midi_cc_router.h"
 #include "plugin_processor.h"
 #include "tenebrae_look_and_feel.h"
 
@@ -115,6 +116,18 @@ void MiniKnob::paint(juce::Graphics& g)
     const auto tip = centre.getPointOnCircumference(capR * 0.86f, angle);
     g.setColour(Lnf::cream);
     g.drawLine({ centre, tip }, 1.3f);
+
+    if (midiLearning)
+    {
+        g.setColour(Lnf::amber.withAlpha(0.95f));
+        g.drawEllipse(getLocalBounds().toFloat().reduced(1.0f), 1.5f);
+    }
+    if (midiMapped)
+    {
+        g.setColour(juce::Colour(0xFFE54640));
+        g.fillEllipse(juce::Rectangle<float>(4.0f, 4.0f)
+                          .withCentre({ (float) getWidth() - 4.0f, 4.0f }));
+    }
 }
 
 void MiniKnob::setNorm(float newNorm, bool partOfGesture)
@@ -128,8 +141,14 @@ void MiniKnob::setNorm(float newNorm, bool partOfGesture)
         attachment.setValueAsCompleteGesture(denorm);
 }
 
-void MiniKnob::mouseDown(const juce::MouseEvent&)
+void MiniKnob::mouseDown(const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu())
+    {
+        if (onContextMenu)
+            onContextMenu(id);
+        return;
+    }
     dragging = true;
     dragStart = norm;
     attachment.beginGesture();
@@ -485,11 +504,10 @@ TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, Sprit
     };
     advancedBtn->onClick = [this]
     {
-        juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::InfoIcon,
-                                               "Advanced",
-                                               "The 5-tab Advanced drawer arrives in Iteration 5B.");
+        if (onAdvancedClicked)
+            onAdvancedClicked();
     };
-    advancedBtn->setTooltip("Advanced drawer: available in Iteration 5B");
+    advancedBtn->setTooltip("Open or close Advanced drawer");
     lockBtn->onClick = [this]
     {
         processor.setMixLocked(! processor.isMixLocked());
@@ -520,6 +538,16 @@ TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, Sprit
     };
     mixKnob->setPresetValueProvider(presetProvider);
     outKnob->setPresetValueProvider(presetProvider);
+    mixKnob->onContextMenu = [this](const juce::String& id)
+    {
+        if (onMidiContextMenu)
+            onMidiContextMenu(id);
+    };
+    outKnob->onContextMenu = [this](const juce::String& id)
+    {
+        if (onMidiContextMenu)
+            onMidiContextMenu(id);
+    };
     addAndMakeVisible(*mixKnob);
     addAndMakeVisible(*outKnob);
 
@@ -751,6 +779,59 @@ void TopSystemBar::drawBrand(juce::Graphics& g)
                juce::Rectangle<float>(r.getX(), top + r.getHeight() * 0.34f,
                                       r.getWidth(), r.getHeight() * 0.62f),
                juce::Justification::centredLeft, false);
+    if (brandHover)
+    {
+        g.setColour(Lnf::gold.withAlpha(0.85f));
+        g.fillRect(r.getX(), r.getBottom() - 1.0f, r.getWidth(), 1.0f);
+    }
+}
+
+void TopSystemBar::mouseMove(const juce::MouseEvent& e)
+{
+    const bool nowHover = scaled("logo").contains(e.position);
+    if (nowHover != brandHover)
+    {
+        brandHover = nowHover;
+        setMouseCursor(nowHover ? juce::MouseCursor::PointingHandCursor
+                                : juce::MouseCursor::NormalCursor);
+        repaint();
+    }
+}
+
+void TopSystemBar::mouseDown(const juce::MouseEvent& e)
+{
+    if (scaled("logo").contains(e.position) && onBrandClicked)
+        onBrandClicked();
+}
+
+void TopSystemBar::mouseExit(const juce::MouseEvent&)
+{
+    if (brandHover)
+    {
+        brandHover = false;
+        repaint();
+    }
+}
+
+void TopSystemBar::setAdvancedActive(bool active)
+{
+    if (advancedBtn != nullptr)
+        advancedBtn->setActive(active);
+    repaint();
+}
+
+void TopSystemBar::refreshMidiVisuals(const MidiCcRouter& router)
+{
+    auto apply = [&router](MiniKnob* knob, const char* id)
+    {
+        if (knob == nullptr)
+            return;
+        const int index = router.getParamIndexForId(id);
+        knob->setMidiVisualState(index >= 0 && router.getCcForParam(index) >= 0,
+                                 index >= 0 && router.isLearning(index));
+    };
+    apply(mixKnob.get(), "SYS_MIX");
+    apply(outKnob.get(), "SYS_OUTPUT");
 }
 
 void TopSystemBar::drawMeters(juce::Graphics& g)

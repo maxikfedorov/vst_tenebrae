@@ -25,6 +25,7 @@ TenebraeAudioProcessor::TenebraeAudioProcessor()
                                .withInput("Input", juce::AudioChannelSet::stereo(), true)
                                .withOutput("Output", juce::AudioChannelSet::stereo(), true))
     , apvts_(*this, &undoManager_, "TENEBRAE", createParameterLayout())
+    , midiCcRouter_(apvts_)
 {
     for (std::size_t i = 0; i < kParamCount; ++i)
         rawParameters_[i] = apvts_.getRawParameterValue(kParamSpecs[i].id);
@@ -62,7 +63,6 @@ bool TenebraeAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) 
 void TenebraeAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
 {
     juce::ScopedNoDenormals noDenormals;
-    juce::ignoreUnused(midiMessages);
 
     const int totalIn = getTotalNumInputChannels();
     const int totalOut = getTotalNumOutputChannels();
@@ -72,6 +72,10 @@ void TenebraeAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce
     for (std::size_t i = 0; i < kParamCount; ++i)
         if (rawParameters_[i] != nullptr)
             snapshot_.values[i] = rawParameters_[i]->load(std::memory_order_relaxed);
+
+    // RT-safe MIDI CC: updates atomics + this block's snapshot (0 ms latency);
+    // APVTS notifications are deferred to the message thread.
+    midiCcRouter_.process(midiMessages, snapshot_.choice(Param::SYS_MIDI_CHANNEL), snapshot_);
 
     engine_.process(buffer.getArrayOfReadPointers(), buffer.getArrayOfWritePointers(),
                     buffer.getNumChannels(), buffer.getNumSamples(), snapshot_);
@@ -218,6 +222,7 @@ void TenebraeAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
             b.setProperty("slotName", "B", nullptr);
             state.addChild(b, -1, nullptr);
         }
+        state.addChild(midiCcRouter_.createState(), -1, nullptr);
         if (auto xml = state.createXml())
             copyXmlToBinary(*xml, destData);
     }
@@ -241,10 +246,16 @@ void TenebraeAudioProcessor::setStateInformation(const void* data, int sizeInByt
             mixLocked_ = (bool) root.getProperty("mixLocked");
 
         juce::ValueTree params = root.createCopy();
+        juce::ValueTree ccTree;
         for (int i = params.getNumChildren(); --i >= 0;)
         {
             const auto child = params.getChild(i);
-            if (child.hasType(apvts_.state.getType()) && child.hasProperty("slotName"))
+            if (child.hasType("MIDI_CC_MAP"))
+            {
+                ccTree = child.createCopy();
+                params.removeChild(i, nullptr);
+            }
+            else if (child.hasType(apvts_.state.getType()) && child.hasProperty("slotName"))
             {
                 const auto slot = juce::String(child.getProperty("slotName").toString());
                 auto copy = child.createCopy();
@@ -256,6 +267,10 @@ void TenebraeAudioProcessor::setStateInformation(const void* data, int sizeInByt
                 params.removeChild(i, nullptr);
             }
         }
+        if (ccTree.isValid())
+            midiCcRouter_.restoreState(ccTree);
+        else
+            midiCcRouter_.restoreState({});
         for (const auto& prop : { "uiScale", "tooltips", "reactiveArtwork", "mixLocked" })
             params.removeProperty(prop, nullptr);
 

@@ -43,6 +43,13 @@ public:
     {
         presetValueProvider = std::move(provider);
     }
+    void setMidiVisualState(bool mapped, bool learning)
+    {
+        midiMapped = mapped;
+        midiLearning = learning;
+        repaint();
+    }
+    std::function<void(const juce::String&)> onContextMenu;
     void setOutlineForSnapshot(float radiusScale, float thickness)
     {
         outlineScale = juce::jlimit(1.0f, 1.25f, radiusScale);
@@ -90,6 +97,8 @@ private:
     bool fineDrag = false;
     bool hover = false;
     bool forceReadout = false;
+    bool midiMapped = false;
+    bool midiLearning = false;
     bool movedDuringDrag = false;
     float designScale = 1.0f;
     float outlineScale = 1.10f;

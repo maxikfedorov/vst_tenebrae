@@ -123,6 +123,18 @@ void ToggleSwitch3Way::drawSprite(juce::Graphics& g, int stateIndex, float alpha
 void ToggleSwitch3Way::paint(juce::Graphics& g)
 {
     const float s = designScale;
+    if (midiMapped)
+    {
+        g.setColour(juce::Colour(0xFFE54640));
+        g.fillEllipse(juce::Rectangle<float>(4.0f, 4.0f)
+                          .withCentre({ (float) getWidth() - 7.0f * s, 7.0f * s }));
+    }
+    if (midiLearning)
+    {
+        g.setColour(TenebraeLookAndFeel::amber);
+        g.setFont(TenebraeLookAndFeel::boldFont(10.0f));
+        g.drawText("LEARN", getLocalBounds().removeFromTop(12), juce::Justification::centred, false);
+    }
     const float leverSide = control.leverSize * s;
     const auto hinge = nutCentreLocal();
     if (leverSide < 4.0f)
@@ -175,6 +187,12 @@ int ToggleSwitch3Way::indexFromPoint(juce::Point<float> p) const
 
 void ToggleSwitch3Way::mouseDown(const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu())
+    {
+        if (onContextMenu)
+            onContextMenu(control.id);
+        return;
+    }
     const int zone = indexFromPoint(e.position);
     setIndex(zone == index ? (index + 1) % 3 : zone, true);
     apvts.copyState();

@@ -135,6 +135,19 @@ void FootswitchButton::paint(juce::Graphics& g)
         g.fillEllipse(juce::Rectangle<float>(visual * scale, visual * scale)
                           .withCentre({ centre.x, centre.y + dy }));
     }
+    if (midiMapped)
+    {
+        g.setColour(juce::Colour(0xFFE54640));
+        g.fillEllipse(juce::Rectangle<float>(4.0f, 4.0f)
+                          .withCentre({ (float) getWidth() - 7.0f * designScale,
+                                        7.0f * designScale }));
+    }
+    if (midiLearning)
+    {
+        g.setColour(TenebraeLookAndFeel::amber);
+        g.drawEllipse(juce::Rectangle<float>(visual * 1.12f, visual * 1.12f).withCentre(centre),
+                      1.8f);
+    }
 }
 
 void FootswitchButton::setParam(bool on, bool complete)
@@ -148,8 +161,14 @@ void FootswitchButton::setParam(bool on, bool complete)
         attachment.setValueAsPartOfGesture(v);
 }
 
-void FootswitchButton::mouseDown(const juce::MouseEvent&)
+void FootswitchButton::mouseDown(const juce::MouseEvent& e)
 {
+    if (e.mods.isPopupMenu())
+    {
+        if (onContextMenu)
+            onContextMenu(control.id);
+        return;
+    }
     snapshotMode = false;
     mouseHeld = true;
     if (! gestureOpen)

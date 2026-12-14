@@ -13,6 +13,9 @@ class ToggleSwitch3Way;
 class FootswitchButton;
 class GlowLed;
 class TopSystemBar;
+class AdvancedDrawer;
+class SpotlightOverlay;
+class AboutOverlay;
 
 /** Dark obsidian/gold readout that lives above every control, never clipped. */
 class KnobReadoutOverlay : public juce::Component
@@ -48,6 +51,7 @@ public:
 
     void paint(juce::Graphics&) override;
     void resized() override;
+    bool keyPressed(const juce::KeyPress&) override;
 
     // Snapshot / numeric-audit hooks (no live user interaction).
     void setSnapshotState(const juce::String& state, float reactive01);
@@ -68,6 +72,22 @@ public:
     juce::String readoutTextForSnapshot() const;
     juce::Rectangle<int> readoutBoundsForSnapshot() const;
 
+    /** 5B snapshot hooks for Advanced drawer / AboutOverlay / MIDI. */
+    void setSnapshotDrawerTab(int tab);
+    void setSnapshotDrawerOpen(bool open);
+    void setSnapshotAbout(bool show);
+    void setSnapshotBrainMock(bool on);
+    bool isDrawerAnimationActive() const;
+    bool isBrainMonitorActive() const;
+    bool isDrawerOpen() const;
+    bool isAboutOpen() const;
+    void startDrawerTransitionForTest(bool open);
+    void drawerAudioTickForTest();
+    int drawerControlCount() const;
+    bool runAdvancedSelfTest(int& passed, int& total, juce::String& failure);
+    void showMidiContextMenu(const juce::String& paramId);
+    void refreshMidiVisuals();
+
     /** 4B-fix: the Top Bar's 20 Hz meter timer wakes this 60 FPS artwork timer
         when fresh audio appears after the faceplate has gone idle. */
     bool isArtworkAnimationActive() const noexcept { return isTimerRunning(); }
@@ -87,6 +107,7 @@ private:
     void drawUnderglow(juce::Graphics&, const juce::Image&, float);
     void drawEmissiveBloom(juce::Graphics&, juce::Rectangle<float>, const juce::String&,
                            float, float);
+    void updateDrawerVisibilityState();
 
     TenebraeAudioProcessor& proc;
     const LayoutData& layout;
@@ -100,6 +121,9 @@ private:
     std::unique_ptr<ToggleSwitch3Way> toggle;
     juce::OwnedArray<FootswitchButton> footswitches;
     juce::OwnedArray<GlowLed> leds;
+    std::unique_ptr<SpotlightOverlay> spotlightOverlay;
+    std::unique_ptr<AdvancedDrawer> drawer;
+    std::unique_ptr<AboutOverlay> aboutOverlay;
     std::unique_ptr<KnobReadoutOverlay> readoutOverlay;
     std::unique_ptr<ReadoutPoller> readoutPoller;
 

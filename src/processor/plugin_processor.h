@@ -3,6 +3,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 
 #include "parameter_registry.h"
+#include "midi_cc_router.h"
 #include "preset_manager.h"
 #include "tenebrae_engine.h"
 
@@ -25,7 +26,7 @@ public:
     bool hasEditor() const override { return true; }
 
     const juce::String getName() const override { return "Tenebrae"; }
-    bool acceptsMidi() const override { return false; }
+    bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
     bool isMidiEffect() const override { return false; }
     double getTailLengthSeconds() const override { return 0.0; }
@@ -42,6 +43,14 @@ public:
     juce::AudioProcessorValueTreeState& parameters() noexcept { return apvts_; }
     juce::UndoManager& undoManager() noexcept { return undoManager_; }
     PresetManager& presets() noexcept { return *presets_; }
+    MidiCcRouter& midiCcRouter() noexcept { return midiCcRouter_; }
+    const MidiCcRouter& midiCcRouter() const noexcept { return midiCcRouter_; }
+    const RegisterTelemetry& registerTelemetry() const noexcept { return engine_.registerTelemetry(); }
+    float snapshotValueForTest(int index) const noexcept
+    {
+        return (index >= 0 && index < static_cast<int>(kParamCount))
+                   ? snapshot_.values[(size_t) index] : 0.0f;
+    }
 
     float inputPeakDb() const noexcept { return engine_.inputPeakDb(); }
     float outputPeakDb() const noexcept { return engine_.outputPeakDb(); }
@@ -83,6 +92,7 @@ private:
     TenebraeEngine engine_;
     ParameterSnapshot snapshot_ = makeDefaultSnapshot();
     std::array<std::atomic<float>*, static_cast<std::size_t>(kParamCount)> rawParameters_{};
+    MidiCcRouter midiCcRouter_;
 
     std::unique_ptr<juce::PropertiesFile> properties_;
     std::unique_ptr<PresetManager> presets_;

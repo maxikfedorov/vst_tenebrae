@@ -39,6 +39,14 @@ const AssetRef kAssets[] = {
     { "icon_redo.png", BinaryData::icon_redo_png, BinaryData::icon_redo_pngSize, true },
     { "icon_lock_closed.png", BinaryData::icon_lock_closed_png, BinaryData::icon_lock_closed_pngSize, true },
     { "icon_lock_open.png", BinaryData::icon_lock_open_png, BinaryData::icon_lock_open_pngSize, true },
+    { "codex_tab1_di_sculpt.jpg", BinaryData::codex_tab1_di_sculpt_jpg, BinaryData::codex_tab1_di_sculpt_jpgSize, true },
+    { "codex_tab2_clank.jpg", BinaryData::codex_tab2_clank_jpg, BinaryData::codex_tab2_clank_jpgSize, true },
+    { "codex_tab3_boil.jpg", BinaryData::codex_tab3_boil_jpg, BinaryData::codex_tab3_boil_jpgSize, true },
+    { "codex_tab3_sub.jpg", BinaryData::codex_tab3_sub_jpg, BinaryData::codex_tab3_sub_jpgSize, true },
+    { "codex_tab3_fold.jpg", BinaryData::codex_tab3_fold_jpg, BinaryData::codex_tab3_fold_jpgSize, true },
+    { "codex_tab4_register.jpg", BinaryData::codex_tab4_register_jpg, BinaryData::codex_tab4_register_jpgSize, true },
+    { "codex_tab5_amp_interface.jpg", BinaryData::codex_tab5_amp_interface_jpg, BinaryData::codex_tab5_amp_interface_jpgSize, true },
+    { "about_banner.jpg", BinaryData::about_banner_jpg, BinaryData::about_banner_jpgSize, true },
 };
 
 juce::Image loadEmbedded(const char* data, int size)
