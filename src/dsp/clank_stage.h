@@ -1,11 +1,16 @@
 // TENEBRAE - CLANK circuit (header only).
 //
-// Pre-HPF -> Mid-Clank bell -> HIIR 2x/4x -> biased LED-like clipper with
-// ADAA1 (double) -> Anti-Fizz LPF -> post-clip DC blocker -> HIIR down ->
-// drive compensation -> CORE_PUSH.
+// Iteration 3C: the production engine runs CLANK strictly inside the single
+// shared HIIR domain (see hiir_domain.h). processOs() therefore receives and
+// returns oversampled buffers and owns only the non-linear core:
 //
-// The dry compensation 2-tap FIR and SYS_MIX live strictly inside the oversampled
-// domain, so a 50/50 blend cannot create a comb filter.
+//   base-tone (pre-HPF -> tight dip -> mid bell at the OS rate) ->
+//   biased LED-like clipper with ADAA1 (double) -> Anti-Fizz LPF ->
+//   post-clip DC blocker -> drive compensation -> CORE_PUSH.
+//
+// The legacy process() wrapper (tone at base rate + private HIIR) is retained
+// only for the offline component probes. The dry/wet SYS_MIX blend no longer
+// lives here: the engine performs it once, inside the shared OS domain.
 #pragma once
 
 #include "Downsampler2xSse.h"
@@ -127,6 +132,9 @@ public:
             ch.envAttack = 0.0;
             ch.envRelease = 0.0;
             ch.primed = false;
+            ch.biasHold = 0;
+            ch.biasCurrent = 0.0;
+            ch.fbCurrent = 0.0;
         }
     }
 
@@ -138,65 +146,67 @@ public:
 
     int activeFactor(const ParameterSnapshot& snapshot) const noexcept
     {
-        if (oversamplingOverride_ == 1 || oversamplingOverride_ == 2 || oversamplingOverride_ == 4)
+        if (oversamplingOverride_ == 2 || oversamplingOverride_ == 4)
             return oversamplingOverride_;
         return snapshot.choice(Param::ADV_OVERSAMPLING) == 0 ? 2 : 4;
     }
 
+    // Legacy configuration: tone section designed at the base rate.
     void configure(const ParameterSnapshot& snapshot)
     {
         factor_ = activeFactor(snapshot);
-        c_ = std::clamp(static_cast<double>(snapshot[Param::CORE_CLANK]) / 100.0, 0.0, 1.0);
-        const double a = std::clamp(static_cast<double>(snapshot[Param::ADV_CLANK_ASYM]) / 100.0, 0.0, 1.0);
-        const double k = std::clamp(static_cast<double>(snapshot[Param::ADV_CLANK_KNEE]) / 100.0, 0.0, 1.0);
-        asym_ = a;
-        knee_ = k;
-        const double g = 1.0 + 9.0 * c_;
-        gp_ = std::max(g * (1.0 + a), 1e-4);
-        gn_ = std::max(g * (1.0 - a), 1e-4);
-        driveComp_ = (c_ > 1e-9) ? 1.0 / (1.0 + 9.0 * c_) : 1.0;
+        fsOs_ = fs_ * static_cast<double>(factor_);
+        configureCommon(snapshot, fs_);
+    }
 
-        const bool link = snapshot.flag(Param::ADV_TIGHT_FREQ_LINK);
-        const double tight = std::clamp(static_cast<double>(snapshot[Param::CORE_TIGHT]), 0.0, 100.0);
-        const double tightNorm = tight / 100.0;
-        const double hpf = link ? (50.0 + 500.0 * std::pow(tightNorm, 1.42))
-                                : static_cast<double>(snapshot[Param::ADV_HPF_MANUAL]);
-        // Extra lower-mid tightening only above 65% so A1 is untouched.
-        const double dipDb = (tight > 65.0) ? (-2.0 * (tight - 65.0) / 35.0) : 0.0;
-        const double midFreq = static_cast<double>(snapshot[Param::ADV_CLANK_FREQ]);
-        for (auto& ch : channelState_)
-        {
-            ch.preHpf.setOnePoleHighpass(hpf, fs_);
-            ch.tightDip.setPeak(250.0, 1.0, dipDb, fs_);
-            ch.midBell.setPeak(midFreq, 1.0, 12.0 * c_, fs_);
-            ch.antiFizz.setLowpass(static_cast<double>(snapshot[Param::ADV_FIZZ_LPF]), 0.7071067811865476,
-                                   fs_ * static_cast<double>(factor_));
-            ch.postDc.setHighpass(20.0, 0.7071067811865476, fs_ * static_cast<double>(factor_));
-        }
+    // Production configuration: base-rate linear section + OS non-linear core.
+    void configureBase(const ParameterSnapshot& snapshot, int factor)
+    {
+        factor_ = (factor == 2) ? 2 : 4;
+        fsOs_ = fs_ * static_cast<double>(factor_);
+        configureCommon(snapshot, fs_);
+    }
 
-        const double sag = std::clamp(static_cast<double>(snapshot[Param::ADV_CLANK_SAG]) / 100.0, 0.0, 1.0);
-        biasTauMs_ = 80.0 * (1.0 - sag) * (1.0 - sag) + 2.0;
-        biasAttackCoeff_ = 1.0 - std::exp(-1.0 / (0.001 * fs_ * factor_));
-        biasReleaseCoeff_ = 1.0 - std::exp(-1.0 / (biasTauMs_ * 0.001 * fs_ * factor_));
-        biasB0_ = 0.25 * a;
-        biasGateLow_ = std::pow(10.0, -75.0 / 20.0);
-        biasGateHigh_ = std::pow(10.0, -60.0 / 20.0);
-
-        const double mixTarget = std::clamp(static_cast<double>(snapshot[Param::SYS_MIX]) / 100.0, 0.0, 1.0);
-        const double pushTarget = std::pow(10.0, static_cast<double>(snapshot[Param::CORE_PUSH]) / 20.0);
-        if (!primed_)
+    // Base-rate pre-filter (pre-HPF -> tight dip -> mid bell).
+    void processBase(int channel, const float* in, float* out, int numSamples) noexcept
+    {
+        const int ch = std::clamp(channel, 0, channels_ - 1);
+        auto& state = channelState_[static_cast<std::size_t>(ch)];
+        for (int i = 0; i < numSamples; ++i)
         {
-            mix_.reset(mixTarget);
-            push_.reset(pushTarget);
-            primed_ = true;
-        }
-        else
-        {
-            mix_.setTarget(mixTarget);
-            push_.setTarget(pushTarget);
+            double x = static_cast<double>(in[i]);
+            if (!toneBypass_)
+            {
+                x = state.preHpf.process(x);
+                x = state.tightDip.process(x);
+                x = state.midBell.process(x);
+            }
+            out[i] = static_cast<float>(x);
         }
     }
 
+    // Process one channel entirely inside the shared oversampled domain.
+    void processOs(int channel, const float* in, float* out, int osSamples) noexcept
+    {
+        const int ch = std::clamp(channel, 0, channels_ - 1);
+        auto& state = channelState_[static_cast<std::size_t>(ch)];
+        const bool clipActive = c_ > 1e-9;
+        for (int i = 0; i < osSamples; ++i)
+        {
+            const double x = static_cast<double>(in[i]);
+            double wet = x;
+            if (clipActive)
+                wet = coreSample(state, x);
+            else if (antiFizzEnabled_)
+            {
+                wet = state.antiFizz.process(wet);
+                wet = state.postDc.process(wet);
+            }
+            out[i] = static_cast<float>(wet * driveComp_);
+        }
+    }
+
+    // Legacy block interface (component probes only).
     void process(int channel, const float* in, float* out, int numSamples) noexcept
     {
         const int ch = std::clamp(channel, 0, 1);
@@ -229,54 +239,9 @@ public:
         {
             const double x = static_cast<double>(osBuf_[static_cast<std::size_t>(i)]);
             double wet = x;
-
             if (clipActive)
-            {
-                // Dynamic bias envelope (attack 1 ms / release from SAG).
-                const double mag = std::fabs(x);
-                state.envAttack += biasAttackCoeff_ * (mag - state.envAttack);
-                state.envRelease += biasReleaseCoeff_ * (mag - state.envRelease);
-                const double env = std::max(state.envAttack, state.envRelease);
-                const double level = std::clamp((env - biasGateLow_) / (biasGateHigh_ - biasGateLow_), 0.0, 1.0);
-                const double r = detail::fastTanh(env / 0.08);
-                const double bias = biasB0_ * (1.0 - r) * level;
-
-                if (adaaEnabled_)
-                {
-                    if (!state.primed)
-                    {
-                        wet = detail::clipperBiased(x, bias, gp_, gn_, knee_);
-                        state.primed = true;
-                    }
-                    else
-                    {
-                        const double dx = x - state.xPrev;
-                        if (std::fabs(dx) > 1e-5)
-                        {
-                            const double fb = detail::clipperRaw(state.biasPrev, gp_, gn_, knee_);
-                            const double f1 =
-                                detail::clipperAntiderivative(x + state.biasPrev, gp_, gn_, knee_) - x * fb;
-                            const double f0 = detail::clipperAntiderivative(state.xPrev + state.biasPrev, gp_, gn_, knee_) -
-                                              state.xPrev * fb;
-                            wet = (f1 - f0) / dx;
-                        }
-                        else
-                        {
-                            const double mid = 0.5 * (x + state.xPrev);
-                            wet = detail::clipperBiased(mid, state.biasPrev, gp_, gn_, knee_);
-                        }
-                    }
-                }
-                else
-                {
-                    wet = detail::clipperBiased(x, bias, gp_, gn_, knee_);
-                }
-
-                state.xPrev = x;
-                state.biasPrev = bias;
-            }
-
-            if (antiFizzEnabled_)
+                wet = coreSample(state, x);
+            else if (antiFizzEnabled_)
             {
                 wet = state.antiFizz.process(wet);
                 wet = state.postDc.process(wet);
@@ -312,6 +277,132 @@ public:
     }
 
 private:
+    struct ChannelState
+    {
+        ZdfSvf preHpf;
+        ZdfSvf tightDip;
+        ZdfSvf midBell;
+        ZdfSvf antiFizz;
+        ZdfSvf postDc;
+        double xPrev = 0.0;
+        double biasPrev = 0.0;
+        double dryX1 = 0.0;
+        double dryY1 = 0.0;
+        double envAttack = 0.0;
+        double envRelease = 0.0;
+        bool primed = false;
+        int biasHold = 0;
+        double biasCurrent = 0.0;
+        double fbCurrent = 0.0;
+    };
+
+    void configureCommon(const ParameterSnapshot& snapshot, double toneFs)
+    {
+        c_ = std::clamp(static_cast<double>(snapshot[Param::CORE_CLANK]) / 100.0, 0.0, 1.0);
+        const double a = std::clamp(static_cast<double>(snapshot[Param::ADV_CLANK_ASYM]) / 100.0, 0.0, 1.0);
+        const double k = std::clamp(static_cast<double>(snapshot[Param::ADV_CLANK_KNEE]) / 100.0, 0.0, 1.0);
+        asym_ = a;
+        knee_ = k;
+        const double g = 1.0 + 9.0 * c_;
+        gp_ = std::max(g * (1.0 + a), 1e-4);
+        gn_ = std::max(g * (1.0 - a), 1e-4);
+        driveComp_ = (c_ > 1e-9) ? 1.0 / (1.0 + 9.0 * c_) : 1.0;
+
+        const bool link = snapshot.flag(Param::ADV_TIGHT_FREQ_LINK);
+        const double tight = std::clamp(static_cast<double>(snapshot[Param::CORE_TIGHT]), 0.0, 100.0);
+        const double tightNorm = tight / 100.0;
+        const double hpf = link ? (50.0 + 500.0 * std::pow(tightNorm, 1.42))
+                                : static_cast<double>(snapshot[Param::ADV_HPF_MANUAL]);
+        // Extra lower-mid tightening only above 65% so A1 is untouched.
+        const double dipDb = (tight > 65.0) ? (-2.0 * (tight - 65.0) / 35.0) : 0.0;
+        const double midFreq = static_cast<double>(snapshot[Param::ADV_CLANK_FREQ]);
+        for (auto& ch : channelState_)
+        {
+            ch.preHpf.setOnePoleHighpass(hpf, toneFs);
+            ch.tightDip.setPeak(250.0, 1.0, dipDb, toneFs);
+            ch.midBell.setPeak(midFreq, 1.0, 12.0 * c_, toneFs);
+            ch.antiFizz.setLowpass(static_cast<double>(snapshot[Param::ADV_FIZZ_LPF]), 0.7071067811865476, fsOs_);
+            ch.postDc.setHighpass(20.0, 0.7071067811865476, fsOs_);
+        }
+
+        const double sag = std::clamp(static_cast<double>(snapshot[Param::ADV_CLANK_SAG]) / 100.0, 0.0, 1.0);
+        biasTauMs_ = 80.0 * (1.0 - sag) * (1.0 - sag) + 2.0;
+        biasAttackCoeff_ = 1.0 - std::exp(-1.0 / (0.001 * fsOs_));
+        biasReleaseCoeff_ = 1.0 - std::exp(-1.0 / (biasTauMs_ * 0.001 * fsOs_));
+        biasB0_ = 0.25 * a;
+        biasGateLow_ = std::pow(10.0, -75.0 / 20.0);
+        biasGateHigh_ = std::pow(10.0, -60.0 / 20.0);
+
+        const double mixTarget = std::clamp(static_cast<double>(snapshot[Param::SYS_MIX]) / 100.0, 0.0, 1.0);
+        const double pushTarget = std::pow(10.0, static_cast<double>(snapshot[Param::CORE_PUSH]) / 20.0);
+        if (!primed_)
+        {
+            mix_.reset(mixTarget);
+            push_.reset(pushTarget);
+            primed_ = true;
+        }
+        else
+        {
+            mix_.setTarget(mixTarget);
+            push_.setTarget(pushTarget);
+        }
+    }
+
+    double coreSample(ChannelState& state, double x) noexcept
+    {
+        // The dynamic bias is a slow envelope: refresh it every 8 OS samples
+        // instead of paying a tanh + clamp per sample.
+        if ((state.biasHold++ & 7) == 0)
+        {
+            const double mag = std::fabs(x);
+            const double att = std::min(1.0, biasAttackCoeff_ * 8.0);
+            const double rel = std::min(1.0, biasReleaseCoeff_ * 8.0);
+            state.envAttack += att * (mag - state.envAttack);
+            state.envRelease += rel * (mag - state.envRelease);
+            const double env = std::max(state.envAttack, state.envRelease);
+            const double level = std::clamp((env - biasGateLow_) / (biasGateHigh_ - biasGateLow_), 0.0, 1.0);
+            const double r = detail::fastTanh(env / 0.08);
+            state.biasCurrent = biasB0_ * (1.0 - r) * level;
+            state.fbCurrent = detail::clipperRaw(state.biasCurrent, gp_, gn_, knee_);
+        }
+        const double bias = state.biasCurrent;
+
+        double wet;
+        if (adaaEnabled_)
+        {
+            if (!state.primed)
+            {
+                wet = detail::clipperBiased(x, bias, gp_, gn_, knee_);
+                state.primed = true;
+            }
+            else
+            {
+                const double dx = x - state.xPrev;
+                if (std::fabs(dx) > 1e-5)
+                {
+                    const double fb = state.fbCurrent;
+                    const double f1 = detail::clipperAntiderivative(x + state.biasPrev, gp_, gn_, knee_) - x * fb;
+                    const double f0 =
+                        detail::clipperAntiderivative(state.xPrev + state.biasPrev, gp_, gn_, knee_) - state.xPrev * fb;
+                    wet = (f1 - f0) / dx;
+                }
+                else
+                {
+                    const double mid = 0.5 * (x + state.xPrev);
+                    wet = detail::clipperBiased(mid, state.biasPrev, gp_, gn_, knee_);
+                }
+            }
+        }
+        else
+        {
+            wet = detail::clipperBiased(x, bias, gp_, gn_, knee_);
+        }
+        state.xPrev = x;
+        state.biasPrev = bias;
+        wet = state.antiFizz.process(wet);
+        return wet;
+    }
+
     struct HiirChain
     {
         using Up = hiir::Upsampler2xSse<detail::kClankHiirCoefs>;
@@ -392,23 +483,9 @@ private:
         }
     };
 
-    struct ChannelState
-    {
-        ZdfSvf preHpf;
-        ZdfSvf tightDip;
-        ZdfSvf midBell;
-        ZdfSvf antiFizz;
-        ZdfSvf postDc;
-        double xPrev = 0.0;
-        double biasPrev = 0.0;
-        double dryX1 = 0.0;
-        double dryY1 = 0.0;
-        double envAttack = 0.0;
-        double envRelease = 0.0;
-        bool primed = false;
-    };
 
     double fs_ = 48000.0;
+    double fsOs_ = 192000.0;
     int maxBlock_ = 512;
     int channels_ = 2;
     int factor_ = 4;

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Tenebrae VERSION 0.3.0 LANGUAGES C CXX)
+project(Tenebrae VERSION 0.3.5 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,7 +13,7 @@ endif()
 
 set(TENEBRAE_ARCH_FLAGS "")
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64" OR CMAKE_CROSSCOMPILING)
-    set(TENEBRAE_ARCH_FLAGS -O3 -fno-math-errno -ffp-contract=fast -mfpmath=sse -msse2)
+    set(TENEBRAE_ARCH_FLAGS -O3 -fno-math-errno -ffp-contract=fast -march=x86-64-v3 -mfpmath=sse -msse2)
 endif()
 
 if(CMAKE_CROSSCOMPILING)

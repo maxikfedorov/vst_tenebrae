@@ -8,6 +8,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 
 ### Added
 
+- Iteration 3C — unified single HIIR 2x/4x domain (`src/dsp/hiir_domain.h`): one shared OS mixing buffer and one shared down-sampler for both poles, linear pre-filters kept at the base rate; removed the 2x fast-path from `B1b`/`B4`, all presets now run full 4x.
+- Iteration 3C — production `--hiir-phase-test` now measures the real engine at `SYS_MIX 50/50`: A1 `0.0015 dB`, B1 linear `0.056 dB`, B1 50 % `0.000 dB`, B1b stack `0.000 dB`.
+- Iteration 3C — `BOIL` first pinch moved to ADAA1 (double, `log(cosh)` antiderivative + 28 Hz DC blocker), feed-forward starve/rail/sputter stage moved to base rate; fuzz-sine tone becomes a 2-stage resonant LPF below 1.2 kHz with a 4.6 kHz ceiling.
+- Iteration 3C — `SUB` detector Pre-LPF `370 Hz`, adaptive hysteresis `max(noiseFloor, 0.25·env)`, 2-point PolyBLEP CD4013 divider and 4-pole `ADV_SUB_HPF`.
+- Iteration 3C — `FOLD` pre-conditioning 24 dB/oct LPF at `2 kHz`, musical fold depth `k=1.2+2.2·w` and `<=4.6 kHz` smoothing; two-tone ASR `-69.04 dB` (was `-42.99 dB`), Ultra-HF `0.0000066 %` (was `0.355 %`).
+- Iteration 3C — Transient Ducking (`-4..-6 dB` on BOIL for 12-18 ms, base-rate envelope) and Shared Glue ADAA1 soft-saturation after the pole sum; stack trims recalibrated to `-0.5 / +2.2 / +0.9 dB` (spread `0.03 dB`).
+- Iteration 3C — `tenebrae_cli --duck-glue-test`; `--multi-sr-test` accepts `--preset`; version raised to `0.3.5`; `-march=x86-64-v3` baseline; `B3` recalibrated dark (`CORE_BOIL 60`, `CORE_WEIGHT 40`, `tone 1400`, `fizz 2400`).
+- Iteration 3C — `src/scripts/validate_iter_3c.py`: 3B-vs-3C comparison, `104` NAM cases (incl. `Marshall JCM800 2203`), audition WAVs and three PNG dashboards.
+- Iteration 3C — Windows x64 `Tenebrae.vst3`/`Tenebrae.exe` rebuilt as `v0.3.5`, stripped, 3 exports verified and deployed to `C:\Program Files\Common Files\VST3\Tenebrae.vst3`.
+
 - Initialized project governance and SDD documentation structure (`AGENTS.md`, `docs/MANIFEST.md`, `docs/SPEC.md`, `TODO.md`, `CHANGELOG.md`, `docs/runbooks/`).
 - Locked core visual aesthetic and dual-channel `3+3` Hammond 1590DD control concept (`user/pedal/pedal_reference.jpeg`, `user/pedal/background_v1.jpeg`).
 - Iteration 0 — repository bootstrap: strict `.gitignore`, full directory map from `AGENTS.md`, Git repository on branch `main`.

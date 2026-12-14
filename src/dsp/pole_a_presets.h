@@ -100,7 +100,6 @@ inline void applyPoleAPreset(ParameterSnapshot& snapshot, const char* name) noex
         snapshot[Param::CORE_CLANK_ON] = 1.0f;
         snapshot[Param::CORE_BOIL_ON] = 1.0f;
         snapshot[Param::ADV_STACK_ORDER] = 2.0f; // Parallel
-        snapshot[Param::ADV_OVERSAMPLING] = 0.0f; // 2x dual-pole CPU fast path
         snapshot[Param::CORE_TIGHT] = 65.0f;
         snapshot[Param::CORE_CLANK] = 55.0f;
         snapshot[Param::CORE_BOIL] = 85.0f;
@@ -149,23 +148,24 @@ inline void applyPoleAPreset(ParameterSnapshot& snapshot, const char* name) noex
         snapshot[Param::CORE_BOIL_ON] = 1.0f;
         snapshot[Param::ADV_STACK_ORDER] = 0.0f;
         snapshot[Param::CORE_TIGHT] = 70.0f;
-        snapshot[Param::CORE_CLANK] = 45.0f;
-        snapshot[Param::CORE_BOIL] = 85.0f;
-        snapshot[Param::CORE_WEIGHT] = 80.0f;
-        snapshot[Param::CORE_CORE] = 40.0f;
+        snapshot[Param::CORE_CLANK] = 15.0f;
+        snapshot[Param::CORE_BOIL] = 60.0f;
+        snapshot[Param::CORE_WEIGHT] = 40.0f;
+        snapshot[Param::CORE_CORE] = 45.0f;
         snapshot[Param::CORE_REGISTER] = 1.0f;
         snapshot[Param::CORE_FUZZ_MODE] = 2.0f; // FOLD
-        snapshot[Param::CORE_PUSH] = 6.0f;
+        snapshot[Param::CORE_PUSH] = 4.0f;
         snapshot[Param::ADV_STARVE_VOLT] = 65.0f;
         snapshot[Param::ADV_SPUTTER_GATE] = 40.0f;
         snapshot[Param::ADV_FOLD_SYM] = 15.0f;
-        snapshot[Param::ADV_FUZZ_TONE] = 5500.0f;
-        snapshot[Param::ADV_BOIL_GAIN] = 1.0f;
+        snapshot[Param::ADV_FUZZ_TONE] = 1400.0f;
+        snapshot[Param::ADV_BOIL_GAIN] = 4.0f;
         snapshot[Param::ADV_DEHUM_MIX] = 100.0f;
         snapshot[Param::ADV_DEHUM_VOICE] = 2.0f;
-        snapshot[Param::ADV_MUD_CUT] = 45.0f;
+        snapshot[Param::ADV_MUD_CUT] = 60.0f;
         snapshot[Param::ADV_PICK_ATTACK] = 45.0f;
-        snapshot[Param::ADV_FIZZ_LPF] = 5600.0f;
+        snapshot[Param::ADV_FIZZ_LPF] = 2400.0f;
+        snapshot[Param::ADV_CLANK_FREQ] = 1500.0f;
         snapshot[Param::ADV_AMP_PROFILE] = 0.0f;
     }
     else if (std::strcmp(name, "B4") == 0 || std::strcmp(name, "B4_shogaze_chord") == 0)
@@ -173,7 +173,6 @@ inline void applyPoleAPreset(ParameterSnapshot& snapshot, const char* name) noex
         snapshot[Param::CORE_CLANK_ON] = 1.0f;
         snapshot[Param::CORE_BOIL_ON] = 1.0f;
         snapshot[Param::ADV_STACK_ORDER] = 2.0f;
-        snapshot[Param::ADV_OVERSAMPLING] = 0.0f;
         snapshot[Param::CORE_TIGHT] = 55.0f;
         snapshot[Param::CORE_CLANK] = 50.0f;
         snapshot[Param::CORE_BOIL] = 65.0f;

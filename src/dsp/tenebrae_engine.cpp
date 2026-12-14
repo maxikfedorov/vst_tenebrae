@@ -13,6 +13,8 @@ constexpr double kSilenceDbfs = -96.0;
 constexpr double kSilenceLinear = 1.5848931924611136e-05; // 10^(-96/20)
 constexpr double kLimiterKnee = 0.80;
 constexpr double kLimiterCeiling = 0.9885530946569389; // -0.1 dBFS
+constexpr double kGlueDrive = 1.334; // +2.5 dB into the glue saturator
+constexpr double kGlueBias = 0.08;
 } // namespace
 
 TenebraeEngine::TenebraeEngine() = default;
@@ -33,11 +35,18 @@ void TenebraeEngine::prepareBuffers()
 {
     const auto size = static_cast<std::size_t>(maxBlockSize_);
     stageBuf_.assign(size, 0.0f);
-    dryBuf_.assign(size, 0.0f);
-    parallelBuf_.assign(size, 0.0f);
+    clankPre_.assign(size, 0.0f);
+    boilPre_.assign(size, 0.0f);
+    boilCore_.assign(size, 0.0f);
+    wetBase_.assign(size, 0.0f);
+    duckBase_.assign(size, 1.0f);
     monoIn_.assign(size, 0.0f);
     monoOut_.assign(size, 0.0f);
     fadeInScratch_.assign(size, 0.0f);
+    osDry_.assign(size * 4u, 0.0f);
+    osDryAligned_.assign(size * 4u, 0.0f);
+    osA_.assign(size * 4u, 0.0f);
+    osB_.assign(size * 4u, 0.0f);
 
     diSculpt_.prepare(sampleRate_, numChannels_);
     clank_.prepare(sampleRate_, maxBlockSize_, numChannels_);
@@ -45,6 +54,10 @@ void TenebraeEngine::prepareBuffers()
     brain_.prepare(sampleRate_, numChannels_);
     amp_.prepare(sampleRate_, numChannels_);
     amp_.setProfileImmediate(0);
+    hiir_.prepare(maxBlockSize_, numChannels_, 3);
+    hiir_.setFactor(4);
+    for (auto& dc : postDc_)
+        dc.setHighpass(20.0, 0.7071067811865476, sampleRate_);
 }
 
 void TenebraeEngine::resetDspState()
@@ -54,11 +67,23 @@ void TenebraeEngine::resetDspState()
     boil_.reset();
     brain_.reset();
     amp_.reset();
+    hiir_.reset();
     std::fill(stageBuf_.begin(), stageBuf_.end(), 0.0f);
-    std::fill(dryBuf_.begin(), dryBuf_.end(), 0.0f);
-    std::fill(parallelBuf_.begin(), parallelBuf_.end(), 0.0f);
     std::fill(monoIn_.begin(), monoIn_.end(), 0.0f);
     std::fill(monoOut_.begin(), monoOut_.end(), 0.0f);
+    std::fill(osDry_.begin(), osDry_.end(), 0.0f);
+    std::fill(osDryAligned_.begin(), osDryAligned_.end(), 0.0f);
+    std::fill(osA_.begin(), osA_.end(), 0.0f);
+    std::fill(osB_.begin(), osB_.end(), 0.0f);
+    for (auto& dc : postDc_)
+        dc.reset();
+    for (auto& stages : dryFirPrev_)
+        stages.fill(0.0);
+    duckFast_.fill(0.0);
+    duckSlow_.fill(0.0);
+    duckGain_.fill(1.0);
+    glueXPrev_.fill(0.0);
+    gluePrimed_.fill(false);
 }
 
 void TenebraeEngine::reset()
@@ -168,17 +193,13 @@ void TenebraeEngine::process(const float* const* inputs, float* const* outputs, 
     const bool boilOn = snapshot.flag(Param::CORE_BOIL_ON);
     const int stackOrder = snapshot.choice(Param::ADV_STACK_ORDER);
     const double dryMix = std::clamp(static_cast<double>(snapshot[Param::SYS_MIX]) / 100.0, 0.0, 1.0);
+    const int factor = snapshot.choice(Param::ADV_OVERSAMPLING) == 0 ? 2 : 4;
+    hiir_.setFactor(factor);
 
     lastSnapshot_ = snapshot;
     diSculpt_.configure(snapshot);
     brain_.configure(snapshot);
-    // CLANK keeps its internal SYS_MIX for the A-only path. When BOIL is on the
-    // global mix is performed once at the engine output, so CLANK must not
-    // apply a second dry/wet blend.
-    ParameterSnapshot clankSnap = snapshot;
-    if (boilOn)
-        clankSnap[Param::SYS_MIX] = 100.0f;
-    clank_.configure(clankSnap);
+    clank_.configureBase(snapshot, factor);
     amp_.setProfile(snapshot.choice(Param::ADV_AMP_PROFILE));
     const float outputGain = std::pow(10.0f, snapshot[Param::SYS_OUTPUT] / 20.0f);
 
@@ -212,67 +233,204 @@ void TenebraeEngine::process(const float* const* inputs, float* const* outputs, 
 void TenebraeEngine::processChannel(int channel, const float* in, float* out, int numSamples, bool clankOn, bool boilOn,
                                     float outputGain, int stackOrder, double dryMix) noexcept
 {
-    // Stage 0 at base rate.
-    diSculpt_.process(channel, in, stageBuf_.data(), numSamples);
+    const int ch = std::clamp(channel, 0, 1);
+    const int factor = hiir_.factor();
+    const int osN = numSamples * factor;
+    const double fsOs = sampleRate_ * static_cast<double>(factor);
 
+    // Stage 0 and the register sidechain live at the base rate.
+    if (phaseProbe_)
+        std::copy_n(in, numSamples, stageBuf_.data());
+    else
+        diSculpt_.process(ch, in, stageBuf_.data(), numSamples);
+    if (!phaseProbe_)
+    {
+        brain_.process(ch, stageBuf_.data(), numSamples);
+    }
+    boil_.configure(lastSnapshot_, brain_.controls(), factor);
+
+    // Linear pole pre-filters stay at the base rate.
+    if (clankOn)
+        clank_.processBase(ch, stageBuf_.data(), clankPre_.data(), numSamples);
     if (boilOn)
-        std::copy_n(stageBuf_.data(), numSamples, dryBuf_.data());
+        boil_.processBase(ch, stageBuf_.data(), boilPre_.data(), boilCore_.data(), numSamples);
 
-    // RegisterBrain is a zero-latency sidechain: it reads the sculpted DI and
-    // publishes controls for the next block.
-    brain_.process(channel, stageBuf_.data(), numSamples);
-    boil_.configure(lastSnapshot_, brain_.controls());
+    // Global dry/wet: the dry is aligned inside the shared OS domain by the
+    // actual number of consecutive ADAA1 stages.
+    const bool clankActive = clankOn && lastSnapshot_[Param::CORE_CLANK] > 0.0f;
+    const bool boilActive = boilOn && lastSnapshot_[Param::CORE_BOIL] > 0.0f;
+    const bool boilAdaa = boilActive && lastSnapshot_.choice(Param::CORE_FUZZ_MODE) != 1;
+    const bool needDry = dryMix < 1.0;
+    if (needDry)
+    {
+        hiir_.up(0, ch, stageBuf_.data(), numSamples, osDry_.data());
+        std::copy_n(osDry_.data(), static_cast<std::size_t>(osN), osDryAligned_.data());
+        const int alignStages = (clankActive ? 1 : 0) + (boilAdaa ? 1 : 0);
+        for (int stage = 0; stage < alignStages; ++stage)
+        {
+            double prev = dryFirPrev_[static_cast<std::size_t>(ch)][static_cast<std::size_t>(stage)];
+            for (int i = 0; i < osN; ++i)
+            {
+                const double x = static_cast<double>(osDryAligned_[static_cast<std::size_t>(i)]);
+                osDryAligned_[static_cast<std::size_t>(i)] = static_cast<float>(0.5 * (x + prev));
+                prev = x;
+            }
+            dryFirPrev_[static_cast<std::size_t>(ch)][static_cast<std::size_t>(stage)] = prev;
+        }
+    }
 
-    static constexpr double kTrimDb[3] = {-0.5, 1.2, 3.9};
-    double trims = 1.0;
-
-    if (boilOn && clankOn)
+    // One shared oversampled mixing buffer (osA_) for every topology.
+    if (clankOn && boilOn)
     {
         if (stackOrder == 2)
         {
-            std::copy_n(stageBuf_.data(), numSamples, parallelBuf_.data());
-            clank_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
-            boil_.process(channel, parallelBuf_.data(), parallelBuf_.data(), numSamples);
-            for (int i = 0; i < numSamples; ++i)
-                stageBuf_[static_cast<std::size_t>(i)] =
-                    0.5f * (stageBuf_[static_cast<std::size_t>(i)] + parallelBuf_[static_cast<std::size_t>(i)]);
+            hiir_.up(1, ch, clankPre_.data(), numSamples, osA_.data());
+            clank_.processOs(ch, osA_.data(), osA_.data(), osN);
+            hiir_.up(2, ch, boilPre_.data(), numSamples, osB_.data());
+            boil_.processOs(ch, osB_.data(), osB_.data(), osN);
         }
         else if (stackOrder == 1)
         {
-            boil_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
-            clank_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
+            hiir_.up(2, ch, boilPre_.data(), numSamples, osB_.data());
+            boil_.processOs(ch, osB_.data(), osB_.data(), osN);
+            clank_.processOs(ch, osB_.data(), osA_.data(), osN);
         }
         else
         {
-            clank_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
-            boil_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
+            hiir_.up(1, ch, clankPre_.data(), numSamples, osA_.data());
+            clank_.processOs(ch, osA_.data(), osA_.data(), osN);
+            boil_.processOs(ch, osA_.data(), osA_.data(), osN);
         }
-        trims = std::pow(10.0, kTrimDb[std::clamp(stackOrder, 0, 2)] / 20.0);
-    }
-    else if (boilOn)
-    {
-        boil_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
-        trims = 1.0;
     }
     else if (clankOn)
     {
-        clank_.process(channel, stageBuf_.data(), stageBuf_.data(), numSamples);
+        hiir_.up(1, ch, clankPre_.data(), numSamples, osA_.data());
+        clank_.processOs(ch, osA_.data(), osA_.data(), osN);
+    }
+    else if (boilOn)
+    {
+        hiir_.up(2, ch, boilPre_.data(), numSamples, osA_.data());
+        boil_.processOs(ch, osA_.data(), osA_.data(), osN);
+    }
+    else
+    {
+        std::copy_n(osDry_.data(), static_cast<std::size_t>(osN), osA_.data());
     }
 
-    if (boilOn && dryMix < 1.0)
+    // Transient ducking: the BOIL branch dips -4..-6 dB for 12-18 ms on a pick
+    // attack so the CLANK click passes first, then the fuzz wall re-inflates.
+    if (!phaseProbe_ && duckingEnabled_ && clankOn && boilOn && stackOrder == 2)
     {
+        const double fastAtt = 1.0 - std::exp(-1.0 / (0.0005 * sampleRate_));
+        const double fastRel = 1.0 - std::exp(-1.0 / (0.008 * sampleRate_));
+        const double slowAtt = 1.0 - std::exp(-1.0 / (0.015 * sampleRate_));
+        const double slowRel = 1.0 - std::exp(-1.0 / (0.060 * sampleRate_));
+        const double duckAtt = 1.0 - std::exp(-1.0 / (0.002 * sampleRate_));
+        const double duckRel = 1.0 - std::exp(-1.0 / (0.015 * sampleRate_));
+        const double activity = std::clamp(0.5 + 0.8 * static_cast<double>(lastSnapshot_[Param::CORE_CORE]) / 100.0,
+                                           0.0, 1.0);
+        const double depthDb = 5.0 * activity;
+        const double duckTarget = std::pow(10.0, -depthDb / 20.0);
+        auto& fast = duckFast_[static_cast<std::size_t>(ch)];
+        auto& slow = duckSlow_[static_cast<std::size_t>(ch)];
+        auto& duck = duckGain_[static_cast<std::size_t>(ch)];
         for (int i = 0; i < numSamples; ++i)
-            stageBuf_[static_cast<std::size_t>(i)] =
-                static_cast<float>((1.0 - dryMix) * dryBuf_[static_cast<std::size_t>(i)] +
-                                   dryMix * stageBuf_[static_cast<std::size_t>(i)]);
+        {
+            const double mag = std::fabs(static_cast<double>(stageBuf_[static_cast<std::size_t>(i)]));
+            fast += (mag > fast ? fastAtt : fastRel) * (mag - fast);
+            slow += (mag > slow ? slowAtt : slowRel) * (mag - slow);
+            const bool transient = (fast - 1.35 * slow) > 0.02;
+            const double target = transient ? duckTarget : 1.0;
+            duck += (target < duck ? duckAtt : duckRel) * (target - duck);
+            duckBase_[static_cast<std::size_t>(i)] = static_cast<float>(duck);
+        }
+        const int shift = (factor == 4) ? 2 : 1;
+        for (int i = 0; i < osN; ++i)
+            osB_[static_cast<std::size_t>(i)] *=
+                duckBase_[static_cast<std::size_t>(std::min(i >> shift, numSamples - 1))];
+    }
+    else
+    {
+        duckGain_[static_cast<std::size_t>(ch)] = 1.0;
+    }
+
+    if (clankOn && boilOn && stackOrder == 2)
+    {
+        for (int i = 0; i < osN; ++i)
+            osA_[static_cast<std::size_t>(i)] =
+                0.5f * (osA_[static_cast<std::size_t>(i)] + osB_[static_cast<std::size_t>(i)]);
+    }
+
+    if (needDry)
+    {
+        for (int i = 0; i < osN; ++i)
+            osA_[static_cast<std::size_t>(i)] =
+                static_cast<float>((1.0 - dryMix) * osDryAligned_[static_cast<std::size_t>(i)] +
+                                   dryMix * osA_[static_cast<std::size_t>(i)]);
+    }
+
+    // One shared down-sampler returns the mixed wet signal to the base rate.
+    hiir_.down(ch, osA_.data(), numSamples, wetBase_.data());
+
+    const bool both = clankOn && boilOn;
+    static constexpr double kTrimDb[3] = {-0.5, 2.2, 0.9};
+    const double trims = both ? std::pow(10.0, kTrimDb[std::clamp(stackOrder, 0, 2)] / 20.0) : 1.0;
+    const double pushGain = clankOn ? std::pow(10.0, static_cast<double>(lastSnapshot_[Param::CORE_PUSH]) / 20.0) : 1.0;
+
+    if (boilOn)
+        boil_.processPostBase(ch, wetBase_.data(), numSamples);
+
+    // Shared glue: a gentle asymmetric ADAA1 saturator welds both layers into
+    // one instrument. It runs at the base rate on the summed pole signal.
+    const bool glueActive = glueEnabled_ && dryMix >= 1.0 &&
+                            ((clankOn && boilOn) || static_cast<double>(lastSnapshot_[Param::CORE_CORE]) > 1.0);
+    auto& dc = postDc_[static_cast<std::size_t>(ch)];
+    auto& gxPrev = glueXPrev_[static_cast<std::size_t>(ch)];
+    bool& gPrimed = gluePrimed_[static_cast<std::size_t>(ch)];
+    const double fBias = detail::fastTanh(kGlueBias);
+    for (int i = 0; i < numSamples; ++i)
+    {
+        double y = static_cast<double>(wetBase_[static_cast<std::size_t>(i)]);
+        if (boilOn)
+            y += static_cast<double>(boilCore_[static_cast<std::size_t>(i)]);
+        if (glueActive)
+        {
+            double g;
+            if (!gPrimed)
+            {
+                g = detail::fastTanh(kGlueDrive * y + kGlueBias) - fBias;
+                gPrimed = true;
+            }
+            else
+            {
+                const double dy = y - gxPrev;
+                if (std::fabs(dy) > 1e-9)
+                {
+                    const double f1 = detail::fastLogCosh(kGlueDrive * y + kGlueBias) / kGlueDrive - fBias * y;
+                    const double f0 =
+                        detail::fastLogCosh(kGlueDrive * gxPrev + kGlueBias) / kGlueDrive - fBias * gxPrev;
+                    g = (f1 - f0) / dy;
+                }
+                else
+                {
+                    g = detail::fastTanh(kGlueDrive * 0.5 * (y + gxPrev) + kGlueBias) - fBias;
+                }
+                gxPrev = y;
+                y = g / kGlueDrive;
+            }
+        }
+        y = dc.process(y);
+        y *= pushGain;
+        wetBase_[static_cast<std::size_t>(i)] = static_cast<float>(y);
     }
 
     // Amp Interface is linear and lives at base rate.
-    amp_.process(channel, stageBuf_.data(), numSamples);
+    if (!phaseProbe_)
+        amp_.process(ch, wetBase_.data(), numSamples);
 
     for (int i = 0; i < numSamples; ++i)
     {
-        float x = static_cast<float>(static_cast<double>(stageBuf_[static_cast<std::size_t>(i)]) * trims * outputGain);
+        float x = static_cast<float>(static_cast<double>(wetBase_[static_cast<std::size_t>(i)]) * trims * outputGain);
         const float ax = std::fabs(x);
         if (ax > static_cast<float>(kLimiterKnee))
         {

@@ -48,3 +48,6 @@ user/**/*.wav
 user/**/*.aif
 user/**/*.aiff
 user/**/*.flac
+
+# Customer pedal artwork (read-only user/, migrated into assets/ during UI iterations)
+user/pedal/*.png

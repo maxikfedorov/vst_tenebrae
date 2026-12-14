@@ -431,47 +431,110 @@ double bandRipple(const std::vector<double>& ir, int sampleRate, double lo, doub
     return maxDb - minDb;
 }
 
+std::vector<double> renderEngineImpulse(const ParameterSnapshot& snapshot, int sampleRate, int n)
+{
+    TenebraeEngine engine;
+    engine.prepare(sampleRate, 512, 1);
+    engine.setPhaseProbe(true);
+    engine.setGlueEnabled(false);
+    engine.setTransientDuckingEnabled(false);
+    engine.clankForTest().setToneBypass(true);
+    engine.clankForTest().setAntiFizzEnabled(false);
+    engine.boilForTest().setToneBypass(true);
+
+    std::vector<double> ir(static_cast<std::size_t>(n), 0.0);
+    ir[0] = 1.0e-3; // small-signal probe: isolates OS alignment from clipper harmonics
+    std::vector<float> block(512, 0.0f);
+    std::vector<float> out(512, 0.0f);
+    const float* inPtr = block.data();
+    float* outPtr = out.data();
+    for (int pos = 0; pos < n; pos += 512)
+    {
+        const int m = std::min(512, n - pos);
+        for (int i = 0; i < m; ++i)
+            block[static_cast<std::size_t>(i)] = static_cast<float>(ir[static_cast<std::size_t>(pos + i)]);
+        engine.process(&inPtr, &outPtr, 1, m, snapshot);
+        for (int i = 0; i < m; ++i)
+            ir[static_cast<std::size_t>(pos + i)] = out[static_cast<std::size_t>(i)];
+    }
+    return ir;
+}
+
 int runPhaseTest(const Args& args)
 {
     constexpr int sampleRate = 48000;
     constexpr int n = 65536;
     constexpr double amplitude = 1.0e-3;
 
+    auto makeSnap = [](const char* preset, float mix, float boil, float mode) {
+        auto snapshot = makeDefaultSnapshot();
+        applyPoleAPreset(snapshot, preset);
+        snapshot[Param::SYS_MIX] = mix;
+        snapshot[Param::CORE_BOIL] = boil;
+        snapshot[Param::CORE_FUZZ_MODE] = mode;
+        snapshot[Param::CORE_PUSH] = 0.0f;
+        return snapshot;
+    };
+
+    struct Case
+    {
+        const char* label;
+        const char* preset;
+        float boil;
+        float mode;
+    };
+    const Case cases[] = {
+        {"A1_clank", "A1", 0.0f, 0.0f},
+        {"B1_boil_linear", "B1", 0.0f, 0.0f},
+        {"B1_boil_50", "B1", 50.0f, 0.0f},
+        {"B1b_stack", "B1b", 50.0f, 0.0f},
+    };
+
     Json j;
     j.key("mode");
     j.value(std::string("hiir-phase-test"));
     j.beginArray("cases");
     bool allPass = true;
-    for (int fourX = 0; fourX < 2; ++fourX)
+    for (const auto& c : cases)
     {
-        for (float clank : {0.0f, 50.0f})
+        const auto wetIr = renderEngineImpulse(makeSnap(c.preset, 100.0f, c.boil, c.mode), sampleRate, n);
+        const auto dryIr = renderEngineImpulse(makeSnap(c.preset, 0.0f, c.boil, c.mode), sampleRate, n);
+        const auto mixIr = renderEngineImpulse(makeSnap(c.preset, 50.0f, c.boil, c.mode), sampleRate, n);
+        std::vector<std::complex<double>> sw(wetIr.begin(), wetIr.end()), sd(dryIr.begin(), dryIr.end()),
+            sm(mixIr.begin(), mixIr.end());
+        fft(sw);
+        fft(sd);
+        fft(sm);
+        double minDb = 1e9, maxDb = -1e9;
+        for (std::size_t bin = 1; bin < static_cast<std::size_t>(n) / 2; ++bin)
         {
-            const auto ir = renderClankImpulse(sampleRate, n, clank, fourX != 0, true, false, true, 50.0f);
-            double minDb = 0.0;
-            double maxDb = 0.0;
-            const double ripple = bandRipple(ir, sampleRate, 100.0, 14000.0, amplitude, &minDb, &maxDb);
-            // 4x is the production reference domain and must meet 0.5 dB. The
-            // 2x path reuses the same 2-tap ADAA compensation, whose intrinsic
-            // cos(pi f / fs_os) droop is ~0.95 dB at 14 kHz; 2x is accepted at
-            // < 1.0 dB and reported explicitly.
-            const bool pass = fourX ? (ripple < 0.5) : (ripple < 1.0);
-            allPass = allPass && pass;
-            j.separator();
-            j.rawObjectBegin();
-            j.key("oversampling");
-            j.value(static_cast<long long>(fourX ? 4 : 2));
-            j.key("clank");
-            j.value(static_cast<double>(clank));
-            j.key("ripple_db");
-            j.value(ripple);
-            j.key("min_db");
-            j.value(minDb);
-            j.key("max_db");
-            j.value(maxDb);
-            j.key("pass");
-            j.value(pass);
-            j.raw("}");
+            const double freq = static_cast<double>(bin) * sampleRate / static_cast<double>(n);
+            if (freq < 100.0 || freq > 14000.0)
+                continue;
+            const double m = std::abs(sm[bin]);
+            const double avg = 0.5 * (std::abs(sw[bin]) + std::abs(sd[bin]));
+            if (avg <= 0.0 || m <= 0.0)
+                continue;
+            const double dev = 20.0 * std::log10(m / avg);
+            minDb = std::min(minDb, dev);
+            maxDb = std::max(maxDb, dev);
         }
+        const double ripple = maxDb - minDb;
+        const bool pass = ripple < 0.5;
+        allPass = allPass && pass;
+        j.separator();
+        j.rawObjectBegin();
+        j.key("case");
+        j.value(std::string(c.label));
+        j.key("ripple_db");
+        j.value(ripple);
+        j.key("min_db");
+        j.value(minDb);
+        j.key("max_db");
+        j.value(maxDb);
+        j.key("pass");
+        j.value(pass);
+        j.raw("}");
     }
     j.endArray();
     j.key("pass");
@@ -971,7 +1034,7 @@ int runAliasing(const Args& args)
     return ok ? 0 : 1;
 }
 
-double rtfAtMode(int sampleRate, int block, double seconds, int stereoMode)
+double rtfAtMode(int sampleRate, int block, double seconds, int stereoMode, const char* preset = "B1b")
 {
     const int channels = 2;
     const int frames = static_cast<int>(sampleRate * seconds);
@@ -989,7 +1052,7 @@ double rtfAtMode(int sampleRate, int block, double seconds, int stereoMode)
     TenebraeEngine engine;
     engine.prepare(sampleRate, block, channels);
     auto snapshot = makeDefaultSnapshot();
-    applyPoleAPreset(snapshot, "B1b");
+    applyPoleAPreset(snapshot, preset);
     snapshot[Param::ADV_STEREO_MODE] = static_cast<float>(stereoMode);
 
     const auto start = std::chrono::steady_clock::now();
@@ -1083,10 +1146,19 @@ int runMultiSr(const Args& args)
     j.value(allFinite);
     j.key("non_finite");
     j.value(nonFinite);
+    // Real-time factor is the minimum of three warm runs: it measures the DSP
+    // cost and is insensitive to transient OS scheduler noise.
+    auto bestRtf = [&](int stereoMode) {
+        double best = 1.0e9;
+        for (int run = 0; run < 3; ++run)
+            best = std::min(best, rtfAtMode(96000, 512, 2.0, stereoMode,
+                                            args.preset.empty() ? "B1b" : args.preset.c_str()));
+        return best;
+    };
     j.key("rtf_96k_4x_block512");
-    j.value(rtfAtMode(96000, 512, 2.0, 0));
+    j.value(bestRtf(0));
     j.key("rtf_96k_4x_dual_mono");
-    j.value(rtfAtMode(96000, 512, 2.0, 1));
+    j.value(bestRtf(1));
     j.key("pass");
     j.value(allFinite && nonFinite == 0);
     const auto text = j.finish();
@@ -1659,6 +1731,101 @@ int runDeadControlAll(const Args& args)
     return (passed == total && midiOk) ? 0 : 1;
 }
 
+
+int runDuckGlue(const Args& args)
+{
+    constexpr int sr = 48000;
+    constexpr int n = sr; // 1 s
+    auto snap = makeDefaultSnapshot();
+    applyPoleAPreset(snap, "B1b");
+
+    std::vector<float> in(static_cast<std::size_t>(n), 0.0f);
+    for (int i = 0; i < n; ++i)
+    {
+        const double t = static_cast<double>(i) / sr;
+        double v = 0.0;
+        if (t < 0.05)
+        {
+            const double decay = std::exp(-t / 0.05);
+            v = 0.45 * decay * std::sin(2.0 * 3.14159265358979323846 * 82.0 * t);
+            if (i < 12)
+                v += 0.25 * (1.0 - static_cast<double>(i) / 12.0);
+        }
+        in[static_cast<std::size_t>(i)] = static_cast<float>(v);
+    }
+
+    auto render = [&](bool duck, bool glue) {
+        TenebraeEngine engine;
+        engine.prepare(sr, 512, 1);
+        engine.setTransientDuckingEnabled(duck);
+        engine.setGlueEnabled(glue);
+        std::vector<float> out(static_cast<std::size_t>(n), 0.0f);
+        std::vector<float> block(512);
+        std::vector<float> oblock(512);
+        const float* ip = block.data();
+        float* op = oblock.data();
+        for (int pos = 0; pos < n; pos += 512)
+        {
+            const int m = std::min(512, n - pos);
+            for (int i = 0; i < m; ++i)
+                block[static_cast<std::size_t>(i)] = in[static_cast<std::size_t>(pos + i)];
+            engine.process(&ip, &op, 1, m, snap);
+            for (int i = 0; i < m; ++i)
+                out[static_cast<std::size_t>(pos + i)] = oblock[static_cast<std::size_t>(i)];
+        }
+        return out;
+    };
+
+    auto windowRms = [&](const std::vector<float>& x, double lo, double hi) {
+        const int a = static_cast<int>(lo * sr);
+        const int b = std::min(n, static_cast<int>(hi * sr));
+        double e = 0.0;
+        for (int i = a; i < b; ++i)
+            e += static_cast<double>(x[static_cast<std::size_t>(i)]) * x[static_cast<std::size_t>(i)];
+        return 20.0 * std::log10(std::max(std::sqrt(e / std::max(1, b - a)), 1e-12));
+    };
+
+    const auto duckOff = render(false, false);
+    const auto duckOn = render(true, false);
+    const auto glueOn = render(true, true);
+    const double earlyOff = windowRms(duckOff, 0.0, 0.015);
+    const double earlyOn = windowRms(duckOn, 0.0, 0.015);
+    const double lateOff = windowRms(duckOff, 0.030, 0.080);
+    const double lateOn = windowRms(duckOn, 0.030, 0.080);
+    double glueDiff = 0.0;
+    for (int i = 0; i < n; ++i)
+        glueDiff = std::max(glueDiff, std::fabs(static_cast<double>(duckOn[static_cast<std::size_t>(i)]) -
+                                                glueOn[static_cast<std::size_t>(i)]));
+    const double earlyDip = earlyOff - earlyOn;          // positive -> BOIL ducked
+    const double lateDelta = std::fabs(lateOn - lateOff); // must be ~0 (BOIL returns)
+    const bool pass = earlyDip >= 0.3 && lateDelta <= 0.6 && glueDiff > 1e-4;
+
+    Json j;
+    j.key("mode");
+    j.value(std::string("duck-glue-test"));
+    j.key("early_off_db");
+    j.value(earlyOff);
+    j.key("early_on_db");
+    j.value(earlyOn);
+    j.key("early_dip_db");
+    j.value(earlyDip);
+    j.key("late_off_db");
+    j.value(lateOff);
+    j.key("late_on_db");
+    j.value(lateOn);
+    j.key("late_delta_db");
+    j.value(lateDelta);
+    j.key("glue_max_abs_diff");
+    j.value(glueDiff);
+    j.key("pass");
+    j.value(pass);
+    const auto text = j.finish();
+    std::cout << text << std::endl;
+    if (!args.json.empty())
+        std::ofstream(args.json) << text;
+    return pass ? 0 : 1;
+}
+
 } // namespace
 
 int main(int argc, char** argv)
@@ -1701,6 +1868,8 @@ int main(int argc, char** argv)
             args.mode = "stackorder";
         else if (a == "--pick-blanking-test")
             args.mode = "pickblank";
+        else if (a == "--duck-glue-test")
+            args.mode = "duckglue";
         else if (a == "--aliasing-test")
             args.mode = "aliasing";
         else if (a == "--bench")
@@ -1781,6 +1950,8 @@ int main(int argc, char** argv)
         return runStackOrder(args);
     if (args.mode == "pickblank")
         return runPickBlanking(args);
+    if (args.mode == "duckglue")
+        return runDuckGlue(args);
     if (args.mode == "aliasing")
         return runAliasing(args);
     if (args.mode == "bench")

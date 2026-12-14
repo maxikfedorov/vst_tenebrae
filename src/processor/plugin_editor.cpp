@@ -73,12 +73,12 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     g.setColour(Lnf::dim);
     g.setFont(Lnf::uiFont(12.0f));
     juce::String status;
-    status << "v0.3.0  -  48 APVTS parameters  -  Dual-pole DSP";
+    status << "v0.3.5  -  48 APVTS parameters  -  Single-HIIR DSP";
 
     // Non-ASCII (the middle dot) goes through fromUTF8 exactly as the runbook
     // requires; this string is built at runtime, not a raw narrow literal.
     juce::String decorated;
-    decorated << juce::String::fromUTF8("TENEBRAE v0.3.0 \xc2\xb7 Skeleton \xc2\xb7 48 APVTS \xc2\xb7 HIIR 4x");
+    decorated << juce::String::fromUTF8("TENEBRAE v0.3.5 \xc2\xb7 Skeleton \xc2\xb7 48 APVTS \xc2\xb7 HIIR 4x");
     g.drawText(decorated, juce::Rectangle<int>(0, 452, bounds.getWidth(), 18), juce::Justification::centred);
     g.setColour(Lnf::dim.withAlpha(0.6f));
     g.drawText(status, juce::Rectangle<int>(0, 474, bounds.getWidth(), 18), juce::Justification::centred);

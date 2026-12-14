@@ -1,16 +1,17 @@
 // TENEBRAE - Pole B "BOIL / SUB / FOLD" synth-fuzz (header only).
 //
-// Three heavy modes inside one 4x oversampled domain:
-//   BOIL - two-stage pinch/flatten + starved voltage-sag rail + sputter gate;
-//   SUB  - Schmitt + CD4013 flip-flop sub-octave, resonant LPF, harmonic weight
-//          and a +1 oct rectifier, with a 4-pole ADV_SUB_HPF guard;
-//   FOLD - bounded sine multi-folder (k = 1.2..4.2) with ADAA1 in double.
-// The class also owns the LR4 CORE split and its phase-aligned linear branch.
+// Iteration 3C: the whole stage runs inside the single shared HIIR domain
+// (hiir_domain.h). processOs() receives and returns oversampled buffers, so
+// every linear section is designed at the OS rate and there is no private
+// up/down-sampler:
+//   BOIL - ADAA1 pinch/flatten + starved voltage-sag rail + sputter gate;
+//   SUB  - detector Pre-LPF, adaptive Schmitt + polyBLEP CD4013 divider,
+//          resonant LPF, harmonic weight and +1 oct rectifier with a 4-pole
+//          ADV_SUB_HPF guard;
+//   FOLD - pre-fold 2.4 kHz conditioning LPF + bounded sine multi-folder
+//          (k = 1.2..3.4) with ADAA1 in double, smoothed by a 5.2 kHz ceiling.
+// The class also owns the LR4 CORE split and the tonal tone/dc smoothening.
 #pragma once
-
-#include "Downsampler2xSse.h"
-#include "PolyphaseIir2Designer.h"
-#include "Upsampler2xSse.h"
 
 #include "fast_math.h"
 #include "parameter_registry.h"
@@ -21,7 +22,6 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
-#include <memory>
 #include <vector>
 
 namespace tenebrae
@@ -29,80 +29,31 @@ namespace tenebrae
 
 namespace detail
 {
-class BoilHiirChain
+inline double boilClampAntiderivative(double u) noexcept
 {
-public:
-    static constexpr int kCoefs = 12;
-    static constexpr double kTransition = 0.10;
+    if (u < -1.0)
+        return -u - 0.5;
+    if (u <= 1.0)
+        return 0.5 * u * u;
+    return u - 0.5;
+}
 
-    void init(bool fourX, int channels, int blockSize)
+inline double polyBlep(double t, double dt) noexcept
+{
+    if (dt <= 0.0)
+        return 0.0;
+    if (t < dt)
     {
-        fourX_ = fourX;
-        channels_ = channels;
-        maxBlock_ = blockSize;
-        double coefs[kCoefs];
-        hiir::PolyphaseIir2Designer::compute_coefs_spec_order_tbw(coefs, kCoefs, kTransition);
-        const int stages = fourX ? 2 : 1;
-        ups_.clear();
-        downs_.clear();
-        for (int ch = 0; ch < channels; ++ch)
-        {
-            for (int s = 0; s < stages; ++s)
-            {
-                auto up = std::make_unique<hiir::Upsampler2xSse<kCoefs>>();
-                up->set_coefs(coefs);
-                up->clear_buffers();
-                ups_.push_back(std::move(up));
-                auto down = std::make_unique<hiir::Downsampler2xSse<kCoefs>>();
-                down->set_coefs(coefs);
-                down->clear_buffers();
-                downs_.push_back(std::move(down));
-            }
-        }
-        scratch_.assign(static_cast<std::size_t>(maxBlock_) * 4u, 0.0f);
+        const double u = t / dt;
+        return u + u - u * u - 1.0;
     }
-
-    void reset()
+    if (t > 1.0 - dt)
     {
-        for (auto& up : ups_)
-            up->clear_buffers();
-        for (auto& down : downs_)
-            down->clear_buffers();
-        std::fill(scratch_.begin(), scratch_.end(), 0.0f);
+        const double u = (t - 1.0) / dt;
+        return u * u + u + u + 1.0;
     }
-
-    void up(int ch, const float* in, int n, float* out) noexcept
-    {
-        const std::size_t base = static_cast<std::size_t>(ch) * (fourX_ ? 2u : 1u);
-        if (!fourX_)
-            ups_[base]->process_block(out, in, n);
-        else
-        {
-            ups_[base]->process_block(scratch_.data(), in, n);
-            ups_[base + 1]->process_block(out, scratch_.data(), n * 2);
-        }
-    }
-
-    void down(int ch, const float* in, int n, float* out) noexcept
-    {
-        const std::size_t base = static_cast<std::size_t>(ch) * (fourX_ ? 2u : 1u);
-        if (!fourX_)
-            downs_[base]->process_block(out, in, n);
-        else
-        {
-            downs_[base]->process_block(scratch_.data(), in, n * 2);
-            downs_[base + 1]->process_block(out, scratch_.data(), n);
-        }
-    }
-
-private:
-    bool fourX_ = true;
-    int channels_ = 1;
-    int maxBlock_ = 512;
-    std::vector<std::unique_ptr<hiir::Upsampler2xSse<kCoefs>>> ups_;
-    std::vector<std::unique_ptr<hiir::Downsampler2xSse<kCoefs>>> downs_;
-    std::vector<float> scratch_;
-};
+    return 0.0;
+}
 } // namespace detail
 
 class BoilStage
@@ -113,32 +64,18 @@ public:
         fs_ = sampleRate > 0.0 ? sampleRate : 48000.0;
         maxBlock_ = std::max(1, maxBlockSize);
         channels_ = std::clamp(numChannels, 1, 2);
-        chain2_.init(false, channels_, maxBlock_);
-        chain4_.init(true, channels_, maxBlock_);
-        baseU_.assign(static_cast<std::size_t>(maxBlock_), 0.0f);
-        baseCore_.assign(static_cast<std::size_t>(maxBlock_), 0.0f);
-        osBuf_.assign(static_cast<std::size_t>(maxBlock_) * 4u, 0.0f);
-        stageBuf_.assign(static_cast<std::size_t>(maxBlock_) * 4u, 0.0f);
-        outBuf_.assign(static_cast<std::size_t>(maxBlock_), 0.0f);
-        for (auto& ch : state_)
-        {
-            ch.preHpf.setOnePoleHighpass(80.0, fs_);
-            configureChannel(ch, fs_);
-        }
         reset();
     }
 
     void reset()
     {
-        chain2_.reset();
-        chain4_.reset();
-        std::fill(osBuf_.begin(), osBuf_.end(), 0.0f);
-        std::fill(stageBuf_.begin(), stageBuf_.end(), 0.0f);
         for (auto& ch : state_)
             resetChannel(ch);
     }
 
-    void configure(const ParameterSnapshot& snapshot, const RegisterControls& controls)
+    void setToneBypass(bool bypass) noexcept { toneBypass_ = bypass; }
+
+    void configure(const ParameterSnapshot& snapshot, const RegisterControls& controls, int factor)
     {
         mode_ = std::clamp(snapshot.choice(Param::CORE_FUZZ_MODE), 0, 2);
         b_ = std::clamp(static_cast<double>(snapshot[Param::CORE_BOIL]) / 100.0, 0.0, 1.0);
@@ -159,40 +96,49 @@ public:
         starveScale_ = controls.starveScale;
         railBoost_ = controls.railBoost;
 
-        factor_ = snapshot.choice(Param::ADV_OVERSAMPLING) == 0 ? 2 : 4;
+        factor_ = (factor == 2) ? 2 : 4;
         fsOs_ = fs_ * static_cast<double>(factor_);
-        envAtt_ = 1.0 - std::exp(-1.0 / (0.0025 * fsOs_));
-        envRel_ = 1.0 - std::exp(-1.0 / ((0.030 + 0.130 * (1.0 - b_)) * fsOs_));
-        sagCoeff_ = 1.0 - std::exp(-1.0 / ((0.002 + 0.004 * (1.0 - b_)) * fsOs_));
-        recCoeff_ = 1.0 - std::exp(-1.0 / ((0.030 + 0.130 * (1.0 - b_)) * fsOs_));
-        gateAtt_ = 1.0 - std::exp(-1.0 / (0.002 * fsOs_));
-        gateRel_ = 1.0 - std::exp(-1.0 / (0.020 * fsOs_));
+        envAtt_ = 1.0 - std::exp(-1.0 / (0.0025 * fs_));
+        envRel_ = 1.0 - std::exp(-1.0 / ((0.030 + 0.130 * (1.0 - b_)) * fs_));
+        sagCoeff_ = 1.0 - std::exp(-1.0 / ((0.002 + 0.004 * (1.0 - b_)) * fs_));
+        recCoeff_ = 1.0 - std::exp(-1.0 / ((0.030 + 0.130 * (1.0 - b_)) * fs_));
+        gateAtt_ = 1.0 - std::exp(-1.0 / (0.002 * fs_));
+        gateRel_ = 1.0 - std::exp(-1.0 / (0.020 * fs_));
+        subAtt_ = 1.0 - std::exp(-1.0 / (0.0008 * fs_));
+        subRel_ = 1.0 - std::exp(-1.0 / (0.030 * fs_));
         const double thrDb = -60.0 + 36.0 * sputter_ + 12.0 * w_;
         openThr_ = std::pow(10.0, (thrDb + 4.0 + 2.0 * sputter_) / 20.0);
         closeThr_ = std::pow(10.0, thrDb / 20.0);
         pinch_ = 0.35 * (w_ - 0.30) + 0.15 * foldSym_;
         pinchFp_ = detail::fastTanh(pinch_);
+        pinchRaw_ = 0.70 * pinchFp_ + 0.30 * std::clamp(pinch_, -1.0, 1.0);
         subWLow_ = std::clamp(0.5 * (1.0 - std::tanh((std::clamp(f0_, 20.0, 1000.0) - 58.0) / 2.0)) + guard_,
                               0.0, 1.0);
         harmBias_ = 0.35;
         harmBiasTanh_ = detail::fastTanh(harmBias_);
+        foldK_ = 1.2 + 2.2 * w_;
+        foldPreHz_ = 2000.0;
+        toneCut_ = (mode_ == 2) ? std::min(toneHz_, 4600.0) : toneHz_;
+        const double toneQ = (mode_ == 0 && toneCut_ < 1200.0)
+                                 ? (1.05 + 0.40 * w_)
+                                 : (0.90 + 0.15 * w_);
+        toneStages_ = (mode_ == 2 || (mode_ == 0 && toneCut_ < 1200.0)) ? 2 : 1;
+        if (f0_ > 20.0)
+            subIncDefault_ = 0.5 * std::clamp(f0_, 20.0, 800.0) / fsOs_;
         for (auto& ch : state_)
-            configureChannel(ch, fs_);
-        for (auto& ch : state_)
-            configureSubChannel(ch, fsOs_);
+        {
+            configureBaseChannel(ch, fs_);
+            configureOsChannel(ch, fsOs_, toneQ);
+        }
         rebuildFoldTable();
     }
 
-    void process(int channel, const float* in, float* out, int numSamples) noexcept
+    // Base-rate linear pre-filter: ADV pre-HPF, LR4 CORE split and the
+    // linear CORE branch that is re-added after the shared down-sampler.
+    void processBase(int channel, const float* in, float* out, float* coreOut, int numSamples) noexcept
     {
         const int ch = std::clamp(channel, 0, channels_ - 1);
         auto& st = state_[static_cast<std::size_t>(ch)];
-        const int osN = numSamples * factor_;
-
-        const double preFc = (mode_ == 1) ? 28.0 : (55.0 + 30.0 * b_) * (1.0 + 0.5 * guard_);
-        st.preHpf.setOnePoleHighpass(preFc, fs_);
-        // All linear filtering (CORE split, core branch, tone, DC) lives at the
-        // base rate; only the memoryless/asymmetric nonlinearity runs at 4x.
         for (int i = 0; i < numSamples; ++i)
         {
             const double xb = st.preHpf.process(static_cast<double>(in[i]));
@@ -207,41 +153,61 @@ public:
                 core = 0.5 * (core + st.corePrev);
                 st.corePrev = core;
             }
-            baseU_[static_cast<std::size_t>(i)] = static_cast<float>(uB);
-            baseCore_[static_cast<std::size_t>(i)] = static_cast<float>(c_ * core);
+            out[i] = static_cast<float>(uB);
+            coreOut[i] = static_cast<float>(c_ * core);
         }
+    }
 
-        if (factor_ == 4)
-            chain4_.up(ch, baseU_.data(), numSamples, osBuf_.data());
-        else if (factor_ == 2)
-            chain2_.up(ch, baseU_.data(), numSamples, osBuf_.data());
-        else
-            std::copy_n(baseU_.data(), numSamples, osBuf_.data());
-
-        for (int i = 0; i < osN; ++i)
+    // Oversampled non-linear core: BOIL / SUB / FOLD plus the fuzz-sine tone
+    // smoothing (the DC blocker and CORE re-add live at the base rate).
+    void processOs(int channel, const float* in, float* out, int osSamples) noexcept
+    {
+        const int ch = std::clamp(channel, 0, channels_ - 1);
+        auto& st = state_[static_cast<std::size_t>(ch)];
+        const bool splitBoil = (mode_ == 0 && b_ >= 1e-6);
+        for (int i = 0; i < osSamples; ++i)
         {
-            const double x = static_cast<double>(osBuf_[static_cast<std::size_t>(i)]);
-            const double wet = nonlinear(st, x);
-            stageBuf_[static_cast<std::size_t>(i)] = static_cast<float>(std::isfinite(wet) ? wet : 0.0);
+            double wet;
+            if (splitBoil)
+            {
+                // Only the aliasing-critical ADAA1 pinch runs at 4x; the
+                // feed-forward starve/rail stage is applied after downsampling.
+                wet = boilAdaa(st, static_cast<double>(in[i]));
+            }
+            else
+            {
+                wet = nonlinear(st, static_cast<double>(in[i]));
+                if (!toneBypass_)
+                {
+                    wet = st.tone.process(wet);
+                    if (toneStages_ > 1)
+                        wet = st.tone2.process(wet);
+                }
+                wet *= gainLin_;
+            }
+            out[i] = static_cast<float>(wet);
         }
+    }
 
-        if (factor_ == 4)
-            chain4_.down(ch, stageBuf_.data(), numSamples, outBuf_.data());
-        else if (factor_ == 2)
-            chain2_.down(ch, stageBuf_.data(), numSamples, outBuf_.data());
-        else
-            std::copy_n(stageBuf_.data(), numSamples, outBuf_.data());
-
+    // Base-rate BOIL starvation / sputter / soft-clip stage (feed-forward;
+    // the aliasing-critical pinch already ran at 4x).
+    void processPostBase(int channel, float* io, int numSamples) noexcept
+    {
+        if (!(mode_ == 0 && b_ >= 1e-6))
+            return;
+        const int ch = std::clamp(channel, 0, channels_ - 1);
+        auto& st = state_[static_cast<std::size_t>(ch)];
         for (int i = 0; i < numSamples; ++i)
         {
-            double y = static_cast<double>(outBuf_[static_cast<std::size_t>(i)]);
-            y = st.tone.process(y);
-            y = st.dcB.process(st.dcA.process(y));
-            y += static_cast<double>(baseCore_[static_cast<std::size_t>(i)]);
-            y *= gainLin_;
-            if (std::fabs(y) < 1.0e-7)
-                y = 0.0;
-            out[i] = static_cast<float>(y);
+            double wet = boilPost(st, static_cast<double>(io[i]));
+            if (!toneBypass_)
+            {
+                wet = st.tone.process(wet);
+                if (toneStages_ > 1)
+                    wet = st.tone2.process(wet);
+            }
+            wet *= gainLin_;
+            io[i] = static_cast<float>(wet);
         }
     }
 
@@ -257,9 +223,14 @@ private:
         ZdfSvf coreBell;
         ZdfSvf coreLp;
         ZdfSvf tone;
+        ZdfSvf tone2;
         ZdfSvf dcA;
         ZdfSvf dcB;
+        ZdfSvf foldPreA;
+        ZdfSvf foldPreB;
+        ZdfSvf boilDc;
         ZdfSvf subLp;
+        ZdfSvf subDetLp;
         ZdfSvf subHpfA;
         ZdfSvf subHpfB;
         ZdfSvf subHpfOutA;
@@ -274,16 +245,23 @@ private:
         double envA = 0.0;
         double envR = 0.0;
         double gateGain = 0.0;
-        double subSign = 1.0;
         double subEnv = 0.0;
+        double subPhase = 0.5;
+        double subInc = 0.0;
+        double subPeriod = 0.0;
+        long subSinceEdge = 0;
+        bool subEdgePrimed = false;
         bool schmittHigh = false;
         bool sputterOpen = false;
         double foldXPrev = 0.0;
         bool foldPrimed = false;
+        double boilUPrev = 0.0;
+        bool boilPrimed = false;
     };
 
-    void configureChannel(ChannelState& ch, double fs)
+    void configureBaseChannel(ChannelState& ch, double fs)
     {
+        ch.preHpf.setOnePoleHighpass((mode_ == 1) ? 28.0 : (55.0 + 30.0 * b_) * (1.0 + 0.5 * guard_), fs);
         ch.coreLp1.setLowpass(xover_, 0.7071067811865476, fs);
         ch.coreLp2.setLowpass(xover_, 0.7071067811865476, fs);
         ch.coreHp1.setHighpass(xover_, 0.7071067811865476, fs);
@@ -291,10 +269,19 @@ private:
         ch.coreHpf.setHighpass(800.0, 0.7071067811865476, fs);
         ch.coreBell.setPeak(2200.0, 1.0, 3.0, fs);
         ch.coreLp.setLowpass(3000.0, 0.7071067811865476, fs);
-        ch.tone.setLowpass(toneHz_, 0.85 + 0.30 * w_, fs);
+    }
+
+    void configureOsChannel(ChannelState& ch, double fs, double toneQ)
+    {
+        ch.tone.setLowpass(toneCut_, toneQ, fs);
+        ch.tone2.setLowpass(toneCut_, toneQ * 0.95, fs);
         ch.dcA.setHighpass(20.0, 0.7071067811865476, fs);
         ch.dcB.setHighpass(20.0, 0.7071067811865476, fs);
+        ch.foldPreA.setLowpass(foldPreHz_, 0.7071067811865476, fs);
+        ch.foldPreB.setLowpass(foldPreHz_, 0.7071067811865476, fs);
+        ch.boilDc.setHighpass(28.0, 0.7071067811865476, fs);
         ch.subLp.setLowpass(200.0, 0.7071067811865476, fs);
+        ch.subDetLp.setOnePoleLowpass(370.0, fs);
         ch.subHpfA.setHighpass(subHpf_, 0.7071067811865476, fs);
         ch.subHpfB.setHighpass(subHpf_, 0.7071067811865476, fs);
         ch.subHpfOutA.setHighpass(subHpf_, 0.7071067811865476, fs);
@@ -316,9 +303,14 @@ private:
         ch.coreBell.reset();
         ch.coreLp.reset();
         ch.tone.reset();
+        ch.tone2.reset();
         ch.dcA.reset();
         ch.dcB.reset();
+        ch.foldPreA.reset();
+        ch.foldPreB.reset();
+        ch.boilDc.reset();
         ch.subLp.reset();
+        ch.subDetLp.reset();
         ch.subHpfA.reset();
         ch.subHpfB.reset();
         ch.subHpfOutA.reset();
@@ -332,39 +324,29 @@ private:
         ch.rail = 1.0;
         ch.envA = ch.envR = 0.0;
         ch.gateGain = 0.0;
-        ch.subSign = 1.0;
         ch.subEnv = 0.0;
+        ch.subPhase = 0.5;
+        ch.subInc = 0.0;
+        ch.subPeriod = 0.0;
+        ch.subSinceEdge = 0;
+        ch.subEdgePrimed = false;
         ch.schmittHigh = false;
         ch.sputterOpen = false;
         ch.foldXPrev = 0.0;
         ch.foldPrimed = false;
-    }
-
-    void configureSubChannel(ChannelState& ch, double fs)
-    {
-        ch.subLp.setLowpass(200.0, 0.7071067811865476, fs);
-        ch.subHpfA.setHighpass(subHpf_, 0.7071067811865476, fs);
-        ch.subHpfB.setHighpass(subHpf_, 0.7071067811865476, fs);
-        ch.subHpfOutA.setHighpass(subHpf_, 0.7071067811865476, fs);
-        ch.subHpfOutB.setHighpass(subHpf_, 0.7071067811865476, fs);
-        ch.subRes.setLowpass(170.0 + 90.0 * w_, 1.0 + 0.15 * w_, fs);
-        ch.harmLp.setLowpass(220.0, 0.7071067811865476, fs);
-        ch.subOutLp.setLowpass(240.0, 0.7071067811865476, fs);
-        ch.subDc.setHighpass(20.0, 0.7071067811865476, fs);
-        subAtt_ = 1.0 - std::exp(-1.0 / (0.0008 * fs));
-        subRel_ = 1.0 - std::exp(-1.0 / (0.030 * fs));
+        ch.boilUPrev = 0.0;
+        ch.boilPrimed = false;
     }
 
     void rebuildFoldTable()
     {
-        const double k = 1.2 + 3.0 * w_;
-        if (std::fabs(k - foldK_) < 1e-4)
+        if (std::fabs(foldK_ - foldKCache_) < 1e-4)
             return;
-        foldK_ = k;
+        foldKCache_ = foldK_;
         const int n = static_cast<int>(foldTable_.size()) - 1;
         const double du = 24.0 / static_cast<double>(n);
         const double foldBias = 2.5 * foldSym_;
-        foldFq_ = std::sin(k * detail::kPi * std::tanh(foldBias));
+        foldFq_ = std::sin(foldK_ * detail::kPi * std::tanh(foldBias));
         double acc = 0.0;
         const int zero = n / 2;
         foldTable_[static_cast<std::size_t>(zero)] = 0.0;
@@ -372,8 +354,8 @@ private:
         {
             const double u0 = -12.0 + du * static_cast<double>(i - 1);
             const double u1 = -12.0 + du * static_cast<double>(i);
-            acc += 0.5 * (std::sin(k * detail::kPi * std::tanh(u0)) +
-                          std::sin(k * detail::kPi * std::tanh(u1))) * du;
+            acc += 0.5 * (std::sin(foldK_ * detail::kPi * std::tanh(u0)) +
+                          std::sin(foldK_ * detail::kPi * std::tanh(u1))) * du;
             foldTable_[static_cast<std::size_t>(i)] = acc;
         }
         acc = 0.0;
@@ -381,12 +363,10 @@ private:
         {
             const double u0 = -12.0 + du * static_cast<double>(i + 1);
             const double u1 = -12.0 + du * static_cast<double>(i);
-            acc += 0.5 * (std::sin(k * detail::kPi * std::tanh(u0)) +
-                          std::sin(k * detail::kPi * std::tanh(u1))) * (-du);
+            acc += 0.5 * (std::sin(foldK_ * detail::kPi * std::tanh(u0)) +
+                          std::sin(foldK_ * detail::kPi * std::tanh(u1))) * (-du);
             foldTable_[static_cast<std::size_t>(i)] = acc;
         }
-        foldZero_ = 0.5 * (foldTable_[static_cast<std::size_t>(zero)] + foldTable_[static_cast<std::size_t>(zero)]) -
-                    foldTable_[static_cast<std::size_t>(zero)];
     }
 
     double foldPrimitive(double u) const noexcept
@@ -400,29 +380,60 @@ private:
         return lo * (1.0 - frac) + hi * frac - u * foldFq_;
     }
 
+    static double boilRaw(double u) noexcept
+    {
+        return 0.70 * detail::fastTanh(u) + 0.30 * std::clamp(u, -1.0, 1.0);
+    }
+
+    static double boilPrimitive(double u) noexcept
+    {
+        return 0.70 * detail::fastLogCosh(u) + 0.30 * detail::boilClampAntiderivative(u);
+    }
+
     double nonlinear(ChannelState& st, double x) noexcept
     {
         if (b_ < 1e-6)
-            return singleDc(st, x);
+            return x;
         if (mode_ == 1)
             return subMode(st, x);
         if (mode_ == 2)
             return foldMode(st, x);
-        return boilMode(st, x);
+        return x;
     }
 
-    double singleDc(ChannelState& st, double x) noexcept
-    {
-        return st.dcB.process(st.dcA.process(x));
-    }
-
-    double boilMode(ChannelState& st, double x) noexcept
+    double boilAdaa(ChannelState& st, double x) noexcept
     {
         const double gPre = (4.0 + 51.0 * b_) * clipScale_;
-        double u = gPre * x + pinch_;
-        double f = detail::fastTanh(u) - pinchFp_;
-        f = 0.70 * f + 0.30 * (std::clamp(u, -1.0, 1.0) - std::clamp(pinch_, -1.0, 1.0));
+        const double u = gPre * x + pinch_;
+        double f;
+        if (!st.boilPrimed)
+        {
+            f = boilRaw(u) - pinchRaw_;
+            st.boilPrimed = true;
+        }
+        else
+        {
+            const double du = u - st.boilUPrev;
+            if (std::fabs(du) > 1e-6)
+            {
+                // ADAA1 of the zero-point-corrected pinch transfer:
+                // F(u) = 0.70*log(cosh u) + 0.30*clampAD(u) - u*raw(pinch).
+                const double f1 = boilPrimitive(u) - u * pinchRaw_;
+                const double f0 = boilPrimitive(st.boilUPrev) - st.boilUPrev * pinchRaw_;
+                f = (f1 - f0) / du;
+            }
+            else
+            {
+                f = boilRaw(0.5 * (u + st.boilUPrev)) - pinchRaw_;
+            }
+        }
+        st.boilUPrev = u;
+        return f;
+    }
 
+    double boilPost(ChannelState& st, double f) noexcept
+    {
+        f = st.boilDc.process(f);
         const double mag = std::fabs(f);
         st.envA += envAtt_ * (mag - st.envA);
         st.envR += envRel_ * (mag - st.envR);
@@ -444,7 +455,6 @@ private:
         const double drive = (g2 * f + beta) * invRail;
         double y = rail * (drive / (1.0 + std::fabs(drive))) - rail * stat;
 
-        // Sputter gate: linear thresholds precomputed per block, no log10.
         if (env > openThr_)
             st.sputterOpen = true;
         else if (env < closeThr_)
@@ -461,25 +471,67 @@ private:
 
     double subMode(ChannelState& st, double x) noexcept
     {
-        double xHp = st.subHpfB.process(st.subHpfA.process(x));
+        const double xHp = st.subHpfB.process(st.subHpfA.process(x));
         const double lp = st.harmLp.process(xHp);
-        const double hyst = 0.015;
-        if (lp > hyst && !st.schmittHigh)
+        // Detector-only tracking Pre-LPF (audio path is untouched): keeps the
+        // 1.5-4 kHz string clank from retriggering the flip-flop.
+        const double det = st.subDetLp.process(lp);
+
+        const double hyst = std::max(0.008, 0.25 * st.subEnv);
+        bool risingEdge = false;
+        if (det > hyst && !st.schmittHigh)
         {
             st.schmittHigh = true;
-            st.subSign = -st.subSign;
+            risingEdge = true;
         }
-        else if (lp < -hyst)
+        else if (det < -hyst)
         {
             st.schmittHigh = false;
         }
+
         const double mag = std::fabs(xHp);
         st.subEnv = (mag > st.subEnv) ? st.subEnv + subAtt_ * (mag - st.subEnv)
                                       : st.subEnv + subRel_ * (mag - st.subEnv);
-        const double square = st.subSign * st.subEnv;
-        double sub = st.subRes.process(square);
 
-        double harm = detail::fastTanh(3.0 * lp + harmBias_) - harmBiasTanh_;
+        if (risingEdge)
+        {
+            if (st.subEdgePrimed)
+            {
+                const double period = std::max(2.0, static_cast<double>(st.subSinceEdge));
+                st.subPeriod = period;
+                st.subInc = 0.5 / period;
+            }
+            else
+            {
+                st.subEdgePrimed = true;
+                st.subPhase = 0.5;
+                st.subInc = subIncDefault_;
+            }
+            st.subSinceEdge = 0;
+        }
+        else
+        {
+            st.subSinceEdge += 1;
+        }
+
+        if (st.subInc > 0.0)
+        {
+            st.subPhase += st.subInc;
+            if (st.subPhase >= 1.0)
+                st.subPhase -= 1.0;
+        }
+        const double dt = st.subInc;
+        double sq = (st.subPhase < 0.5) ? 1.0 : -1.0;
+        sq += detail::polyBlep(st.subPhase, dt);
+        double phase2 = st.subPhase + 0.5;
+        if (phase2 >= 1.0)
+            phase2 -= 1.0;
+        sq -= detail::polyBlep(phase2, dt);
+
+        const double square = sq * st.subEnv;
+        const double sub = st.subRes.process(square);
+
+        const double harm = detail::fastTanh(3.0 * lp + harmBias_) - harmBiasTanh_;
         double subMix = (1.0 - subWLow_) * sub + subWLow_ * harm;
         const double rect = st.subDc.process(std::fabs(xHp));
         subMix = (1.0 - subOct_) * subMix + subOct_ * rect;
@@ -492,8 +544,9 @@ private:
 
     double foldMode(ChannelState& st, double x) noexcept
     {
+        const double xf = st.foldPreB.process(st.foldPreA.process(x));
         const double g = (1.5 + 10.5 * b_) * clipScale_;
-        const double u = g * x + 2.5 * foldSym_;
+        const double u = g * xf + 2.5 * foldSym_;
         const double f = std::sin(foldK_ * detail::kPi * std::tanh(u)) - foldFq_;
         if (!st.foldPrimed)
         {
@@ -518,6 +571,7 @@ private:
     int channels_ = 2;
     int factor_ = 4;
     int mode_ = 0;
+    int toneStages_ = 1;
     double b_ = 0.5;
     double w_ = 0.5;
     double c_ = 0.5;
@@ -528,6 +582,8 @@ private:
     double foldSym_ = 0.0;
     double xover_ = 650.0;
     double toneHz_ = 4500.0;
+    double toneCut_ = 4500.0;
+    double foldPreHz_ = 2000.0;
     double gainDb_ = 0.0;
     double gainLin_ = 1.0;
     double guard_ = 0.0;
@@ -537,21 +593,14 @@ private:
     double railBoost_ = 0.0;
     double tol_ = 0.001;
     double foldK_ = 1.2;
+    double foldKCache_ = -1.0;
     double foldFq_ = 0.0;
-    double foldZero_ = 0.0;
     double envAtt_ = 0.01, envRel_ = 0.001, sagCoeff_ = 0.01, recCoeff_ = 0.001;
     double gateAtt_ = 0.01, gateRel_ = 0.001, openThr_ = 0.0, closeThr_ = 0.0;
-    double pinch_ = 0.0, pinchFp_ = 0.0, subWLow_ = 0.0, harmBias_ = 0.35, harmBiasTanh_ = 0.34;
-    double subAtt_ = 0.01, subRel_ = 0.001;
+    double pinch_ = 0.0, pinchFp_ = 0.0, pinchRaw_ = 0.0, subWLow_ = 0.0, harmBias_ = 0.35, harmBiasTanh_ = 0.34;
+    double subAtt_ = 0.01, subRel_ = 0.001, subIncDefault_ = 0.0;
     std::array<double, 4097> foldTable_ {};
-
-    detail::BoilHiirChain chain2_;
-    detail::BoilHiirChain chain4_;
-    std::vector<float> baseU_;
-    std::vector<float> baseCore_;
-    std::vector<float> osBuf_;
-    std::vector<float> stageBuf_;
-    std::vector<float> outBuf_;
+    bool toneBypass_ = false;
     std::array<ChannelState, 2> state_ {};
 };
 
