@@ -3,7 +3,7 @@
 **Итерация:** `3B`  
 **Дата:** 2026-12-14  
 **Ветка:** `main`  
-**Commit:** `<FILL>`  
+**Commit:** `ccb09e365f2e2667fdf6fca5e50fd47a7bf8b574` — `feat(iter-3b): implement full C++20 Pole B synth-fuzz, RegisterBrain, Mono-Sum fast path and deploy Windows VST3`  
 **Статус:** `16/16` гейтов `PASS`, `84/84` NAM-кейса, `48/48` Dead-Control; Windows x64 VST3/Standalone собраны и задеплоены.
 
 ## 1. Executive Summary
