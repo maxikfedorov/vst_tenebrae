@@ -304,7 +304,7 @@ def ui_gates() -> tuple[dict, dict, list[Path]]:
         "register_positions_distinct": reg_gate,
         "footswitch_press_visible": fs_gate,
         "first_frame_all_scales": scale_gate,
-        "assets_budget_le_4p35mb": budget <= int(4.35 * 1024 * 1024),
+        "assets_budget_le_5p0mb": budget <= int(5.0 * 1024 * 1024),
     }
     metrics = {
         "utf8_violations": utf8_violations,

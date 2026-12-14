@@ -229,6 +229,51 @@ public:
         setSelectedItemIndex(processor.presets().currentIndex(), juce::dontSendNotification);
     }
 
+    void activateIndex(int index)
+    {
+        auto& pm = processor.presets();
+        if (index < 0 || index >= pm.count())
+            return;
+        processor.loadPreset(index);
+        bar.refreshState();
+    }
+
+    void showPopup() override
+    {
+        auto& pm = processor.presets();
+        const int firstUser = pm.firstUserIndex();
+        const int count = pm.count();
+        juce::PopupMenu menu;
+        if (count > 0)
+            menu.addItem(1, pm.names()[0], true, pm.currentIndex() == 0);
+        menu.addSeparator();
+        for (int i = 1; i < firstUser; ++i)
+            menu.addItem(i + 1, pm.names()[i], true, pm.currentIndex() == i);
+        menu.addSeparator();
+        juce::PopupMenu userMenu;
+        bool anyUser = false;
+        for (int i = firstUser; i < count; ++i)
+            if (pm.isUserPreset(i))
+            {
+                anyUser = true;
+                userMenu.addItem(i + 1, pm.names()[i], true, pm.currentIndex() == i);
+            }
+        if (! anyUser)
+            userMenu.addItem(1, "(No user presets)", false, false);
+        menu.addSubMenu("User", userMenu);
+        juce::Component::SafePointer<PresetBox> safe(this);
+        menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this)
+                               .withMinimumWidth(juce::jmax(190, getWidth())),
+            [safe](int result)
+            {
+                if (safe == nullptr)
+                    return;
+                safe->hidePopup();
+                if (result > 0)
+                    safe->activateIndex(result - 1);
+            });
+    }
+
     void setForceDirtyForSnapshot(bool on) { forceDirty = on; repaint(); }
 
     void paint(juce::Graphics& g) override

@@ -88,6 +88,8 @@ public:
     std::vector<KnobSpec> knobs;
     ToggleSpec toggle;
     FuzzSpec fuzz;
+    std::array<juce::Rectangle<float>, 3> fuzzWordRects;
+    std::array<juce::Point<float>, 3> fuzzDotCenters;
     std::vector<FootswitchSpec> footswitches;
     std::vector<LedSpec> leds;
     std::map<juce::String, TopBarElement> topBar;

@@ -57,7 +57,8 @@ AdvancedDrawer::AdvancedDrawer(TenebraeAudioProcessor& p, MidiCcRouter& r, Sprit
     for (const auto& spec : kParamSpecs)
         processor.parameters().addParameterListener(spec.id, this);
     rebuildControlsForTab();
-    applyBounds();
+    applyLayoutSize();
+    updateSlidePosition();
 }
 
 AdvancedDrawer::~AdvancedDrawer()
@@ -78,17 +79,31 @@ void AdvancedDrawer::notifyOpenState()
 void AdvancedDrawer::setDesignScale(float scale)
 {
     designScale = juce::jmax(0.5f, scale);
-    applyBounds();
+    applyLayoutSize();
+    updateSlidePosition();
     repaint();
 }
 
-void AdvancedDrawer::applyBounds()
+void AdvancedDrawer::applyLayoutSize()
+{
+    const float s = designScale;
+    setSize(juce::roundToInt(960.0f * s), juce::roundToInt(416.0f * s));
+    layoutControls();
+}
+
+void AdvancedDrawer::updateSlidePosition()
 {
     const float s = designScale;
     const float y = 304.0f * s + (1.0f - progress) * 416.0f * s;
-    setBounds(0, juce::roundToInt(y), juce::roundToInt(960.0f * s),
-              juce::roundToInt(416.0f * s));
-    layoutControls();
+    setTopLeftPosition(0, juce::roundToInt(y));
+}
+
+void AdvancedDrawer::setSlideBuffered(bool enabled)
+{
+    if (slideBuffered == enabled)
+        return;
+    slideBuffered = enabled;
+    setBufferedToImage(enabled);
 }
 
 void AdvancedDrawer::layoutControls()
@@ -117,7 +132,8 @@ void AdvancedDrawer::open(bool animate)
     {
         progress = 1.0f;
         setVisible(true);
-        applyBounds();
+        setSlideBuffered(false);
+        updateSlidePosition();
         ensureBrainMonitor();
         notifyOpenState();
         return;
@@ -126,6 +142,7 @@ void AdvancedDrawer::open(bool animate)
     animStartMs = juce::Time::getMillisecondCounterHiRes();
     animateToTarget = true;
     setVisible(true);
+    setSlideBuffered(true);
     if (! isTimerRunning())
         startTimerHz(60);
     notifyOpenState();
@@ -144,6 +161,7 @@ void AdvancedDrawer::close(bool animate)
     if (progress <= 0.0001f)
     {
         progress = 0.0f;
+        setSlideBuffered(false);
         setVisible(false);
         notifyOpenState();
         return;
@@ -151,6 +169,7 @@ void AdvancedDrawer::close(bool animate)
     animStartProgress = progress;
     animStartMs = juce::Time::getMillisecondCounterHiRes();
     animateToTarget = false;
+    setSlideBuffered(true);
     if (! isTimerRunning())
         startTimerHz(60);
     notifyOpenState();
@@ -170,17 +189,19 @@ void AdvancedDrawer::setOpenImmediate(bool shouldOpen)
     targetOpen = shouldOpen;
     progress = shouldOpen ? 1.0f : 0.0f;
     animateToTarget = false;
+    setSlideBuffered(false);
     if (brainTimer)
         brainTimer->stopTimer();
     if (shouldOpen)
     {
         setVisible(true);
-        applyBounds();
+        applyLayoutSize();
+        updateSlidePosition();
         ensureBrainMonitor();
     }
     else
     {
-        applyBounds();
+        updateSlidePosition();
         setVisible(false);
     }
     notifyOpenState();
@@ -190,28 +211,28 @@ void AdvancedDrawer::setOpenImmediate(bool shouldOpen)
 void AdvancedDrawer::timerCallback()
 {
     const double now = juce::Time::getMillisecondCounterHiRes();
-    const float t = juce::jlimit(0.0f, 1.0f, (float) ((now - animStartMs) / 220.0));
+    const float t = juce::jlimit(0.0f, 1.0f, (float) ((now - animStartMs) / 170.0));
     const float eased = 1.0f - std::pow(1.0f - t, 3.0f);
     const float target = targetOpen ? 1.0f : 0.0f;
     progress = juce::jlimit(0.0f, 1.0f, animStartProgress + (target - animStartProgress) * eased);
+    updateSlidePosition();
     if (t >= 1.0f)
     {
         progress = target;
+        updateSlidePosition();
         stopTimer();
         animateToTarget = false;
+        setSlideBuffered(false);
         if (! targetOpen)
         {
-            applyBounds();
             setVisible(false);
         }
         else
         {
-            applyBounds();
             ensureBrainMonitor();
         }
         notifyOpenState();
     }
-    applyBounds();
     repaint();
 }
 
@@ -225,6 +246,8 @@ void AdvancedDrawer::setActiveTab(int index)
     if (brainTimer)
         brainTimer->stopTimer();
     ensureBrainMonitor();
+    if (onActiveTabChanged)
+        onActiveTabChanged(activeTab);
     repaint();
 }
 

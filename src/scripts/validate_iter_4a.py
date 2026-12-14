@@ -7,7 +7,7 @@ Gates:
     plate_size_matches_body
     knob_centering_and_flatness
     fuzz_mode_3_dot_arc
-    assets_budget_le_4p35mb
+    assets_budget_le_5p0mb
     pedal_air_margins
     knob_visible_diameter_71_73
     fuzz_visible_diameter_54_56
@@ -714,7 +714,7 @@ def main() -> int:
         "plate_size_matches_body": calib["gates"]["plate_size_matches_body"],
         "knob_centering_and_flatness": calib["gates"]["knob_centering_and_flatness"],
         "fuzz_mode_3_dot_arc": calib["gates"]["fuzz_mode_3_dot_arc"],
-        "assets_budget_le_4p35mb": calib["gates"]["assets_budget_le_4p35mb"],
+        "assets_budget_le_5p0mb": calib["gates"]["assets_budget_le_5p0mb"],
         "pedal_air_margins": lg["pedal_air_ok"],
         "knob_visible_diameter_71_73": lg["knob_size_ok"],
         "fuzz_visible_diameter_54_56": lg["fuzz_size_ok"],

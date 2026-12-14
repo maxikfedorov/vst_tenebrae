@@ -55,7 +55,14 @@ void fillButton(juce::Graphics& g, juce::Rectangle<float> r, const juce::String&
     g.setFont(Lnf::boldFont(fontPx));
     g.drawFittedText(text, r.toNearestInt(), juce::Justification::centred, 1, 1.0f);
 }
+std::function<void(int)> gSelfTestWaitHook;
+
 } // namespace
+
+void setAdvSelfTestWaitHook(std::function<void(int)> hook)
+{
+    gSelfTestWaitHook = std::move(hook);
+}
 
 AdvControlComponent::AdvControlComponent(TenebraeAudioProcessor& p, MidiCcRouter& r,
                                          const AdvControlSpec& s, SpriteMipCache& cache)
@@ -118,7 +125,11 @@ juce::String AdvControlComponent::readoutText() const
     if (spec.type == "Float")
         return spec.label + ": " + formatFloatValue(spec, value);
     if (spec.type == "Bool")
+    {
+        if (spec.segLabels.size() >= 2)
+            return spec.label + ": " + spec.segLabels[value > 0.5f ? 1 : 0];
         return spec.label + ": " + (value > 0.5f ? "ON" : "OFF");
+    }
     const int idx = currentChoiceIndex();
     const auto& list = spec.choices.isEmpty() ? spec.segLabels : spec.choices;
     if (idx >= 0 && idx < list.size())
@@ -326,7 +337,8 @@ void AdvControlComponent::drawSelector(juce::Graphics& g, bool dim)
     if (widget == "toggle" || (widget == "segmented" && spec.layoutKind != "stack"))
     {
         const juce::StringArray labels = widget == "toggle"
-            ? juce::StringArray { "OFF", "ON" }
+            ? (spec.segLabels.isEmpty() ? juce::StringArray { "OFF", "ON" }
+                                         : spec.segLabels)
             : (spec.segLabels.isEmpty() ? spec.choices : spec.segLabels);
         const int n = juce::jmax(1, labels.size());
         const float gap = 4.0f;
@@ -530,7 +542,13 @@ bool AdvControlComponent::runSelfTest(juce::String& failure)
         failure = "missing param " + spec.id;
         return false;
     }
-    auto wait = [](int ms) { juce::MessageManager::getInstance()->runDispatchLoopUntil(ms); };
+    auto wait = [](int ms)
+    {
+        if (gSelfTestWaitHook)
+            gSelfTestWaitHook(ms);
+        else
+            juce::Thread::sleep(ms);
+    };
     const float originalNorm = param->getValue();
     const float originalValue = param->convertFrom0to1(originalNorm);
 

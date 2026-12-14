@@ -14,8 +14,9 @@ class MidiCcRouter;
 class AdvControlComponent;
 
 /** Sliding Advanced drawer: 5 tabs, 36 registry controls, 7 codex plates,
-    spotlight metadata and live info cells. 220 ms ease-out, 60 FPS timer
-    stops at rest (0% GUI CPU).
+    spotlight metadata and live info cells. 170 ms ease-out slide moves only
+    the top-left position (layout done once) and enables buffered-to-image
+    while moving, 60 FPS timer stops at rest (0% GUI CPU).
 */
 class AdvancedDrawer : public juce::Component,
                        private juce::Timer,
@@ -39,6 +40,7 @@ public:
     bool isFullyOpen() const noexcept { return progress >= 0.999f; }
     float visibilityProgress() const noexcept { return progress; }
     bool isAnimationActive() const noexcept { return isTimerRunning(); }
+    bool isSlideBuffered() const noexcept { return slideBuffered; }
 
     void setActiveTab(int index);
     int getActiveTab() const noexcept { return activeTab; }
@@ -56,13 +58,16 @@ public:
     int registryControlCount() const;
 
     std::function<void()> onOpenStateChanged;
+    std::function<void(int)> onActiveTabChanged;
 
 private:
     class BrainTimer;
 
     void timerCallback() override;
     void parameterChanged(const juce::String& parameterID, float newValue) override;
-    void applyBounds();
+    void applyLayoutSize();
+    void updateSlidePosition();
+    void setSlideBuffered(bool enabled);
     void layoutControls();
     void rebuildControlsForTab();
     void notifyOpenState();
@@ -97,6 +102,7 @@ private:
     float animStartProgress = 0.0f;
     double animStartMs = 0.0;
     bool animateToTarget = false;
+    bool slideBuffered = false;
     float designScale = 1.0f;
     bool brainMock = false;
     int selectedCcParam = -1;

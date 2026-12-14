@@ -22,6 +22,10 @@ public:
     bool loadPrevious(bool preserveMix);
     bool loadNext(bool preserveMix);
     bool saveUserPreset(const juce::String& name);
+    bool removeUserPreset(const juce::String& name);
+    int firstUserIndex() const noexcept;
+    int factoryPresetCount() const noexcept;
+    bool isUserPreset(int index) const noexcept;
     void resetToInit();
     bool valueForParameter(const juce::String& id, float& out) const;
 

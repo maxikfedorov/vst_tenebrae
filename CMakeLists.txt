@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Tenebrae VERSION 0.5.0 LANGUAGES C CXX)
+project(Tenebrae VERSION 0.5.5 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -98,7 +98,6 @@ target_link_libraries(tenebrae_ui
            juce::juce_audio_processors
 )
 target_compile_definitions(tenebrae_ui PUBLIC
-    JUCE_MODAL_LOOPS_PERMITTED=1
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0

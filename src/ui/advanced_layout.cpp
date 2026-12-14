@@ -188,10 +188,22 @@ void AdvancedLayoutData::parse(const juce::var& root)
     spotlight.colour = colourFrom(str(sp, "colour"), juce::Colour(0xFF0D0B09));
     spotlight.veilBounds = rectFromArray(child(sp, "veil_bounds"));
     spotlight.holeRadius = num(sp, "hole_radius", 44.0f);
-    spotlight.labelCutout = rectFromArray(child(sp, "label_band_cutout"));
     spotlight.glowRadius = num(sp, "glow_radius", 40.0f);
     spotlight.glowColour = colourFrom(str(sp, "glow_colour"), juce::Colour(0xFFD8B878));
-    spotlight.glowWidth = num(sp, "glow_width_px", 2.0f);
+    spotlight.glowWidth = num(sp, "glow_width_px", 1.5f);
+    spotlight.glowAlpha = num(sp, "glow_alpha", 0.85f);
+    const auto feather = child(sp, "feather");
+    if (auto* qs = child(feather, "quarter_size").getArray())
+        if (qs->size() >= 2)
+        {
+            spotlight.featherQuarterW = juce::jmax(8, (int) (double) (*qs)[0]);
+            spotlight.featherQuarterH = juce::jmax(8, (int) (double) (*qs)[1]);
+        }
+    spotlight.featherBoxRadius = (int) num(feather, "box_radius_qpx", 5.0f);
+    spotlight.featherPasses = (int) num(feather, "blur_passes", 3.0f);
+    spotlight.ellipseRx = num(feather, "ellipse_rx_px", 46.0f);
+    spotlight.ellipseRy = num(feather, "ellipse_ry_px", 66.0f);
+    spotlight.ellipseCenterYOffset = num(feather, "ellipse_center_y_offset_px", 12.0f);
 
     const auto tp = child(root, "typography");
     typo.floorTag = num(tp, "floor_tag_px", 10.0f);

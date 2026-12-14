@@ -19,6 +19,9 @@ struct AssetRef
 const AssetRef kAssets[] = {
     { "pedal_body.png", BinaryData::pedal_body_png, BinaryData::pedal_body_pngSize, true },
     { "pedal_boil.jpg", BinaryData::pedal_boil_jpg, BinaryData::pedal_boil_jpgSize, true },
+    { "pedal_boil_v2.jpg", BinaryData::pedal_boil_v2_jpg, BinaryData::pedal_boil_v2_jpgSize, true },
+    { "pedal_boil_v2_bloom.png", BinaryData::pedal_boil_v2_bloom_png,
+      BinaryData::pedal_boil_v2_bloom_pngSize, true },
     { "pedal_eclipse.jpg", BinaryData::pedal_eclipse_jpg, BinaryData::pedal_eclipse_jpgSize, true },
     { "pedal_skull.jpg", BinaryData::pedal_skull_jpg, BinaryData::pedal_skull_jpgSize, true },
     { "pedal_emissive_boil.png", BinaryData::pedal_emissive_boil_png,
@@ -126,8 +129,8 @@ void SpriteMipCache::loadAll()
     // Full-plate JPEGs are clipped by the body alpha once, here.
     const auto body = getSource("pedal_body.png");
     for (const auto& [state, name] : std::initializer_list<std::pair<const char*, const char*>> {
-             { "boil", "pedal_boil.jpg" }, { "eclipse", "pedal_eclipse.jpg" },
-             { "skull_peak", "pedal_skull.jpg" } })
+             { "boil", "pedal_boil.jpg" }, { "boil_v2", "pedal_boil_v2.jpg" },
+             { "eclipse", "pedal_eclipse.jpg" }, { "skull_peak", "pedal_skull.jpg" } })
     {
         auto plate = applyBodyAlpha(getSource(name), body);
         jassert(plate.isValid());
@@ -213,6 +216,8 @@ juce::Image SpriteMipCache::plate(const juce::String& state) const
         return getSource("pedal_body.png");
     if (state == "boil")
         return getSource("pedal_boil.jpg");
+    if (state == "boil_v2")
+        return getSource("pedal_boil_v2.jpg");
     if (state == "eclipse")
         return getSource("pedal_eclipse.jpg");
     if (state == "skull_peak")

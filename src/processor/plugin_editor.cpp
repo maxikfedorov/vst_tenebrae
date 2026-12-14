@@ -203,6 +203,16 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
     addAndMakeVisible(*drawer);
     drawer->setVisible(false);
     drawer->onOpenStateChanged = [this] { updateDrawerVisibilityState(); };
+    drawer->onActiveTabChanged = [this](int tab)
+    {
+        if (spotlightOverlay != nullptr)
+        {
+            spotlightOverlay->setActiveTab(tab);
+            spotlightOverlay->setSpotlightEnabled(drawer != nullptr && drawer->isOpen());
+            spotlightOverlay->setVisible(drawer != nullptr && drawer->isOpen());
+        }
+        repaint();
+    };
 
     aboutOverlay = std::make_unique<AboutOverlay>(mips);
     addAndMakeVisible(*aboutOverlay);
@@ -324,6 +334,7 @@ void TenebraeAudioProcessorEditor::drawEmissiveBloom(juce::Graphics& g,
         return;
     const juce::String asset = state == "skull_peak" ? "pedal_emissive_skull.png"
                               : state == "eclipse" ? "pedal_emissive_eclipse.png"
+                              : state == "boil_v2" ? "pedal_boil_v2_bloom.png"
                                                    : "pedal_emissive_boil.png";
     const float psf = juce::jmax(1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
     auto bloom = mips.get(asset, bodyRect.getWidth(), psf, 1.5f);
@@ -340,12 +351,14 @@ void TenebraeAudioProcessorEditor::drawEmissiveBloom(juce::Graphics& g,
 
 juce::String TenebraeAudioProcessorEditor::computeTargetState() const
 {
+    // 5C two-pair logic: BOIL alone always uses pedal_boil.jpg in BOIL/SUB/FOLD;
+    // only the true CLANK + BOIL stack uses pedal_eclipse.jpg. FUZZ_MODE no
+    // longer switches the body plate.
     const auto boilOn = proc.parameters().getRawParameterValue("CORE_BOIL_ON")->load() > 0.5f;
     if (! boilOn)
         return "v1";
     const auto clankOn = proc.parameters().getRawParameterValue("CORE_CLANK_ON")->load() > 0.5f;
-    const int fuzz = juce::roundToInt(proc.parameters().getRawParameterValue("CORE_FUZZ_MODE")->load());
-    return (! clankOn && fuzz == 0) ? "boil" : "eclipse";
+    return clankOn ? "eclipse" : "boil";
 }
 
 void TenebraeAudioProcessorEditor::refreshFromParameters()
@@ -449,16 +462,25 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     const float reactive = forcedState.isNotEmpty() && forcedReactive01 >= 0.0f
                                ? forcedReactive01
                                : (proc.reactiveArtworkEnabled() ? smoothedReactive : 0.0f);
-    const juce::Image* underglow = visualState == "eclipse" || visualState == "skull_peak"
-                                       ? &underglowCrimson
-                                   : visualState == "boil" ? &underglowOrange
-                                                           : &underglowAmber;
-    const float underBase = (visualState == "v1" && clankOn) ? 0.23f : 0.15f;
-    drawUnderglow(g, *underglow, underBase + reactive * 0.28f);
+    const bool sliding = drawer != nullptr && drawer->isAnimationActive();
+    const bool suppressHeavyFx = sliding && forcedState.isEmpty()
+                                 && drawer->visibilityProgress() > 0.55f;
+
+    if (! suppressHeavyFx)
+    {
+        const juce::Image* underglow = visualState == "eclipse" || visualState == "skull_peak"
+                                           ? &underglowCrimson
+                                       : visualState == "boil" || visualState == "boil_v2"
+                                               ? &underglowOrange
+                                               : &underglowAmber;
+        const float underBase = (visualState == "v1" && clankOn) ? 0.23f : 0.15f;
+        drawUnderglow(g, *underglow, underBase + reactive * 0.28f);
+    }
 
     auto plateImage = [&](const juce::String& state)
     {
         const juce::String asset = state == "boil" ? "pedal_boil.jpg"
+                                  : state == "boil_v2" ? "pedal_boil_v2.jpg"
                                   : state == "eclipse" ? "pedal_eclipse.jpg"
                                   : state == "skull_peak" ? "pedal_skull.jpg"
                                   : "pedal_body.png";
@@ -485,17 +507,27 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     if (targetState_ != fromState)
         drawPlate(targetState_, fadeProgress);
 
-    const bool boilVisual = forcedState.isNotEmpty() ? forcedState != "v1" : boilOn;
-    // Live emissive glow on the knight: steel glints on CLANK, lava/fire/eyes
-    // heat up with the smoothed audio level on BOIL / ECLIPSE.
-    drawEmissiveBloom(g, bodyRect, visualState != "v1" ? visualState
-                                                       : (clankOn ? "boil" : "v1"),
-                      reactive, visualState == "v1" ? 0.38f : 1.0f);
-    if (boilVisual && reactive > 0.001f)
+    if (! suppressHeavyFx)
     {
-        drawPlate("skull_peak", reactive);
-        drawEmissiveBloom(g, bodyRect, "skull_peak", reactive, 1.0f);
+        const juce::String baseBloomState = (visualState == "boil" || visualState == "boil_v2")
+                                                ? "boil"
+                                            : visualState == "eclipse" ? "eclipse"
+                                            : visualState == "skull_peak" ? "skull_peak"
+                                            : (clankOn ? "boil" : "v1");
+        drawEmissiveBloom(g, bodyRect, baseBloomState, reactive,
+                          visualState == "v1" ? 0.38f : 1.0f);
+        if (visualState == "boil" && reactive > 0.001f)
+        {
+            drawPlate("boil_v2", reactive);
+            drawEmissiveBloom(g, bodyRect, "boil_v2", reactive, 1.0f);
+        }
+        else if (visualState == "eclipse" && reactive > 0.001f)
+        {
+            drawPlate("skull_peak", reactive);
+            drawEmissiveBloom(g, bodyRect, "skull_peak", reactive, 1.0f);
+        }
     }
+    drawFuzzModeWords(g);
 
     // Snapshot-only diagnostic caption in the empty lower air? No: keep the
     // plate clean. The state is reported numerically by tenebrae_ui_snapshot.
@@ -511,6 +543,44 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
             g.fillRect(0.0f, (294.0f + (float) i) * designScale,
                        (float) getWidth(), designScale + 0.5f);
         }
+    }
+}
+
+void TenebraeAudioProcessorEditor::drawFuzzModeWords(juce::Graphics& g)
+{
+    const float s = designScale;
+    int active = 0;
+    if (auto* raw = proc.parameters().getRawParameterValue("CORE_FUZZ_MODE"))
+        active = juce::jlimit(0, 2, juce::roundToInt(raw->load()));
+    for (int i = 0; i < 3; ++i)
+    {
+        const auto r = layout.fuzzWordRects[(size_t) i] * s;
+        if (r.isEmpty() || i == active)
+            continue;
+        g.setColour(juce::Colour(0xFF0B0A08).withAlpha(0.48f));
+        g.fillRoundedRectangle(r.expanded(2.0f * s), 2.5f * s);
+    }
+    const auto activeRect = layout.fuzzWordRects[(size_t) active] * s;
+    if (! activeRect.isEmpty())
+    {
+        const auto c = activeRect.getCentre();
+        const float radius = juce::jmax(activeRect.getWidth(), activeRect.getHeight()) * 0.9f
+                             + 8.0f * s;
+        juce::ColourGradient grad(juce::Colour(0xFFE8A848).withAlpha(0.24f), c.x, c.y,
+                                  juce::Colour(0xFFE0662A).withAlpha(0.0f), c.x + radius, c.y,
+                                  true);
+        g.setGradientFill(grad);
+        g.fillEllipse(juce::Rectangle<float>(radius * 2.0f, radius * 2.0f).withCentre(c));
+    }
+    const auto dot = layout.fuzzDotCenters[(size_t) active] * s;
+    if (dot.x != 0.0f || dot.y != 0.0f)
+    {
+        const float dr = 13.0f * s;
+        juce::ColourGradient grad(juce::Colour(0xFFE8A848).withAlpha(0.24f), dot.x, dot.y,
+                                  juce::Colour(0xFFE0662A).withAlpha(0.0f), dot.x + dr, dot.y,
+                                  true);
+        g.setGradientFill(grad);
+        g.fillEllipse(juce::Rectangle<float>(dr * 2.0f, dr * 2.0f).withCentre(dot));
     }
 }
 
@@ -829,6 +899,11 @@ void TenebraeAudioProcessorEditor::setSnapshotBrainMock(bool on)
 bool TenebraeAudioProcessorEditor::isDrawerAnimationActive() const
 {
     return drawer != nullptr && drawer->isAnimationActive();
+}
+
+bool TenebraeAudioProcessorEditor::isDrawerSlideBuffered() const
+{
+    return drawer != nullptr && drawer->isSlideBuffered();
 }
 
 bool TenebraeAudioProcessorEditor::isBrainMonitorActive() const

@@ -6,6 +6,7 @@
 #include "plugin_processor.h"
 #include "midi_cc_router.h"
 #include "parameter_registry.h"
+#include "adv_controls.h"
 
 #include <cmath>
 #include <cstdio>
@@ -45,6 +46,8 @@ struct Options
     std::string abSlot;
     int drawerTab = -1;
     int drawerFuzzMode = -1;
+    int boilOn = -1;
+    int clankOn = -1;
     bool fuzzHover = false;
     bool pressed = false;
     bool about = false;
@@ -164,6 +167,10 @@ bool writePng(juce::Image& image, const std::string& path)
 int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
 {
     using namespace tenebrae;
+    setAdvSelfTestWaitHook([](int ms)
+    {
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(ms);
+    });
     auto* tight = processor.parameters().getParameter("CORE_TIGHT");
     auto* mix = processor.parameters().getParameter("SYS_MIX");
     const float defaultTight = tight != nullptr ? tight->convertFrom0to1(tight->getValue()) : 0.0f;
@@ -210,6 +217,48 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     const float currentTight = tight->convertFrom0to1(tight->getValue());
     const bool presetValueOk = hasStoredTight && std::abs(currentTight - storedTight) < 0.01f;
 
+    // 5C: Init / Factory (14) / User separation and user preset save/load.
+    bool userPresetSaved = false, userPresetInUserMenu = false;
+    bool userPresetLoaded = false, userPresetFactoryIntact = false, userPresetCleaned = false;
+    {
+        auto& pm = processor.presets();
+        pm.removeUserPreset("5C Self Test");
+        const int baseCount = pm.count();
+        const int firstUserBefore = pm.firstUserIndex();
+        const int factoryCountBefore = pm.factoryPresetCount();
+        juce::StringArray factoryBefore;
+        for (int i = 1; i < firstUserBefore; ++i)
+            factoryBefore.add(pm.names()[i]);
+        processor.loadPreset(0);
+        tight->setValueNotifyingHost(tight->convertTo0to1(63.0f));
+        const bool saved = processor.saveUserPreset("5C Self Test");
+        const int savedIndex = pm.currentIndex();
+        const auto namesAfter = pm.names();
+        userPresetSaved = saved && savedIndex >= firstUserBefore && savedIndex < pm.count()
+                          && savedIndex < namesAfter.size()
+                          && namesAfter[savedIndex] == "5C Self Test"
+                          && pm.isUserPreset(savedIndex) && namesAfter.size() == baseCount + 1;
+        bool factoryNamesOk = namesAfter.size() > 0 && namesAfter[0] == "Init";
+        for (int i = 0; i < factoryBefore.size(); ++i)
+            factoryNamesOk = factoryNamesOk && i + 1 < namesAfter.size()
+                             && namesAfter[i + 1] == factoryBefore[i];
+        userPresetInUserMenu = userPresetSaved && factoryCountBefore == 14
+                               && pm.firstUserIndex() == firstUserBefore
+                               && pm.factoryPresetCount() == factoryCountBefore
+                               && pm.isUserPreset(savedIndex) && !pm.isUserPreset(0)
+                               && !pm.isUserPreset(1) && factoryNamesOk;
+        processor.loadPreset(0);
+        const bool loaded = processor.loadPreset(savedIndex);
+        const float loadedTight = tight->convertFrom0to1(tight->getValue());
+        userPresetLoaded = loaded && processor.currentPresetName() == "5C Self Test"
+                           && std::abs(loadedTight - 63.0f) < 0.01f;
+        pm.removeUserPreset("5C Self Test");
+        processor.loadPreset(0);
+        userPresetCleaned = pm.count() == baseCount && pm.firstUserIndex() == firstUserBefore
+                            && pm.factoryPresetCount() == factoryCountBefore;
+        userPresetFactoryIntact = factoryNamesOk && userPresetCleaned;
+    }
+
     auto feed = [&processor](float amplitude)
     {
         juce::AudioBuffer<float> buffer(2, 512);
@@ -249,6 +298,8 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
 
     // 5B: drawer animation timer stops at rest; brain monitor sleeps in silence.
     bool drawerSleepOk = false;
+    bool drawerSlideBufferOk = false;
+    bool drawerSlideBufferedStarted = false, drawerSlideUnbufferedSettled = false;
     bool brainSleepOk = false;
     bool brainSilentSleep = false, brainMonitorWoke = false, brainMonitorSlept = false;
     if (ten != nullptr)
@@ -258,11 +309,16 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
         const bool idleSleep = ! ten->isDrawerAnimationActive();
         ten->startDrawerTransitionForTest(true);
         const bool started = ten->isDrawerAnimationActive();
+        const bool slideBuffered = ten->isDrawerSlideBuffered();
         juce::MessageManager::getInstance()->runDispatchLoopUntil(340);
         const bool settled = ! ten->isDrawerAnimationActive() && ten->isDrawerOpen();
+        const bool slideUnbuffered = ! ten->isDrawerSlideBuffered();
         ten->setSnapshotDrawerOpen(false);
         const bool closedIdle = ! ten->isDrawerAnimationActive() && ! ten->isDrawerOpen();
         drawerSleepOk = idleSleep && started && settled && closedIdle;
+        drawerSlideBufferOk = started && slideBuffered && slideUnbuffered && closedIdle;
+        drawerSlideBufferedStarted = slideBuffered;
+        drawerSlideUnbufferedSettled = slideUnbuffered;
 
         feedSilence();
         ten->setSnapshotDrawerTab(3);  // Tab IV REGISTER BRAIN
@@ -283,7 +339,9 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
 
     const bool pass = undoOk && abOk && mixOk && presetsOk && presetValueOk && skullWakeOk
                       && advancedOk && advTotal == 36 && advPassed == 36
-                      && mt.pass() && drawerSleepOk && brainSleepOk;
+                      && mt.pass() && drawerSleepOk && drawerSlideBufferOk && brainSleepOk
+                      && userPresetSaved && userPresetInUserMenu && userPresetLoaded
+                      && userPresetFactoryIntact && userPresetCleaned;
     std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"self-test\","
               << "\"undo_redo\":" << (undoOk ? "true" : "false") << ","
               << "\"ab_round_trip\":" << (abOk ? "true" : "false") << ","
@@ -297,6 +355,14 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
               << "\"drawer_controls\":" << drawerControls << ","
               << "\"advanced_failure\":\"" << jsonEscape(advFailure.toStdString()) << "\","
               << "\"drawer_timer_sleep\":" << (drawerSleepOk ? "true" : "false") << ","
+              << "\"drawer_slide_buffered\":" << (drawerSlideBufferedStarted ? "true" : "false") << ","
+              << "\"drawer_slide_unbuffered_after\":" << (drawerSlideUnbufferedSettled ? "true" : "false") << ","
+              << "\"drawer_slide_buffer_ok\":" << (drawerSlideBufferOk ? "true" : "false") << ","
+              << "\"user_preset_saved\":" << (userPresetSaved ? "true" : "false") << ","
+              << "\"user_preset_in_user_menu\":" << (userPresetInUserMenu ? "true" : "false") << ","
+              << "\"user_preset_loaded\":" << (userPresetLoaded ? "true" : "false") << ","
+              << "\"user_preset_factory_intact\":" << (userPresetFactoryIntact ? "true" : "false") << ","
+              << "\"user_preset_cleaned\":" << (userPresetCleaned ? "true" : "false") << ","
               << "\"brain_silent_sleep\":" << (brainSilentSleep ? "true" : "false") << ","
               << "\"brain_monitor_woke\":" << (brainMonitorWoke ? "true" : "false") << ","
               << "\"brain_monitor_slept\":" << (brainMonitorSlept ? "true" : "false") << ","
@@ -350,6 +416,8 @@ int main(int argc, char** argv)
         else if (a == "--ab") next(opt.abSlot);
         else if (a == "--drawer-tab" && i + 1 < argc) opt.drawerTab = std::stoi(argv[++i]);
         else if (a == "--drawer-fuzz-mode" && i + 1 < argc) opt.drawerFuzzMode = std::stoi(argv[++i]);
+        else if (a == "--boil-on" && i + 1 < argc) opt.boilOn = std::stoi(argv[++i]);
+        else if (a == "--clank-on" && i + 1 < argc) opt.clankOn = std::stoi(argv[++i]);
         else if (a == "--fuzz-hover") opt.fuzzHover = true;
         else if (a == "--pressed") opt.pressed = true;
         else if (a == "--about") opt.about = true;
@@ -366,6 +434,7 @@ int main(int argc, char** argv)
                          "[--preset-index N] [--preset-name NAME] [--readout ID] "
                          "[--outline-knob ID --outline-radius 1.03..1.15 --outline-thickness 1.0..2.0] "
                          "[--ab A|B] [--drawer-tab 0..4] [--drawer-fuzz-mode 0..2] "
+                         "[--boil-on 0|1] [--clank-on 0|1] "
                          "[--fuzz-hover] [--pressed] [--about] [--brain-mock] [--midi-mock] "
                          "[--midi-self-test] [--self-test]" << std::endl;
             return 0;
@@ -449,6 +518,16 @@ int main(int argc, char** argv)
         r.setMapping("CORE_FUZZ_MODE", 22);
         r.setMapping("SYS_MIX", 7);
     }
+
+    auto setBoolParam = [&processor](const char* paramId, bool value)
+    {
+        if (auto* p = processor.parameters().getParameter(paramId))
+            p->setValueNotifyingHost(p->convertTo0to1(value ? 1.0f : 0.0f));
+    };
+    if (opt.boilOn >= 0)
+        setBoolParam("CORE_BOIL_ON", opt.boilOn != 0);
+    if (opt.clankOn >= 0)
+        setBoolParam("CORE_CLANK_ON", opt.clankOn != 0);
 
     std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
     auto* ten = dynamic_cast<tenebrae::TenebraeAudioProcessorEditor*>(editor.get());
@@ -535,7 +614,7 @@ int main(int argc, char** argv)
         r += "\"min_luminance\":" + std::to_string(minLum) + ",";
         r += "\"max_luminance\":" + std::to_string(maxLum) + ",";
         r += "\"title\":\"" + jsonEscape(editor->getName().toStdString()) + "\",";
-        r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.5.0 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
+        r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.5.5 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
         r += "\"fonts\":[\"EBGaramond12-Bold\",\"UISans-Regular\",\"UISans-Bold\"],";
         const auto rb = ten->readoutBoundsForSnapshot();
         r += "\"readout\":{\"visible\":" + std::string(ten->readoutVisibleForSnapshot() ? "true" : "false")

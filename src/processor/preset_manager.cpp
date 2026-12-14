@@ -203,6 +203,54 @@ bool PresetManager::saveUserPreset(const juce::String& name)
     return true;
 }
 
+bool PresetManager::removeUserPreset(const juce::String& name)
+{
+    const auto trimmed = name.trim();
+    if (trimmed.isEmpty())
+        return false;
+    for (int i = 0; i < (int) presets.size(); ++i)
+    {
+        if (presets[(size_t) i].factory || presets[(size_t) i].name != trimmed)
+            continue;
+        if (props != nullptr)
+        {
+            props->removeValue(juce::String(kUserPrefix) + trimmed);
+            props->saveIfNeeded();
+        }
+        presets.erase(presets.begin() + i);
+        if (current == i)
+            current = 0;
+        else if (current > i)
+            --current;
+        return true;
+    }
+    return false;
+}
+
+int PresetManager::firstUserIndex() const noexcept
+{
+    for (int i = 0; i < (int) presets.size(); ++i)
+        if (! presets[(size_t) i].factory)
+            return i;
+    return (int) presets.size();
+}
+
+int PresetManager::factoryPresetCount() const noexcept
+{
+    int count = 0;
+    for (int i = 1; i < (int) presets.size(); ++i)
+        if (presets[(size_t) i].factory)
+            ++count;
+        else
+            break;
+    return count;
+}
+
+bool PresetManager::isUserPreset(int index) const noexcept
+{
+    return index >= 0 && index < (int) presets.size() && ! presets[(size_t) index].factory;
+}
+
 void PresetManager::resetToInit()
 {
     loadIndex(0, false);

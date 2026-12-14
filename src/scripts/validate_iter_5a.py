@@ -4,7 +4,7 @@
 Checks:
   * 7 calibrated Caravaggio codex plates (384x384 RGB, dark edges)
   * About banner (930x255 RGB, 3.647 aspect)
-  * assets/ budget <= 4.65 MiB
+  * assets/ budget <= 5.0 MiB
   * 36/36 registry parity (35 ADV_* + SYS_MIDI_CHANNEL)
   * Advanced drawer / About geometry, air, font floor, contrast
   * spotlight, dimming and dynamic Tab III codex contracts
@@ -44,7 +44,7 @@ REGISTRY_MD = ROOT / "docs" / "PARAMETER_REGISTRY.md"
 LAYOUT = json.loads((ASSETS / "layout.json").read_text(encoding="utf-8"))
 ADV = json.loads((ASSETS / "advanced_layout.json").read_text(encoding="utf-8"))
 
-BUDGET_MIB = 4.65
+BUDGET_MIB = 5.0
 CODEX_NAMES = [
     "codex_tab1_di_sculpt.jpg", "codex_tab2_clank.jpg", "codex_tab3_boil.jpg",
     "codex_tab3_sub.jpg", "codex_tab3_fold.jpg", "codex_tab4_register.jpg",

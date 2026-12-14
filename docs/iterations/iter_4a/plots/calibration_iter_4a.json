@@ -43,6 +43,7 @@
     "states": {
       "v1": null,
       "boil": "pedal_boil.jpg",
+      "boil_v2": "pedal_boil_v2.jpg",
       "eclipse": "pedal_eclipse.jpg",
       "skull_peak": "pedal_skull.jpg"
     },
@@ -71,6 +72,32 @@
           "dy_px": -0.0298,
           "residual_px": 0.046,
           "l1_cost": 6.49678
+        }
+      },
+      "boil_v2": {
+        "asset": "pedal_boil_v2.jpg",
+        "bloom_asset": "pedal_boil_v2_bloom.png",
+        "bloom_bytes": 93304,
+        "bloom_size": [
+          527,
+          486
+        ],
+        "bloom": {
+          "hot_pixels_full": 32727,
+          "hot_fraction": 0.031945,
+          "alpha_coverage_half": 0.08553,
+          "peak_alpha_half": 224
+        },
+        "bytes": 268289,
+        "size": [
+          1054,
+          972
+        ],
+        "registration": {
+          "dx_px": 0.0627,
+          "dy_px": -0.0633,
+          "residual_px": 0.0891,
+          "l1_cost": 9.09793
         }
       },
       "eclipse": {
@@ -126,7 +153,7 @@
         }
       }
     },
-    "registration_residual_max_px": 0.046
+    "registration_residual_max_px": 0.0891
   },
   "background": {
     "asset": "bg_tenebrae.jpg",
@@ -448,6 +475,32 @@
         -34.055,
         0.26,
         34.175
+      ],
+      "word_rects_frame": [
+        {
+          "x0": 1437,
+          "x1": 1486,
+          "y0": 926,
+          "y1": 945,
+          "pixels": 406,
+          "label": "BOIL"
+        },
+        {
+          "x0": 1516,
+          "x1": 1560,
+          "y0": 907,
+          "y1": 925,
+          "pixels": 376,
+          "label": "SUB"
+        },
+        {
+          "x0": 1590,
+          "x1": 1646,
+          "y0": 926,
+          "y1": 945,
+          "pixels": 462,
+          "label": "FOLD"
+        }
       ]
     },
     "leds": {
@@ -480,6 +533,46 @@
       0.26,
       34.175
     ],
+    "fuzz_mode_word_rects": [
+      [
+        682.496,
+        335.763,
+        24.486,
+        9.794
+      ],
+      [
+        721.183,
+        326.459,
+        22.037,
+        9.305
+      ],
+      [
+        757.422,
+        335.763,
+        27.914,
+        9.794
+      ]
+    ],
+    "fuzz_mode_dot_centers": [
+      [
+        709.134,
+        350.721
+      ],
+      [
+        732.046,
+        343.347
+      ],
+      [
+        754.735,
+        350.651
+      ]
+    ],
+    "boil_v2_registration": {
+      "dx_px": 0.0627,
+      "dy_px": -0.0633,
+      "residual_px": 0.0891,
+      "l1_cost": 9.09793
+    },
     "drawer_top_y": 304.0,
     "labels_bottom_y": 293.648,
     "drawer_air_px": 10.352,
@@ -500,9 +593,9 @@
     "fuzz_visible_diameter_px": 54.848
   },
   "assets": {
-    "count": 24,
-    "total_bytes": 4376387,
-    "total_mb": 4.174,
+    "count": 35,
+    "total_bytes": 5125303,
+    "total_mb": 4.888,
     "files": [
       {
         "name": ".gitkeep",
@@ -525,8 +618,44 @@
         "bytes": 27836
       },
       {
+        "name": "about_banner.jpg",
+        "bytes": 83657
+      },
+      {
+        "name": "advanced_layout.json",
+        "bytes": 29440
+      },
+      {
         "name": "bg_tenebrae.jpg",
         "bytes": 452413
+      },
+      {
+        "name": "codex_tab1_di_sculpt.jpg",
+        "bytes": 29130
+      },
+      {
+        "name": "codex_tab2_clank.jpg",
+        "bytes": 45596
+      },
+      {
+        "name": "codex_tab3_boil.jpg",
+        "bytes": 39726
+      },
+      {
+        "name": "codex_tab3_fold.jpg",
+        "bytes": 39351
+      },
+      {
+        "name": "codex_tab3_sub.jpg",
+        "bytes": 38522
+      },
+      {
+        "name": "codex_tab4_register.jpg",
+        "bytes": 38493
+      },
+      {
+        "name": "codex_tab5_amp_interface.jpg",
+        "bytes": 42972
       },
       {
         "name": "fs_button.png",
@@ -554,7 +683,7 @@
       },
       {
         "name": "layout.json",
-        "bytes": 9633
+        "bytes": 10069
       },
       {
         "name": "pedal_body.png",
@@ -563,6 +692,14 @@
       {
         "name": "pedal_boil.jpg",
         "bytes": 274596
+      },
+      {
+        "name": "pedal_boil_v2.jpg",
+        "bytes": 268289
+      },
+      {
+        "name": "pedal_boil_v2_bloom.png",
+        "bytes": 93304
       },
       {
         "name": "pedal_eclipse.jpg",
@@ -605,15 +742,17 @@
   "gates": {
     "pedal_alpha_clean": true,
     "plate_registration_residual_lt_0p1": true,
+    "boil_v2_registration_residual_lt_0p1": true,
     "plate_size_matches_body": true,
     "knob_centering_and_flatness": true,
     "knob_texture_preserved": true,
-    "emissive_bloom_3_states": true,
+    "emissive_bloom_4_states": true,
     "toggle_3pos_nut_alignment": true,
     "underglow_smooth_falloff": true,
     "topbar_reference_grid_fits_960": true,
     "fuzz_mode_3_dot_arc": true,
-    "assets_budget_le_4p35mb": true,
+    "fuzz_mode_word_rects_valid": true,
+    "assets_budget_le_5p0mb": true,
     "background_1440x1080": true
   },
   "pass": true

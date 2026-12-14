@@ -108,9 +108,13 @@ public:
 
     struct SpotlightSpec
     {
-        float alpha = 0.42f, holeRadius = 44.0f, glowRadius = 40.0f, glowWidth = 2.0f;
+        float alpha = 0.42f, holeRadius = 44.0f, glowRadius = 40.0f, glowWidth = 1.5f;
+        float glowAlpha = 0.85f;
+        int featherQuarterW = 240, featherQuarterH = 64;
+        int featherBoxRadius = 5, featherPasses = 3;
+        float ellipseRx = 46.0f, ellipseRy = 66.0f, ellipseCenterYOffset = 12.0f;
         juce::Colour colour, glowColour;
-        juce::Rectangle<float> veilBounds, labelCutout;
+        juce::Rectangle<float> veilBounds;
     } spotlight;
 
     struct Typography

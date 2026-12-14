@@ -264,6 +264,7 @@
     "states": {
       "v1": null,
       "boil": "pedal_boil.jpg",
+      "boil_v2": "pedal_boil_v2.jpg",
       "eclipse": "pedal_eclipse.jpg",
       "skull_peak": "pedal_skull.jpg"
     },
@@ -420,6 +421,40 @@
       ]
     }
   },
+  "fuzz_mode_word_rects": [
+    [
+      682.496,
+      335.763,
+      24.486,
+      9.794
+    ],
+    [
+      721.183,
+      326.459,
+      22.037,
+      9.305
+    ],
+    [
+      757.422,
+      335.763,
+      27.914,
+      9.794
+    ]
+  ],
+  "fuzz_mode_dot_centers": [
+    [
+      709.134,
+      350.721
+    ],
+    [
+      732.046,
+      343.347
+    ],
+    [
+      754.735,
+      350.651
+    ]
+  ],
   "fuzz_mode": {
     "id": "CORE_FUZZ_MODE",
     "center": [

@@ -12,6 +12,12 @@ namespace tenebrae
 class TenebraeAudioProcessor;
 class MidiCcRouter;
 
+/** Offline self-test wait hook: production builds never loop modal dispatchers.
+    tenebrae_ui_snapshot installs a runDispatchLoopUntil() hook; otherwise the
+    self-test falls back to juce::Thread::sleep().
+*/
+void setAdvSelfTestWaitHook(std::function<void(int)> hook);
+
 /** One Advanced card: Float knob with 56 px sprite, or Bool/Choice selector.
     Uses ParameterAttachment + UndoManager, double-click preset reset and the
     shared right-click MIDI-learn menu.

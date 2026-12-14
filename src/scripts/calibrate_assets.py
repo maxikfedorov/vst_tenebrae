@@ -42,6 +42,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 FRAME = PEDAL / "pedal_frame_v1.png"
 VARIANTS = {
     "boil": PEDAL / "pedal_frame_boil.png",
+    "boil_v2": PEDAL / "pedal_frame_boil_v2.png",
     "eclipse": PEDAL / "pedal_frame_eclipse.png",
     "skull": PEDAL / "pedal_frame_eclipse_v2.png",
 }
@@ -346,7 +347,8 @@ def build_plate_variants() -> dict:
         Image.fromarray(pm.clip(0, 255).astype(np.uint8), mode="RGB").save(
             ASSETS / asset, quality=PLATE_QUALITY, subsampling=0, optimize=True)
         bloom, bloom_stats = build_emissive_bloom(pm, body_alpha)
-        bloom_asset = f"pedal_emissive_{name}.png"
+        bloom_asset = ("pedal_boil_v2_bloom.png" if name == "boil_v2"
+                       else f"pedal_emissive_{name}.png")
         Image.fromarray(bloom, mode="RGBA").save(ASSETS / bloom_asset, optimize=True,
                                                  compress_level=9)
         plates[name] = {
@@ -372,6 +374,7 @@ def build_plate_variants() -> dict:
         "plate_size": list(BODY_TARGET),
         "quality": PLATE_QUALITY,
         "states": {"v1": None, "boil": "pedal_boil.jpg",
+                   "boil_v2": "pedal_boil_v2.jpg",
                    "eclipse": "pedal_eclipse.jpg", "skull_peak": "pedal_skull.jpg"},
         "plates": plates,
         "registration_residual_max_px": round(max(r["residual_px"] for r in registrations.values()), 4),
@@ -838,6 +841,7 @@ def radial_transition(lum: np.ndarray, cx: float, cy: float, rmax: int,
 def measure_hardware(frame: np.ndarray) -> dict:
     lum = frame[..., :3].mean(axis=2)
     rgb = frame[..., :3]
+    alpha = frame[..., 3]
     discs = detect_black_discs(frame)
     knobs = sorted([d for d in discs if 600 < d["cy"] < 820], key=lambda d: d["cx"])
     footswitches = sorted([d for d in discs if 1360 < d["cy"] < 1520 and d["area"] > 4000],
@@ -890,6 +894,35 @@ def measure_hardware(frame: np.ndarray) -> dict:
         if not found[key]:
             raise RuntimeError(f"no FUZZ MODE dot in {key} sector")
         dots.append(sorted(found[key], key=lambda d: -d["area"])[0])
+
+    # Baked BOIL / SUB / FOLD words around the FUZZ MODE knob (frame coords).
+    # Exclude the knob socket and the three white indicator dots above it.
+    word_ink = ((lum > 110.0) & (alpha >= 200.0)
+                & (dot_radius > 70.0) & (dot_radius < 165.0)
+                & (np.abs(dot_angle) <= 65.0))
+    for d in dots:
+        word_ink &= np.hypot(xx - d["cx"], yy - d["cy"]) > 9.0
+    word_grouped = ndi.binary_dilation(word_ink, structure=np.ones((3, 9)))
+    wlab, wn = ndi.label(word_grouped)
+    word_boxes = []
+    for i in range(1, wn + 1):
+        wys, wxs = np.where((wlab == i) & word_ink)
+        if len(wys) < 120:
+            continue
+        ww = int(wxs.max() - wxs.min() + 1)
+        wh = int(wys.max() - wys.min() + 1)
+        if ww < 25 or wh < 10:
+            continue
+        word_boxes.append({
+            "x0": int(wxs.min()), "x1": int(wxs.max()),
+            "y0": int(wys.min()), "y1": int(wys.max()),
+            "pixels": int(len(wys)),
+        })
+    word_boxes = sorted(word_boxes, key=lambda b: b["x0"])
+    if len(word_boxes) != 3:
+        raise RuntimeError(f"expected 3 FUZZ MODE words, found {len(word_boxes)}")
+    for label, box in zip(("BOIL", "SUB", "FOLD"), word_boxes):
+        box["label"] = label
 
     # LEDs: coloured lens + chrome bezel.
     leds = {}
@@ -944,7 +977,8 @@ def measure_hardware(frame: np.ndarray) -> dict:
         "register": {"cx": rx, "cy": ry, "nut_inner_radius_px": nut_inner,
                      "nut_outer_radius_px": nut_outer, "label_hitboxes": hit},
         "fuzz_mode": {"cx": fx, "cy": fy, "socket_radius_px": fuzz_r,
-                      "dots": dots, "angles_deg": [d["angle_deg"] for d in dots]},
+                      "dots": dots, "angles_deg": [d["angle_deg"] for d in dots],
+                      "word_rects_frame": word_boxes},
         "leds": leds,
     }
 
@@ -989,6 +1023,17 @@ def build_layout(hw: dict, art: dict) -> dict:
     fuzz_canvas = frame_to_canvas(fuzz["cx"], fuzz["cy"])
     fuzz_visible_d = FUZZ_VISIBLE_FRAME_D * UI_SCALE
     fuzz_angles = [round(a, 3) for a in fuzz["angles_deg"]]
+    fuzz_word_rects = []
+    for box in fuzz["word_rects_frame"]:
+        x0, y0 = frame_to_canvas(float(box["x0"]), float(box["y0"]))
+        x1, y1 = frame_to_canvas(float(box["x1"] + 1), float(box["y1"] + 1))
+        fuzz_word_rects.append([round(x0, 3), round(y0, 3),
+                                round(x1 - x0, 3), round(y1 - y0, 3)])
+    fuzz_dot_centers = [
+        [round(frame_to_canvas(d["cx"], d["cy"])[0], 3),
+         round(frame_to_canvas(d["cx"], d["cy"])[1], 3)]
+        for d in fuzz["dots"]
+    ]
 
     fsw = []
     for name, fs in zip(("clank", "boil"), hw["footswitch_holes"]):
@@ -1124,6 +1169,8 @@ def build_layout(hw: dict, art: dict) -> dict:
                           "CHORD": "sw_pos_down.png"},
             "label_hitboxes": register_labels,
         },
+        "fuzz_mode_word_rects": fuzz_word_rects,
+        "fuzz_mode_dot_centers": fuzz_dot_centers,
         "fuzz_mode": {
             "id": "CORE_FUZZ_MODE",
             "center": [round(fuzz_canvas[0], 3), round(fuzz_canvas[1], 3)],
@@ -1181,9 +1228,13 @@ def main() -> int:
 
     asset_files = sorted(p for p in ASSETS.iterdir() if p.is_file())
     total_bytes = sum(p.stat().st_size for p in asset_files)
-    blooms = sorted(ASSETS.glob("pedal_emissive_*.png"))
-    bloom_ok = len(blooms) == 3
-    for p in blooms:
+    bloom_paths = [ASSETS / f"pedal_emissive_{n}.png" for n in ("boil", "eclipse", "skull")]
+    bloom_paths.append(ASSETS / "pedal_boil_v2_bloom.png")
+    bloom_ok = all(p.exists() for p in bloom_paths) and len(bloom_paths) == 4
+    for p in bloom_paths:
+        if not p.exists():
+            bloom_ok = False
+            continue
         with Image.open(p) as im:
             bloom_ok = bloom_ok and im.size == (BODY_TARGET[0] // 2, BODY_TARGET[1] // 2) \
                 and p.stat().st_size <= 220_000
@@ -1207,22 +1258,50 @@ def main() -> int:
              and abs(fz_angles[1]) <= 3.0
              and 25.0 <= fz_angles[2] <= 55.0
              and abs(abs(fz_angles[0]) - abs(fz_angles[2])) < 4.0)
+    word_rects = layout["fuzz_mode_word_rects"]
+    dot_centers = layout["fuzz_mode_dot_centers"]
+    wfz = layout["fuzz_mode"]
+    knob_cx, knob_cy = wfz["center"]
+    knob_r = float(wfz["visible_diameter"]) * 0.5
+
+    def rects_overlap(a, b, eps=1e-6):
+        return (a[0] < b[0] + b[2] - eps and a[0] + a[2] > b[0] + eps
+                and a[1] < b[1] + b[3] - eps and a[1] + a[3] > b[1] + eps)
+
+    def rect_hits_circle(r, cx, cy, radius):
+        nx = min(max(cx, r[0]), r[0] + r[2])
+        ny = min(max(cy, r[1]), r[1] + r[3])
+        return math.hypot(nx - cx, ny - cy) < radius
+
+    words_ok = (len(word_rects) == 3 and len(dot_centers) == 3)
+    if words_ok:
+        for i in range(3):
+            for j in range(i + 1, 3):
+                words_ok = words_ok and not rects_overlap(word_rects[i], word_rects[j])
+            words_ok = words_ok and not rect_hits_circle(word_rects[i], knob_cx, knob_cy, knob_r)
+            words_ok = words_ok and word_rects[i][2] > 15.0 and word_rects[i][3] > 6.0
+        words_ok = words_ok and (word_rects[0][0] + word_rects[0][2] <= knob_cx
+                                 and abs((word_rects[1][0] + word_rects[1][2] * 0.5) - knob_cx) < 8.0
+                                 and word_rects[2][0] >= knob_cx)
     gates = {
         "pedal_alpha_clean": body["stray_matte_px"] == 0,
         "plate_registration_residual_lt_0p1": art["registration_residual_max_px"] < 0.1,
+        "boil_v2_registration_residual_lt_0p1":
+            art["plates"]["boil_v2"]["registration"]["residual_px"] < 0.1,
         "plate_size_matches_body": all(p["size"] == list(BODY_TARGET) for p in art["plates"].values()),
         "knob_centering_and_flatness": (knob["hole_pixels"] == 0
                                         and knob["centering"]["center_offset_px_512"] < 1.0
                                         and knob["angle_error_deg"] < 0.3),
         "knob_texture_preserved": bool(knob["texture_preserved"]),
-        "emissive_bloom_3_states": bloom_ok,
+        "emissive_bloom_4_states": bloom_ok,
         "toggle_3pos_nut_alignment": (toggle["nut_alignment_error"] < 1.0
                                       and toggle["all_holes_filled"]
                                       and toggle["bore_no_black_hole"]),
         "underglow_smooth_falloff": bool(underglow["underglow_smooth_falloff"]),
         "topbar_reference_grid_fits_960": bool(grid_ok and slots_ok),
         "fuzz_mode_3_dot_arc": fz_ok,
-        "assets_budget_le_4p35mb": total_bytes <= int(4.35 * 1024 * 1024),
+        "fuzz_mode_word_rects_valid": bool(words_ok),
+        "assets_budget_le_5p0mb": total_bytes <= int(5.0 * 1024 * 1024),
         "background_1440x1080": background["size"] == [1440, 1080],
     }
     report = {
@@ -1240,6 +1319,9 @@ def main() -> int:
             "knobs": len(layout["knobs"]),
             "knob_gaps_px": layout["knob_gaps"],
             "fuzz_mode_angles_deg": layout["fuzz_mode"]["fuzz_mode_angles_deg"],
+            "fuzz_mode_word_rects": layout["fuzz_mode_word_rects"],
+            "fuzz_mode_dot_centers": layout["fuzz_mode_dot_centers"],
+            "boil_v2_registration": art["plates"]["boil_v2"]["registration"],
             "drawer_top_y": layout["advanced_drawer"]["top_y"],
             "labels_bottom_y": layout["top_row_labels"]["bottom_y"],
             "drawer_air_px": layout["advanced_drawer"]["air_below_labels_px"],

@@ -37,7 +37,7 @@ CODEX_Q = 84
 ABOUT_SIZE = (930, 255)
 ABOUT_Q = 86
 ABOUT_ASPECT = 620.0 / 170.0
-BUDGET_MIB = 4.65
+BUDGET_MIB = 5.0
 
 CODEX_SOURCES = [
     ("10_codex_tab1_di_sculpt.jpeg", "codex_tab1_di_sculpt.jpg"),
@@ -302,7 +302,8 @@ SHORT_LABELS = {
 SEG_LABELS = {
     "ADV_DEHUM_VOICE": ["P90", "Single", "Bass VI"],
     "ADV_AMP_PROFILE": ["5150", "Diezel", "Marshall", "Flat"],
-    "ADV_STACK_ORDER": ["C>B", "B>C", "Parallel"],
+    "ADV_STACK_ORDER": ["Clank → Boil", "Boil → Clank", "Parallel"],
+    "ADV_BOIL_LATCH": ["Momentary", "Latch"],
     "ADV_OVERSAMPLING": ["2x", "4x"],
     "ADV_STEREO_MODE": ["Mono Sum", "Dual Mono"],
     "SYS_MIDI_CHANNEL": ["Omni"] + [str(i) for i in range(1, 17)],
@@ -311,7 +312,7 @@ SEG_LABELS = {
 WIDGETS = {
     "ADV_DEHUM_VOICE": "grid",
     "ADV_AMP_PROFILE": "grid",
-    "ADV_STACK_ORDER": "grid",
+    "ADV_STACK_ORDER": "segmented",
     "ADV_OVERSAMPLING": "segmented",
     "ADV_STEREO_MODE": "segmented",
     "SYS_MIDI_CHANNEL": "dropdown",
@@ -553,6 +554,15 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             else:
                 widget = WIDGETS.get(pid, "segmented")
             is_float = reg["type"] == "Float"
+            # 5C: STACK ORDER is a 3-row stack (3 x 22 px, 4 px gaps); its
+            # control rect is taller than a standard 56 px row. BOIL LATCH
+            # needs wider Momentary/Latch buttons (>= 6 px horizontal pad).
+            if pid == "ADV_STACK_ORDER":
+                control_rect = [x + 14.0, y + CONTROL_TOP, w - 28.0, 74.0]
+            elif pid == "ADV_BOIL_LATCH":
+                control_rect = [x + 3.0, y + CONTROL_TOP, w - 6.0, 56.0]
+            else:
+                control_rect = [x + 14.0, y + CONTROL_TOP, w - 28.0, 56.0]
             card = {
                 "id": pid,
                 "type": reg["type"],
@@ -564,13 +574,14 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
                 "bounds": bounds,
                 "label_rect": [x + CARD_LABEL_OFFSETS["dx"], y + CARD_LABEL_OFFSETS["dy"],
                                CARD_LABEL_OFFSETS["w"], CARD_LABEL_OFFSETS["h"]],
-                "control_rect": [x + 14.0, y + CONTROL_TOP, w - 28.0, 56.0],
+                "control_rect": control_rect,
                 "knob_diameter": KNOB_D if is_float else 0.0,
                 "value_rect": [x + 4.0, y + VALUE_TOP, w - 8.0, 18.0] if is_float else None,
                 "hint_rect": None if is_float else [x + 8.0, y + HINT_TOP, w - 16.0, 14.0],
                 "bar_rect": [x + 20.0, y + BAR_TOP, w - 40.0, 4.0] if is_float else None,
                 "hint": None if is_float else SHORT_HINTS[pid],
-                "button_padding_min": 8.0,
+                "button_padding_min": 10.0 if pid == "ADV_STACK_ORDER" else (
+                    6.0 if pid == "ADV_BOIL_LATCH" else 8.0),
                 "default": reg["default"],
                 "dim_when": DIM_WHEN.get(pid),
             }
@@ -580,8 +591,10 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             elif reg["type"] == "Choice":
                 card["choices"] = reg["choices"]
                 card["seg_labels"] = SEG_LABELS.get(pid, reg["choices"])
-                if pid == "ADV_STEREO_MODE":
+                if pid in ("ADV_STEREO_MODE", "ADV_STACK_ORDER"):
                     card["layout"] = "stack"
+            elif reg["type"] == "Bool" and pid in SEG_LABELS:
+                card["seg_labels"] = SEG_LABELS[pid]
             controls.append(card)
             cell_index += 1
 
@@ -645,7 +658,7 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             },
             "divider": {"bounds": [170.0, 411.0, 620.0, 1.0], "colour": "#3A3020"},
             "version": {
-                "text": "Version v0.5.0  ·  Maxim Fedorov (FEDOROV Audio)",
+                "text": "Version v0.5.5  ·  Maxim Fedorov (FEDOROV Audio)",
                 "font": "UISans-Regular", "size": 11.5, "colour": "#C8BCAA",
                 "bounds": [170.0, 421.0, 620.0, 16.0], "align": "center",
             },
@@ -720,10 +733,18 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             "colour": "#0D0B09",
             "veil_bounds": [0.0, 48.0, 960.0, 256.0],
             "hole_radius": 44.0,
-            "label_band_cutout": [0.0, 276.0, 960.0, 22.0],
             "glow_radius": 40.0,
             "glow_colour": "#D8B878",
-            "glow_width_px": 2.0,
+            "glow_width_px": 1.5,
+            "glow_alpha": 0.85,
+            "feather": {
+                "quarter_size": [240, 64],
+                "box_radius_qpx": 5,
+                "blur_passes": 3,
+                "ellipse_rx_px": 46.0,
+                "ellipse_ry_px": 66.0,
+                "ellipse_center_y_offset_px": 12.0,
+            },
         },
         "typography": {
             "floor_tag_px": 10.0,

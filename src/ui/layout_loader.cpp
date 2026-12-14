@@ -138,6 +138,15 @@ LayoutData::LayoutData()
     if (auto* dots = child(fz, "dots").getArray())
         for (int i = 0; i < juce::jmin(3, dots->size()); ++i)
             fuzz.dots[(size_t) i] = point(child((*dots)[i], "center"));
+    for (int i = 0; i < 3; ++i)
+        fuzzDotCenters[(size_t) i] = fuzz.dots[(size_t) i];
+
+    if (auto* wr = child(root, "fuzz_mode_word_rects").getArray())
+        for (int i = 0; i < juce::jmin(3, wr->size()); ++i)
+            fuzzWordRects[(size_t) i] = rectFromArray((*wr)[i]);
+    if (auto* dc = child(root, "fuzz_mode_dot_centers").getArray())
+        for (int i = 0; i < juce::jmin(3, dc->size()); ++i)
+            fuzzDotCenters[(size_t) i] = point((*dc)[i]);
 
     if (auto* fs = child(root, "footswitches").getArray())
     {

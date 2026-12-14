@@ -78,6 +78,7 @@ public:
     void setSnapshotAbout(bool show);
     void setSnapshotBrainMock(bool on);
     bool isDrawerAnimationActive() const;
+    bool isDrawerSlideBuffered() const;
     bool isBrainMonitorActive() const;
     bool isDrawerOpen() const;
     bool isAboutOpen() const;
@@ -107,6 +108,7 @@ private:
     void drawUnderglow(juce::Graphics&, const juce::Image&, float);
     void drawEmissiveBloom(juce::Graphics&, juce::Rectangle<float>, const juce::String&,
                            float, float);
+    void drawFuzzModeWords(juce::Graphics&);
     void updateDrawerVisibilityState();
 
     TenebraeAudioProcessor& proc;
