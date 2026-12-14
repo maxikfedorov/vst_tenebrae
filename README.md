@@ -245,6 +245,8 @@ enclosure all draw from the same obsidian-and-gold palette (`#14110D`,
 >
 > The repository intentionally keeps no heavy `.wav` files; every demo is one
 > command away and regenerated deterministically from `data/test_inputs/`.
+>
+> **Video reels:** [pedal showcase (`vid_pedal.mp4`)](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4) · [visual reel (`vid_knight.mp4`)](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4).
 
 ---
 

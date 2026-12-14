@@ -67,18 +67,13 @@ Requires 64-bit Windows 10/11. No iLok, no online activation.
 | `Tenebrae_v1.0.0_Windows_x64_Setup.exe` | `9 026 819` | `0e31b9d1892acb373e14c3629f6c2889aafa16fe33858671c2c2f028df62caa7` |
 | `Tenebrae_v1.0.0_Windows_x64_Portable.zip` | `16 572 253` | `9b03b301be8fae65f7f69419edaf9ac2bfffc43fd9a9cf21cc9e4406c8c92c11` |
 
-## Audio demo note
+## Video demos
 
-The customer video renders remain read-only in `user/media/video/` and are
-**not** committed to Git:
+Two 10-second 1280×720 H.264 reels are attached directly to this release
+(source files stay read-only in `user/media/video/`, never committed to Git):
 
-- `vid_knight.mp4` — 10.027 s, 1280×720, h264, `7 307 424 B`
-- `vid_pedal.mp4` — 10.027 s, 1280×720, h264, `4 343 841 B`
-
-When publishing this release on GitHub, drag `vid_pedal.mp4` (pedal showcase)
-and/or `vid_knight.mp4` (visual reel) into the GitHub Release web editor to
-attach them as downloadable release assets, or upload them as separate demo
-links. Do not commit them to the repository.
+- [`vid_pedal.mp4`](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_pedal.mp4) — `10.027 s`, `4 343 841 B` — pedal showcase;
+- [`vid_knight.mp4`](https://github.com/maxikfedorov/vst_tenebrae/releases/download/v1.0.0/vid_knight.mp4) — `10.027 s`, `7 307 424 B` — visual reel.
 
 ## Licence
 

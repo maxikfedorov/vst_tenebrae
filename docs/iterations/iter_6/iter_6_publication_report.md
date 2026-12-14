@@ -18,7 +18,7 @@
 | GitHub Release `v1.0.0` | `PASS` | Создан: https://github.com/maxikfedorov/vst_tenebrae/releases/tag/v1.0.0 |
 | `git push origin main` | `PASS` | `main` синхронизирован с `origin` (`391e974` на момент публикации) |
 | Тег `v1.0.0` | `PASS` | `git tag -a v1.0.0 -m "TENEBRAE v1.0.0"` + `git push origin v1.0.0`; удалённый тег `44660ab6…f9656` |
-| Ассеты GitHub Release | `PASS` | `Setup.exe` (`9 026 819 B`), `Portable.zip` (`16 572 253 B`), `SHA256SUMS.txt` (`211 B`) |
+| Ассеты GitHub Release | `PASS` | `Setup.exe` (`9 026 819 B`), `Portable.zip` (`16 572 253 B`), `SHA256SUMS.txt` (`211 B`), `vid_pedal.mp4` (`4 343 841 B`), `vid_knight.mp4` (`7 307 424 B`) |
 | Текст релиза | `PASS` | `docs/iterations/iter_6/release_v1_0_0_notes.md` (баннер, фичи, таблица SHA256, примечание по видео) |
 | Финальный валидатор | `PASS` | `validate_iter_6.py`: **`44/44`**, ассеты **`4.8914 MiB`** (`<= 5.0 MiB`) |
 | Исторические валидаторы | `PASS` | 4A `14/14`, 4B `36/36`, 5B `27/27`, 5C `29/29` |
@@ -44,7 +44,7 @@
 
 Проверки Windows-бинарников: `0` зависимостей от MinGW DLL (`libgcc` / `libstdc++` / `libwinpthread`), ровно `3` экспорта (`ExitDll`, `GetPluginFactory`, `InitDll`), `0` debug-секций (stripped), PE32+ x86-64. NSIS лог `.temp/release_nsis.log` — `0` warnings. `.ico` — 7 BGRA DIB-слоёв (`16/24/32/48/64/128/256`, без PNG-внутри-ICO); BMP — 24-bit `BI_RGB` (`164×314` и `150×57`).
 
-> Видео `user/media/video/vid_knight.mp4` (`10.027 s`, `1280×720`, `7 307 424 B`) и `vid_pedal.mp4` (`10.027 s`, `1280×720`, `4 343 841 B`) в Git не добавлялись; инструкция по ручному аттачу — в `release_v1_0_0_notes.md`.
+> Видео `vid_pedal.mp4` (`10.027 s`, `1280×720`, `4 343 841 B`) и `vid_knight.mp4` (`10.027 s`, `1280×720`, `7 307 424 B`) приложены к GitHub Release `v1.0.0`; в Git они по-прежнему не добавлялись (`user/media/` read-only и в `.gitignore`).
 
 ---
 
