@@ -73,6 +73,126 @@ inline void applyPoleAPreset(ParameterSnapshot& snapshot, const char* name) noex
         snapshot[Param::ADV_CLANK_SAG] = 70.0f;
         snapshot[Param::ADV_AMP_PROFILE] = 0.0f;
     }
+    else if (std::strcmp(name, "B1") == 0 || std::strcmp(name, "B1_pure_boil") == 0)
+    {
+        // Pure boiling synth body: no CLANK, full-band BOIL input.
+        snapshot[Param::CORE_CLANK_ON] = 0.0f;
+        snapshot[Param::CORE_BOIL_ON] = 1.0f;
+        snapshot[Param::CORE_TIGHT] = 55.0f;
+        snapshot[Param::CORE_BOIL] = 85.0f;
+        snapshot[Param::CORE_WEIGHT] = 80.0f;
+        snapshot[Param::CORE_CORE] = 25.0f;
+        snapshot[Param::CORE_REGISTER] = 1.0f;
+        snapshot[Param::CORE_FUZZ_MODE] = 0.0f;
+        snapshot[Param::CORE_PUSH] = 4.0f;
+        snapshot[Param::ADV_STARVE_VOLT] = 55.0f;
+        snapshot[Param::ADV_SPUTTER_GATE] = 60.0f;
+        snapshot[Param::ADV_FUZZ_TONE] = 4200.0f;
+        snapshot[Param::ADV_BOIL_GAIN] = 5.0f;
+        snapshot[Param::ADV_DEHUM_MIX] = 100.0f;
+        snapshot[Param::ADV_DEHUM_VOICE] = 2.0f;
+        snapshot[Param::ADV_MUD_CUT] = 45.0f;
+        snapshot[Param::ADV_PICK_ATTACK] = 45.0f;
+        snapshot[Param::ADV_AMP_PROFILE] = 0.0f;
+    }
+    else if (std::strcmp(name, "B1b") == 0 || std::strcmp(name, "B1b_boil_stack") == 0)
+    {
+        snapshot[Param::CORE_CLANK_ON] = 1.0f;
+        snapshot[Param::CORE_BOIL_ON] = 1.0f;
+        snapshot[Param::ADV_STACK_ORDER] = 2.0f; // Parallel
+        snapshot[Param::ADV_OVERSAMPLING] = 0.0f; // 2x dual-pole CPU fast path
+        snapshot[Param::CORE_TIGHT] = 65.0f;
+        snapshot[Param::CORE_CLANK] = 55.0f;
+        snapshot[Param::CORE_BOIL] = 85.0f;
+        snapshot[Param::CORE_WEIGHT] = 75.0f;
+        snapshot[Param::CORE_CORE] = 45.0f;
+        snapshot[Param::CORE_REGISTER] = 1.0f;
+        snapshot[Param::CORE_FUZZ_MODE] = 0.0f;
+        snapshot[Param::CORE_PUSH] = 5.0f;
+        snapshot[Param::ADV_STARVE_VOLT] = 55.0f;
+        snapshot[Param::ADV_SPUTTER_GATE] = 55.0f;
+        snapshot[Param::ADV_FUZZ_TONE] = 4300.0f;
+        snapshot[Param::ADV_BOIL_GAIN] = 4.0f;
+        snapshot[Param::ADV_DEHUM_MIX] = 100.0f;
+        snapshot[Param::ADV_DEHUM_VOICE] = 2.0f;
+        snapshot[Param::ADV_MUD_CUT] = 45.0f;
+        snapshot[Param::ADV_PICK_ATTACK] = 45.0f;
+        snapshot[Param::ADV_FIZZ_LPF] = 5800.0f;
+        snapshot[Param::ADV_AMP_PROFILE] = 0.0f;
+    }
+    else if (std::strcmp(name, "B2") == 0 || std::strcmp(name, "B2_sub_wall") == 0)
+    {
+        snapshot[Param::CORE_CLANK_ON] = 0.0f;
+        snapshot[Param::CORE_BOIL_ON] = 1.0f;
+        snapshot[Param::CORE_TIGHT] = 50.0f;
+        snapshot[Param::CORE_BOIL] = 85.0f;
+        snapshot[Param::CORE_WEIGHT] = 85.0f;
+        snapshot[Param::CORE_CORE] = 35.0f;
+        snapshot[Param::CORE_REGISTER] = 1.0f;
+        snapshot[Param::CORE_FUZZ_MODE] = 1.0f; // SUB
+        snapshot[Param::CORE_PUSH] = 4.0f;
+        snapshot[Param::ADV_STARVE_VOLT] = 60.0f;
+        snapshot[Param::ADV_SPUTTER_GATE] = 45.0f;
+        snapshot[Param::ADV_SUB_HPF] = 40.0f;
+        snapshot[Param::ADV_SUB_OCT_UP] = 55.0f;
+        snapshot[Param::ADV_FUZZ_TONE] = 3000.0f;
+        snapshot[Param::ADV_BOIL_GAIN] = 8.0f;
+        snapshot[Param::ADV_DEHUM_MIX] = 100.0f;
+        snapshot[Param::ADV_DEHUM_VOICE] = 2.0f;
+        snapshot[Param::ADV_MUD_CUT] = 45.0f;
+        snapshot[Param::ADV_PICK_ATTACK] = 45.0f;
+        snapshot[Param::ADV_AMP_PROFILE] = 0.0f;
+    }
+    else if (std::strcmp(name, "B3") == 0 || std::strcmp(name, "B3_fold_perc") == 0)
+    {
+        snapshot[Param::CORE_CLANK_ON] = 1.0f;
+        snapshot[Param::CORE_BOIL_ON] = 1.0f;
+        snapshot[Param::ADV_STACK_ORDER] = 0.0f;
+        snapshot[Param::CORE_TIGHT] = 70.0f;
+        snapshot[Param::CORE_CLANK] = 45.0f;
+        snapshot[Param::CORE_BOIL] = 85.0f;
+        snapshot[Param::CORE_WEIGHT] = 80.0f;
+        snapshot[Param::CORE_CORE] = 40.0f;
+        snapshot[Param::CORE_REGISTER] = 1.0f;
+        snapshot[Param::CORE_FUZZ_MODE] = 2.0f; // FOLD
+        snapshot[Param::CORE_PUSH] = 6.0f;
+        snapshot[Param::ADV_STARVE_VOLT] = 65.0f;
+        snapshot[Param::ADV_SPUTTER_GATE] = 40.0f;
+        snapshot[Param::ADV_FOLD_SYM] = 15.0f;
+        snapshot[Param::ADV_FUZZ_TONE] = 5500.0f;
+        snapshot[Param::ADV_BOIL_GAIN] = 1.0f;
+        snapshot[Param::ADV_DEHUM_MIX] = 100.0f;
+        snapshot[Param::ADV_DEHUM_VOICE] = 2.0f;
+        snapshot[Param::ADV_MUD_CUT] = 45.0f;
+        snapshot[Param::ADV_PICK_ATTACK] = 45.0f;
+        snapshot[Param::ADV_FIZZ_LPF] = 5600.0f;
+        snapshot[Param::ADV_AMP_PROFILE] = 0.0f;
+    }
+    else if (std::strcmp(name, "B4") == 0 || std::strcmp(name, "B4_shogaze_chord") == 0)
+    {
+        snapshot[Param::CORE_CLANK_ON] = 1.0f;
+        snapshot[Param::CORE_BOIL_ON] = 1.0f;
+        snapshot[Param::ADV_STACK_ORDER] = 2.0f;
+        snapshot[Param::ADV_OVERSAMPLING] = 0.0f;
+        snapshot[Param::CORE_TIGHT] = 55.0f;
+        snapshot[Param::CORE_CLANK] = 50.0f;
+        snapshot[Param::CORE_BOIL] = 65.0f;
+        snapshot[Param::CORE_WEIGHT] = 55.0f;
+        snapshot[Param::CORE_CORE] = 55.0f;
+        snapshot[Param::CORE_REGISTER] = 2.0f; // CHORD
+        snapshot[Param::CORE_FUZZ_MODE] = 0.0f;
+        snapshot[Param::CORE_PUSH] = 5.0f;
+        snapshot[Param::ADV_STARVE_VOLT] = 75.0f;
+        snapshot[Param::ADV_SPUTTER_GATE] = 25.0f;
+        snapshot[Param::ADV_FUZZ_TONE] = 3800.0f;
+        snapshot[Param::ADV_BOIL_GAIN] = 2.0f;
+        snapshot[Param::ADV_DEHUM_MIX] = 100.0f;
+        snapshot[Param::ADV_DEHUM_VOICE] = 2.0f;
+        snapshot[Param::ADV_MUD_CUT] = 50.0f;
+        snapshot[Param::ADV_PICK_ATTACK] = 45.0f;
+        snapshot[Param::ADV_FIZZ_LPF] = 5800.0f;
+        snapshot[Param::ADV_AMP_PROFILE] = 0.0f;
+    }
 }
 
 } // namespace tenebrae

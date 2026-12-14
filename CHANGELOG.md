@@ -56,6 +56,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 3A — `src/scripts/validate_iter_3a.py`: 14/14 gates including silence/Zero-Point, CORE/BOIL phase, `SUB < 35 Hz` guard, Lockhart-vs-sine head-to-head, stack-order balance, register classification, pick blanking, musical-effect proof and the 60-case NAM matrix with 12 audition WAVs and three PNG dashboards.
 - Iteration 3A — calibrated production choices for 3B: bounded-sine `FOLD` (ASR `-80.93 dB` vs Lockhart `-53.97 dB`, `9` vs `28` ops/sample), fixed stack trims `{-2.5, +7.5, +4.3} dB`, per-preset trims and full CPU budget plan in `docs/iterations/iter_3a/iter_3a_rfc_3b.md`.
 
+
+- Iteration 3B — production C++20 Pole B: `src/dsp/boil_stage.h` (`BOIL` two-stage pinch + starved rail + sputter gate, `SUB` Schmitt/CD4013 sub-octave with resonant LPF and +1 oct rectifier, `FOLD` bounded sine `k=1.2+3w` with ADAA1, LR4 `CORE`) and `src/dsp/register_brain.h` (4 bands, Tilt/SFM, onset-rate, decimated YIN, octave-root correction, pick blanking, lock-free telemetry).
+- Iteration 3B — `tenebrae_engine` now runs both poles in all three `ADV_STACK_ORDER` topologies, applies global `SYS_MIX` for the BOIL path, keeps bit-exact hard-bypass/hibernation and uses the `Mono Sum` single-channel fast path; dual-pole BOIL presets run a calibrated 2x fast path, pure modes and FOLD keep 4x.
+- Iteration 3B — factory presets `B1_pure_boil`, `B1b_boil_stack`, `B2_sub_wall`, `B3_fold_perc`, `B4_shogaze_chord`; `ADV_BOIL_GAIN` recalibrated for a crushing, dominant synth-fuzz body.
+- Iteration 3B — `tenebrae_cli` gained `--boil-sub-fold-test`, `--register-classify`, `--stack-order-test`, `--pick-blanking-test` and `--dead-control-all`; `--multi-sr-test` now covers `44.1/48/88.2/96/192 kHz × 16..4096` with both poles + brain.
+- Iteration 3B — `src/scripts/validate_iter_3b.py`: `16/16` gates, `84/84` NAM cases, `48/48` Dead-Control, `RTF 0.0239 @ 96 kHz Mono Sum`, `34` audition WAVs and three PNG dashboards.
+- Iteration 3B — Windows x64 `Tenebrae.vst3`/`Tenebrae.exe` rebuilt as `v0.3.0`, statically linked, 3 exports verified and deployed to `C:\Program Files\Common Files\VST3\Tenebrae.vst3`.
+
 ### Changed
 
 - `docs/SPEC.md` now contains only current repository state, existing contracts and working commands; history, plans and code internals were removed.

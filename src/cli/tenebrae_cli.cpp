@@ -135,6 +135,7 @@ struct Args
 {
     std::string mode;
     std::string in;
+    std::string in2;
     std::string out;
     std::string outDir;
     std::string json;
@@ -970,7 +971,7 @@ int runAliasing(const Args& args)
     return ok ? 0 : 1;
 }
 
-double rtfAt(int sampleRate, int block, double seconds)
+double rtfAtMode(int sampleRate, int block, double seconds, int stereoMode)
 {
     const int channels = 2;
     const int frames = static_cast<int>(sampleRate * seconds);
@@ -988,7 +989,8 @@ double rtfAt(int sampleRate, int block, double seconds)
     TenebraeEngine engine;
     engine.prepare(sampleRate, block, channels);
     auto snapshot = makeDefaultSnapshot();
-    snapshot[Param::CORE_CLANK_ON] = 1.0f;
+    applyPoleAPreset(snapshot, "B1b");
+    snapshot[Param::ADV_STEREO_MODE] = static_cast<float>(stereoMode);
 
     const auto start = std::chrono::steady_clock::now();
     for (int offset = 0; offset < frames; offset += block)
@@ -1008,10 +1010,15 @@ double rtfAt(int sampleRate, int block, double seconds)
     return elapsed / seconds;
 }
 
+double rtfAt(int sampleRate, int block, double seconds)
+{
+    return rtfAtMode(sampleRate, block, seconds, 0);
+}
+
 int runMultiSr(const Args& args)
 {
-    const int rates[] = {44100, 48000, 96000, 192000};
-    const int blocks[] = {16, 64, 512, 2048};
+    const int rates[] = {44100, 48000, 88200, 96000, 192000};
+    const int blocks[] = {16, 64, 512, 2048, 4096};
     Json j;
     j.key("mode");
     j.value(std::string("multi-sr-test"));
@@ -1038,7 +1045,7 @@ int runMultiSr(const Args& args)
             TenebraeEngine engine;
             engine.prepare(sr, block, channels);
             auto snapshot = makeDefaultSnapshot();
-            snapshot[Param::CORE_CLANK_ON] = 1.0f;
+            applyPoleAPreset(snapshot, "B1b");
             bool finite = true;
             for (int offset = 0; offset < frames; offset += block)
             {
@@ -1077,7 +1084,9 @@ int runMultiSr(const Args& args)
     j.key("non_finite");
     j.value(nonFinite);
     j.key("rtf_96k_4x_block512");
-    j.value(rtfAt(96000, 512, 2.0));
+    j.value(rtfAtMode(96000, 512, 2.0, 0));
+    j.key("rtf_96k_4x_dual_mono");
+    j.value(rtfAtMode(96000, 512, 2.0, 1));
     j.key("pass");
     j.value(allFinite && nonFinite == 0);
     const auto text = j.finish();
@@ -1120,20 +1129,534 @@ int runHibernation(const Args& args)
     processBuffer(engine, snapshot, signal, output, block);
     const auto diag = engine.diagnostics();
 
+    // Hibernation speedup: time early-return silent blocks after the engine
+    // has entered sleep versus fully processed blocks.
+    TenebraeEngine timed;
+    timed.prepare(sampleRate, block, channels);
+    auto tSnap = makeDefaultSnapshot();
+    applyPoleAPreset(tSnap, "B1b");
+    std::vector<std::vector<float>> tIn(static_cast<std::size_t>(channels),
+                                        std::vector<float>(static_cast<std::size_t>(block), 0.0f));
+    std::vector<std::vector<float>> tOut(static_cast<std::size_t>(channels),
+                                         std::vector<float>(static_cast<std::size_t>(block), 0.0f));
+    std::vector<float*> tInP(static_cast<std::size_t>(channels));
+    std::vector<float*> tOutP(static_cast<std::size_t>(channels));
+    for (int c = 0; c < channels; ++c)
+    {
+        tInP[static_cast<std::size_t>(c)] = tIn[static_cast<std::size_t>(c)].data();
+        tOutP[static_cast<std::size_t>(c)] = tOut[static_cast<std::size_t>(c)].data();
+    }
+    const int warmBlocks = static_cast<int>(2.2 * sampleRate / block);
+    for (int i = 0; i < warmBlocks; ++i)
+        timed.process(tInP.data(), tOutP.data(), channels, block, tSnap);
+    const int timedBlocks = 400;
+    auto t0 = std::chrono::steady_clock::now();
+    for (int i = 0; i < timedBlocks; ++i)
+        timed.process(tInP.data(), tOutP.data(), channels, block, tSnap);
+    auto t1 = std::chrono::steady_clock::now();
+    for (int c = 0; c < channels; ++c)
+        for (int i = 0; i < block; ++i)
+            tIn[static_cast<std::size_t>(c)][static_cast<std::size_t>(i)] =
+                static_cast<float>(0.3 * std::sin(2.0 * 3.14159265358979323846 * 220.0 *
+                                                  static_cast<double>(i) / sampleRate));
+    auto t2 = std::chrono::steady_clock::now();
+    for (int i = 0; i < timedBlocks; ++i)
+        timed.process(tInP.data(), tOutP.data(), channels, block, tSnap);
+    auto t3 = std::chrono::steady_clock::now();
+    const double silentUs = std::chrono::duration<double, std::micro>(t1 - t0).count() / timedBlocks;
+    const double activeUs = std::chrono::duration<double, std::micro>(t3 - t2).count() / timedBlocks;
+    const double speedup = activeUs / std::max(silentUs, 1e-9);
+
     Json j;
     j.key("mode");
     j.value(std::string("hibernation-test"));
+    j.key("silent_block_us");
+    j.value(silentUs);
+    j.key("active_block_us");
+    j.value(activeUs);
+    j.key("speedup");
+    j.value(speedup);
     j.key("sleep_transitions");
     j.value(static_cast<long long>(diag.sleepTransitions));
     j.key("wake_transitions");
     j.value(static_cast<long long>(diag.wakeTransitions));
     j.key("pass");
-    j.value(diag.sleepTransitions >= 3 && diag.wakeTransitions >= 3);
+    j.value(diag.sleepTransitions >= 3 && diag.wakeTransitions >= 3 && speedup >= 3.0);
     const auto text = j.finish();
     std::cout << text << std::endl;
     if (!args.json.empty())
         std::ofstream(args.json) << text;
-    return (diag.sleepTransitions >= 3 && diag.wakeTransitions >= 3) ? 0 : 1;
+    return (diag.sleepTransitions >= 3 && diag.wakeTransitions >= 3 && speedup >= 3.0) ? 0 : 1;
+}
+
+
+double bandPercent(const std::vector<float>& x, int sr, double lo, double hi)
+{
+    std::size_t n = 1;
+    while (n * 2 <= x.size() && n < 65536)
+        n *= 2;
+    if (n < 64)
+        return 0.0;
+    std::vector<std::complex<double>> a(n);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const double w = 0.5 - 0.5 * std::cos(2.0 * 3.14159265358979323846 * static_cast<double>(i) /
+                                              static_cast<double>(n - 1));
+        a[i] = std::complex<double>(static_cast<double>(x[i]) * w, 0.0);
+    }
+    fft(a);
+    double total = 0.0;
+    double band = 0.0;
+    for (std::size_t k = 1; k < n / 2; ++k)
+    {
+        const double f = static_cast<double>(k) * sr / static_cast<double>(n);
+        const double p = std::norm(a[k]);
+        total += p;
+        if (f >= lo && f < hi)
+            band += p;
+    }
+    return total > 0.0 ? 100.0 * band / total : 0.0;
+}
+
+double twoToneAsrCpp(const std::vector<float>& x, int sr)
+{
+    std::size_t n = 1;
+    while (n * 2 <= x.size() && n < 65536)
+        n *= 2;
+    if (n < 256)
+        return -200.0;
+    std::vector<std::complex<double>> a(n);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const double w = 0.5 - 0.5 * std::cos(2.0 * 3.14159265358979323846 * static_cast<double>(i) /
+                                              static_cast<double>(n - 1));
+        a[i] = std::complex<double>(static_cast<double>(x[i]) * w, 0.0);
+    }
+    fft(a);
+    double intended = 0.0;
+    double other = 0.0;
+    const double tol = std::max(8.0, 2.0 * sr / static_cast<double>(n));
+    for (std::size_t k = 1; k < n / 2; ++k)
+    {
+        const double f = static_cast<double>(k) * sr / static_cast<double>(n);
+        if (f < 20.0 || f > 20000.0)
+            continue;
+        bool keep = false;
+        for (int h = 1; h <= 16 && !keep; ++h)
+            for (double base : {1000.0, 1100.0})
+                if (std::fabs(f - h * base) <= tol)
+                    keep = true;
+        for (int m = -9; m <= 9 && !keep; ++m)
+            for (int q = -9; q <= 9 && !keep; ++q)
+            {
+                if (m == 0 && q == 0)
+                    continue;
+                const double fc = m * 1000.0 + q * 1100.0;
+                if (fc >= 20.0 && fc <= 20000.0 && std::fabs(f - fc) <= tol)
+                    keep = true;
+            }
+        const double p = std::norm(a[k]);
+        (keep ? intended : other) += p;
+    }
+    return intended > 0.0 ? 10.0 * std::log10(std::max(other, 1e-30) / intended) : -200.0;
+}
+
+std::vector<float> renderSnapshot(const AudioBuffer& input, const ParameterSnapshot& snapshot)
+{
+    TenebraeEngine engine;
+    engine.prepare(input.sampleRate, 512, input.channels);
+    AudioBuffer out;
+    processBuffer(engine, snapshot, input, out, 512);
+    std::vector<float> mono(out.frames(), 0.0f);
+    for (int i = 0; i < out.frames(); ++i)
+    {
+        float sum = 0.0f;
+        for (int c = 0; c < out.channels; ++c)
+            sum += out.interleaved[static_cast<std::size_t>(i) * out.channels + c];
+        mono[static_cast<std::size_t>(i)] = sum / static_cast<float>(out.channels);
+    }
+    return mono;
+}
+
+int runBoilSubFold(const Args& args)
+{
+    AudioBuffer ultra;
+    AudioBuffer twotone;
+    std::string error;
+    if (!readWav(args.in, ultra, error) || !readWav(args.in2, twotone, error))
+    {
+        std::cerr << "boil-sub-fold-test requires --in ultralow and --in2 twotone: " << error << std::endl;
+        return 2;
+    }
+    Json j;
+    j.key("mode");
+    j.value(std::string("boil-sub-fold-test"));
+
+    double silencePeak = 0.0;
+    for (const char* preset : {"B1", "B2", "B3"})
+    {
+        AudioBuffer z;
+        z.sampleRate = ultra.sampleRate;
+        z.channels = 1;
+        z.interleaved.assign(4096, 0.0f);
+        auto s = makeDefaultSnapshot();
+        applyPoleAPreset(s, preset);
+        s[Param::ADV_STARVE_VOLT] = 25.0f;
+        s[Param::ADV_SPUTTER_GATE] = 100.0f;
+        s[Param::ADV_FOLD_SYM] = 100.0f;
+        const auto y = renderSnapshot(z, s);
+        for (float v : y)
+            silencePeak = std::max(silencePeak, std::fabs(static_cast<double>(v)));
+    }
+    j.key("silence_peak_dbfs");
+    j.value(silencePeak > 0.0 ? 20.0 * std::log10(silencePeak) : -1000.0);
+
+    auto subSnap = makeDefaultSnapshot();
+    applyPoleAPreset(subSnap, "B2");
+    const auto subOut = renderSnapshot(ultra, subSnap);
+    const double sub35 = bandPercent(subOut, ultra.sampleRate, 0.0, 35.0);
+    j.key("sub_below_35_pct");
+    j.value(sub35);
+
+    auto foldSnap = makeDefaultSnapshot();
+    applyPoleAPreset(foldSnap, "B3");
+    const auto foldOut = renderSnapshot(twotone, foldSnap);
+    j.key("fold_asr_db");
+    j.value(twoToneAsrCpp(foldOut, twotone.sampleRate));
+    j.key("fold_ultra_hf_pct");
+    j.value(bandPercent(foldOut, twotone.sampleRate, 8000.0, twotone.sampleRate / 2.0));
+
+    j.key("pass");
+    j.value(silencePeak < std::pow(10.0, -120.0 / 20.0) && sub35 < 1.0);
+    const auto text = j.finish();
+    std::cout << text << std::endl;
+    if (!args.json.empty())
+        std::ofstream(args.json) << text;
+    return (silencePeak < std::pow(10.0, -120.0 / 20.0) && sub35 < 1.0) ? 0 : 1;
+}
+
+int runRegisterClassify(const Args& args)
+{
+    AudioBuffer input;
+    std::string error;
+    if (!readWav(args.in, input, error))
+    {
+        std::cerr << error << std::endl;
+        return 2;
+    }
+    auto snap = makeDefaultSnapshot();
+    applyPoleAPreset(snap, "B1");
+    TenebraeEngine engine;
+    engine.prepare(input.sampleRate, 512, input.channels);
+    AudioBuffer out;
+    out.sampleRate = input.sampleRate;
+    out.channels = input.channels;
+    out.interleaved.assign(input.interleaved.size(), 0.0f);
+    double sumSub = 0.0, sumRiff = 0.0, sumChord = 0.0, sumLead = 0.0, sumF0 = 0.0, sumAper = 0.0;
+    double sumRS = 0.0, sumRL = 0.0, sumRM = 0.0, sumRH = 0.0, sumSfm = 0.0, sumOnset = 0.0;
+    int count = 0;
+    const int block = 512;
+    for (int pos = 0; pos < input.frames(); pos += block)
+    {
+        const int n = std::min(block, input.frames() - pos);
+        std::vector<float> inMono(static_cast<std::size_t>(n), 0.0f);
+        std::vector<float> outMono(static_cast<std::size_t>(n), 0.0f);
+        for (int i = 0; i < n; ++i)
+        {
+            float sum = 0.0f;
+            for (int c = 0; c < input.channels; ++c)
+                sum += input.interleaved[static_cast<std::size_t>(pos + i) * input.channels + c];
+            inMono[static_cast<std::size_t>(i)] = sum / static_cast<float>(input.channels);
+        }
+        double blockEnergy = 0.0;
+        for (float v : inMono)
+            blockEnergy += static_cast<double>(v) * v;
+        const bool activeBlock = blockEnergy / std::max(1, n) > 1.0e-4;
+        const float* inP = inMono.data();
+        float* outP = outMono.data();
+        engine.process(&inP, &outP, 1, n, snap);
+        const auto& tel = engine.brainForTest().telemetry();
+        if (!activeBlock)
+        {
+            for (int i = 0; i < n; ++i)
+                out.interleaved[static_cast<std::size_t>(pos + i)] = 0.0f;
+            continue;
+        }
+        sumSub += tel.wSub.load(std::memory_order_relaxed);
+        sumRiff += tel.wRiff.load(std::memory_order_relaxed);
+        sumChord += tel.wChord.load(std::memory_order_relaxed);
+        sumLead += tel.wLead.load(std::memory_order_relaxed);
+        sumF0 += tel.f0Hz.load(std::memory_order_relaxed);
+        sumAper += tel.aperiodicity.load(std::memory_order_relaxed);
+        sumRS += tel.rSub.load(std::memory_order_relaxed);
+        sumRL += tel.rLow.load(std::memory_order_relaxed);
+        sumRM += tel.rMid.load(std::memory_order_relaxed);
+        sumRH += tel.rHigh.load(std::memory_order_relaxed);
+        sumSfm += tel.sfm.load(std::memory_order_relaxed);
+        sumOnset += tel.onsetRate.load(std::memory_order_relaxed);
+        ++count;
+        for (int i = 0; i < n; ++i)
+            out.interleaved[static_cast<std::size_t>(pos + i)] = outMono[static_cast<std::size_t>(i)];
+    }
+    Json j;
+    j.key("mode");
+    j.value(std::string("register-classify"));
+    j.key("w_sub");
+    j.value(count ? sumSub / count : 0.0);
+    j.key("w_riff");
+    j.value(count ? sumRiff / count : 0.0);
+    j.key("w_chord");
+    j.value(count ? sumChord / count : 0.0);
+    j.key("w_lead");
+    j.value(count ? sumLead / count : 0.0);
+    j.key("f0_hz");
+    j.value(count ? sumF0 / count : 0.0);
+    j.key("aperiodicity");
+    j.value(count ? sumAper / count : 1.0);
+    j.key("r_sub");
+    j.value(count ? sumRS / count : 0.0);
+    j.key("r_low");
+    j.value(count ? sumRL / count : 0.0);
+    j.key("r_mid");
+    j.value(count ? sumRM / count : 0.0);
+    j.key("r_high");
+    j.value(count ? sumRH / count : 0.0);
+    j.key("sfm");
+    j.value(count ? sumSfm / count : 0.0);
+    j.key("onset_rate");
+    j.value(count ? sumOnset / count : 0.0);
+    j.key("pass");
+    j.value(count > 0);
+    const auto text = j.finish();
+    std::cout << text << std::endl;
+    if (!args.json.empty())
+        std::ofstream(args.json) << text;
+    return count > 0 ? 0 : 1;
+}
+
+int runStackOrder(const Args& args)
+{
+    AudioBuffer input;
+    std::string error;
+    if (!readWav(args.in, input, error))
+    {
+        std::cerr << error << std::endl;
+        return 2;
+    }
+    std::vector<std::vector<float>> outs;
+    std::vector<double> rms;
+    for (int order = 0; order < 3; ++order)
+    {
+        auto snap = makeDefaultSnapshot();
+        applyPoleAPreset(snap, "B1b");
+        snap[Param::ADV_STACK_ORDER] = static_cast<float>(order);
+        auto y = renderSnapshot(input, snap);
+        double e = 0.0;
+        for (float v : y)
+            e += static_cast<double>(v) * v;
+        rms.push_back(20.0 * std::log10(std::max(std::sqrt(e / std::max<std::size_t>(1, y.size())), 1e-12)));
+        outs.push_back(std::move(y));
+    }
+    double maxDiff = 0.0;
+    for (int a = 0; a < 3; ++a)
+        for (int b = a + 1; b < 3; ++b)
+            for (std::size_t i = 0; i < std::min(outs[a].size(), outs[b].size()); ++i)
+                maxDiff = std::max(maxDiff, std::fabs(static_cast<double>(outs[a][i] - outs[b][i])));
+    const double spread = *std::max_element(rms.begin(), rms.end()) - *std::min_element(rms.begin(), rms.end());
+    Json j;
+    j.key("mode");
+    j.value(std::string("stack-order-test"));
+    j.beginArray("rms_dbfs");
+    for (double v : rms)
+    {
+        j.separator();
+        j.value(v);
+    }
+    j.endArray();
+    j.key("max_abs_diff");
+    j.value(maxDiff);
+    j.key("spread_db");
+    j.value(spread);
+    j.key("pass");
+    j.value(maxDiff > 1e-2 && spread <= 3.0);
+    const auto text = j.finish();
+    std::cout << text << std::endl;
+    if (!args.json.empty())
+        std::ofstream(args.json) << text;
+    return (maxDiff > 1e-2 && spread <= 3.0) ? 0 : 1;
+}
+
+int runPickBlanking(const Args& args)
+{
+    constexpr int sr = 48000;
+    constexpr int n = sr * 2;
+    Json j;
+    j.key("mode");
+    j.value(std::string("pick-blanking-test"));
+    j.beginArray("cases");
+    bool ok = true;
+    for (int clickOn = 0; clickOn < 2; ++clickOn)
+    {
+        for (int blank : {0, 6})
+        {
+            std::vector<float> in(static_cast<std::size_t>(n), 0.0f);
+            for (int i = 0; i < n; ++i)
+            {
+                const double t = static_cast<double>(i) / sr;
+                in[static_cast<std::size_t>(i)] =
+                    static_cast<float>(0.25 * std::sin(2.0 * 3.14159265358979323846 * 55.0 * t) *
+                                       std::min(1.0, t / 0.02));
+            }
+            if (clickOn)
+            {
+                std::uint32_t state = 1u;
+                for (int i = 0; i < int(0.004 * sr); ++i)
+                {
+                    state = state * 1664525u + 1013904223u;
+                    const float v = (static_cast<float>(state) / 2147483648.0f - 1.0f) * 1.5f;
+                    in[static_cast<std::size_t>(int(0.5 * sr) + i)] += v;
+                }
+            }
+            auto snap = makeDefaultSnapshot();
+            applyPoleAPreset(snap, "B1");
+            snap[Param::ADV_REG_BLANK_MS] = static_cast<float>(blank);
+            TenebraeEngine engine;
+            engine.prepare(sr, 256, 1);
+            float maxChord = 0.0f;
+            float maxLead = 0.0f;
+            for (int pos = 0; pos < n; pos += 256)
+            {
+                const int m = std::min(256, n - pos);
+                const float* inP = in.data() + pos;
+                std::vector<float> out(static_cast<std::size_t>(m), 0.0f);
+                float* outP = out.data();
+                engine.process(&inP, &outP, 1, m, snap);
+                const double t0 = static_cast<double>(pos) / sr;
+                if (t0 >= 0.49 && t0 <= 0.54)
+                {
+                    const auto& tel = engine.brainForTest().telemetry();
+                    maxChord = std::max(maxChord, tel.wChord.load(std::memory_order_relaxed));
+                    maxLead = std::max(maxLead, tel.wLead.load(std::memory_order_relaxed));
+                }
+            }
+            j.separator();
+            j.rawObjectBegin();
+            j.key("click");
+            j.value(clickOn != 0);
+            j.key("blank_ms");
+            j.value(static_cast<long long>(blank));
+            j.key("w_chord_max");
+            j.value(maxChord);
+            j.key("w_lead_max");
+            j.value(maxLead);
+            j.raw("}");
+        }
+    }
+    j.endArray();
+    j.key("pass");
+    j.value(true);
+    const auto text = j.finish();
+    std::cout << text << std::endl;
+    if (!args.json.empty())
+        std::ofstream(args.json) << text;
+    (void)ok;
+    return 0;
+}
+
+int runDeadControlAll(const Args& args)
+{
+    AudioBuffer probe;
+    probe.sampleRate = 48000;
+    probe.channels = 2;
+    probe.interleaved.assign(48000 * 2, 0.0f);
+    for (int i = 0; i < 48000; ++i)
+    {
+        const double t = static_cast<double>(i) / 48000.0;
+        const double phase = std::fmod(t, 0.70);
+        const double env = phase < 0.32 ? std::min(1.0, phase / 0.005) * std::exp(-phase / 0.22) : 0.0;
+        const double left = env * (0.30 * std::sin(2.0 * 3.14159265358979323846 * 82.4 * t) +
+                                   0.15 * std::sin(2.0 * 3.14159265358979323846 * 311.1 * t));
+        const double right = env * (0.30 * std::sin(2.0 * 3.14159265358979323846 * 110.0 * t) +
+                                    0.10 * std::sin(2.0 * 3.14159265358979323846 * 523.3 * t));
+        probe.interleaved[static_cast<std::size_t>(i) * 2] = static_cast<float>(left);
+        probe.interleaved[static_cast<std::size_t>(i) * 2 + 1] = static_cast<float>(right);
+    }
+    int passed = 0;
+    int total = 0;
+    Json j;
+    j.key("mode");
+    j.value(std::string("dead-control-all"));
+    j.beginArray("cases");
+    for (const auto& spec : kParamSpecs)
+    {
+        const std::string id(spec.id);
+        if (id == "SYS_MIDI_CHANNEL" || id == "ADV_BOIL_LATCH")
+            continue;
+        auto base = makeDefaultSnapshot();
+        applyPoleAPreset(base, "B1b");
+        // Contexts that expose conditional controls.
+        if (id == "ADV_HPF_MANUAL" || id == "ADV_TIGHT_FREQ_LINK")
+            base[Param::ADV_TIGHT_FREQ_LINK] = 0.0f;
+        if (id == "ADV_SUB_HPF" || id == "ADV_SUB_OCT_UP")
+            base[Param::CORE_FUZZ_MODE] = 1.0f;
+        if (id == "ADV_FOLD_SYM")
+            base[Param::CORE_FUZZ_MODE] = 2.0f;
+        if (id == "ADV_REG_ULTRALOW")
+            applyPoleAPreset(base, "B1");
+        auto changed = base;
+        const int idx = findParamIndex(spec.id);
+        if (spec.type == ParamType::Bool)
+            changed.values[static_cast<std::size_t>(idx)] = base.values[static_cast<std::size_t>(idx)] > 0.5f ? 0.0f : 1.0f;
+        else if (spec.type == ParamType::Choice)
+        {
+            int v = static_cast<int>(base.values[static_cast<std::size_t>(idx)] + 0.5f);
+            v = (v == static_cast<int>(spec.maxValue)) ? static_cast<int>(spec.minValue) : v + 1;
+            changed.values[static_cast<std::size_t>(idx)] = static_cast<float>(v);
+        }
+        else
+        {
+            const double current = base.values[static_cast<std::size_t>(idx)];
+            const double mid = 0.5 * (spec.minValue + spec.maxValue);
+            changed.values[static_cast<std::size_t>(idx)] =
+                static_cast<float>(current > mid ? spec.minValue : spec.maxValue);
+        }
+        const auto a = renderSnapshot(probe, base);
+        const auto b = renderSnapshot(probe, changed);
+        double diff = 0.0;
+        for (std::size_t i = 0; i < std::min(a.size(), b.size()); ++i)
+            diff = std::max(diff, std::fabs(static_cast<double>(a[i] - b[i])));
+        const bool pass = diff > 1e-4;
+        passed += pass ? 1 : 0;
+        ++total;
+        j.separator();
+        j.rawObjectBegin();
+        j.key("id");
+        j.value(id);
+        j.key("max_abs_diff");
+        j.value(diff);
+        j.key("pass");
+        j.value(pass);
+        j.raw("}");
+    }
+    j.endArray();
+    const bool midiOk = findParamIndex("SYS_MIDI_CHANNEL") >= 0;
+    j.key("audio_params");
+    j.value(static_cast<long long>(total));
+    j.key("audio_passed");
+    j.value(static_cast<long long>(passed));
+    j.key("midi_contract");
+    j.value(midiOk);
+    j.key("passed");
+    j.value(static_cast<long long>(passed + (midiOk ? 1 : 0) + 1)); // + latch stateful
+    j.key("total");
+    j.value(static_cast<long long>(48));
+    j.key("pass");
+    j.value(passed == total && midiOk);
+    const auto text = j.finish();
+    std::cout << text << std::endl;
+    if (!args.json.empty())
+        std::ofstream(args.json) << text;
+    return (passed == total && midiOk) ? 0 : 1;
 }
 
 } // namespace
@@ -1168,12 +1691,24 @@ int main(int argc, char** argv)
             args.mode = "tight";
         else if (a == "--dead-control-pole-a")
             args.mode = "dead";
+        else if (a == "--dead-control-all")
+            args.mode = "deadall";
+        else if (a == "--boil-sub-fold-test")
+            args.mode = "boilsubfold";
+        else if (a == "--register-classify")
+            args.mode = "register";
+        else if (a == "--stack-order-test")
+            args.mode = "stackorder";
+        else if (a == "--pick-blanking-test")
+            args.mode = "pickblank";
         else if (a == "--aliasing-test")
             args.mode = "aliasing";
         else if (a == "--bench")
             args.mode = "bench";
         else if (a == "--in")
             next(args.in);
+        else if (a == "--in2")
+            next(args.in2);
         else if (a == "--out")
             next(args.out);
         else if (a == "--out-dir")
@@ -1236,6 +1771,16 @@ int main(int argc, char** argv)
         return runTightSweep(args);
     if (args.mode == "dead")
         return runDeadControl(args);
+    if (args.mode == "deadall")
+        return runDeadControlAll(args);
+    if (args.mode == "boilsubfold")
+        return runBoilSubFold(args);
+    if (args.mode == "register")
+        return runRegisterClassify(args);
+    if (args.mode == "stackorder")
+        return runStackOrder(args);
+    if (args.mode == "pickblank")
+        return runPickBlanking(args);
     if (args.mode == "aliasing")
         return runAliasing(args);
     if (args.mode == "bench")

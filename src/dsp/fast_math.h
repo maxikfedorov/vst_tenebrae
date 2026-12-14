@@ -1,6 +1,6 @@
 // TENEBRAE - fast transcendental helpers for the real-time DSP path.
 //
-// The Padé [7/6] tanh keeps |error| < 1e-4 for |x| <= 5 and is clamped to the
+// The Pade [7/6] tanh keeps |error| < 1e-4 for |x| <= 5 and is clamped to the
 // exact saturation outside. log(cosh) uses a 4096-point linear table that is
 // built once, which removes two exp/log calls from every ADAA1 sample.
 #pragma once

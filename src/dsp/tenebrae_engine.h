@@ -6,10 +6,12 @@
 #pragma once
 
 #include "amp_interface.h"
+#include "boil_stage.h"
 #include "clank_stage.h"
 #include "di_sculpt_stage.h"
 #include "parameter_registry.h"
 #include "param_smoother.h"
+#include "register_brain.h"
 
 #include <array>
 #include <atomic>
@@ -53,12 +55,15 @@ public:
     // Test-only access to the calibrated components (phase/parity probes).
     DiSculptStage& diSculptForTest() noexcept { return diSculpt_; }
     ClankStage& clankForTest() noexcept { return clank_; }
+    BoilStage& boilForTest() noexcept { return boil_; }
+    RegisterBrain& brainForTest() noexcept { return brain_; }
     AmpInterface& ampForTest() noexcept { return amp_; }
 
 private:
     void prepareBuffers();
     void resetDspState();
-    void processChannel(int channel, const float* in, float* out, int numSamples, bool clankOn, float outputGain) noexcept;
+    void processChannel(int channel, const float* in, float* out, int numSamples, bool clankOn, bool boilOn,
+                        float outputGain, int stackOrder, double dryMix) noexcept;
     void updatePeaks(const float* in, const float* out, int numSamples) noexcept;
 
     double sampleRate_ = 48000.0;
@@ -66,12 +71,17 @@ private:
     int numChannels_ = 2;
     int latencySamples_ = 0;
     bool prepared_ = false;
+    ParameterSnapshot lastSnapshot_ {};
 
     DiSculptStage diSculpt_;
     ClankStage clank_;
+    BoilStage boil_;
+    RegisterBrain brain_;
     AmpInterface amp_;
 
     std::vector<float> stageBuf_;
+    std::vector<float> dryBuf_;
+    std::vector<float> parallelBuf_;
     std::vector<float> monoIn_;
     std::vector<float> monoOut_;
     std::vector<float> fadeInScratch_;

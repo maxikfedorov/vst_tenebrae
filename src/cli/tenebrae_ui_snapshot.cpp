@@ -108,7 +108,7 @@ int main(int argc, char** argv)
     result += "\"min_luminance\":" + std::to_string(minLum) + ",";
     result += "\"max_luminance\":" + std::to_string(maxLum) + ",";
     result += "\"title\":\"" + jsonEscape(title) + "\",";
-    result += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.1.0 \xc2\xb7 Skeleton") + "\",";
+    result += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.3.0 \xc2\xb7 Dual-pole DSP") + "\",";
     result += "\"fonts\":[\"EBGaramond12-Bold\",\"UISans-Regular\"],";
     result += "\"pass\":" + std::string((stddev > 5.0 && image.getWidth() == 960 && image.getHeight() == 720) ? "true" : "false");
     result += "}";
