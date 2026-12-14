@@ -70,5 +70,87 @@
         "std": 26.18
       }
     ]
+  },
+  "individual_renders": {
+    "pedal_v1_clank_loathe.png": {
+      "path": "docs/iterations/iter_6/plots/renders/pedal_v1_clank_loathe.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 1041416,
+      "std": 36.204,
+      "unique_colours": 91038
+    },
+    "pedal_boil_bubbling_breakdown.png": {
+      "path": "docs/iterations/iter_6/plots/renders/pedal_boil_bubbling_breakdown.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 1007316,
+      "std": 34.871,
+      "unique_colours": 89780
+    },
+    "pedal_boil_peak_boil_v2.png": {
+      "path": "docs/iterations/iter_6/plots/renders/pedal_boil_peak_boil_v2.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 1004919,
+      "std": 35.894,
+      "unique_colours": 101790
+    },
+    "pedal_eclipse_peak_skull.png": {
+      "path": "docs/iterations/iter_6/plots/renders/pedal_eclipse_peak_skull.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 1007927,
+      "std": 35.98,
+      "unique_colours": 100007
+    },
+    "advanced_tab1_di_sculpt.png": {
+      "path": "docs/iterations/iter_6/plots/renders/advanced_tab1_di_sculpt.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 466638,
+      "std": 25.562,
+      "unique_colours": 30199
+    },
+    "advanced_tab3_boil_fold.png": {
+      "path": "docs/iterations/iter_6/plots/renders/advanced_tab3_boil_fold.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 497063,
+      "std": 25.294,
+      "unique_colours": 37807
+    },
+    "advanced_tab4_register_brain.png": {
+      "path": "docs/iterations/iter_6/plots/renders/advanced_tab4_register_brain.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 488437,
+      "std": 27.98,
+      "unique_colours": 38776
+    },
+    "advanced_tab5_amp_midi.png": {
+      "path": "docs/iterations/iter_6/plots/renders/advanced_tab5_amp_midi.png",
+      "size": [
+        960,
+        720
+      ],
+      "bytes": 490285,
+      "std": 26.179,
+      "unique_colours": 40521
+    }
   }
 }

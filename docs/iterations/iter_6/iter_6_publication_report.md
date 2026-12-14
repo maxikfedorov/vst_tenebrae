@@ -71,6 +71,11 @@
 
 Все панели получены реальными offscreen-рендерами `tenebrae_ui_snapshot` при `100%` (`960×720`) без vision-анализа; численная проверка — `docs/iterations/iter_6/plots/collages_v1_publication.json`.
 
+Отдельные рендеры всех 8 панелей (`960×720` PNG) сохранены в `docs/iterations/iter_6/plots/renders/`:
+
+- педаль: `pedal_v1_clank_loathe.png`, `pedal_boil_bubbling_breakdown.png`, `pedal_boil_peak_boil_v2.png`, `pedal_eclipse_peak_skull.png`;
+- Advanced: `advanced_tab1_di_sculpt.png`, `advanced_tab3_boil_fold.png`, `advanced_tab4_register_brain.png`, `advanced_tab5_amp_midi.png`.
+
 ### 4.1 Состояния лицевой панели педали — `ui_pedal_states_2x2.png`
 
 ![TENEBRAE v1.0.0 pedal states 2x2](plots/ui_pedal_states_2x2.png)
