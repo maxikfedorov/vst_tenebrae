@@ -97,10 +97,36 @@
       "pass": true,
       "detail": {
         "mode": "hiir-phase-test",
-        "min_db": -3.26111958e-07,
-        "max_db": 8.47687295e-07,
-        "ripple_db": 1.17379925e-06,
-        "max_abs_deviation_db": 8.47687295e-07,
+        "cases": [
+          {
+            "case": "A1_clank",
+            "ripple_db": 0.00146551753,
+            "min_db": -0.001465509,
+            "max_db": 8.52598557e-09,
+            "pass": true
+          },
+          {
+            "case": "B1_boil_linear",
+            "ripple_db": 0.0562420907,
+            "min_db": -0.05624208,
+            "max_db": 1.07303012e-08,
+            "pass": true
+          },
+          {
+            "case": "B1_boil_50",
+            "ripple_db": 0,
+            "min_db": 0,
+            "max_db": 0,
+            "pass": true
+          },
+          {
+            "case": "B1b_stack",
+            "ripple_db": 0,
+            "min_db": 0,
+            "max_db": 0,
+            "pass": true
+          }
+        ],
         "pass": true
       }
     },
@@ -114,102 +140,157 @@
             "sample_rate": 44100,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -14.3591881
+            "max_abs_out_db": -21.8783021
           },
           {
             "sample_rate": 44100,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -10.458312
+            "max_abs_out_db": -9.93320584
           },
           {
             "sample_rate": 44100,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -10.4575801
+            "max_abs_out_db": -6.76923394
           },
           {
             "sample_rate": 44100,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -10.4575801
+            "max_abs_out_db": -6.76187396
+          },
+          {
+            "sample_rate": 44100,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.70678794
           },
           {
             "sample_rate": 48000,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -14.9838257
+            "max_abs_out_db": -21.7572832
           },
           {
             "sample_rate": 48000,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -10.4581308
+            "max_abs_out_db": -13.0616927
           },
           {
             "sample_rate": 48000,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -10.4576087
+            "max_abs_out_db": -6.76636994
           },
           {
             "sample_rate": 48000,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -10.4575777
+            "max_abs_out_db": -6.73237383
+          },
+          {
+            "sample_rate": 48000,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.6783452
+          },
+          {
+            "sample_rate": 88200,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -21.2526655
+          },
+          {
+            "sample_rate": 88200,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -21.2530828
+          },
+          {
+            "sample_rate": 88200,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -6.75620079
+          },
+          {
+            "sample_rate": 88200,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -6.74882591
+          },
+          {
+            "sample_rate": 88200,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.74721777
           },
           {
             "sample_rate": 96000,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -20.5578947
+            "max_abs_out_db": -21.217587
           },
           {
             "sample_rate": 96000,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -12.3544741
+            "max_abs_out_db": -21.2181449
           },
           {
             "sample_rate": 96000,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -10.457654
+            "max_abs_out_db": -6.7587924
           },
           {
             "sample_rate": 96000,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -10.4575765
+            "max_abs_out_db": -6.75223053
+          },
+          {
+            "sample_rate": 96000,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.72528386
           },
           {
             "sample_rate": 192000,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -26.4682961
+            "max_abs_out_db": -21.00914
           },
           {
             "sample_rate": 192000,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -17.3920619
+            "max_abs_out_db": -21.0092497
           },
           {
             "sample_rate": 192000,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -10.4575765
+            "max_abs_out_db": -6.75926387
           },
           {
             "sample_rate": 192000,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -10.4575765
+            "max_abs_out_db": -6.75480843
+          },
+          {
+            "sample_rate": 192000,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.74989104
           }
         ],
         "all_finite": true,
         "non_finite": 0,
-        "rtf_96k_4x_block512": 0.006274393,
+        "rtf_96k_4x_block512": 0.027732103,
+        "rtf_96k_4x_dual_mono": 0.0535569625,
         "pass": true
       }
     },
@@ -218,6 +299,9 @@
       "pass": true,
       "detail": {
         "mode": "hibernation-test",
+        "silent_block_us": 1.387745,
+        "active_block_us": 140.358008,
+        "speedup": 101.141065,
         "sleep_transitions": 3,
         "wake_transitions": 3,
         "pass": true
@@ -243,20 +327,42 @@
         "tool": "tenebrae_ui_snapshot",
         "width": 960,
         "height": 720,
+        "scale": 100,
+        "state": "",
+        "editor_state": "v1",
         "resizable": false,
-        "pixel_mean": 19.291387,
-        "pixel_std": 15.381068,
+        "pixel_mean": 41.347154,
+        "pixel_std": 35.631945,
         "min_luminance": 0.0,
         "max_luminance": 255.0,
         "title": "TENEBRAE",
-        "status_utf8": "TENEBRAE v0.1.0 · Skeleton",
+        "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
         "fonts": [
           "EBGaramond12-Bold",
-          "UISans-Regular"
+          "UISans-Regular",
+          "UISans-Bold"
         ],
+        "readout": {
+          "visible": false,
+          "text": "",
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ab_slot": "",
+        "drawer_tab": -1,
+        "drawer_open": false,
+        "drawer_controls": 36,
+        "drawer_animation_active": false,
+        "brain_monitor_active": false,
+        "about_visible": false,
+        "midi_mapped": 0,
         "pass": true,
         "png": "docs/iterations/iter_1b/plots/ui_snapshot_1b.png",
-        "png_bytes": 31493
+        "png_bytes": 1029337
       }
     },
     {
@@ -329,10 +435,10 @@
       "pass": true,
       "detail": {
         "vst3": "build_win/Tenebrae_artefacts/Release/VST3/Tenebrae.vst3/Contents/x86_64-win/Tenebrae.vst3",
-        "vst3_bytes": 7304682,
-        "vst3_md5": "02fedd733a5cdf63ca0daca6a2c4b61f",
+        "vst3_bytes": 12046826,
+        "vst3_md5": "7cd4a3c023c1f17a9e061eebe52dccf4",
         "standalone": "build_win/Tenebrae_artefacts/Release/Standalone/Tenebrae.exe",
-        "standalone_bytes": 8514648,
+        "standalone_bytes": 13624408,
         "bad_mingw_dlls": [],
         "exports": {
           "GetPluginFactory": true,
@@ -341,7 +447,7 @@
         },
         "deployed": true,
         "system_dest": "/mnt/c/Program Files/Common Files/VST3/Tenebrae.vst3/Contents/x86_64-win/Tenebrae.vst3",
-        "system_dest_md5": "02fedd733a5cdf63ca0daca6a2c4b61f"
+        "system_dest_md5": "7cd4a3c023c1f17a9e061eebe52dccf4"
       }
     }
   ],

@@ -146,7 +146,7 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
     topBar->onAdvancedClicked = [this]
     {
         if (drawer != nullptr)
-            drawer->toggle();
+            requestDrawerOpen(! drawer->isOpen());
     };
     topBar->onMidiContextMenu = [this](const juce::String& id) { showMidiContextMenu(id); };
     topBar->onTooltipsToggled = [this](bool enabled)
@@ -203,13 +203,65 @@ TenebraeAudioProcessorEditor::TenebraeAudioProcessorEditor(TenebraeAudioProcesso
     addAndMakeVisible(*drawer);
     drawer->setVisible(false);
     drawer->onOpenStateChanged = [this] { updateDrawerVisibilityState(); };
+    drawer->onSlideFinished = [this]
+    {
+        if (drawer == nullptr || spotlightOverlay == nullptr)
+            return;
+        if (drawerPhase == DrawerPhase::OpeningSlide)
+        {
+            if (drawer->isOpen())
+            {
+                // Phase 2 of opening: spotlight fades 0 -> 1 over 300 ms (smoothstep).
+                drawerPhase = DrawerPhase::OpeningFade;
+                spotlightOverlay->setActiveTab(drawer->getActiveTab());
+                spotlightOverlay->snapAlpha(0.0f);
+                spotlightOverlay->setSpotlightEnabled(true);
+                spotlightOverlay->setVisible(true);
+                spotlightOverlay->fadeTo(1.0f, 300);
+            }
+            else
+            {
+                drawerPhase = DrawerPhase::Idle;
+            }
+        }
+        else if (drawerPhase == DrawerPhase::ClosingSlide)
+        {
+            drawerPhase = DrawerPhase::Idle;
+            if (! drawer->isOpen())
+            {
+                spotlightOverlay->setSpotlightEnabled(false);
+                spotlightOverlay->setVisible(false);
+                spotlightOverlay->snapAlpha(0.0f);
+            }
+        }
+        repaint();
+    };
+    spotlightOverlay->onFadeFinished = [this]
+    {
+        if (spotlightOverlay == nullptr)
+            return;
+        if (drawerPhase == DrawerPhase::OpeningFade)
+        {
+            drawerPhase = DrawerPhase::Idle;
+            spotlightOverlay->setSpotlightEnabled(true);
+        }
+        else if (drawerPhase == DrawerPhase::ClosingFade && drawer != nullptr)
+        {
+            // Phase 2 of closing: drawer slides down after the spotlight is gone.
+            drawerPhase = DrawerPhase::ClosingSlide;
+            drawer->close(true);
+        }
+        repaint();
+    };
     drawer->onActiveTabChanged = [this](int tab)
     {
         if (spotlightOverlay != nullptr)
         {
             spotlightOverlay->setActiveTab(tab);
-            spotlightOverlay->setSpotlightEnabled(drawer != nullptr && drawer->isOpen());
-            spotlightOverlay->setVisible(drawer != nullptr && drawer->isOpen());
+            spotlightOverlay->setSpotlightEnabled(drawer != nullptr && drawer->isOpen()
+                                                  && drawerPhase != DrawerPhase::OpeningSlide);
+            spotlightOverlay->setVisible(drawer != nullptr && drawer->isOpen()
+                                         && drawerPhase != DrawerPhase::OpeningSlide);
         }
         repaint();
     };
@@ -462,11 +514,6 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     const float reactive = forcedState.isNotEmpty() && forcedReactive01 >= 0.0f
                                ? forcedReactive01
                                : (proc.reactiveArtworkEnabled() ? smoothedReactive : 0.0f);
-    const bool sliding = drawer != nullptr && drawer->isAnimationActive();
-    const bool suppressHeavyFx = sliding && forcedState.isEmpty()
-                                 && drawer->visibilityProgress() > 0.55f;
-
-    if (! suppressHeavyFx)
     {
         const juce::Image* underglow = visualState == "eclipse" || visualState == "skull_peak"
                                            ? &underglowCrimson
@@ -507,7 +554,6 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     if (targetState_ != fromState)
         drawPlate(targetState_, fadeProgress);
 
-    if (! suppressHeavyFx)
     {
         const juce::String baseBloomState = (visualState == "boil" || visualState == "boil_v2")
                                                 ? "boil"
@@ -533,17 +579,8 @@ void TenebraeAudioProcessorEditor::paint(juce::Graphics& g)
     // plate clean. The state is reported numerically by tenebrae_ui_snapshot.
     juce::ignoreUnused(stateName(targetState_));
 
-    if (drawer != nullptr && drawer->visibilityProgress() > 0.001f)
-    {
-        const float p = drawer->visibilityProgress();
-        for (int i = 0; i < 10; ++i)
-        {
-            const float a = 0.45f * p * std::pow((10.0f - (float) i) / 10.0f, 1.5f);
-            g.setColour(juce::Colour(0xFF0D0B0A).withAlpha(a));
-            g.fillRect(0.0f, (294.0f + (float) i) * designScale,
-                       (float) getWidth(), designScale + 0.5f);
-        }
-    }
+    // 1.0.0: the old 10 px dark shadow above the drawer top edge was removed;
+    // only the clean 1 px gold line at y=304 drawn by AdvancedDrawer remains.
 }
 
 void TenebraeAudioProcessorEditor::drawFuzzModeWords(juce::Graphics& g)
@@ -831,11 +868,60 @@ bool TenebraeAudioProcessorEditor::keyPressed(const juce::KeyPress& key)
         }
         if (drawer != nullptr && drawer->isOpen())
         {
-            drawer->close(true);
+            requestDrawerOpen(false);
             return true;
         }
     }
     return false;
+}
+
+void TenebraeAudioProcessorEditor::requestDrawerOpen(bool open)
+{
+    if (drawer == nullptr)
+        return;
+    if (open)
+    {
+        if (drawer->isOpen() && drawerPhase == DrawerPhase::Idle)
+            return;
+        drawerClosingPending = false;
+        if (spotlightOverlay != nullptr)
+        {
+            spotlightOverlay->setVisible(false);
+            spotlightOverlay->setSpotlightEnabled(false);
+            spotlightOverlay->snapAlpha(0.0f);
+        }
+        drawerPhase = DrawerPhase::OpeningSlide;
+        drawer->open(true);
+        updateDrawerVisibilityState();
+        return;
+    }
+    if (! drawer->isOpen())
+    {
+        drawerPhase = DrawerPhase::Idle;
+        return;
+    }
+    if (spotlightOverlay != nullptr && spotlightOverlay->isVisible()
+        && spotlightOverlay->currentAlpha() > 0.001f)
+    {
+        // Phase 1 of closing: spotlight fades 1 -> 0 over 240 ms, then the
+        // slide starts from onFadeFinished.
+        drawerPhase = DrawerPhase::ClosingFade;
+        drawerClosingPending = true;
+        spotlightOverlay->setSpotlightEnabled(true);
+        spotlightOverlay->fadeTo(0.0f, 240);
+    }
+    else
+    {
+        drawerPhase = DrawerPhase::ClosingSlide;
+        if (spotlightOverlay != nullptr)
+        {
+            spotlightOverlay->setVisible(false);
+            spotlightOverlay->setSpotlightEnabled(false);
+            spotlightOverlay->snapAlpha(0.0f);
+        }
+        drawer->close(true);
+    }
+    updateDrawerVisibilityState();
 }
 
 void TenebraeAudioProcessorEditor::updateDrawerVisibilityState()
@@ -843,12 +929,18 @@ void TenebraeAudioProcessorEditor::updateDrawerVisibilityState()
     const bool open = drawer != nullptr && drawer->isOpen();
     if (topBar != nullptr)
         topBar->setAdvancedActive(open);
-    if (spotlightOverlay != nullptr)
+    if (spotlightOverlay != nullptr && drawer != nullptr)
     {
-        spotlightOverlay->setActiveTab(drawer != nullptr ? drawer->getActiveTab() : 0);
-        spotlightOverlay->setSpotlightEnabled(open);
-        spotlightOverlay->setVisible(open);
+        spotlightOverlay->setActiveTab(drawer->getActiveTab());
+        if (! open && drawerPhase == DrawerPhase::Idle && ! drawerClosingPending)
+        {
+            spotlightOverlay->setSpotlightEnabled(false);
+            spotlightOverlay->setVisible(false);
+            spotlightOverlay->snapAlpha(0.0f);
+        }
     }
+    if (drawerClosingPending && drawerPhase == DrawerPhase::Idle)
+        drawerClosingPending = false;
     if (open && (aboutOverlay == nullptr || ! aboutOverlay->isOpen()))
         grabKeyboardFocus();
     repaint();
@@ -858,11 +950,14 @@ void TenebraeAudioProcessorEditor::setSnapshotDrawerTab(int tab)
 {
     if (drawer == nullptr)
         return;
+    drawerPhase = DrawerPhase::Idle;
+    drawerClosingPending = false;
     drawer->setOpenImmediate(true);
     drawer->setActiveTab(tab);
     if (spotlightOverlay != nullptr)
     {
         spotlightOverlay->setActiveTab(tab);
+        spotlightOverlay->snapAlpha(1.0f);
         spotlightOverlay->setSpotlightEnabled(true);
         spotlightOverlay->setVisible(true);
     }
@@ -874,7 +969,15 @@ void TenebraeAudioProcessorEditor::setSnapshotDrawerOpen(bool open)
 {
     if (drawer == nullptr)
         return;
+    drawerPhase = DrawerPhase::Idle;
+    drawerClosingPending = false;
     drawer->setOpenImmediate(open);
+    if (spotlightOverlay != nullptr)
+    {
+        spotlightOverlay->snapAlpha(open ? 1.0f : 0.0f);
+        spotlightOverlay->setSpotlightEnabled(open);
+        spotlightOverlay->setVisible(open);
+    }
     updateDrawerVisibilityState();
     repaint();
 }
@@ -906,6 +1009,31 @@ bool TenebraeAudioProcessorEditor::isDrawerSlideBuffered() const
     return drawer != nullptr && drawer->isSlideBuffered();
 }
 
+bool TenebraeAudioProcessorEditor::isDrawerSlidePhaseForTest() const noexcept
+{
+    return drawerPhase == DrawerPhase::OpeningSlide || drawerPhase == DrawerPhase::ClosingSlide;
+}
+
+bool TenebraeAudioProcessorEditor::isSpotlightFadePhaseForTest() const noexcept
+{
+    return drawerPhase == DrawerPhase::OpeningFade || drawerPhase == DrawerPhase::ClosingFade;
+}
+
+float TenebraeAudioProcessorEditor::spotlightAlphaForTest() const noexcept
+{
+    return spotlightOverlay != nullptr ? spotlightOverlay->currentAlpha() : 0.0f;
+}
+
+bool TenebraeAudioProcessorEditor::isSpotlightFadeActiveForTest() const noexcept
+{
+    return spotlightOverlay != nullptr && spotlightOverlay->isFadeAnimating();
+}
+
+bool TenebraeAudioProcessorEditor::isSpotlightVisibleForTest() const noexcept
+{
+    return spotlightOverlay != nullptr && spotlightOverlay->isVisible();
+}
+
 bool TenebraeAudioProcessorEditor::isBrainMonitorActive() const
 {
     return drawer != nullptr && drawer->isBrainMonitorActive();
@@ -923,13 +1051,7 @@ bool TenebraeAudioProcessorEditor::isAboutOpen() const
 
 void TenebraeAudioProcessorEditor::startDrawerTransitionForTest(bool open)
 {
-    if (drawer == nullptr)
-        return;
-    if (open)
-        drawer->open(true);
-    else
-        drawer->close(true);
-    updateDrawerVisibilityState();
+    requestDrawerOpen(open);
 }
 
 void TenebraeAudioProcessorEditor::drawerAudioTickForTest()

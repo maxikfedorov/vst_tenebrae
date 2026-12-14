@@ -15,7 +15,7 @@
     "build_contract_5b": true,
     "ui_runbook_contract": true,
     "rt_safe_midi_contract": true,
-    "assets_budget_5b_le_4p65": true,
+    "assets_budget_5b_le_5p0": true,
     "advanced_layout_geometry_5b": true,
     "all_renders_nonblank": true,
     "ui_self_test_all": true,
@@ -40,28 +40,28 @@
       "hiir_comb_db": 0.056242,
       "dead_control": 48,
       "multi_sr_cases": 25,
-      "rtf_mono": 0.02825653,
-      "rtf_dual": 0.0538420255,
-      "hibernation_speedup": 105.610502
+      "rtf_mono": 0.0281395495,
+      "rtf_dual": 0.05600595,
+      "hibernation_speedup": 103.690549
     },
     "source": {
       "utf8_violations": [],
-      "json_compact_bytes": 29440,
+      "json_compact_bytes": 29548,
       "target_sse2_flags": true,
-      "version_0_5_0": true,
+      "version_1_0_0": true,
       "accepts_midi": true
     },
     "assets": {
       "groups_bytes": {
         "codex": 273790,
-        "legacy_raster": 4216018,
-        "json": 39073,
+        "legacy_raster": 4580958,
+        "json": 39847,
         "fonts": 150736,
         "about_banner": 83657
       },
-      "total_bytes": 4763274,
-      "total_mib": 4.5426,
-      "limit_mib": 4.65
+      "total_bytes": 5128988,
+      "total_mib": 4.8914,
+      "limit_mib": 5.0
     },
     "geometry": {
       "failures": [],
@@ -114,7 +114,7 @@
         170.0
       ],
       "about_close_gap_px": 26.0,
-      "json_compact_bytes": 29440
+      "json_compact_bytes": 29548
     },
     "renders_gate": {
       "renders": {
@@ -123,8 +123,8 @@
             960,
             720
           ],
-          "pixel_std": 36.143,
-          "unique_colours": 90896,
+          "pixel_std": 36.111,
+          "unique_colours": 90895,
           "pass": true,
           "drawer_open": false,
           "about_visible": false,
@@ -134,15 +134,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t1": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 25.865,
-          "unique_colours": 32425,
+          "pixel_std": 25.129,
+          "unique_colours": 30074,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -152,15 +152,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t2": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 27.029,
-          "unique_colours": 41637,
+          "pixel_std": 26.449,
+          "unique_colours": 40676,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -170,15 +170,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t3boil": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 25.035,
-          "unique_colours": 39984,
+          "pixel_std": 24.18,
+          "unique_colours": 37793,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -188,15 +188,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t3sub": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 25.293,
-          "unique_colours": 37398,
+          "pixel_std": 24.449,
+          "unique_colours": 35571,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -206,15 +206,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t3fold": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 26.162,
-          "unique_colours": 39264,
+          "pixel_std": 25.348,
+          "unique_colours": 37097,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -224,15 +224,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t4mock": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 28.669,
-          "unique_colours": 40343,
+          "pixel_std": 28.072,
+          "unique_colours": 39430,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -242,15 +242,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t4nomock": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 28.682,
-          "unique_colours": 40335,
+          "pixel_std": 28.086,
+          "unique_colours": 39421,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -260,15 +260,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t4raw": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 28.005,
-          "unique_colours": 40197,
+          "pixel_std": 27.392,
+          "unique_colours": 39296,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -278,15 +278,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t5mock": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 26.622,
-          "unique_colours": 41828,
+          "pixel_std": 26.109,
+          "unique_colours": 39933,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -296,15 +296,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t5nomock": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 26.15,
-          "unique_colours": 41582,
+          "pixel_std": 25.625,
+          "unique_colours": 39685,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -314,15 +314,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "about": {
           "size": [
             960,
             720
           ],
-          "pixel_std": 23.086,
-          "unique_colours": 38705,
+          "pixel_std": 23.084,
+          "unique_colours": 38706,
           "pass": true,
           "drawer_open": false,
           "about_visible": true,
@@ -332,15 +332,15 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         },
         "t1_150": {
           "size": [
             1440,
             1080
           ],
-          "pixel_std": 26.06,
-          "unique_colours": 48441,
+          "pixel_std": 25.312,
+          "unique_colours": 44354,
           "pass": true,
           "drawer_open": true,
           "about_visible": false,
@@ -350,7 +350,7 @@
             "UISans-Regular",
             "UISans-Bold"
           ],
-          "status": "TENEBRAE v0.5.0 · Live UI · 48 APVTS"
+          "status": "TENEBRAE v1.0.0 · Live UI · 48 APVTS"
         }
       },
       "self_test": {
@@ -359,6 +359,11 @@
         "undo_redo": true,
         "ab_round_trip": true,
         "mix_lock": true,
+        "poleB_trim_default_on": true,
+        "poleB_trim_toggle_off": true,
+        "poleB_trim_survives_preset": true,
+        "poleB_trim_state_roundtrip": true,
+        "poleB_trim_ok": true,
         "skull_wakeup": true,
         "init_preset": true,
         "preset_value_reset": true,
@@ -368,6 +373,16 @@
         "drawer_controls": 36,
         "advanced_failure": "",
         "drawer_timer_sleep": true,
+        "drawer_slide_buffered": true,
+        "drawer_slide_unbuffered_after": true,
+        "drawer_slide_buffer_ok": true,
+        "drawer_sequence_open_slide_then_fade": true,
+        "drawer_sequence_close_fade_then_slide": true,
+        "user_preset_saved": true,
+        "user_preset_in_user_menu": true,
+        "user_preset_loaded": true,
+        "user_preset_factory_intact": true,
+        "user_preset_cleaned": true,
         "brain_silent_sleep": true,
         "brain_monitor_woke": true,
         "brain_monitor_slept": true,
@@ -383,7 +398,7 @@
         "midi_apvts_value": 100,
         "timer_slept": true,
         "timer_woke": true,
-        "reactive_level": 0.988553,
+        "reactive_level": 0.625366,
         "preset_count": 15,
         "after_set": 73,
         "after_undo": 50,
@@ -417,13 +432,13 @@
       "topbar_outside_advanced_diff": 0.0,
       "advanced_btn_active_diff": 26.718,
       "spotlight_top_region_diffs": {
-        "t1": 16.141,
-        "t2": 15.959,
-        "t3boil": 16.342,
-        "t4mock": 16.012,
-        "t5mock": 16.294
+        "t1": 16.734,
+        "t2": 15.837,
+        "t3boil": 16.657,
+        "t4mock": 15.732,
+        "t5mock": 16.774
       },
-      "spotlight_t1_vs_t2": 1.172,
+      "spotlight_t1_vs_t2": 1.537,
       "tab_underline_gold_px": {
         "t1": [
           340,
@@ -490,8 +505,8 @@
         ],
         "t5mock": [
           889,
-          771,
-          620,
+          1107,
+          792,
           633,
           979,
           394,
@@ -570,8 +585,8 @@
         "cc_map_bright_px": 2245
       },
       "about_visual": {
-        "card_diff": 32.79,
-        "banner_diff": 38.084,
+        "card_diff": 32.834,
+        "banner_diff": 38.144,
         "corner_rgb": [
           14.0,
           13.0,
@@ -589,8 +604,8 @@
           1440,
           3
         ],
-        "unique_colours": 48441,
-        "pixel_std": 26.06
+        "unique_colours": 44354,
+        "pixel_std": 25.312
       },
       "splash_green_px": 0,
       "collages": {
@@ -599,9 +614,9 @@
             1976,
             1586
           ],
-          "bytes": 1305747,
-          "pixel_std": 25.931,
-          "unique_colours": 74920,
+          "bytes": 1359252,
+          "pixel_std": 25.265,
+          "unique_colours": 76027,
           "pass": true
         },
         "ui_5b_tabs_4_5_and_about.png": {
@@ -609,9 +624,9 @@
             1976,
             1586
           ],
-          "bytes": 1426871,
-          "pixel_std": 24.916,
-          "unique_colours": 77412,
+          "bytes": 1520854,
+          "pixel_std": 24.645,
+          "unique_colours": 77758,
           "pass": true
         }
       }

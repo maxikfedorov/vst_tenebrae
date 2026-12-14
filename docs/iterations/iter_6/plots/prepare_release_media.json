@@ -1,0 +1,613 @@
+{
+  "generated_by": "src/scripts/prepare_release_media.py",
+  "installer": {
+    "icon": {
+      "path": "installer/assets/tenebrae.ico",
+      "bytes": 372526,
+      "layers": [
+        {
+          "size": 16,
+          "bit_count": 32,
+          "compression": 0,
+          "bytes": 1128,
+          "png_inside": false,
+          "pass": true
+        },
+        {
+          "size": 24,
+          "bit_count": 32,
+          "compression": 0,
+          "bytes": 2440,
+          "png_inside": false,
+          "pass": true
+        },
+        {
+          "size": 32,
+          "bit_count": 32,
+          "compression": 0,
+          "bytes": 4264,
+          "png_inside": false,
+          "pass": true
+        },
+        {
+          "size": 48,
+          "bit_count": 32,
+          "compression": 0,
+          "bytes": 9640,
+          "png_inside": false,
+          "pass": true
+        },
+        {
+          "size": 64,
+          "bit_count": 32,
+          "compression": 0,
+          "bytes": 16936,
+          "png_inside": false,
+          "pass": true
+        },
+        {
+          "size": 128,
+          "bit_count": 32,
+          "compression": 0,
+          "bytes": 67624,
+          "png_inside": false,
+          "pass": true
+        },
+        {
+          "size": 256,
+          "bit_count": 32,
+          "compression": 0,
+          "bytes": 270376,
+          "png_inside": false,
+          "pass": true
+        }
+      ],
+      "count": 7,
+      "pass": true
+    },
+    "wizard": {
+      "path": "installer/assets/nsis_wizard.bmp",
+      "size": [
+        164,
+        314
+      ],
+      "bytes": 154542,
+      "bit_count": 24,
+      "compression": 0,
+      "stride": 492,
+      "pass": true
+    },
+    "header": {
+      "path": "installer/assets/nsis_header.bmp",
+      "size": [
+        150,
+        57
+      ],
+      "bytes": 25818,
+      "bit_count": 24,
+      "compression": 0,
+      "stride": 452,
+      "pass": true
+    },
+    "sources": {
+      "icon": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 4835808
+      },
+      "wizard": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1530,
+          2720
+        ],
+        "bytes": 7026524
+      },
+      "header": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          3061,
+          1312
+        ],
+        "bytes": 4740528
+      }
+    },
+    "pass": true
+  },
+  "showcase": {
+    "hero_banner": {
+      "path": "docs/images/hero_banner.webp",
+      "size": [
+        1600,
+        686
+      ],
+      "bytes": 291586,
+      "quality": 92,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          3061,
+          1312
+        ],
+        "bytes": 6909096
+      }
+    },
+    "social_preview": {
+      "path": "docs/images/social_preview.jpg",
+      "size": [
+        1280,
+        640
+      ],
+      "bytes": 243358,
+      "quality": 94,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2720,
+          1530
+        ],
+        "bytes": 6022327
+      }
+    },
+    "pedal_showcase": {
+      "path": "docs/images/pedal_showcase.webp",
+      "size": [
+        1400,
+        788
+      ],
+      "bytes": 250534,
+      "quality": 92,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2720,
+          1530
+        ],
+        "bytes": 6465243
+      }
+    },
+    "studio_rig": {
+      "path": "docs/images/studio_rig.webp",
+      "size": [
+        1400,
+        788
+      ],
+      "bytes": 212636,
+      "quality": 92,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2720,
+          1530
+        ],
+        "bytes": 6323653
+      }
+    },
+    "brand_crest": {
+      "path": "docs/images/brand_crest.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 417039,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 5912392
+      }
+    },
+    "plate_dual_pole": {
+      "path": "docs/images/plate_dual_pole.webp",
+      "size": [
+        1400,
+        788
+      ],
+      "bytes": 239396,
+      "quality": 92,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2720,
+          1530
+        ],
+        "bytes": 6904709
+      }
+    },
+    "plate_martyr_closeup": {
+      "path": "docs/images/plate_martyr_closeup.webp",
+      "size": [
+        1400,
+        788
+      ],
+      "bytes": 301654,
+      "quality": 92,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2720,
+          1530
+        ],
+        "bytes": 7454219
+      }
+    },
+    "plate_anatomy_macro": {
+      "path": "docs/images/plate_anatomy_macro.webp",
+      "size": [
+        1400,
+        788
+      ],
+      "bytes": 339890,
+      "quality": 92,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          2720,
+          1530
+        ],
+        "bytes": 7080222
+      }
+    },
+    "promo_poster": {
+      "path": "docs/images/promo_poster.webp",
+      "size": [
+        788,
+        1400
+      ],
+      "bytes": 278920,
+      "quality": 92,
+      "mode": "RGB",
+      "pass": true,
+      "source": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "size": [
+          1530,
+          2720
+        ],
+        "bytes": 7121924
+      }
+    },
+    "pass": true
+  },
+  "ui": {
+    "ui_front_clank": {
+      "path": "docs/images/ui_front_clank.webp",
+      "size": [
+        1440,
+        1080
+      ],
+      "bytes": 339832,
+      "quality": 94,
+      "mode": "RGB",
+      "pass": true,
+      "snapshot": {
+        "tool": "tenebrae_ui_snapshot",
+        "width": 1440,
+        "height": 1080,
+        "scale": 150,
+        "state": "",
+        "editor_state": "v1",
+        "resizable": false,
+        "pixel_mean": 41.304481,
+        "pixel_std": 35.778542,
+        "min_luminance": 0.0,
+        "max_luminance": 255.0,
+        "title": "TENEBRAE",
+        "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
+        "fonts": [
+          "EBGaramond12-Bold",
+          "UISans-Regular",
+          "UISans-Bold"
+        ],
+        "readout": {
+          "visible": false,
+          "text": "",
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ab_slot": "",
+        "drawer_tab": -1,
+        "drawer_open": false,
+        "drawer_controls": 36,
+        "drawer_animation_active": false,
+        "brain_monitor_active": false,
+        "about_visible": false,
+        "midi_mapped": 0,
+        "poleB_unity_trim": true,
+        "pass": true
+      },
+      "raw_size": [
+        1440,
+        1080
+      ]
+    },
+    "ui_front_eclipse": {
+      "path": "docs/images/ui_front_eclipse.webp",
+      "size": [
+        1440,
+        1080
+      ],
+      "bytes": 335874,
+      "quality": 94,
+      "mode": "RGB",
+      "pass": true,
+      "snapshot": {
+        "tool": "tenebrae_ui_snapshot",
+        "width": 1440,
+        "height": 1080,
+        "scale": 150,
+        "state": "eclipse",
+        "editor_state": "eclipse",
+        "resizable": false,
+        "pixel_mean": 36.552893,
+        "pixel_std": 34.70444,
+        "min_luminance": 0.0,
+        "max_luminance": 254.3542,
+        "title": "TENEBRAE",
+        "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
+        "fonts": [
+          "EBGaramond12-Bold",
+          "UISans-Regular",
+          "UISans-Bold"
+        ],
+        "readout": {
+          "visible": false,
+          "text": "",
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ab_slot": "",
+        "drawer_tab": -1,
+        "drawer_open": false,
+        "drawer_controls": 36,
+        "drawer_animation_active": false,
+        "brain_monitor_active": false,
+        "about_visible": false,
+        "midi_mapped": 0,
+        "poleB_unity_trim": true,
+        "pass": true
+      },
+      "raw_size": [
+        1440,
+        1080
+      ]
+    },
+    "ui_advanced_register": {
+      "path": "docs/images/ui_advanced_register.webp",
+      "size": [
+        1440,
+        1080
+      ],
+      "bytes": 182624,
+      "quality": 94,
+      "mode": "RGB",
+      "pass": true,
+      "snapshot": {
+        "tool": "tenebrae_ui_snapshot",
+        "width": 1440,
+        "height": 1080,
+        "scale": 150,
+        "state": "",
+        "editor_state": "eclipse",
+        "resizable": false,
+        "pixel_mean": 31.284584,
+        "pixel_std": 28.61292,
+        "min_luminance": 0.0722,
+        "max_luminance": 252.3422,
+        "title": "TENEBRAE",
+        "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
+        "fonts": [
+          "EBGaramond12-Bold",
+          "UISans-Regular",
+          "UISans-Bold"
+        ],
+        "readout": {
+          "visible": false,
+          "text": "",
+          "bounds": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "ab_slot": "",
+        "drawer_tab": 3,
+        "drawer_open": true,
+        "drawer_controls": 36,
+        "drawer_animation_active": false,
+        "brain_monitor_active": false,
+        "about_visible": false,
+        "midi_mapped": 0,
+        "poleB_unity_trim": true,
+        "pass": true
+      },
+      "raw_size": [
+        1440,
+        1080
+      ]
+    },
+    "pass": true
+  },
+  "dsp_measurements": {
+    "asr_db": {
+      "B1": -75.674,
+      "B2": -77.953,
+      "B3": -82.097
+    },
+    "boil_sub_fold": {
+      "mode": "boil-sub-fold-test",
+      "silence_peak_dbfs": -1000,
+      "sub_below_35_pct": 2.41362332e-05,
+      "fold_asr_db": -69.480051,
+      "fold_ultra_hf_pct": 5.96517053e-06,
+      "pass": true
+    },
+    "nam": {
+      "B1": {
+        "5150_6505": {
+          "status": "OK",
+          "centroid_hz": 319.52,
+          "presence_clank": 0.1965,
+          "non_finite": 0,
+          "ood_fraction": 0
+        },
+        "Diezel": {
+          "status": "OK",
+          "centroid_hz": 797.88,
+          "presence_clank": 0.1527,
+          "non_finite": 0,
+          "ood_fraction": 0
+        },
+        "Marshall": {
+          "status": "OK",
+          "centroid_hz": 873.36,
+          "presence_clank": 0.1692,
+          "non_finite": 0,
+          "ood_fraction": 0
+        },
+        "JCM800": {
+          "status": "OK",
+          "centroid_hz": 678.17,
+          "presence_clank": 0.0432,
+          "non_finite": 0,
+          "ood_fraction": 0
+        }
+      },
+      "B3": {
+        "5150_6505": {
+          "status": "OK",
+          "centroid_hz": 814.13,
+          "presence_clank": 0.1936,
+          "non_finite": 0,
+          "ood_fraction": 0
+        },
+        "Diezel": {
+          "status": "OK",
+          "centroid_hz": 1751.9,
+          "presence_clank": 0.2178,
+          "non_finite": 0,
+          "ood_fraction": 0
+        },
+        "Marshall": {
+          "status": "OK",
+          "centroid_hz": 1585.26,
+          "presence_clank": 0.1867,
+          "non_finite": 0,
+          "ood_fraction": 0
+        },
+        "JCM800": {
+          "status": "OK",
+          "centroid_hz": 1175.32,
+          "presence_clank": 0.0906,
+          "non_finite": 0,
+          "ood_fraction": 0
+        }
+      }
+    }
+  },
+  "dsp_benchmarks": {
+    "path": "docs/images/dsp_benchmarks_v1.webp",
+    "size": [
+      2646,
+      756
+    ],
+    "bytes": 111906,
+    "quality": 92,
+    "mode": "RGB",
+    "pass": true
+  },
+  "release_banner": {
+    "path": "docs/images/releases/release_v1_0_0_banner.webp",
+    "size": [
+      1600,
+      800
+    ],
+    "bytes": 354498,
+    "quality": 93,
+    "mode": "RGB",
+    "pass": true,
+    "source": {
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        2720,
+        1530
+      ],
+      "bytes": 7454219
+    },
+    "title_text": "TENEBRAE  ·  v1.0.0",
+    "subtitle_text": "PRE-AMP DI SCULPTOR & SYNTH FUZZ",
+    "text_band_luma_std": 56.83,
+    "text_band_luma_mean": 40.961
+  },
+  "video": {
+    "vid_knight.mp4": {
+      "bytes": 7307424,
+      "duration_s": 10.027,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "committed": false
+    },
+    "vid_pedal.mp4": {
+      "bytes": 4343841,
+      "duration_s": 10.027,
+      "width": 1280,
+      "height": 720,
+      "codec": "h264",
+      "committed": false
+    }
+  },
+  "gates": {
+    "installer_assets": true,
+    "showcase_images": true,
+    "ui_screenshots": true,
+    "dsp_benchmark_figure": true,
+    "release_banner": true,
+    "videos_referenced_only": true
+  },
+  "pass": true
+}

@@ -42,6 +42,7 @@ const AssetRef kAssets[] = {
     { "icon_redo.png", BinaryData::icon_redo_png, BinaryData::icon_redo_pngSize, true },
     { "icon_lock_closed.png", BinaryData::icon_lock_closed_png, BinaryData::icon_lock_closed_pngSize, true },
     { "icon_lock_open.png", BinaryData::icon_lock_open_png, BinaryData::icon_lock_open_pngSize, true },
+    { "icon_trim.png", BinaryData::icon_trim_png, BinaryData::icon_trim_pngSize, true },
     { "codex_tab1_di_sculpt.jpg", BinaryData::codex_tab1_di_sculpt_jpg, BinaryData::codex_tab1_di_sculpt_jpgSize, true },
     { "codex_tab2_clank.jpg", BinaryData::codex_tab2_clank_jpg, BinaryData::codex_tab2_clank_jpgSize, true },
     { "codex_tab3_boil.jpg", BinaryData::codex_tab3_boil_jpg, BinaryData::codex_tab3_boil_jpgSize, true },

@@ -4,9 +4,25 @@
 All notable changes to **TENEBRAE by FEDOROV** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-14
+
+**TENEBRAE v1.0.0 — first stable release.** Dual-pole pre-amp DI sculptor and
+synth fuzz for Windows x64 VST3/Standalone: unified 4x HIIR SSE2 DSP with
+Pole A `CLANK`, Pole B `BOIL/SUB/FOLD` + `CORE`, `RegisterBrain`, four Amp
+Interface profiles, 48 APVTS parameters, 15 presets (Init + 14 factory + User
+submenu), five-tab Advanced drawer with feathered Spotlight and 7 Caravaggio
+codex plates, 2-pair reactive artwork, MIDI CC Learn, museum `README.md`,
+GNU GPLv3 `LICENSE`, full showcase media, NSIS installer and Portable ZIP.
 
 ### Added
+
+- Iteration 6 — `src/scripts/prepare_release_media.py`: reproducible vision-free pipeline producing `installer/assets/tenebrae.ico` (7 BGRA DIB layers `16/24/32/48/64/128/256`, 0 PNG-inside-ICO, `372 526 B`), 24-bit `BI_RGB` NSIS bitmaps (`nsis_wizard.bmp` `164×314` `154 542 B`, `nsis_header.bmp` `150×57` `25 818 B`), GitHub showcase images in `docs/images/` (`hero_banner.webp`, `social_preview.jpg` `1280×640`, `pedal_showcase.webp`, `studio_rig.webp`, `brand_crest.png` `512×512`, `plate_dual_pole.webp`, `plate_martyr_closeup.webp`, `plate_anatomy_macro.webp`, `promo_poster.webp` — all TrueColor `< 450 KB`), 3 live `150%` UI captures (`ui_front_clank.webp`, `ui_front_eclipse.webp`, `ui_advanced_register.webp` — `< 380 KB`), 3-panel obsidian-gold `dsp_benchmarks_v1.webp` from real CLI/NAM measurements and `release_v1_0_0_banner.webp` (`1600×800`, typography baked from EB Garamond Bold + UI Sans Regular).
+- Iteration 6 — `installer/tenebrae.rc` + MinGW `windres` resource link: standalone `Tenebrae.exe` embeds the 7-layer `.ico` (`.rsrc` section confirmed by `objdump`).
+- Iteration 6 — `installer/tenebrae.nsi` (MUI2, `Unicode true`, admin, x64 registry view, required VST3 component, optional Standalone + Start Menu, uninstaller, `0` NSIS warnings) and `src/scripts/build_release_artifacts.sh`: builds `dist/Tenebrae_v1.0.0_Windows_x64_Setup.exe` (`9 026 819 B`), `dist/Tenebrae_v1.0.0_Windows_x64_Portable.zip` (`16 572 253 B`) and verified `dist/SHA256SUMS.txt`.
+- Iteration 6 — release documentation: museum-grade `README.md` (philosophy, live UI, control table, DSP architecture, 15 presets, Windows/source installation, 0 broken image links), full GNU GPLv3 `LICENSE` (Copyright 2026 Maxim Fedorov), GitHub Release draft `docs/iterations/iter_6/release_v1_0_0_notes.md`.
+- Iteration 6 — `Pole B Unity Trim` toggle: new `assets/icon_trim.png` (`3 347 B`, из `user/pedal/icon_trim.png`), кнопка `out_trim` `[800,10,22,28]` справа от `OUT` (идентична `mix_lock` `22×28`, иконка `14×14` px, ON `#F0C76E` / OFF `#7A6E5C`); пресет-область `186 → 158 px`; состояние `poleBUnityTrim` (default `true`) передаётся в `TenebraeEngine` через `alignas(64) std::atomic<bool>`, сохраняется в `ValueTree` вне APVTS (`48` ID не изменены) и не сбрасывается пресетами/A-B; при OFF `BoilStage` работает без выходного ослабления (`poleBTrimDb = 0`); `tenebrae_ui_snapshot --trim 0|1` и `tenebrae_cli --trim 0|1`, self-test поля `poleB_trim_*`; превью `docs/iterations/iter_6/plots/ui_trim_toggle_preview.png`.
+- Iteration 6 — `src/scripts/validate_iter_6.py`: `44/44` release gates and contact sheet `docs/iterations/iter_6/plots/release_v1_0_0_visual_check.png` (`2232×1436`).
+- Iteration 6 — `tenebrae_ui_snapshot --self-test`: fields `drawer_sequence_open_slide_then_fade` and `drawer_sequence_close_fade_then_slide` verifying the two-phase order.
 
 - Iteration 5C — `assets/pedal_boil_v2.jpg` (`1054×972` RGB JPEG q86, `subsampling=0`, `268 289 B`) and `assets/pedal_boil_v2_bloom.png` (`527×486` RGBA, `93 304 B`) calibrated from `user/pedal/pedal_frame_boil_v2.png`: sub-pixel registration residual `0.0891 px`, asset mean diff vs `pedal_boil.jpg` `5.444`; `src/scripts/calibrate_assets.py` добавлен в `VARIANTS`, `SpriteMipCache` грузит `pedal_boil_v2.jpg` с альфой тела и bloom.
 - Iteration 5C — `assets/layout.json`: `fuzz_mode_word_rects` (`3` точных bbox слов `BOIL`, `SUB`, `FOLD` в координатах `960×720`: `[682.496,335.763,24.486,9.794]`, `[721.183,326.459,22.037,9.305]`, `[757.422,335.763,27.914,9.794]`) и `fuzz_mode_dot_centers` (`3` центра белых точек); численный гейт непересечения и зазора до крутилки `FUZZ MODE`; `LayoutData` парсит новые ключи.
@@ -30,8 +46,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Sema
 - Iteration 5B — Windows x64 `v0.5.0` rebuilt and deployed: VST3 `11 688 426 B` MD5 `ca20d81fe7fd7c70c7c754cf6b70542d`, Standalone `12 893 272 B` MD5 `3fb63976ee5c44c78c1b2dbab4ab1fed`; `0` MinGW DLL, экспорты `ExitDll`/`GetPluginFactory`/`InitDll`, stripped; system deploy `C:\Program Files\Common Files\VST3\Tenebrae.vst3` MD5 совпал, per-user дубль отсутствует.
 ### Changed
 
+- Iteration 6 — version `v1.0.0` in `CMakeLists.txt`, `assets/advanced_layout.json` (`Version v1.0.0 · Maxim Fedorov (FEDOROV Audio)`), `calibrate_media_5a.py` and `tenebrae_ui_snapshot`; `assets/advanced_layout.json` compact `29 548 B` with removed `top_shadow`; assets total `5 128 988 B` = `4.8914 MiB` (`36` файлов).
+- Iteration 6 — `AdvancedDrawer`/`SpotlightOverlay`/`PluginEditor` sequential animation: open = `170 ms` buffered slide then `300 ms` smoothstep Spotlight fade `0→1`; close = `240 ms` smoothstep Spotlight fade `1→0` then `170 ms` slide; parent repaint during fade; spotlight alpha applied via `beginTransparencyLayer`; removed the old 10 px dark shadow strip above `y=304`, leaving only the 1 px gold top line.
+- Iteration 6 — `BoilStage` static parametric output trim (no dynamic AGC/compressor): `BOIL` `0…-4.5 dB`, `SUB` `0…-2.5 dB`, `FOLD` `0…-7.5 dB`, smoothly scaled by `CORE_BOIL` (`b_`); `STACK_TRIM_DB` kept `-0.5 / +2.2 / +0.9 dB` (stack spread `0.017 dB`).
+- Iteration 6 — `prepare_release_media.py` records video metadata only (`vid_knight.mp4` `10.027 s` `7 307 424 B`, `vid_pedal.mp4` `10.027 s` `4 343 841 B`); `user/media/` stays gitignored and read-only.
+- Iteration 6 — historical validators `validate_iter_5c.py` (version `1.0.0`), `validate_iter_5b.py` (version `1.0.0`, `170 ms`, budget `5.0 MiB`, no removed `setUsingNonZeroWinding`), `validate_iter_2b.py` (phase plot case labels, CPU `< 0.032`), `validate_iter_3b.py` (CPU `< 0.032`).
+
+### Fixed
+
+- Iteration 6 — smooth Advanced overlay darkening: `SpotlightOverlay` uses smoothstep easing (`300 ms` open fade `0→1`, `240 ms` close fade `1→0`) with parent repaint each frame; removed the temporary `suppressHeavyFx` suppression that caused the pedal underglow/bloom to pop back suddenly ~0.5 s after closing the drawer.
+- Iteration 6 — removed the dark 10 px horizontal band between `y=294..304` that cut the bottom of `PUSH`/`CORE` spotlights; gate `ui_drawer_no_dark_band_294_304` measures `1.42 < 3.0` predicted veil error on rows `294..303`.
+- Iteration 6 — Spotlight no longer appears over the drawer during the slide: it waits for slide completion on open and fully disappears before the close slide; `stopTimer()` at rest.
+- Iteration 6 — Pole B loudness jump on switch-on mitigated by static trim; measured RMS on `synth_riff_A1_48k`: `A1 -26.092`, `B1 -27.879` (`-1.787 dB` vs A1), `B3 -18.053`; all 14 presets finite with peak `<= -0.100 dBFS`.
+- Iteration 6 — NSIS `Setup.exe` built with 0 warnings using DIB-only `.ico` and 24-bit `BI_RGB` BMPs; Windows VST3/Standalone stripped static MinGW build with `0` MinGW DLL dependencies, 3 VST3 exports and verified system deploy MD5.
+
 - Iteration 5C — `assets/advanced_layout.json` обновлён (`29 641 B`, компактный): `About` версия `v0.5.5`, новые подписи `STACK ORDER`/`BOIL LATCH`, `spotlight` feather-контракт (`quarter_size 240×64`, `3` box passes, `r=5`, `rx 46/ry 66`, кольцо `1.5 px`, `0.85`) и удалённый `label_band_cutout`.
-- Iteration 5C — `tenebrae_ui_snapshot`: флаги `--boil-on 0|1`, `--clank-on 0|1`, статус `v0.5.5`, self-test поля `drawer_slide_buffered`, `drawer_slide_unbuffered_after`, `drawer_slide_buffer_ok`, `user_preset_*`; `src/scripts/calibrate_assets.py` и `calibrate_media_5a.py` переведены на бюджет `assets/ <= 5.0 MiB` (факт `4.8881 MiB`).
+- Iteration 5C — `tenebrae_ui_snapshot`: флаги `--boil-on 0|1`, `--clank-on 0|1`, статус `v0.5.5`, self-test поля `drawer_slide_buffered`, `drawer_slide_unbuffered_after`, `drawer_slide_buffer_ok`, `user_preset_*`; `src/scripts/calibrate_assets.py` и `calibrate_media_5a.py` переведены на бюджет `assets/ <= 5.0 MiB` (факт `4.89141 MiB`).
 - Iteration 5C — исторические валидаторы `validate_iter_4a/4b/5a.py` обновлены под утверждённый бюджет `<= 5.0 MiB` и новый ключ гейта калибровки ассетов.
 - Iteration 5B — `src/dsp/tenebrae_engine.h` только добавлен read-only accessor `registerTelemetry()`; DSP-математика не менялась.
 - Iteration 5B — `src/scripts/calibrate_media_5a.py` обновлён под приёмку 5A (новая геометрия шторки/About и компактная JSON-сериализация); бюджет `assets/` снижен с `4.5696` до `4.5426 MiB`.

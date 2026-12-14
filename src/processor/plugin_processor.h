@@ -76,6 +76,13 @@ public:
     bool isMixLocked() const noexcept { return mixLocked_; }
     void setMixLocked(bool locked) noexcept { mixLocked_ = locked; }
 
+    bool isPoleBUnityTrimEnabled() const noexcept { return poleBUnityTrim_; }
+    void setPoleBUnityTrimEnabled(bool enabled) noexcept
+    {
+        poleBUnityTrim_ = enabled;
+        engine_.setPoleBUnityTrimEnabled(enabled);
+    }
+
     bool reactiveArtworkEnabled() const noexcept { return reactiveArtwork_; }
     void setReactiveArtworkEnabled(bool enabled);
     bool tooltipsEnabled() const noexcept { return tooltips_; }
@@ -99,6 +106,7 @@ private:
     juce::ValueTree slotA_, slotB_;
     bool showingB_ = false;
     bool mixLocked_ = false;
+    bool poleBUnityTrim_ = true;
     bool reactiveArtwork_ = true;
     bool tooltips_ = true;
     int uiScale_ = 100;

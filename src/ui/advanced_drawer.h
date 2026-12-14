@@ -58,6 +58,7 @@ public:
     int registryControlCount() const;
 
     std::function<void()> onOpenStateChanged;
+    std::function<void()> onSlideFinished;
     std::function<void(int)> onActiveTabChanged;
 
 private:

@@ -48,6 +48,7 @@ struct Options
     int drawerFuzzMode = -1;
     int boilOn = -1;
     int clankOn = -1;
+    int trimOn = -1;
     bool fuzzHover = false;
     bool pressed = false;
     bool about = false;
@@ -205,6 +206,22 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     const float lockedMix = mix->convertFrom0to1(mix->getValue());
     const bool mixOk = presetOk && std::abs(lockedMix - 42.0f) < 0.01f;
 
+    // 1.0.0 trim toggle: default ON, persists across presets, state round-trip.
+    const bool trimDefaultOn = processor.isPoleBUnityTrimEnabled();
+    processor.setPoleBUnityTrimEnabled(false);
+    const bool trimOff = ! processor.isPoleBUnityTrimEnabled();
+    processor.loadPreset(2);
+    const bool trimSurvivesPreset = ! processor.isPoleBUnityTrimEnabled();
+    juce::MemoryBlock trimState;
+    processor.getStateInformation(trimState);
+    processor.setPoleBUnityTrimEnabled(true);
+    processor.setStateInformation(trimState.getData(), (int) trimState.getSize());
+    const bool trimStateRoundtrip = ! processor.isPoleBUnityTrimEnabled();
+    processor.setPoleBUnityTrimEnabled(true);
+    const bool trimRestoredOn = processor.isPoleBUnityTrimEnabled();
+    const bool trimOk = trimDefaultOn && trimOff && trimSurvivesPreset
+                        && trimStateRoundtrip && trimRestoredOn;
+
     const int presetCount = processor.presets().count();
     const auto presetNames = processor.presets().names();
     const bool initFirst = presetCount >= 15 && ! presetNames.isEmpty()
@@ -300,6 +317,7 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     bool drawerSleepOk = false;
     bool drawerSlideBufferOk = false;
     bool drawerSlideBufferedStarted = false, drawerSlideUnbufferedSettled = false;
+    bool drawerSequenceOpenOk = false, drawerSequenceCloseOk = false;
     bool brainSleepOk = false;
     bool brainSilentSleep = false, brainMonitorWoke = false, brainMonitorSlept = false;
     if (ten != nullptr)
@@ -310,11 +328,29 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
         ten->startDrawerTransitionForTest(true);
         const bool started = ten->isDrawerAnimationActive();
         const bool slideBuffered = ten->isDrawerSlideBuffered();
-        juce::MessageManager::getInstance()->runDispatchLoopUntil(340);
+        // 1.0.0 sequence: open = slide phase first with spotlight still at 0.
+        const bool openSlidePhase = ten->isDrawerSlidePhaseForTest()
+                                    && ten->spotlightAlphaForTest() < 0.001f
+                                    && ! ten->isSpotlightFadeActiveForTest();
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(760);
         const bool settled = ! ten->isDrawerAnimationActive() && ten->isDrawerOpen();
+        const bool openFadedIn = ! ten->isSpotlightFadeActiveForTest()
+                                 && ten->spotlightAlphaForTest() > 0.99f
+                                 && ten->isSpotlightVisibleForTest();
         const bool slideUnbuffered = ! ten->isDrawerSlideBuffered();
-        ten->setSnapshotDrawerOpen(false);
+        drawerSequenceOpenOk = openSlidePhase && settled && openFadedIn;
+        // 1.0.0 sequence: close = spotlight fade first, then drawer slide.
+        ten->startDrawerTransitionForTest(false);
+        const bool closeFadePhase = ten->isSpotlightFadePhaseForTest()
+                                    && ten->isSpotlightFadeActiveForTest()
+                                    && ! ten->isDrawerAnimationActive()
+                                    && ten->isDrawerOpen();
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(760);
         const bool closedIdle = ! ten->isDrawerAnimationActive() && ! ten->isDrawerOpen();
+        const bool closeFadedOut = ! ten->isSpotlightFadeActiveForTest()
+                                   && ten->spotlightAlphaForTest() < 0.001f
+                                   && ! ten->isSpotlightVisibleForTest();
+        drawerSequenceCloseOk = closeFadePhase && closedIdle && closeFadedOut;
         drawerSleepOk = idleSleep && started && settled && closedIdle;
         drawerSlideBufferOk = started && slideBuffered && slideUnbuffered && closedIdle;
         drawerSlideBufferedStarted = slideBuffered;
@@ -337,15 +373,21 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
     const MidiTestResult mt = runMidiSelfTest(processor);
     editor.reset();
 
-    const bool pass = undoOk && abOk && mixOk && presetsOk && presetValueOk && skullWakeOk
+    const bool pass = undoOk && abOk && mixOk && trimOk && presetsOk && presetValueOk && skullWakeOk
                       && advancedOk && advTotal == 36 && advPassed == 36
                       && mt.pass() && drawerSleepOk && drawerSlideBufferOk && brainSleepOk
                       && userPresetSaved && userPresetInUserMenu && userPresetLoaded
-                      && userPresetFactoryIntact && userPresetCleaned;
+                      && userPresetFactoryIntact && userPresetCleaned
+                      && drawerSequenceOpenOk && drawerSequenceCloseOk;
     std::cout << "{\"tool\":\"tenebrae_ui_snapshot\",\"mode\":\"self-test\","
               << "\"undo_redo\":" << (undoOk ? "true" : "false") << ","
               << "\"ab_round_trip\":" << (abOk ? "true" : "false") << ","
               << "\"mix_lock\":" << (mixOk ? "true" : "false") << ","
+              << "\"poleB_trim_default_on\":" << (trimDefaultOn ? "true" : "false") << ","
+              << "\"poleB_trim_toggle_off\":" << (trimOff ? "true" : "false") << ","
+              << "\"poleB_trim_survives_preset\":" << (trimSurvivesPreset ? "true" : "false") << ","
+              << "\"poleB_trim_state_roundtrip\":" << (trimStateRoundtrip ? "true" : "false") << ","
+              << "\"poleB_trim_ok\":" << (trimOk ? "true" : "false") << ","
               << "\"skull_wakeup\":" << (skullWakeOk ? "true" : "false") << ","
               << "\"init_preset\":" << (initFirst ? "true" : "false") << ","
               << "\"preset_value_reset\":" << (presetValueOk ? "true" : "false") << ","
@@ -358,6 +400,8 @@ int runSelfTest(tenebrae::TenebraeAudioProcessor& processor)
               << "\"drawer_slide_buffered\":" << (drawerSlideBufferedStarted ? "true" : "false") << ","
               << "\"drawer_slide_unbuffered_after\":" << (drawerSlideUnbufferedSettled ? "true" : "false") << ","
               << "\"drawer_slide_buffer_ok\":" << (drawerSlideBufferOk ? "true" : "false") << ","
+              << "\"drawer_sequence_open_slide_then_fade\":" << (drawerSequenceOpenOk ? "true" : "false") << ","
+              << "\"drawer_sequence_close_fade_then_slide\":" << (drawerSequenceCloseOk ? "true" : "false") << ","
               << "\"user_preset_saved\":" << (userPresetSaved ? "true" : "false") << ","
               << "\"user_preset_in_user_menu\":" << (userPresetInUserMenu ? "true" : "false") << ","
               << "\"user_preset_loaded\":" << (userPresetLoaded ? "true" : "false") << ","
@@ -418,6 +462,7 @@ int main(int argc, char** argv)
         else if (a == "--drawer-fuzz-mode" && i + 1 < argc) opt.drawerFuzzMode = std::stoi(argv[++i]);
         else if (a == "--boil-on" && i + 1 < argc) opt.boilOn = std::stoi(argv[++i]);
         else if (a == "--clank-on" && i + 1 < argc) opt.clankOn = std::stoi(argv[++i]);
+        else if (a == "--trim" && i + 1 < argc) opt.trimOn = std::stoi(argv[++i]);
         else if (a == "--fuzz-hover") opt.fuzzHover = true;
         else if (a == "--pressed") opt.pressed = true;
         else if (a == "--about") opt.about = true;
@@ -434,7 +479,7 @@ int main(int argc, char** argv)
                          "[--preset-index N] [--preset-name NAME] [--readout ID] "
                          "[--outline-knob ID --outline-radius 1.03..1.15 --outline-thickness 1.0..2.0] "
                          "[--ab A|B] [--drawer-tab 0..4] [--drawer-fuzz-mode 0..2] "
-                         "[--boil-on 0|1] [--clank-on 0|1] "
+                         "[--boil-on 0|1] [--clank-on 0|1] [--trim 0|1] "
                          "[--fuzz-hover] [--pressed] [--about] [--brain-mock] [--midi-mock] "
                          "[--midi-self-test] [--self-test]" << std::endl;
             return 0;
@@ -528,6 +573,8 @@ int main(int argc, char** argv)
         setBoolParam("CORE_BOIL_ON", opt.boilOn != 0);
     if (opt.clankOn >= 0)
         setBoolParam("CORE_CLANK_ON", opt.clankOn != 0);
+    if (opt.trimOn >= 0)
+        processor.setPoleBUnityTrimEnabled(opt.trimOn != 0);
 
     std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
     auto* ten = dynamic_cast<tenebrae::TenebraeAudioProcessorEditor*>(editor.get());
@@ -614,7 +661,7 @@ int main(int argc, char** argv)
         r += "\"min_luminance\":" + std::to_string(minLum) + ",";
         r += "\"max_luminance\":" + std::to_string(maxLum) + ",";
         r += "\"title\":\"" + jsonEscape(editor->getName().toStdString()) + "\",";
-        r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v0.5.5 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
+        r += "\"status_utf8\":\"" + jsonEscape("TENEBRAE v1.0.0 \xc2\xb7 Live UI \xc2\xb7 48 APVTS") + "\",";
         r += "\"fonts\":[\"EBGaramond12-Bold\",\"UISans-Regular\",\"UISans-Bold\"],";
         const auto rb = ten->readoutBoundsForSnapshot();
         r += "\"readout\":{\"visible\":" + std::string(ten->readoutVisibleForSnapshot() ? "true" : "false")
@@ -629,6 +676,7 @@ int main(int argc, char** argv)
         r += "\"brain_monitor_active\":" + std::string(ten->isBrainMonitorActive() ? "true" : "false") + ",";
         r += "\"about_visible\":" + std::string(ten->isAboutOpen() ? "true" : "false") + ",";
         r += "\"midi_mapped\":" + std::to_string(processor.midiCcRouter().getMappedCount()) + ",";
+        r += "\"poleB_unity_trim\":" + std::string(processor.isPoleBUnityTrimEnabled() ? "true" : "false") + ",";
         r += "\"pass\":";
         r += (stddev > 5.0 && W >= 800 && H >= 600) ? "true" : "false";
         r += "}";

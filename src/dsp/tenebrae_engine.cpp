@@ -247,7 +247,8 @@ void TenebraeEngine::processChannel(int channel, const float* in, float* out, in
     {
         brain_.process(ch, stageBuf_.data(), numSamples);
     }
-    boil_.configure(lastSnapshot_, brain_.controls(), factor);
+    boil_.configure(lastSnapshot_, brain_.controls(), factor,
+                    poleBUnityTrim_.load(std::memory_order_relaxed));
 
     // Linear pole pre-filters stay at the base rate.
     if (clankOn)

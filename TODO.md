@@ -2,11 +2,8 @@
 
 > Здесь находятся только незавершённые задачи. Выполненные пункты удаляются и фиксируются в `CHANGELOG.md` и `docs/SPEC.md`.
 
-## Итерация 6 — финальный QA, медиа-витрина, NSIS и релиз `v1.0.0`
+## Финальная приёмка и публикация `v1.0.0` (Заказчик)
 
-- [ ] **Финальный QA:** повторно пройти `44.1..192 kHz × 16..4096`, CPU/Hibernation, Dead-Control `48/48`, `0` MinGW DLL и `3` экспорта; прогнать все валидаторы 1B–5C и живой смоук `v0.5.5` в Ableton Live (2-парный корпус, feathered Spotlight, подсветка слов `FUZZ MODE`, `User` пресеты, MIDI CC Learn).
-- [ ] **Витрина и документация:** написать `README.md` (философия, фичи, управление, сборка, установка), добавить `LICENSE` (GNU GPLv3), собрать финальные UI-скриншоты/коллажи из реальных рендеров `tenebrae_ui_snapshot` в `docs/images/`.
-- [ ] **Медиа-пайплайн:** обработать `user/media/` (hero/GitHub preview/pedal showcase/studio rig/brand crest/app icon/NSIS wizard/header/vertical poster), видео `user/media/video/vid_knight.mp4` и `vid_pedal.mp4` → постеры/web-превью; всё строго read-only из `user/`, выходы в `assets/`/`docs/images/`/`installer/` латиницей `snake_case`.
-- [ ] **Инсталлятор и поставка:** собрать NSIS `Setup.exe`, `Portable.zip`, `SHA256SUMS.txt`, обновить `installer/`; проверить установку/удаление и отсутствие per-user дублей VST3.
-- [ ] **Релиз `v1.0.0`:** поднять версию, пересобрать Linux/Windows, выполнить `deploy_vst3.sh --system` со сверкой MD5, поставить тег `v1.0.0`, написать `docs/iterations/iter_6/iter_6_report.md` по 5 секциям и синхронизировать `SPEC.md <= 235` строк / `TODO.md` / `CHANGELOG.md`.
-- [ ] **Открытые вопросы для приёмки:** подтвердить у Архитектора A2 `DEHUM_MIX 50%` / `CLANK 30%`; у Заказчика — `input_level_dbu` у рабочей тройки `.nam`, клиппинг DI (`-3…-6 dBFS` запас), эталонный 4x12 IR (Mesa Oversized V30), ультраниз `D1–F#1` и аккорды `E2–E4` в DI, а также живой тест `v0.5.5` в Ableton Live.
+- [ ] **Приёмка в Ableton Live и проверка установщика:** прослушать `v1.0.0` в Ableton Live (2-парный корпус `v1/boil/boil_v2/eclipse/skull`, последовательный `Spotlight`, `36/36` Advanced, `User` пресеты, MIDI CC Learn), проверить `Setup.exe` (установка/удаление, отсутствие per-user дубля VST3) и `Portable.zip`.
+- [ ] **Публикация релиза:** выполнить `git push origin main`, поставить тег `git tag -a v1.0.0 -m "TENEBRAE v1.0.0" && git push origin v1.0.0`, создать GitHub Release `v1.0.0` с `docs/iterations/iter_6/release_v1_0_0_notes.md` и приложить `dist/Tenebrae_v1.0.0_Windows_x64_Setup.exe`, `dist/Tenebrae_v1.0.0_Windows_x64_Portable.zip`, `dist/SHA256SUMS.txt`.
+- [ ] **Открытые вопросы акустической приёмки (опционально):** подтвердить у Архитектора A2 `DEHUM_MIX 50%` / `CLANK 30%`; у Заказчика — `input_level_dbu` у рабочей тройки `.nam`, клиппинг DI (`-3…-6 dBFS` запас), эталонный 4x12 IR (Mesa Oversized V30), ультраниз `D1–F#1` и аккорды `E2–E4` в DI.

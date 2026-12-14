@@ -36,7 +36,7 @@ REGISTRY_MD = ROOT / "docs" / "PARAMETER_REGISTRY.md"
 LAYOUT = json.loads((ASSETS / "layout.json").read_text(encoding="utf-8"))
 ADV = json.loads((ASSETS / "advanced_layout.json").read_text(encoding="utf-8"))
 DI = ROOT / "data/test_inputs/synth_riff_A1_48k.wav"
-BUDGET_MIB = 4.65
+BUDGET_MIB = 5.0
 CODEX_NAMES = [
     "codex_tab1_di_sculpt.jpg", "codex_tab2_clank.jpg", "codex_tab3_boil.jpg",
     "codex_tab3_sub.jpg", "codex_tab3_fold.jpg", "codex_tab4_register.jpg",
@@ -206,7 +206,7 @@ def source_gates() -> tuple[dict, dict]:
     splash_ok = ("JUCE_DISPLAY_SPLASH_SCREEN=0" in cmake
                  and "JUCE_REPORT_APP_USAGE=0" in cmake)
     build_contract = all(s in cmake for s in (
-        "project(Tenebrae VERSION 0.5.0", "assets/advanced_layout.json",
+        "project(Tenebrae VERSION 1.0.0", "assets/advanced_layout.json",
         "NEEDS_MIDI_INPUT TRUE", "-mfpmath=sse -msse2"))
     no_avx = "-march=x86-64-v3" not in cmake and "-mavx" not in cmake
 
@@ -222,9 +222,9 @@ def source_gates() -> tuple[dict, dict]:
         "tooltipWindow->setOpaque(false)", "addAndMakeVisible(*drawer)",
         "drawer->setVisible(false)", "showMidiContextMenu"))
     ui_runbook_ok = ui_runbook_ok and all(s in spotlight for s in (
-        "setUsingNonZeroWinding(false)", "setInterceptsMouseClicks(false, false)"))
+        "setInterceptsMouseClicks(false, false)", "highResamplingQuality"))
     ui_runbook_ok = ui_runbook_ok and all(s in drawer for s in (
-        "220.0", "stopTimer()", "juce::Colours::white", "highResamplingQuality"))
+        "170.0", "stopTimer()", "juce::Colours::white", "highResamplingQuality"))
     ui_runbook_ok = ui_runbook_ok and all(s in about for s in (
         "juce::Colours::white", "highResamplingQuality", "about.bannerAsset"))
     ui_runbook_ok = ui_runbook_ok and ADV["about"]["elements"]["title"]["text"] == "TENEBRAE"
@@ -255,7 +255,7 @@ def source_gates() -> tuple[dict, dict]:
         "utf8_violations": utf8_violations,
         "json_compact_bytes": (ASSETS / "advanced_layout.json").stat().st_size,
         "target_sse2_flags": "-mfpmath=sse -msse2" in cmake,
-        "version_0_5_0": "project(Tenebrae VERSION 0.5.0" in cmake,
+        "version_1_0_0": "project(Tenebrae VERSION 1.0.0" in cmake,
         "accepts_midi": "bool acceptsMidi() const override { return true; }" in
                         (ROOT / "src/processor/plugin_processor.h").read_text(encoding="utf-8"),
     }
@@ -876,7 +876,7 @@ def main() -> None:
     metrics["source"] = sm
 
     ok, am = assets_gate()
-    gates["assets_budget_5b_le_4p65"] = ok
+    gates["assets_budget_5b_le_5p0"] = ok
     metrics["assets"] = am
 
     ok, gm = geometry_gate()

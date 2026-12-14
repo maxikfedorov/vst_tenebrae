@@ -1,6 +1,8 @@
 {
   "schema": "tenebrae.nam_baseline.1b",
+  "metrics_schema": "tenebrae.metrics.2a",
   "generated_by": "src/scripts/reamp_bench.py",
+  "post_ir_trim_db": -6.0,
   "nam_cli": "build_linux/nam_reamp_cli",
   "selector": {
     "families": {
@@ -83,17 +85,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/fast_riff_dop_f_telecaster_rail_humbucker_5150_6505.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -0.6025254619700683,
-        "rms_dbfs": -12.771253757460928,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.032950670467163184,
+          "dc_offset": 2.0172620564699172e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.0
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.011864934755599,
+          "dc_offset": 0.00013731866714202052,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.270083476626674
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -6.602525461970069,
+        "rms_dbfs": -18.77125375746093,
         "crest_db": 12.16872829549086,
-        "dc_offset": -8.303860584816777e-06,
+        "dc_offset": -4.161788914930875e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 410.91457171705775,
-        "sfm": 1.4078703196532172e-05,
-        "sub_mud_percent": 31.836744106277493,
-        "fizz_percent": 0.001030008150805034,
+        "spectral_centroid_hz": 410.91457171705815,
+        "sfm": 1.4078703196532246e-05,
+        "sub_mud_percent": 31.836744106277497,
+        "fizz_percent": 0.0010300081508050345,
+        "clank_band_percent": 7.108916720382756,
+        "post_cab_fizz_percent": 1.196025896751397,
+        "presence_clank_ratio": 0.1682430592163416,
+        "roughness_vassilakis": 0.3298060231174349
+      },
+      "metrics": {
+        "peak_dbfs": -6.602525461970069,
+        "rms_dbfs": -18.77125375746093,
+        "crest_db": 12.16872829549086,
+        "dc_offset": -4.161788914930875e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 410.91457171705815,
+        "sfm": 1.4078703196532246e-05,
+        "sub_mud_percent": 31.836744106277497,
+        "fizz_percent": 0.0010300081508050345,
+        "clank_band_percent": 7.108916720382756,
+        "post_cab_fizz_percent": 1.196025896751397,
+        "presence_clank_ratio": 0.1682430592163416,
         "roughness_vassilakis": 0.3298060231174349
       },
       "nam_telemetry": {
@@ -140,17 +178,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/fast_riff_dop_f_telecaster_rail_humbucker_diezel.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": 0.8687529996865131,
-        "rms_dbfs": -14.177442428264179,
-        "crest_db": 15.046195427950693,
-        "dc_offset": 1.2839928178026187e-07,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.032950670467163184,
+          "dc_offset": 2.0172620564699172e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.0
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.7033084458623585,
+          "dc_offset": -4.065993481146955e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.0120552685272104
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -5.131247000313488,
+        "rms_dbfs": -20.17744242826418,
+        "crest_db": 15.04619542795069,
+        "dc_offset": 6.435208083521123e-08,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 702.1735319468438,
-        "sfm": 1.1857527035662117e-05,
-        "sub_mud_percent": 5.636889036224892,
-        "fizz_percent": 0.0006929423041982663,
+        "spectral_centroid_hz": 702.1735319468428,
+        "sfm": 1.185752703566209e-05,
+        "sub_mud_percent": 5.636889036224881,
+        "fizz_percent": 0.0006929423041982651,
+        "clank_band_percent": 16.123097884795133,
+        "post_cab_fizz_percent": 1.4118186173918257,
+        "presence_clank_ratio": 0.08756497215856014,
+        "roughness_vassilakis": 0.3916600326919918
+      },
+      "metrics": {
+        "peak_dbfs": -5.131247000313488,
+        "rms_dbfs": -20.17744242826418,
+        "crest_db": 15.04619542795069,
+        "dc_offset": 6.435208083521123e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 702.1735319468428,
+        "sfm": 1.185752703566209e-05,
+        "sub_mud_percent": 5.636889036224881,
+        "fizz_percent": 0.0006929423041982651,
+        "clank_band_percent": 16.123097884795133,
+        "post_cab_fizz_percent": 1.4118186173918257,
+        "presence_clank_ratio": 0.08756497215856014,
         "roughness_vassilakis": 0.3916600326919918
       },
       "nam_telemetry": {
@@ -197,17 +271,53 @@
       "calibration_fallback": false,
       "render": "data/iter_1b/reamp/fast_riff_dop_f_telecaster_rail_humbucker_marshall.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -3.2307028756856497,
-        "rms_dbfs": -16.39280367441989,
-        "crest_db": 13.162100798734242,
-        "dc_offset": -9.629583210688005e-07,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.032950670467163184,
+          "dc_offset": 2.0172620564699172e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.0
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.2964418744302857,
+          "dc_offset": -6.864535004692412e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.959265963937046
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -9.230702875685651,
+        "rms_dbfs": -22.392803674419895,
+        "crest_db": 13.162100798734244,
+        "dc_offset": -4.826224170348022e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1310.2285160083868,
-        "sfm": 4.901210332092722e-05,
+        "spectral_centroid_hz": 1310.228516008387,
+        "sfm": 4.901210332092761e-05,
         "sub_mud_percent": 2.6895120386326035,
-        "fizz_percent": 0.004427903705323139,
+        "fizz_percent": 0.004427903705323143,
+        "clank_band_percent": 30.80247221953915,
+        "post_cab_fizz_percent": 5.146919124887655,
+        "presence_clank_ratio": 0.16709435165476016,
+        "roughness_vassilakis": 0.391593708901949
+      },
+      "metrics": {
+        "peak_dbfs": -9.230702875685651,
+        "rms_dbfs": -22.392803674419895,
+        "crest_db": 13.162100798734244,
+        "dc_offset": -4.826224170348022e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1310.228516008387,
+        "sfm": 4.901210332092761e-05,
+        "sub_mud_percent": 2.6895120386326035,
+        "fizz_percent": 0.004427903705323143,
+        "clank_band_percent": 30.80247221953915,
+        "post_cab_fizz_percent": 5.146919124887655,
+        "presence_clank_ratio": 0.16709435165476016,
         "roughness_vassilakis": 0.391593708901949
       },
       "nam_telemetry": {
@@ -249,17 +359,53 @@
       "model": "physical_proxy",
       "render": null,
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": 1.02105995942769,
-        "rms_dbfs": -8.567511858919193,
-        "crest_db": 9.588571818346884,
-        "dc_offset": -0.0038371130915104278,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.032950670467163184,
+          "dc_offset": 2.0172620564699172e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.0
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.004175292752021818,
+          "dc_offset": -0.0038371130915104278,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 1.02105995942769
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -4.97894004057231,
+        "rms_dbfs": -14.567511858919197,
+        "crest_db": 9.588571818346887,
+        "dc_offset": -0.0019231120954491018,
         "ood_fraction": null,
         "non_finite_count": null,
-        "spectral_centroid_hz": 321.5456086414882,
-        "sfm": 0.00018762598340991412,
-        "sub_mud_percent": 15.494425414645216,
-        "fizz_percent": 0.004175292752021818,
+        "spectral_centroid_hz": 321.545608641488,
+        "sfm": 0.000187625983409914,
+        "sub_mud_percent": 15.494425414645205,
+        "fizz_percent": 0.004175292752021817,
+        "clank_band_percent": 3.2200647048234927,
+        "post_cab_fizz_percent": 0.04868171434131406,
+        "presence_clank_ratio": 0.015118241030495859,
+        "roughness_vassilakis": 0.455921436445737
+      },
+      "metrics": {
+        "peak_dbfs": -4.97894004057231,
+        "rms_dbfs": -14.567511858919197,
+        "crest_db": 9.588571818346887,
+        "dc_offset": -0.0019231120954491018,
+        "ood_fraction": null,
+        "non_finite_count": null,
+        "spectral_centroid_hz": 321.545608641488,
+        "sfm": 0.000187625983409914,
+        "sub_mud_percent": 15.494425414645205,
+        "fizz_percent": 0.004175292752021817,
+        "clank_band_percent": 3.2200647048234927,
+        "post_cab_fizz_percent": 0.04868171434131406,
+        "presence_clank_ratio": 0.015118241030495859,
         "roughness_vassilakis": 0.455921436445737
       }
     },
@@ -272,17 +418,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/riff_c_open_strings_high_diss_intervals_rail_singles_jaguar_7_str_5150_6505.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -1.2351872889814457,
-        "rms_dbfs": -12.78874946191795,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.5208175479775076,
+          "dc_offset": 2.5993466178576153e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -2.9999995180030155
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.5869018942760618,
+          "dc_offset": -0.00034677459888333035,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.256580534313018
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -7.2351872889814475,
+        "rms_dbfs": -18.788749461917952,
         "crest_db": 11.553562172936505,
-        "dc_offset": 3.0808163508802354e-06,
+        "dc_offset": 1.5440658242114877e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 427.07838201352496,
-        "sfm": 1.1752210906888529e-05,
-        "sub_mud_percent": 26.00192821316014,
-        "fizz_percent": 0.0007867148420357424,
+        "spectral_centroid_hz": 427.07838201352547,
+        "sfm": 1.1752210906888557e-05,
+        "sub_mud_percent": 26.00192821316015,
+        "fizz_percent": 0.0007867148420357431,
+        "clank_band_percent": 7.57320072231176,
+        "post_cab_fizz_percent": 1.0921151124652826,
+        "presence_clank_ratio": 0.14420786567134702,
+        "roughness_vassilakis": 0.34621495323401286
+      },
+      "metrics": {
+        "peak_dbfs": -7.2351872889814475,
+        "rms_dbfs": -18.788749461917952,
+        "crest_db": 11.553562172936505,
+        "dc_offset": 1.5440658242114877e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 427.07838201352547,
+        "sfm": 1.1752210906888557e-05,
+        "sub_mud_percent": 26.00192821316015,
+        "fizz_percent": 0.0007867148420357431,
+        "clank_band_percent": 7.57320072231176,
+        "post_cab_fizz_percent": 1.0921151124652826,
+        "presence_clank_ratio": 0.14420786567134702,
         "roughness_vassilakis": 0.34621495323401286
       },
       "nam_telemetry": {
@@ -329,17 +511,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/riff_c_open_strings_high_diss_intervals_rail_singles_jaguar_7_str_diezel.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": 1.4339473837177108,
-        "rms_dbfs": -15.71596499575767,
-        "crest_db": 17.14991237947538,
-        "dc_offset": 4.789454341878993e-07,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.5208175479775076,
+          "dc_offset": 2.5993466178576153e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -2.9999995180030155
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.4090938381745866,
+          "dc_offset": 6.723626379770489e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.574414729794186
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -4.566052616282289,
+        "rms_dbfs": -21.715964995757666,
+        "crest_db": 17.149912379475378,
+        "dc_offset": 2.4004133721905686e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1062.322705840127,
-        "sfm": 2.13392547769523e-05,
-        "sub_mud_percent": 2.687210342202989,
-        "fizz_percent": 0.0014347769071198632,
+        "spectral_centroid_hz": 1062.3227058401271,
+        "sfm": 2.1339254776952326e-05,
+        "sub_mud_percent": 2.6872103422029907,
+        "fizz_percent": 0.001434776907119863,
+        "clank_band_percent": 19.346099981140725,
+        "post_cab_fizz_percent": 3.5110251879905046,
+        "presence_clank_ratio": 0.18148490865927389,
+        "roughness_vassilakis": 0.34096921582392886
+      },
+      "metrics": {
+        "peak_dbfs": -4.566052616282289,
+        "rms_dbfs": -21.715964995757666,
+        "crest_db": 17.149912379475378,
+        "dc_offset": 2.4004133721905686e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1062.3227058401271,
+        "sfm": 2.1339254776952326e-05,
+        "sub_mud_percent": 2.6872103422029907,
+        "fizz_percent": 0.001434776907119863,
+        "clank_band_percent": 19.346099981140725,
+        "post_cab_fizz_percent": 3.5110251879905046,
+        "presence_clank_ratio": 0.18148490865927389,
         "roughness_vassilakis": 0.34096921582392886
       },
       "nam_telemetry": {
@@ -386,17 +604,53 @@
       "calibration_fallback": false,
       "render": "data/iter_1b/reamp/riff_c_open_strings_high_diss_intervals_rail_singles_jaguar_7_str_marshall.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -3.4370305200669993,
-        "rms_dbfs": -16.008130029411426,
-        "crest_db": 12.571099509344426,
-        "dc_offset": 2.023374646098081e-06,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.5208175479775076,
+          "dc_offset": 2.5993466178576153e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -2.9999995180030155
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.7233706968515996,
+          "dc_offset": -9.498143653247672e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.798450291508964
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -9.437030520067001,
+        "rms_dbfs": -22.008130029411426,
+        "crest_db": 12.571099509344425,
+        "dc_offset": 1.0140895414694147e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1692.3131137464027,
-        "sfm": 5.35238191636663e-05,
-        "sub_mud_percent": 1.8763277569147387,
-        "fizz_percent": 0.004952977654608802,
+        "spectral_centroid_hz": 1692.3131137464047,
+        "sfm": 5.352381916366615e-05,
+        "sub_mud_percent": 1.8763277569147407,
+        "fizz_percent": 0.0049529776546088,
+        "clank_band_percent": 36.14375221706228,
+        "post_cab_fizz_percent": 6.094289220604613,
+        "presence_clank_ratio": 0.16861252213121633,
+        "roughness_vassilakis": 0.36404863424936984
+      },
+      "metrics": {
+        "peak_dbfs": -9.437030520067001,
+        "rms_dbfs": -22.008130029411426,
+        "crest_db": 12.571099509344425,
+        "dc_offset": 1.0140895414694147e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1692.3131137464047,
+        "sfm": 5.352381916366615e-05,
+        "sub_mud_percent": 1.8763277569147407,
+        "fizz_percent": 0.0049529776546088,
+        "clank_band_percent": 36.14375221706228,
+        "post_cab_fizz_percent": 6.094289220604613,
+        "presence_clank_ratio": 0.16861252213121633,
         "roughness_vassilakis": 0.36404863424936984
       },
       "nam_telemetry": {
@@ -438,17 +692,53 @@
       "model": "physical_proxy",
       "render": null,
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": 2.31856989085096,
-        "rms_dbfs": -12.483363998388617,
-        "crest_db": 14.801933889239578,
-        "dc_offset": -0.00038147195471782393,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.5208175479775076,
+          "dc_offset": 2.5993466178576153e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -2.9999995180030155
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.043199367856079834,
+          "dc_offset": -0.00038147195471782393,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 2.31856989085096
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -3.6814301091490407,
+        "rms_dbfs": -18.483363998388615,
+        "crest_db": 14.801933889239574,
+        "dc_offset": -0.00019118887369141423,
         "ood_fraction": null,
         "non_finite_count": null,
-        "spectral_centroid_hz": 392.6461823564137,
-        "sfm": 0.0013310307073940155,
-        "sub_mud_percent": 17.274248311854763,
-        "fizz_percent": 0.043199367856079834,
+        "spectral_centroid_hz": 392.6461823564139,
+        "sfm": 0.0013310307073940138,
+        "sub_mud_percent": 17.274248311854752,
+        "fizz_percent": 0.04319936785607979,
+        "clank_band_percent": 4.798194656868581,
+        "post_cab_fizz_percent": 0.26992382762551875,
+        "presence_clank_ratio": 0.056255289109441345,
+        "roughness_vassilakis": 0.4298884576300705
+      },
+      "metrics": {
+        "peak_dbfs": -3.6814301091490407,
+        "rms_dbfs": -18.483363998388615,
+        "crest_db": 14.801933889239574,
+        "dc_offset": -0.00019118887369141423,
+        "ood_fraction": null,
+        "non_finite_count": null,
+        "spectral_centroid_hz": 392.6461823564139,
+        "sfm": 0.0013310307073940138,
+        "sub_mud_percent": 17.274248311854752,
+        "fizz_percent": 0.04319936785607979,
+        "clank_band_percent": 4.798194656868581,
+        "post_cab_fizz_percent": 0.26992382762551875,
+        "presence_clank_ratio": 0.056255289109441345,
         "roughness_vassilakis": 0.4298884576300705
       }
     },
@@ -461,17 +751,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/two_chords_play_open_strings_mini_humbucker_bridge_gretsch_baritone_5150_6505.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -1.620155174995266,
-        "rms_dbfs": -12.983974772127489,
-        "crest_db": 11.363819597132222,
-        "dc_offset": 3.1629554121805727e-06,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00012095964368303316,
+          "dc_offset": 8.086621016263962e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.093770031193463
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.0172696809262376,
+          "dc_offset": 0.00019622886903627649,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -10.689827559592498
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -7.620155174995267,
+        "rms_dbfs": -18.983974772127496,
+        "crest_db": 11.36381959713223,
+        "dc_offset": 1.585232873117311e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 415.3582178478407,
-        "sfm": 1.3505050109646127e-05,
-        "sub_mud_percent": 16.911187607218498,
-        "fizz_percent": 0.0009912084722846328,
+        "spectral_centroid_hz": 415.35821784784065,
+        "sfm": 1.3505050109646391e-05,
+        "sub_mud_percent": 16.9111876072185,
+        "fizz_percent": 0.0009912084722846313,
+        "clank_band_percent": 6.579124381320331,
+        "post_cab_fizz_percent": 1.1365465898602682,
+        "presence_clank_ratio": 0.17275043364238396,
+        "roughness_vassilakis": 0.3698097715126645
+      },
+      "metrics": {
+        "peak_dbfs": -7.620155174995267,
+        "rms_dbfs": -18.983974772127496,
+        "crest_db": 11.36381959713223,
+        "dc_offset": 1.585232873117311e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 415.35821784784065,
+        "sfm": 1.3505050109646391e-05,
+        "sub_mud_percent": 16.9111876072185,
+        "fizz_percent": 0.0009912084722846313,
+        "clank_band_percent": 6.579124381320331,
+        "post_cab_fizz_percent": 1.1365465898602682,
+        "presence_clank_ratio": 0.17275043364238396,
         "roughness_vassilakis": 0.3698097715126645
       },
       "nam_telemetry": {
@@ -518,17 +844,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/two_chords_play_open_strings_mini_humbucker_bridge_gretsch_baritone_diezel.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": 0.27358363270899,
-        "rms_dbfs": -14.189685408669652,
-        "crest_db": 14.463269041378641,
-        "dc_offset": 3.984955103949304e-06,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00012095964368303316,
+          "dc_offset": 8.086621016263962e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.093770031193463
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.22413361057177722,
+          "dc_offset": 6.15870112219831e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -3.565538874509885
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -5.7264163672910104,
+        "rms_dbfs": -20.18968540866965,
+        "crest_db": 14.46326904137864,
+        "dc_offset": 1.997208624677158e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 481.3685883158205,
-        "sfm": 3.9808759720270135e-06,
-        "sub_mud_percent": 3.442627291629115,
-        "fizz_percent": 0.00021835348416132612,
+        "spectral_centroid_hz": 481.36858831581947,
+        "sfm": 3.980875972027009e-06,
+        "sub_mud_percent": 3.4426272916291114,
+        "fizz_percent": 0.00021835348416132604,
+        "clank_band_percent": 9.221880682260277,
+        "post_cab_fizz_percent": 0.6349065131508174,
+        "presence_clank_ratio": 0.06884783430045445,
+        "roughness_vassilakis": 0.42993384999278017
+      },
+      "metrics": {
+        "peak_dbfs": -5.7264163672910104,
+        "rms_dbfs": -20.18968540866965,
+        "crest_db": 14.46326904137864,
+        "dc_offset": 1.997208624677158e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 481.36858831581947,
+        "sfm": 3.980875972027009e-06,
+        "sub_mud_percent": 3.4426272916291114,
+        "fizz_percent": 0.00021835348416132604,
+        "clank_band_percent": 9.221880682260277,
+        "post_cab_fizz_percent": 0.6349065131508174,
+        "presence_clank_ratio": 0.06884783430045445,
         "roughness_vassilakis": 0.42993384999278017
       },
       "nam_telemetry": {
@@ -575,17 +937,53 @@
       "calibration_fallback": false,
       "render": "data/iter_1b/reamp/two_chords_play_open_strings_mini_humbucker_bridge_gretsch_baritone_marshall.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -3.9115665867808094,
-        "rms_dbfs": -16.84160631391558,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00012095964368303316,
+          "dc_offset": 8.086621016263962e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.093770031193463
+        },
+        "amp_di": {
+          "ultra_hf_percent": 2.7648814752962454,
+          "dc_offset": -0.00013033670391665066,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.926848219459568
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -9.91156658678081,
+        "rms_dbfs": -22.84160631391558,
         "crest_db": 12.930039727134771,
-        "dc_offset": -2.524062495449102e-06,
+        "dc_offset": -1.2650278995964836e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1125.3539158546507,
-        "sfm": 4.027074874925282e-05,
-        "sub_mud_percent": 2.162500520954817,
-        "fizz_percent": 0.003540379758786612,
+        "spectral_centroid_hz": 1125.3539158546505,
+        "sfm": 4.027074874925304e-05,
+        "sub_mud_percent": 2.1625005209548163,
+        "fizz_percent": 0.00354037975878661,
+        "clank_band_percent": 24.60296335428843,
+        "post_cab_fizz_percent": 4.383242941896115,
+        "presence_clank_ratio": 0.17815914606612182,
+        "roughness_vassilakis": 0.4506694408959644
+      },
+      "metrics": {
+        "peak_dbfs": -9.91156658678081,
+        "rms_dbfs": -22.84160631391558,
+        "crest_db": 12.930039727134771,
+        "dc_offset": -1.2650278995964836e-06,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1125.3539158546505,
+        "sfm": 4.027074874925304e-05,
+        "sub_mud_percent": 2.1625005209548163,
+        "fizz_percent": 0.00354037975878661,
+        "clank_band_percent": 24.60296335428843,
+        "post_cab_fizz_percent": 4.383242941896115,
+        "presence_clank_ratio": 0.17815914606612182,
         "roughness_vassilakis": 0.4506694408959644
       },
       "nam_telemetry": {
@@ -627,17 +1025,53 @@
       "model": "physical_proxy",
       "render": null,
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -0.006104204211705338,
-        "rms_dbfs": -8.617702903168528,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.00012095964368303316,
+          "dc_offset": 8.086621016263962e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -6.093770031193463
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.0001311018012729781,
+          "dc_offset": 0.0014874011125105542,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -0.006104204211705338
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -6.006104204211706,
+        "rms_dbfs": -14.617702903168528,
         "crest_db": 8.611598698956822,
-        "dc_offset": 0.0014874011125105542,
+        "dc_offset": 0.0007454664488732921,
         "ood_fraction": null,
         "non_finite_count": null,
-        "spectral_centroid_hz": 301.99258480234454,
-        "sfm": 1.982482415027988e-06,
-        "sub_mud_percent": 12.003525132974477,
+        "spectral_centroid_hz": 301.99258480234477,
+        "sfm": 1.9824824150279787e-06,
+        "sub_mud_percent": 12.003525132974485,
         "fizz_percent": 0.0001311018012729781,
+        "clank_band_percent": 1.6542588098670596,
+        "post_cab_fizz_percent": 0.004939161855107346,
+        "presence_clank_ratio": 0.0029857249818752785,
+        "roughness_vassilakis": 0.5071254250327072
+      },
+      "metrics": {
+        "peak_dbfs": -6.006104204211706,
+        "rms_dbfs": -14.617702903168528,
+        "crest_db": 8.611598698956822,
+        "dc_offset": 0.0007454664488732921,
+        "ood_fraction": null,
+        "non_finite_count": null,
+        "spectral_centroid_hz": 301.99258480234477,
+        "sfm": 1.9824824150279787e-06,
+        "sub_mud_percent": 12.003525132974485,
+        "fizz_percent": 0.0001311018012729781,
+        "clank_band_percent": 1.6542588098670596,
+        "post_cab_fizz_percent": 0.004939161855107346,
+        "presence_clank_ratio": 0.0029857249818752785,
         "roughness_vassilakis": 0.5071254250327072
       }
     },
@@ -650,17 +1084,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/high_solo_open_strings_mini_humbucker_bridge_gretsch_baritone_5150_6505.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -3.495254979914346,
-        "rms_dbfs": -20.093452216033928,
-        "crest_db": 16.59819723611958,
-        "dc_offset": 1.3411890707241009e-06,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0006656182796991762,
+          "dc_offset": 9.679790486892064e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.290448682480946
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.1685564768107346,
+          "dc_offset": 0.00032906244486136473,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -9.993578986466323
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -9.495254979914346,
+        "rms_dbfs": -26.093452216033924,
+        "crest_db": 16.598197236119578,
+        "dc_offset": 6.721868401273329e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1597.6247570426153,
-        "sfm": 5.281188592704202e-05,
-        "sub_mud_percent": 3.20461708342603,
-        "fizz_percent": 0.006374557544868138,
+        "spectral_centroid_hz": 1597.6247570426144,
+        "sfm": 5.2811885927042135e-05,
+        "sub_mud_percent": 3.2046170834260286,
+        "fizz_percent": 0.006374557544868136,
+        "clank_band_percent": 42.5301574486907,
+        "post_cab_fizz_percent": 6.26768727574141,
+        "presence_clank_ratio": 0.14737042258314897,
+        "roughness_vassilakis": 0.2878519417480989
+      },
+      "metrics": {
+        "peak_dbfs": -9.495254979914346,
+        "rms_dbfs": -26.093452216033924,
+        "crest_db": 16.598197236119578,
+        "dc_offset": 6.721868401273329e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1597.6247570426144,
+        "sfm": 5.2811885927042135e-05,
+        "sub_mud_percent": 3.2046170834260286,
+        "fizz_percent": 0.006374557544868136,
+        "clank_band_percent": 42.5301574486907,
+        "post_cab_fizz_percent": 6.26768727574141,
+        "presence_clank_ratio": 0.14737042258314897,
         "roughness_vassilakis": 0.2878519417480989
       },
       "nam_telemetry": {
@@ -707,17 +1177,53 @@
       "calibration_fallback": true,
       "render": "data/iter_1b/reamp/high_solo_open_strings_mini_humbucker_bridge_gretsch_baritone_diezel.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -0.4352231277287577,
-        "rms_dbfs": -17.80386431860507,
-        "crest_db": 17.36864119087631,
-        "dc_offset": -1.1444486398768381e-07,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0006656182796991762,
+          "dc_offset": 9.679790486892064e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.290448682480946
+        },
+        "amp_di": {
+          "ultra_hf_percent": 1.6438236038592797,
+          "dc_offset": -2.8091297584159455e-05,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -2.47062333395549
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -6.435223127728759,
+        "rms_dbfs": -23.803864318605072,
+        "crest_db": 17.368641190876314,
+        "dc_offset": -5.7358304784868816e-08,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1786.7606000078113,
-        "sfm": 2.6792549992937993e-05,
-        "sub_mud_percent": 0.03953165445896075,
-        "fizz_percent": 0.0033515416327636223,
+        "spectral_centroid_hz": 1786.7606000078063,
+        "sfm": 2.679254999293792e-05,
+        "sub_mud_percent": 0.03953165445896069,
+        "fizz_percent": 0.003351541632763616,
+        "clank_band_percent": 52.382928200899684,
+        "post_cab_fizz_percent": 6.31809534945646,
+        "presence_clank_ratio": 0.12061363437387881,
+        "roughness_vassilakis": 0.24562904080783168
+      },
+      "metrics": {
+        "peak_dbfs": -6.435223127728759,
+        "rms_dbfs": -23.803864318605072,
+        "crest_db": 17.368641190876314,
+        "dc_offset": -5.7358304784868816e-08,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1786.7606000078063,
+        "sfm": 2.679254999293792e-05,
+        "sub_mud_percent": 0.03953165445896069,
+        "fizz_percent": 0.003351541632763616,
+        "clank_band_percent": 52.382928200899684,
+        "post_cab_fizz_percent": 6.31809534945646,
+        "presence_clank_ratio": 0.12061363437387881,
         "roughness_vassilakis": 0.24562904080783168
       },
       "nam_telemetry": {
@@ -764,18 +1270,54 @@
       "calibration_fallback": false,
       "render": "data/iter_1b/reamp/high_solo_open_strings_mini_humbucker_bridge_gretsch_baritone_marshall.wav",
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": -6.315201126356797,
-        "rms_dbfs": -19.62612718494136,
-        "crest_db": 13.310926058584563,
-        "dc_offset": -1.2615796989489458e-06,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0006656182796991762,
+          "dc_offset": 9.679790486892064e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.290448682480946
+        },
+        "amp_di": {
+          "ultra_hf_percent": 3.6296552479259767,
+          "dc_offset": -0.00030847634519289984,
+          "two_tone_asr_db": null,
+          "ood_fraction": 0,
+          "peak_dbfs": -11.504860767092245
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -12.315201126356799,
+        "rms_dbfs": -25.626127184941364,
+        "crest_db": 13.310926058584565,
+        "dc_offset": -6.322876393165575e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1949.6380654844695,
-        "sfm": 5.563021292343049e-05,
-        "sub_mud_percent": 0.21966124795186892,
-        "fizz_percent": 0.007085173450320357,
-        "roughness_vassilakis": 0.35706116338343685
+        "spectral_centroid_hz": 1949.6380654844686,
+        "sfm": 5.5630212923431004e-05,
+        "sub_mud_percent": 0.21966124795186898,
+        "fizz_percent": 0.007085173450320358,
+        "clank_band_percent": 54.416907600120915,
+        "post_cab_fizz_percent": 8.035899102606265,
+        "presence_clank_ratio": 0.14767283656869193,
+        "roughness_vassilakis": 0.3570611633834368
+      },
+      "metrics": {
+        "peak_dbfs": -12.315201126356799,
+        "rms_dbfs": -25.626127184941364,
+        "crest_db": 13.310926058584565,
+        "dc_offset": -6.322876393165575e-07,
+        "ood_fraction": 0,
+        "non_finite_count": 0,
+        "spectral_centroid_hz": 1949.6380654844686,
+        "sfm": 5.5630212923431004e-05,
+        "sub_mud_percent": 0.21966124795186898,
+        "fizz_percent": 0.007085173450320358,
+        "clank_band_percent": 54.416907600120915,
+        "post_cab_fizz_percent": 8.035899102606265,
+        "presence_clank_ratio": 0.14767283656869193,
+        "roughness_vassilakis": 0.3570611633834368
       },
       "nam_telemetry": {
         "model_path": "/home/maxim/projects/sandbox/vst_tenebrae/user/nam profiles/Amp/Marshall JVM410H/Marshall JVM410H ~ OD1 Orange IV ~ ampspedalspickups ~ t67714.nam",
@@ -816,17 +1358,53 @@
       "model": "physical_proxy",
       "render": null,
       "sample_rate": 48000,
-      "metrics": {
-        "peak_dbfs": 0.002106088291368646,
-        "rms_dbfs": -10.840764781779086,
-        "crest_db": 10.842870870070454,
-        "dc_offset": -0.005695341507136874,
+      "post_ir_trim_db": -6.0,
+      "pre_cab": {
+        "wet_di": {
+          "ultra_hf_percent": 0.0006656182796991762,
+          "dc_offset": 9.679790486892064e-06,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": -5.290448682480946
+        },
+        "amp_di": {
+          "ultra_hf_percent": 0.0011409595360237165,
+          "dc_offset": -0.005695341507136874,
+          "two_tone_asr_db": null,
+          "ood_fraction": null,
+          "peak_dbfs": 0.002106088291368646
+        }
+      },
+      "post_cab": {
+        "peak_dbfs": -5.997893911708631,
+        "rms_dbfs": -16.840764781779086,
+        "crest_db": 10.842870870070456,
+        "dc_offset": -0.002854432454524508,
         "ood_fraction": null,
         "non_finite_count": null,
-        "spectral_centroid_hz": 646.2873556636433,
-        "sfm": 1.08178056625158e-05,
+        "spectral_centroid_hz": 646.2873556636434,
+        "sfm": 1.0817805662515748e-05,
         "sub_mud_percent": 0.4557875798424624,
-        "fizz_percent": 0.0011409595360237165,
+        "fizz_percent": 0.001140959536023718,
+        "clank_band_percent": 14.511701466315149,
+        "post_cab_fizz_percent": 0.0806612765963886,
+        "presence_clank_ratio": 0.005558361077343078,
+        "roughness_vassilakis": 0.10397468787930358
+      },
+      "metrics": {
+        "peak_dbfs": -5.997893911708631,
+        "rms_dbfs": -16.840764781779086,
+        "crest_db": 10.842870870070456,
+        "dc_offset": -0.002854432454524508,
+        "ood_fraction": null,
+        "non_finite_count": null,
+        "spectral_centroid_hz": 646.2873556636434,
+        "sfm": 1.0817805662515748e-05,
+        "sub_mud_percent": 0.4557875798424624,
+        "fizz_percent": 0.001140959536023718,
+        "clank_band_percent": 14.511701466315149,
+        "post_cab_fizz_percent": 0.0806612765963886,
+        "presence_clank_ratio": 0.005558361077343078,
         "roughness_vassilakis": 0.10397468787930358
       }
     }

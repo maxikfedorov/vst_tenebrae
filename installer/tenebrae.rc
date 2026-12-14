@@ -1,0 +1,4 @@
+// TENEBRAE by FEDOROV — Windows standalone icon resource (v1.0.0).
+#include <windows.h>
+
+IDI_ICON1 ICON "assets/tenebrae.ico"

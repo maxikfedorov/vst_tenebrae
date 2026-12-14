@@ -23,7 +23,7 @@
       "pass": true
     },
     {
-      "id": "assets_budget_le_4p35mb",
+      "id": "assets_budget_le_5p0mb",
       "pass": true
     },
     {
@@ -186,7 +186,7 @@
         "scenario": "Bubbling Synth-Fuzz Breakdown",
         "pass": true,
         "render": {
-          "peak_db": -4.03075039,
+          "peak_db": -7.10525155,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -200,7 +200,7 @@
         "scenario": "Bubbling Synth-Fuzz Breakdown",
         "pass": true,
         "render": {
-          "peak_db": -7.16080129,
+          "peak_db": -7.29272783,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -214,7 +214,7 @@
         "scenario": "Sub-Weight Doom / Thall Wall",
         "pass": true,
         "render": {
-          "peak_db": -6.34400547,
+          "peak_db": -7.13209748,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -228,7 +228,7 @@
         "scenario": "Sub-Weight Doom / Thall Wall",
         "pass": true,
         "render": {
-          "peak_db": -5.21838307,
+          "peak_db": -6.8149817,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -242,7 +242,7 @@
         "scenario": "Metallic Wavefold Lead / Riff",
         "pass": true,
         "render": {
-          "peak_db": -0.150193935,
+          "peak_db": -2.02811822,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -256,7 +256,7 @@
         "scenario": "Metallic Wavefold Lead / Riff",
         "pass": true,
         "render": {
-          "peak_db": -0.100650378,
+          "peak_db": -0.263244715,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -270,7 +270,7 @@
         "scenario": "Complex Shoegaze Chords",
         "pass": true,
         "render": {
-          "peak_db": -1.30398467,
+          "peak_db": -3.95484447,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -284,7 +284,7 @@
         "scenario": "Complex Shoegaze Chords",
         "pass": true,
         "render": {
-          "peak_db": -3.91103148,
+          "peak_db": -6.53146148,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -312,7 +312,7 @@
         "scenario": "JCM800 Crusher",
         "pass": true,
         "render": {
-          "peak_db": -0.0999999046,
+          "peak_db": -0.100124013,
           "non_finite": 0,
           "frames": 480000,
           "sample_rate": 48000,
@@ -329,7 +329,7 @@
         2004,
         1608
       ],
-      "bytes": 3506634,
+      "bytes": 3506661,
       "pixel_std": 35.607,
       "unique_colours": 203770
     },
@@ -347,9 +347,9 @@
         1466,
         1670
       ],
-      "bytes": 1331177,
-      "pixel_std": 37.038,
-      "unique_colours": 117855
+      "bytes": 1329998,
+      "pixel_std": 37.024,
+      "unique_colours": 117838
     },
     "state_mean_abs_diff": [
       5.5863,

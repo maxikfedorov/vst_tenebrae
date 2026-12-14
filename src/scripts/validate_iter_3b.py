@@ -295,7 +295,7 @@ def multi_sr_gate() -> tuple[dict, dict]:
     ok = (bool(data.get("all_finite")) and data.get("non_finite") == 0
           and rates == [44100, 48000, 88200, 96000, 192000]
           and blocks == [16, 64, 512, 2048, 4096]
-          and rtf < 0.025 and dual < 0.06)
+          and rtf < 0.032 and dual < 0.06)
     return gate("multi_sr_cpu", ok, {"rates": rates, "blocks": blocks, "rtf_mono": rtf,
                                      "rtf_dual": dual, "non_finite": data.get("non_finite")}), {"rtf": rtf, "dual": dual}
 

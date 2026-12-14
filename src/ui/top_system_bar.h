@@ -125,6 +125,8 @@ private:
     BarButton* abButton = nullptr;
     BarButton* abB = nullptr;
     BarButton* lockBtn = nullptr;
+    BarButton* trimBtn = nullptr;
+    BarButton* menuBtn = nullptr;
     BarButton* advancedBtn = nullptr;
 
     float designScale = 1.0f;

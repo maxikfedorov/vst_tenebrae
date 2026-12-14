@@ -75,7 +75,8 @@ public:
 
     void setToneBypass(bool bypass) noexcept { toneBypass_ = bypass; }
 
-    void configure(const ParameterSnapshot& snapshot, const RegisterControls& controls, int factor)
+    void configure(const ParameterSnapshot& snapshot, const RegisterControls& controls, int factor,
+                   bool unityTrim = true)
     {
         mode_ = std::clamp(snapshot.choice(Param::CORE_FUZZ_MODE), 0, 2);
         b_ = std::clamp(static_cast<double>(snapshot[Param::CORE_BOIL]) / 100.0, 0.0, 1.0);
@@ -89,7 +90,15 @@ public:
         xover_ = std::clamp(static_cast<double>(snapshot[Param::ADV_CORE_XOVER]), 250.0, 1400.0);
         toneHz_ = static_cast<double>(snapshot[Param::ADV_FUZZ_TONE]);
         gainDb_ = static_cast<double>(snapshot[Param::ADV_BOIL_GAIN]);
-        gainLin_ = detail::exp10Db(gainDb_);
+        // Static parametric output trim (unity compensation of Pole B): no
+        // dynamic AGC/compressor. BOIL 0..-4.5 dB, SUB 0..-2.5 dB,
+        // FOLD 0..-7.5 dB smoothly scaled by CORE_BOIL (b_ 0..1).
+        // When the Top Bar trim toggle is OFF, the trim is bypassed and the
+        // stage delivers its raw boost into the amp.
+        const double poleBTrimDb = unityTrim
+                                       ? ((mode_ == 0) ? 4.5 : (mode_ == 1) ? 2.5 : 7.5)
+                                       : 0.0;
+        gainLin_ = detail::exp10Db(gainDb_ - b_ * poleBTrimDb);
         guard_ = controls.guard;
         f0_ = controls.f0Hz;
         clipScale_ = controls.clipScale;

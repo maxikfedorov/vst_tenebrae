@@ -73,6 +73,64 @@ void SpotlightOverlay::setActiveTab(int index)
     repaint();
 }
 
+void SpotlightOverlay::snapAlpha(float alpha)
+{
+    stopTimer();
+    fadeAnimating = false;
+    fadeAlpha = juce::jlimit(0.0f, 1.0f, alpha);
+    fadeStartAlpha = fadeTargetAlpha = fadeAlpha;
+    repaint();
+}
+
+void SpotlightOverlay::fadeTo(float targetAlpha, int durationMs)
+{
+    const float target = juce::jlimit(0.0f, 1.0f, targetAlpha);
+    stopTimer();
+    if (durationMs <= 0)
+    {
+        snapAlpha(target);
+        if (onFadeFinished)
+            onFadeFinished();
+        return;
+    }
+    fadeStartAlpha = fadeAlpha;
+    fadeTargetAlpha = target;
+    fadeDurationMs = durationMs;
+    fadeStartMs = juce::Time::getMillisecondCounterHiRes();
+    fadeAnimating = true;
+    startTimerHz(60);
+}
+
+void SpotlightOverlay::timerCallback()
+{
+    if (! fadeAnimating)
+    {
+        stopTimer();
+        return;
+    }
+    const double now = juce::Time::getMillisecondCounterHiRes();
+    const float t = juce::jlimit(0.0f, 1.0f,
+                                 (float) ((now - fadeStartMs) / (double) fadeDurationMs));
+    // Smoothstep: zero slope at both ends so both the darkening and its
+    // removal feel gradual instead of snapping in/out.
+    const float eased = t * t * (3.0f - 2.0f * t);
+    fadeAlpha = juce::jlimit(0.0f, 1.0f,
+                             fadeStartAlpha + (fadeTargetAlpha - fadeStartAlpha) * eased);
+    if (t >= 1.0f)
+    {
+        fadeAlpha = fadeTargetAlpha;
+        fadeAnimating = false;
+        stopTimer();
+        repaint();
+        if (onFadeFinished)
+            onFadeFinished();
+        return;
+    }
+    repaint();
+    if (auto* parent = getParentComponent())
+        parent->repaint();
+}
+
 void SpotlightOverlay::rebuildMask()
 {
     const auto& sp = layout.spotlight;
@@ -132,7 +190,7 @@ void SpotlightOverlay::rebuildMask()
 
 void SpotlightOverlay::paint(juce::Graphics& g)
 {
-    if (! active)
+    if (! active || fadeAlpha <= 0.001f)
         return;
     if (! veilMask.isValid())
         rebuildMask();
@@ -142,6 +200,7 @@ void SpotlightOverlay::paint(juce::Graphics& g)
 
     juce::Graphics::ScopedSaveState state(g);
     g.addTransform(juce::AffineTransform(designScale, 0.0f, 0.0f, 0.0f, designScale, 0.0f));
+    g.beginTransparencyLayer(fadeAlpha);
     g.setColour(juce::Colours::white);
     g.setOpacity(1.0f);
     g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
@@ -156,5 +215,6 @@ void SpotlightOverlay::paint(juce::Graphics& g)
                 g.drawEllipse(juce::Rectangle<float>(r * 2.0f, r * 2.0f).withCentre(knob.center),
                               sp.glowWidth);
             }
+    g.endTransparencyLayer();
 }
 }

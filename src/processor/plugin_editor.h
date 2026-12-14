@@ -79,6 +79,11 @@ public:
     void setSnapshotBrainMock(bool on);
     bool isDrawerAnimationActive() const;
     bool isDrawerSlideBuffered() const;
+    bool isDrawerSlidePhaseForTest() const noexcept;
+    bool isSpotlightFadePhaseForTest() const noexcept;
+    float spotlightAlphaForTest() const noexcept;
+    bool isSpotlightFadeActiveForTest() const noexcept;
+    bool isSpotlightVisibleForTest() const noexcept;
     bool isBrainMonitorActive() const;
     bool isDrawerOpen() const;
     bool isAboutOpen() const;
@@ -110,6 +115,7 @@ private:
                            float, float);
     void drawFuzzModeWords(juce::Graphics&);
     void updateDrawerVisibilityState();
+    void requestDrawerOpen(bool open);
 
     TenebraeAudioProcessor& proc;
     const LayoutData& layout;
@@ -135,6 +141,10 @@ private:
     juce::String fromState { "v1" }, targetState_ { "v1" };
     float smoothedReactive = 0.0f;
     double lastTimerMs = 0.0;
+
+    enum class DrawerPhase { Idle, OpeningSlide, OpeningFade, ClosingFade, ClosingSlide };
+    DrawerPhase drawerPhase = DrawerPhase::Idle;
+    bool drawerClosingPending = false;
 
     juce::String forcedState;
     float forcedReactive01 = -1.0f;

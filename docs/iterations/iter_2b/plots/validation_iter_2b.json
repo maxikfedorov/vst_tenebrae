@@ -146,35 +146,31 @@
         "mode": "hiir-phase-test",
         "cases": [
           {
-            "oversampling": 2,
-            "clank": 0,
-            "ripple_db": 1.35211238e-06,
-            "min_db": -3.12715322e-07,
-            "max_db": 1.03939706e-06,
+            "case": "A1_clank",
+            "ripple_db": 0.00146551753,
+            "min_db": -0.001465509,
+            "max_db": 8.52598557e-09,
             "pass": true
           },
           {
-            "oversampling": 2,
-            "clank": 50,
-            "ripple_db": 0.94529031,
-            "min_db": -5.51484275,
-            "max_db": -4.56955244,
+            "case": "B1_boil_linear",
+            "ripple_db": 0.0562420907,
+            "min_db": -0.05624208,
+            "max_db": 1.07303012e-08,
             "pass": true
           },
           {
-            "oversampling": 4,
-            "clank": 0,
-            "ripple_db": 2.11198751e-06,
-            "min_db": -1.29439381e-07,
-            "max_db": 1.98254813e-06,
+            "case": "B1_boil_50",
+            "ripple_db": 0,
+            "min_db": 0,
+            "max_db": 0,
             "pass": true
           },
           {
-            "oversampling": 4,
-            "clank": 50,
-            "ripple_db": 0.229889386,
-            "min_db": -4.79949659,
-            "max_db": -4.5696072,
+            "case": "B1b_stack",
+            "ripple_db": 0,
+            "min_db": 0,
+            "max_db": 0,
             "pass": true
           }
         ],
@@ -232,33 +228,33 @@
       "id": "a1_cpp_vs_python",
       "pass": true,
       "detail": {
-        "correlation": 0.99073,
+        "correlation": 0.99003,
         "band_delta_db": {
-          "63-125": 0.177,
-          "125-250": 0.042,
-          "250-500": -0.006,
-          "500-1000": -0.008,
-          "1000-2000": -0.012,
-          "2000-4000": -0.016,
-          "4000-8000": 0.064,
-          "8000-16000": 7.347
+          "63-125": 0.03,
+          "125-250": -0.153,
+          "250-500": -0.272,
+          "500-1000": -0.125,
+          "1000-2000": -0.277,
+          "2000-4000": -0.355,
+          "4000-8000": -0.514,
+          "8000-16000": 7.552
         },
-        "max_delta_63_8k_db": 0.177
+        "max_delta_63_8k_db": 0.514
       }
     },
     {
       "id": "aliasing_asr",
-      "pass": true,
+      "pass": false,
       "detail": {
-        "asr_1x_db": -47.469,
-        "asr_4x_db": -49.588,
-        "asr_4x_adaa_db": -49.752,
-        "asr_4x_adaa_lpf_db": -70.62,
-        "uhf_4x_adaa_pct": 0.1382,
-        "uhf_4x_adaa_lpf_pct": 0.0127,
-        "hf_asr_1x_db": -21.337,
-        "hf_asr_4x_adaa_db": -44.129,
-        "hf_improvement_db": 22.793
+        "asr_1x_db": -70.456,
+        "asr_4x_db": -70.456,
+        "asr_4x_adaa_db": -70.61,
+        "asr_4x_adaa_lpf_db": -70.61,
+        "uhf_4x_adaa_pct": 0.0126,
+        "uhf_4x_adaa_lpf_pct": 0.0126,
+        "hf_asr_1x_db": -41.616,
+        "hf_asr_4x_adaa_db": -41.58,
+        "hf_improvement_db": -0.036
       }
     },
     {
@@ -269,122 +265,122 @@
         "cases": [
           {
             "id": "CORE_TIGHT",
-            "max_abs_diff": 0.145504072,
+            "max_abs_diff": 0.139361545,
             "pass": true
           },
           {
             "id": "CORE_CLANK",
-            "max_abs_diff": 0.278806306,
+            "max_abs_diff": 0.266758174,
             "pass": true
           },
           {
             "id": "CORE_PUSH",
-            "max_abs_diff": 0.449087352,
+            "max_abs_diff": 0.449087411,
             "pass": true
           },
           {
             "id": "CORE_CLANK_ON",
-            "max_abs_diff": 0.700034648,
+            "max_abs_diff": 0.769927889,
             "pass": true
           },
           {
             "id": "SYS_MIX",
-            "max_abs_diff": 0.247570813,
+            "max_abs_diff": 0.371788397,
             "pass": true
           },
           {
             "id": "SYS_OUTPUT",
-            "max_abs_diff": 0.378870592,
+            "max_abs_diff": 0.365511738,
             "pass": true
           },
           {
             "id": "ADV_INPUT_TRIM",
-            "max_abs_diff": 0.197996825,
+            "max_abs_diff": 0.189329535,
             "pass": true
           },
           {
             "id": "ADV_GATE_ENABLE",
-            "max_abs_diff": 0.0342840366,
+            "max_abs_diff": 0.0321043655,
             "pass": true
           },
           {
             "id": "ADV_GATE_THRESH",
-            "max_abs_diff": 0.189685881,
+            "max_abs_diff": 0.187437877,
             "pass": true
           },
           {
             "id": "ADV_GATE_RELEASE",
-            "max_abs_diff": 0.163740449,
+            "max_abs_diff": 0.162190981,
             "pass": true
           },
           {
             "id": "ADV_DEHUM_MIX",
-            "max_abs_diff": 0.42807053,
+            "max_abs_diff": 0.407848448,
             "pass": true
           },
           {
             "id": "ADV_DEHUM_VOICE",
-            "max_abs_diff": 0.16246563,
+            "max_abs_diff": 0.154665776,
             "pass": true
           },
           {
             "id": "ADV_PICK_ATTACK",
-            "max_abs_diff": 0.160456978,
+            "max_abs_diff": 0.147606451,
             "pass": true
           },
           {
             "id": "ADV_MUD_CUT",
-            "max_abs_diff": 0.0078324629,
+            "max_abs_diff": 0.0072309766,
             "pass": true
           },
           {
             "id": "ADV_TIGHT_FREQ_LINK",
-            "max_abs_diff": 0.146679696,
+            "max_abs_diff": 0.141769649,
             "pass": true
           },
           {
             "id": "ADV_HPF_MANUAL",
-            "max_abs_diff": 0.239599317,
+            "max_abs_diff": 0.227354906,
             "pass": true
           },
           {
             "id": "ADV_CLANK_FREQ",
-            "max_abs_diff": 0.266443383,
+            "max_abs_diff": 0.254566959,
             "pass": true
           },
           {
             "id": "ADV_CLANK_ASYM",
-            "max_abs_diff": 0.216568053,
+            "max_abs_diff": 0.212215304,
             "pass": true
           },
           {
             "id": "ADV_CLANK_KNEE",
-            "max_abs_diff": 0.0558472574,
+            "max_abs_diff": 0.0518071055,
             "pass": true
           },
           {
             "id": "ADV_FIZZ_LPF",
-            "max_abs_diff": 0.146325976,
+            "max_abs_diff": 0.134053141,
             "pass": true
           },
           {
             "id": "ADV_CLANK_SAG",
-            "max_abs_diff": 0.0174173862,
+            "max_abs_diff": 0.0171374828,
             "pass": true
           },
           {
             "id": "ADV_AMP_PROFILE",
-            "max_abs_diff": 0.234291248,
+            "max_abs_diff": 0.225693554,
             "pass": true
           },
           {
             "id": "ADV_OVERSAMPLING",
-            "max_abs_diff": 0.403456531,
+            "max_abs_diff": 0.262646023,
             "pass": true
           },
           {
             "id": "ADV_STEREO_MODE",
-            "max_abs_diff": 0.0771460831,
+            "max_abs_diff": 0.0735404491,
             "pass": true
           }
         ],
@@ -403,102 +399,157 @@
             "sample_rate": 44100,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -15.7318866
+            "max_abs_out_db": -21.8783021
           },
           {
             "sample_rate": 44100,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -15.7318866
+            "max_abs_out_db": -9.93320584
           },
           {
             "sample_rate": 44100,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -15.3738701
+            "max_abs_out_db": -6.76923394
           },
           {
             "sample_rate": 44100,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -15.373702
+            "max_abs_out_db": -6.76187396
+          },
+          {
+            "sample_rate": 44100,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.70678794
           },
           {
             "sample_rate": 48000,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -15.7321596
+            "max_abs_out_db": -21.7572832
           },
           {
             "sample_rate": 48000,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -15.7321596
+            "max_abs_out_db": -13.0616927
           },
           {
             "sample_rate": 48000,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -15.3737009
+            "max_abs_out_db": -6.76636994
           },
           {
             "sample_rate": 48000,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -15.3733051
+            "max_abs_out_db": -6.73237383
+          },
+          {
+            "sample_rate": 48000,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.6783452
+          },
+          {
+            "sample_rate": 88200,
+            "block": 16,
+            "finite": true,
+            "max_abs_out_db": -21.2526655
+          },
+          {
+            "sample_rate": 88200,
+            "block": 64,
+            "finite": true,
+            "max_abs_out_db": -21.2530828
+          },
+          {
+            "sample_rate": 88200,
+            "block": 512,
+            "finite": true,
+            "max_abs_out_db": -6.75620079
+          },
+          {
+            "sample_rate": 88200,
+            "block": 2048,
+            "finite": true,
+            "max_abs_out_db": -6.74882591
+          },
+          {
+            "sample_rate": 88200,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.74721777
           },
           {
             "sample_rate": 96000,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -16.0408735
+            "max_abs_out_db": -21.217587
           },
           {
             "sample_rate": 96000,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -15.7318676
+            "max_abs_out_db": -21.2181449
           },
           {
             "sample_rate": 96000,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -15.375936
+            "max_abs_out_db": -6.7587924
           },
           {
             "sample_rate": 96000,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -15.3754556
+            "max_abs_out_db": -6.75223053
+          },
+          {
+            "sample_rate": 96000,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.72528386
           },
           {
             "sample_rate": 192000,
             "block": 16,
             "finite": true,
-            "max_abs_out_db": -17.5916839
+            "max_abs_out_db": -21.00914
           },
           {
             "sample_rate": 192000,
             "block": 64,
             "finite": true,
-            "max_abs_out_db": -15.75948
+            "max_abs_out_db": -21.0092497
           },
           {
             "sample_rate": 192000,
             "block": 512,
             "finite": true,
-            "max_abs_out_db": -15.7318616
+            "max_abs_out_db": -6.75926387
           },
           {
             "sample_rate": 192000,
             "block": 2048,
             "finite": true,
-            "max_abs_out_db": -15.375309
+            "max_abs_out_db": -6.75480843
+          },
+          {
+            "sample_rate": 192000,
+            "block": 4096,
+            "finite": true,
+            "max_abs_out_db": -6.74989104
           }
         ],
         "all_finite": true,
         "non_finite": 0,
-        "rtf_96k_4x_block512": 0.0222640995,
+        "rtf_96k_4x_block512": 0.027704954,
+        "rtf_96k_4x_dual_mono": 0.0523057185,
         "pass": true,
         "rtf_pass": true
       }
@@ -508,6 +559,9 @@
       "pass": true,
       "detail": {
         "mode": "hibernation-test",
+        "silent_block_us": 1.361245,
+        "active_block_us": 135.91928,
+        "speedup": 99.849241,
         "sleep_transitions": 3,
         "wake_transitions": 3,
         "pass": true
@@ -530,14 +584,14 @@
             "di": "Fast Riff dop F  - Telecaste",
             "variant": "A1",
             "baseline": 31.84,
-            "value": 12.17,
+            "value": 12.18,
             "pass": true
           },
           {
             "di": "Fast Riff dop F  - Telecaste",
             "variant": "A2",
             "baseline": 31.84,
-            "value": 16.0,
+            "value": 15.97,
             "pass": true
           },
           {
@@ -558,14 +612,14 @@
             "di": "Two Chords Play Open Strings",
             "variant": "A1",
             "baseline": 16.91,
-            "value": 8.89,
+            "value": 8.9,
             "pass": true
           },
           {
             "di": "Two Chords Play Open Strings",
             "variant": "A2",
             "baseline": 16.91,
-            "value": 9.7,
+            "value": 9.71,
             "pass": true
           },
           {
@@ -589,11 +643,11 @@
       "id": "clank_band_growth",
       "pass": true,
       "detail": {
-        "mean_growth_pp": 18.59,
+        "mean_growth_pp": 18.53,
         "per_amp_pp": {
-          "5150_6505": 14.94,
-          "Diezel": 24.82,
-          "Marshall": 16.02
+          "5150_6505": 14.86,
+          "Diezel": 24.79,
+          "Marshall": 15.93
         }
       }
     },
@@ -607,7 +661,7 @@
             "amp": "5150_6505",
             "variant": "A1",
             "presence_clank": 0.1691,
-            "delta": 0.0009,
+            "delta": 0.0008,
             "pass": true
           },
           {
@@ -622,32 +676,32 @@
             "di": "Fast Riff dop F  - Telecaste",
             "amp": "Diezel",
             "variant": "A1",
-            "presence_clank": 0.14,
-            "delta": 0.0524,
+            "presence_clank": 0.1386,
+            "delta": 0.051,
             "pass": true
           },
           {
             "di": "Fast Riff dop F  - Telecaste",
             "amp": "Diezel",
             "variant": "A2",
-            "presence_clank": 0.1818,
-            "delta": 0.0942,
+            "presence_clank": 0.1809,
+            "delta": 0.0933,
             "pass": true
           },
           {
             "di": "Fast Riff dop F  - Telecaste",
             "amp": "Marshall",
             "variant": "A1",
-            "presence_clank": 0.1497,
-            "delta": -0.0174,
+            "presence_clank": 0.15,
+            "delta": -0.0171,
             "pass": true
           },
           {
             "di": "Fast Riff dop F  - Telecaste",
             "amp": "Marshall",
             "variant": "A2",
-            "presence_clank": 0.1465,
-            "delta": -0.0206,
+            "presence_clank": 0.1467,
+            "delta": -0.0204,
             "pass": true
           },
           {
@@ -670,24 +724,24 @@
             "di": "Riff C# open strings + high ",
             "amp": "Diezel",
             "variant": "A1",
-            "presence_clank": 0.1099,
-            "delta": -0.0716,
+            "presence_clank": 0.1086,
+            "delta": -0.0729,
             "pass": true
           },
           {
             "di": "Riff C# open strings + high ",
             "amp": "Diezel",
             "variant": "A2",
-            "presence_clank": 0.1439,
-            "delta": -0.0376,
+            "presence_clank": 0.1424,
+            "delta": -0.0391,
             "pass": true
           },
           {
             "di": "Riff C# open strings + high ",
             "amp": "Marshall",
             "variant": "A1",
-            "presence_clank": 0.1263,
-            "delta": -0.0423,
+            "presence_clank": 0.1264,
+            "delta": -0.0422,
             "pass": true
           },
           {
@@ -695,46 +749,46 @@
             "amp": "Marshall",
             "variant": "A2",
             "presence_clank": 0.1271,
-            "delta": -0.0415,
+            "delta": -0.0416,
             "pass": true
           },
           {
             "di": "Two Chords Play Open Strings",
             "amp": "5150_6505",
             "variant": "A1",
-            "presence_clank": 0.1826,
-            "delta": 0.0098,
+            "presence_clank": 0.1824,
+            "delta": 0.0097,
             "pass": true
           },
           {
             "di": "Two Chords Play Open Strings",
             "amp": "5150_6505",
             "variant": "A2",
-            "presence_clank": 0.1894,
-            "delta": 0.0166,
+            "presence_clank": 0.1895,
+            "delta": 0.0168,
             "pass": true
           },
           {
             "di": "Two Chords Play Open Strings",
             "amp": "Diezel",
             "variant": "A1",
-            "presence_clank": 0.1291,
-            "delta": 0.0603,
+            "presence_clank": 0.128,
+            "delta": 0.0591,
             "pass": true
           },
           {
             "di": "Two Chords Play Open Strings",
             "amp": "Diezel",
             "variant": "A2",
-            "presence_clank": 0.1788,
-            "delta": 0.1099,
+            "presence_clank": 0.178,
+            "delta": 0.1091,
             "pass": true
           },
           {
             "di": "Two Chords Play Open Strings",
             "amp": "Marshall",
             "variant": "A1",
-            "presence_clank": 0.1672,
+            "presence_clank": 0.1673,
             "delta": -0.0109,
             "pass": true
           },
@@ -743,55 +797,55 @@
             "amp": "Marshall",
             "variant": "A2",
             "presence_clank": 0.1673,
-            "delta": -0.0108,
+            "delta": -0.0109,
             "pass": true
           },
           {
             "di": "High SOLO Open Strings - Min",
             "amp": "5150_6505",
             "variant": "A1",
-            "presence_clank": 0.1508,
-            "delta": 0.0035,
+            "presence_clank": 0.1505,
+            "delta": 0.0032,
             "pass": true
           },
           {
             "di": "High SOLO Open Strings - Min",
             "amp": "5150_6505",
             "variant": "A2",
-            "presence_clank": 0.1612,
-            "delta": 0.0138,
+            "presence_clank": 0.1606,
+            "delta": 0.0133,
             "pass": true
           },
           {
             "di": "High SOLO Open Strings - Min",
             "amp": "Diezel",
             "variant": "A1",
-            "presence_clank": 0.1561,
-            "delta": 0.0355,
+            "presence_clank": 0.1552,
+            "delta": 0.0346,
             "pass": true
           },
           {
             "di": "High SOLO Open Strings - Min",
             "amp": "Diezel",
             "variant": "A2",
-            "presence_clank": 0.1755,
-            "delta": 0.0549,
+            "presence_clank": 0.1767,
+            "delta": 0.0561,
             "pass": true
           },
           {
             "di": "High SOLO Open Strings - Min",
             "amp": "Marshall",
             "variant": "A1",
-            "presence_clank": 0.1628,
-            "delta": 0.0151,
+            "presence_clank": 0.1633,
+            "delta": 0.0156,
             "pass": true
           },
           {
             "di": "High SOLO Open Strings - Min",
             "amp": "Marshall",
             "variant": "A2",
-            "presence_clank": 0.1439,
-            "delta": -0.0038,
+            "presence_clank": 0.1444,
+            "delta": -0.0033,
             "pass": true
           }
         ]
@@ -802,54 +856,54 @@
       "pass": true,
       "detail": {
         "A1": {
-          "centroid_cv": 0.21142551244178437,
-          "clank_cv": 0.24498403931953353,
+          "centroid_cv": 0.21144133308517804,
+          "clank_cv": 0.24567264860406418,
           "per_di": {
             "Fast Riff dop F  - Telecaster Rail Humbucker.wav": {
-              "centroid_cv": 0.24929214302664815,
-              "clank_cv": 0.29818971671272543,
-              "presence_cv": 0.07907759260377342
+              "centroid_cv": 0.24923760604573303,
+              "clank_cv": 0.2987726125099992,
+              "presence_cv": 0.08253772356308213
             },
             "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
-              "centroid_cv": 0.05346141783754213,
-              "clank_cv": 0.04728038551040014,
-              "presence_cv": 0.03126736031391234
+              "centroid_cv": 0.05308364521001546,
+              "clank_cv": 0.0476823835639163,
+              "presence_cv": 0.03371507728651822
             },
             "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav": {
-              "centroid_cv": 0.28426536256132684,
-              "clank_cv": 0.30878102094110343,
-              "presence_cv": 0.11194122741539442
+              "centroid_cv": 0.28457566815454843,
+              "clank_cv": 0.3105196183699032,
+              "presence_cv": 0.11648268371251848
             },
             "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
-              "centroid_cv": 0.25868312634162033,
-              "clank_cv": 0.3256850341139051,
-              "presence_cv": 0.14070710956909144
+              "centroid_cv": 0.2588684129304153,
+              "clank_cv": 0.32571597997243795,
+              "presence_cv": 0.14419987492897504
             }
           }
         },
         "A1_flat": {
-          "centroid_cv": 0.23057854989259655,
-          "clank_cv": 0.26714002665321895,
+          "centroid_cv": 0.2302908116676903,
+          "clank_cv": 0.2673169435326876,
           "per_di": {
             "Fast Riff dop F  - Telecaster Rail Humbucker.wav": {
-              "centroid_cv": 0.2927988652117269,
-              "clank_cv": 0.3435651795758411,
-              "presence_cv": 0.08520511330289568
+              "centroid_cv": 0.29201285525417403,
+              "clank_cv": 0.3432504823228385,
+              "presence_cv": 0.08812332456475176
             },
             "High SOLO Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
-              "centroid_cv": 0.05584719974875125,
-              "clank_cv": 0.05578892930149484,
-              "presence_cv": 0.044739561073234034
+              "centroid_cv": 0.05529514095575682,
+              "clank_cv": 0.05567050668310153,
+              "presence_cv": 0.04349256720725412
             },
             "Riff C# open strings + high diss intervals - Rail Singles - Jaguar 7 str.wav": {
-              "centroid_cv": 0.2920826639807903,
-              "clank_cv": 0.32259218737637363,
-              "presence_cv": 0.13031206021296812
+              "centroid_cv": 0.2922616663921243,
+              "clank_cv": 0.32387868376473894,
+              "presence_cv": 0.13370739001624737
             },
             "Two Chords Play Open Strings - Mini Humbucker Bridge - Gretsch Baritone.wav": {
-              "centroid_cv": 0.2815854706291177,
-              "clank_cv": 0.3466138103591662,
-              "presence_cv": 0.14266099110320912
+              "centroid_cv": 0.2815935840687061,
+              "clank_cv": 0.34646810136007145,
+              "presence_cv": 0.14543021809555803
             }
           }
         }
@@ -864,44 +918,44 @@
       }
     }
   ],
-  "pass": true,
+  "pass": false,
   "gate_count": 19,
-  "gates_passed": 19,
+  "gates_passed": 18,
   "a1_parity": {
-    "correlation": 0.99073,
+    "correlation": 0.99003,
     "band_delta_db": {
-      "63-125": 0.177,
-      "125-250": 0.042,
-      "250-500": -0.006,
-      "500-1000": -0.008,
-      "1000-2000": -0.012,
-      "2000-4000": -0.016,
-      "4000-8000": 0.064,
-      "8000-16000": 7.347
+      "63-125": 0.03,
+      "125-250": -0.153,
+      "250-500": -0.272,
+      "500-1000": -0.125,
+      "1000-2000": -0.277,
+      "2000-4000": -0.355,
+      "4000-8000": -0.514,
+      "8000-16000": 7.552
     },
-    "max_delta_63_8k_db": 0.177
+    "max_delta_63_8k_db": 0.514
   },
   "alias": {
-    "asr_1x_db": -47.469,
-    "asr_4x_db": -49.588,
-    "asr_4x_adaa_db": -49.752,
-    "asr_4x_adaa_lpf_db": -70.62,
-    "uhf_4x_adaa_pct": 0.1382,
-    "uhf_4x_adaa_lpf_pct": 0.0127,
-    "hf_asr_1x_db": -21.337,
-    "hf_asr_4x_adaa_db": -44.129,
-    "hf_improvement_db": 22.793
+    "asr_1x_db": -70.456,
+    "asr_4x_db": -70.456,
+    "asr_4x_adaa_db": -70.61,
+    "asr_4x_adaa_lpf_db": -70.61,
+    "uhf_4x_adaa_pct": 0.0126,
+    "uhf_4x_adaa_lpf_pct": 0.0126,
+    "hf_asr_1x_db": -41.616,
+    "hf_asr_4x_adaa_db": -41.58,
+    "hf_improvement_db": -0.036
   },
   "cpu": {
-    "rtf": 0.0222640995
+    "rtf": 0.027704954
   },
   "twotone_probe": {
     "wet_di": {
-      "ultra_hf_percent": 0.01329538048890078,
-      "dc_offset": -2.0169206575360478e-06,
-      "two_tone_asr_db": -62.24420327054232,
+      "ultra_hf_percent": 0.00884390749533597,
+      "dc_offset": -2.123557426443767e-06,
+      "two_tone_asr_db": -69.39657432917805,
       "ood_fraction": null,
-      "peak_dbfs": -6.241429241775659
+      "peak_dbfs": -6.472812337627014
     },
     "baseline_amp_di": {
       "ultra_hf_percent": 5.488483492828454,
@@ -911,11 +965,11 @@
       "peak_dbfs": -12.424153320431042
     },
     "amp_di": {
-      "ultra_hf_percent": 7.403816347997902,
-      "dc_offset": 4.16955859027136e-05,
-      "two_tone_asr_db": -21.141147293701763,
+      "ultra_hf_percent": 7.440107680333746,
+      "dc_offset": -6.517795032292876e-06,
+      "two_tone_asr_db": -20.75145832952488,
       "ood_fraction": 0,
-      "peak_dbfs": -12.18056684369476
+      "peak_dbfs": -12.043036371297845
     }
   },
   "cases": [
@@ -999,35 +1053,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -8.557193539483665,
-        "rms_dbfs": -20.92974392318119,
-        "crest_db": 12.372550383697524,
-        "dc_offset": -2.1645872407125447e-06,
+        "peak_dbfs": -8.703717687187225,
+        "rms_dbfs": -20.92901813407416,
+        "crest_db": 12.225300446886934,
+        "dc_offset": -2.0701098156047074e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 947.3683103292915,
-        "sfm": 5.831692063770893e-05,
-        "sub_mud_percent": 12.168067479247432,
-        "fizz_percent": 0.0046383101222852,
-        "clank_band_percent": 22.52443758896093,
-        "post_cab_fizz_percent": 3.808876061591128,
-        "presence_clank_ratio": 0.16909971876313715,
-        "roughness_vassilakis": 0.35663049762904897
+        "spectral_centroid_hz": 944.7706621487469,
+        "sfm": 5.793017591204881e-05,
+        "sub_mud_percent": 12.182986681376233,
+        "fizz_percent": 0.004618824765530902,
+        "clank_band_percent": 22.44623957777524,
+        "post_cab_fizz_percent": 3.795344723398216,
+        "presence_clank_ratio": 0.16908599368047872,
+        "roughness_vassilakis": 0.3571627430926026
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.004152653102589531,
-          "dc_offset": 9.55424807471535e-09,
+          "ultra_hf_percent": 0.002933168830403267,
+          "dc_offset": 7.649617515497198e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -3.1510473419497815
+          "peak_dbfs": -3.376132676726204
         },
         "amp_di": {
-          "ultra_hf_percent": 4.083716220002608,
-          "dc_offset": 0.0003254320976628138,
+          "ultra_hf_percent": 4.062377079478311,
+          "dc_offset": 0.00032540018399193285,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.499245497616915
+          "peak_dbfs": -10.708821131364461
         }
       },
       "telemetry": {
@@ -1044,9 +1098,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -3.15104734,
-        "dc_offset": 0.000325432095,
-        "max_abs_out": 0.298564192,
+        "peak_in_dbfs": -3.37613268,
+        "dc_offset": 0.000325400181,
+        "max_abs_out": 0.291446573,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1072,35 +1126,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -8.083334496568467,
-        "rms_dbfs": -20.92505346714087,
-        "crest_db": 12.841718970572403,
-        "dc_offset": -2.4453086489388265e-06,
+        "peak_dbfs": -8.101284278562455,
+        "rms_dbfs": -20.9262645464619,
+        "crest_db": 12.824980267899447,
+        "dc_offset": -2.3198270454469627e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 908.9948091993057,
-        "sfm": 5.981910721126599e-05,
-        "sub_mud_percent": 15.995111903412434,
-        "fizz_percent": 0.004668041313046254,
-        "clank_band_percent": 20.853670812068426,
-        "post_cab_fizz_percent": 3.699472944415406,
-        "presence_clank_ratio": 0.17740152214709598,
-        "roughness_vassilakis": 0.3522366384249299
+        "spectral_centroid_hz": 907.7926609460562,
+        "sfm": 5.971967350459775e-05,
+        "sub_mud_percent": 15.968454596834475,
+        "fizz_percent": 0.004662195450476264,
+        "clank_band_percent": 20.821706715637927,
+        "post_cab_fizz_percent": 3.6942112258723894,
+        "presence_clank_ratio": 0.1774211536222384,
+        "roughness_vassilakis": 0.3526855298272024
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.022908921057338265,
-          "dc_offset": 0.0006078220549502954,
+          "ultra_hf_percent": 0.018253499426152654,
+          "dc_offset": 0.0005825422715187241,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.09999989343876212
+          "peak_dbfs": -0.10000041715304564
         },
         "amp_di": {
-          "ultra_hf_percent": 4.215964931732716,
-          "dc_offset": 0.00015784573009677857,
+          "ultra_hf_percent": 4.212404321225733,
+          "dc_offset": 0.0001650548894092728,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.47287541878384
+          "peak_dbfs": -10.573849968752832
         }
       },
       "telemetry": {
@@ -1117,9 +1171,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.0999998934,
-        "dc_offset": 0.000157845732,
-        "max_abs_out": 0.299472018,
+        "peak_in_dbfs": -0.100000417,
+        "dc_offset": 0.000165054889,
+        "max_abs_out": 0.29601076,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1145,35 +1199,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -7.047928841226463,
-        "rms_dbfs": -19.800153200528793,
-        "crest_db": 12.75222435930233,
-        "dc_offset": -2.0161585671102528e-06,
+        "peak_dbfs": -7.0249043384183,
+        "rms_dbfs": -19.803046493758647,
+        "crest_db": 12.778142155340348,
+        "dc_offset": -1.7770335541136096e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 684.0843193789001,
-        "sfm": 4.143861892346702e-05,
-        "sub_mud_percent": 25.290940913386816,
-        "fizz_percent": 0.003010541100207983,
-        "clank_band_percent": 15.213225924621291,
-        "post_cab_fizz_percent": 2.564840561000726,
-        "presence_clank_ratio": 0.16859281349721844,
-        "roughness_vassilakis": 0.3069522842040863
+        "spectral_centroid_hz": 682.971111026187,
+        "sfm": 4.130761827637847e-05,
+        "sub_mud_percent": 25.39546499948086,
+        "fizz_percent": 0.003004189779605286,
+        "clank_band_percent": 15.184741632372074,
+        "post_cab_fizz_percent": 2.559710423681035,
+        "presence_clank_ratio": 0.168571220087409,
+        "roughness_vassilakis": 0.3078871864751904
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.03187593231736633,
-          "dc_offset": 0.00030723505867431177,
+          "ultra_hf_percent": 0.023780174537096695,
+          "dc_offset": 0.0003049606696648758,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10001036773043223
+          "peak_dbfs": -0.10001612859623474
         },
         "amp_di": {
-          "ultra_hf_percent": 2.8247909015530355,
-          "dc_offset": 0.0004162466959592757,
+          "ultra_hf_percent": 2.8189950107696045,
+          "dc_offset": 0.0004209690867472541,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -9.639392687866883
+          "peak_dbfs": -9.508298412800942
         }
       },
       "telemetry": {
@@ -1190,9 +1244,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100010368,
-        "dc_offset": 0.000416246695,
-        "max_abs_out": 0.329632757,
+        "peak_in_dbfs": -0.100016129,
+        "dc_offset": 0.000420969084,
+        "max_abs_out": 0.334645561,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1218,35 +1272,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -8.229858715557327,
-        "rms_dbfs": -20.514160042738926,
-        "crest_db": 12.284301327181598,
-        "dc_offset": -2.4281424061523355e-06,
+        "peak_dbfs": -8.221229863094363,
+        "rms_dbfs": -20.516303434361593,
+        "crest_db": 12.29507357126723,
+        "dc_offset": -2.190787241132181e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 827.4361977624784,
-        "sfm": 4.9885398107641506e-05,
-        "sub_mud_percent": 19.835169388831066,
-        "fizz_percent": 0.0038995493391051745,
-        "clank_band_percent": 19.081412265890176,
-        "post_cab_fizz_percent": 3.25871926229674,
-        "presence_clank_ratio": 0.17077977336729985,
-        "roughness_vassilakis": 0.34508722652108015
+        "spectral_centroid_hz": 826.7204227545437,
+        "sfm": 4.973813801767776e-05,
+        "sub_mud_percent": 19.724960558438536,
+        "fizz_percent": 0.0038935947107910326,
+        "clank_band_percent": 19.06271235354373,
+        "post_cab_fizz_percent": 3.2553445938812353,
+        "presence_clank_ratio": 0.1707702730601226,
+        "roughness_vassilakis": 0.34603370714058546
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0040368393934586055,
-          "dc_offset": -9.461896133259806e-07,
+          "ultra_hf_percent": 0.002848052981811686,
+          "dc_offset": -9.183694563762579e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.863952214786414
+          "peak_dbfs": -7.039932832680743
         },
         "amp_di": {
-          "ultra_hf_percent": 3.45504607334012,
-          "dc_offset": 0.00037017313708734257,
+          "ultra_hf_percent": 3.4517602260151508,
+          "dc_offset": 0.00036626946415882917,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -9.878165562590262
+          "peak_dbfs": -10.146670488652598
         }
       },
       "telemetry": {
@@ -1263,9 +1317,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -6.86395221,
-        "dc_offset": 0.000370173136,
-        "max_abs_out": 0.320694645,
+        "peak_in_dbfs": -7.03993283,
+        "dc_offset": 0.000366269464,
+        "max_abs_out": 0.310932755,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1364,35 +1418,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -3.6196232399912462,
-        "rms_dbfs": -18.02388245135477,
-        "crest_db": 14.404259211363524,
-        "dc_offset": 2.102736934038732e-06,
+        "peak_dbfs": -3.6617236815860443,
+        "rms_dbfs": -18.0539972670757,
+        "crest_db": 14.392273585489656,
+        "dc_offset": 2.076026358560887e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1679.266024945252,
-        "sfm": 6.851916641380345e-05,
-        "sub_mud_percent": 1.7238597166271223,
-        "fizz_percent": 0.005527712881509713,
-        "clank_band_percent": 44.35865876133514,
-        "post_cab_fizz_percent": 6.210413065934576,
-        "presence_clank_ratio": 0.14000452762444276,
-        "roughness_vassilakis": 0.3941822280471577
+        "spectral_centroid_hz": 1671.7032619989352,
+        "sfm": 6.742132172213315e-05,
+        "sub_mud_percent": 1.7007763573487698,
+        "fizz_percent": 0.00541573074829399,
+        "clank_band_percent": 44.31819723223874,
+        "post_cab_fizz_percent": 6.140763276011714,
+        "presence_clank_ratio": 0.13856076418976468,
+        "roughness_vassilakis": 0.3945996405260256
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0015499431396938208,
-          "dc_offset": -4.269863514297493e-07,
+          "ultra_hf_percent": 0.0011428974792476146,
+          "dc_offset": -4.307324892488632e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -4.3865307378013725
+          "peak_dbfs": -4.628923409469428
         },
         "amp_di": {
-          "ultra_hf_percent": 3.9761563549696657,
-          "dc_offset": 7.933525176737618e-05,
+          "ultra_hf_percent": 3.9029041941915046,
+          "dc_offset": 8.469139268085134e-05,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.4950548523171574
+          "peak_dbfs": -2.3839176417391577
         }
       },
       "telemetry": {
@@ -1409,9 +1463,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -4.38653074,
-        "dc_offset": 7.93352509e-05,
-        "max_abs_out": 0.750321253,
+        "peak_in_dbfs": -4.62892341,
+        "dc_offset": 8.46913907e-05,
+        "max_abs_out": 0.75998342,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1437,35 +1491,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -3.4828942164615717,
-        "rms_dbfs": -17.483204528619204,
-        "crest_db": 14.000310312157632,
-        "dc_offset": 7.049813787346518e-07,
+        "peak_dbfs": -3.4627558034952637,
+        "rms_dbfs": -17.50159880588646,
+        "crest_db": 14.038843002391197,
+        "dc_offset": 7.241826481332033e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1800.6131471022645,
-        "sfm": 0.0001009030303718604,
-        "sub_mud_percent": 3.030272213410984,
-        "fizz_percent": 0.008947735866770737,
-        "clank_band_percent": 43.552371300797965,
-        "post_cab_fizz_percent": 7.916214040199426,
-        "presence_clank_ratio": 0.181763100464162,
-        "roughness_vassilakis": 0.38300501318449015
+        "spectral_centroid_hz": 1797.7134884315371,
+        "sfm": 0.00010027629495446274,
+        "sub_mud_percent": 2.9344646623393618,
+        "fizz_percent": 0.008869398213049173,
+        "clank_band_percent": 43.592720230685856,
+        "post_cab_fizz_percent": 7.8864250254922625,
+        "presence_clank_ratio": 0.18091151421059606,
+        "roughness_vassilakis": 0.38365809139065393
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.01752342135729161,
-          "dc_offset": 0.0005957496308711011,
+          "ultra_hf_percent": 0.014329810530000275,
+          "dc_offset": 0.0005796917262931494,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10000198829608566
+          "peak_dbfs": -0.10000670172691092
         },
         "amp_di": {
-          "ultra_hf_percent": 6.222612536406876,
-          "dc_offset": -0.0009574510341317554,
+          "ultra_hf_percent": 6.169029415925323,
+          "dc_offset": -0.0008989168801008885,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.189239762350225
+          "peak_dbfs": -2.1477792695180296
         }
       },
       "telemetry": {
@@ -1482,9 +1536,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100001988,
-        "dc_offset": -0.00095745103,
-        "max_abs_out": 0.777209322,
+        "peak_in_dbfs": -0.100006702,
+        "dc_offset": -0.000898916882,
+        "max_abs_out": 0.780928094,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1510,35 +1564,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -3.7030462219222278,
-        "rms_dbfs": -18.015008789153786,
-        "crest_db": 14.311962567231557,
-        "dc_offset": 6.719363199264213e-08,
+        "peak_dbfs": -3.6958412728303562,
+        "rms_dbfs": -18.03636115910014,
+        "crest_db": 14.340519886269782,
+        "dc_offset": 8.934148414089757e-08,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1784.8539299708398,
-        "sfm": 0.00010606997666047937,
-        "sub_mud_percent": 3.8292237999805288,
-        "fizz_percent": 0.009155594073826545,
-        "clank_band_percent": 44.813257548043126,
-        "post_cab_fizz_percent": 7.191102783335496,
-        "presence_clank_ratio": 0.1604682001888861,
-        "roughness_vassilakis": 0.3839723585126004
+        "spectral_centroid_hz": 1779.5463595995939,
+        "sfm": 0.00010595363550747212,
+        "sub_mud_percent": 3.7885493934035175,
+        "fizz_percent": 0.009145982065202812,
+        "clank_band_percent": 44.80561626083306,
+        "post_cab_fizz_percent": 7.167738468955628,
+        "presence_clank_ratio": 0.15997410742504,
+        "roughness_vassilakis": 0.38464953009648656
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.01622190097136773,
-          "dc_offset": 0.00022685407284818456,
+          "ultra_hf_percent": 0.012358333594029148,
+          "dc_offset": 0.00021900024785404015,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10011039785218545
+          "peak_dbfs": -0.10015858031144144
         },
         "amp_di": {
-          "ultra_hf_percent": 6.495483554653387,
-          "dc_offset": -0.0016840532024636633,
+          "ultra_hf_percent": 6.485928617009307,
+          "dc_offset": -0.001641607399433734,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.115791710371821
+          "peak_dbfs": -2.1169298557190426
         }
       },
       "telemetry": {
@@ -1555,9 +1609,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100110398,
-        "dc_offset": -0.0016840532,
-        "max_abs_out": 0.783809322,
+        "peak_in_dbfs": -0.10015858,
+        "dc_offset": -0.0016416074,
+        "max_abs_out": 0.783706588,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1583,35 +1637,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -3.706083401124431,
-        "rms_dbfs": -18.202213854028,
-        "crest_db": 14.496130452903568,
-        "dc_offset": 1.6700265372261533e-06,
+        "peak_dbfs": -3.6775699898857734,
+        "rms_dbfs": -18.228346846372702,
+        "crest_db": 14.550776856486928,
+        "dc_offset": 1.6214028815944077e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1620.9396164826176,
-        "sfm": 6.555367626021571e-05,
-        "sub_mud_percent": 1.6157135160469016,
-        "fizz_percent": 0.005205020524004633,
-        "clank_band_percent": 42.96250471603284,
-        "post_cab_fizz_percent": 6.01552301970448,
-        "presence_clank_ratio": 0.1400179775240058,
-        "roughness_vassilakis": 0.3944522123903368
+        "spectral_centroid_hz": 1613.52302779249,
+        "sfm": 6.443291491377862e-05,
+        "sub_mud_percent": 1.604844642439127,
+        "fizz_percent": 0.0051070812243581044,
+        "clank_band_percent": 42.897773428417544,
+        "post_cab_fizz_percent": 5.952110855173084,
+        "presence_clank_ratio": 0.1387510441562946,
+        "roughness_vassilakis": 0.3947083897176854
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0040368393934586055,
-          "dc_offset": -9.461896133259806e-07,
+          "ultra_hf_percent": 0.002848052981811686,
+          "dc_offset": -9.183694563762579e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.863952214786414
+          "peak_dbfs": -7.039932832680743
         },
         "amp_di": {
-          "ultra_hf_percent": 3.775709532409114,
-          "dc_offset": 6.178564958809636e-05,
+          "ultra_hf_percent": 3.703590869820058,
+          "dc_offset": 6.667723471097185e-05,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.0936609037546376
+          "peak_dbfs": -2.391052992816424
         }
       },
       "telemetry": {
@@ -1628,9 +1682,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -6.86395221,
-        "dc_offset": 6.1785649e-05,
-        "max_abs_out": 0.785808914,
+        "peak_in_dbfs": -7.03993283,
+        "dc_offset": 6.66772357e-05,
+        "max_abs_out": 0.759359375,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1726,35 +1780,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.448100716167549,
-        "rms_dbfs": -22.620106936486014,
-        "crest_db": 12.172006220318465,
-        "dc_offset": -1.0161892670410763e-06,
+        "peak_dbfs": -10.429162094498732,
+        "rms_dbfs": -22.625761742375868,
+        "crest_db": 12.196599647877136,
+        "dc_offset": -1.034287607245685e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1754.5543668111263,
-        "sfm": 7.651538061478701e-05,
-        "sub_mud_percent": 1.545684948814675,
-        "fizz_percent": 0.007205469105852071,
-        "clank_band_percent": 48.875022620901554,
-        "post_cab_fizz_percent": 7.317682489250813,
-        "presence_clank_ratio": 0.14972233457588996,
-        "roughness_vassilakis": 0.4041769338935163
+        "spectral_centroid_hz": 1751.1561572525327,
+        "sfm": 7.637463366485356e-05,
+        "sub_mud_percent": 1.537540382003986,
+        "fizz_percent": 0.007184196675638454,
+        "clank_band_percent": 48.77945616056557,
+        "post_cab_fizz_percent": 7.3171727460969604,
+        "presence_clank_ratio": 0.15000521371151182,
+        "roughness_vassilakis": 0.4039271519159042
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0005609872206146777,
-          "dc_offset": 1.6260868360914933e-05,
+          "ultra_hf_percent": 0.0004102366621374276,
+          "dc_offset": 1.3122719673034187e-05,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.1768160378709277
+          "peak_dbfs": -0.19946278891081326
         },
         "amp_di": {
-          "ultra_hf_percent": 4.482121246583285,
-          "dc_offset": -0.0002272795662301585,
+          "ultra_hf_percent": 4.472700847071538,
+          "dc_offset": -0.00022189573687275224,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.264902528483054
+          "peak_dbfs": -11.62558621541736
         }
       },
       "telemetry": {
@@ -1768,9 +1822,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -1.17681604,
-        "dc_offset": -0.000227279566,
-        "max_abs_out": 0.273372534,
+        "peak_in_dbfs": -1.19946279,
+        "dc_offset": -0.000221895738,
+        "max_abs_out": 0.262253144,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1796,35 +1850,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.134116541712896,
-        "rms_dbfs": -22.36116858615123,
-        "crest_db": 12.227052044438334,
-        "dc_offset": -1.9771666868513053e-06,
+        "peak_dbfs": -10.10182851132585,
+        "rms_dbfs": -22.374954597769246,
+        "crest_db": 12.273126086443396,
+        "dc_offset": -1.9203681120050282e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1761.3472130896605,
-        "sfm": 7.187975263605636e-05,
-        "sub_mud_percent": 2.1255153816476335,
-        "fizz_percent": 0.006654641595685992,
-        "clank_band_percent": 48.22247272083749,
-        "post_cab_fizz_percent": 7.065502275728436,
-        "presence_clank_ratio": 0.14651887132854038,
-        "roughness_vassilakis": 0.40052547390620374
+        "spectral_centroid_hz": 1758.5121724317341,
+        "sfm": 7.192145097726565e-05,
+        "sub_mud_percent": 2.140858427519857,
+        "fizz_percent": 0.006662458900805951,
+        "clank_band_percent": 48.184369910534315,
+        "post_cab_fizz_percent": 7.068289610048064,
+        "presence_clank_ratio": 0.14669258149835757,
+        "roughness_vassilakis": 0.4005995441673898
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.029230081594319682,
-          "dc_offset": 0.0027715955073899273,
+          "ultra_hf_percent": 0.026117275338569817,
+          "dc_offset": 0.002851904131242675,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 4.20014937066324,
-          "dc_offset": -0.0006475013938946087,
+          "ultra_hf_percent": 4.199169731126506,
+          "dc_offset": -0.0006236480830965283,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.007036338059702
+          "peak_dbfs": -10.973696200667277
         }
       },
       "telemetry": {
@@ -1839,8 +1893,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.000647501392,
-        "max_abs_out": 0.281610067,
+        "dc_offset": -0.000623648086,
+        "max_abs_out": 0.282693097,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1866,35 +1920,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -9.466845897664788,
-        "rms_dbfs": -22.250135362077962,
-        "crest_db": 12.783289464413174,
-        "dc_offset": -2.5217617741170034e-06,
+        "peak_dbfs": -9.397238922733415,
+        "rms_dbfs": -22.262104166504642,
+        "crest_db": 12.864865243771227,
+        "dc_offset": -2.463233112910977e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1845.379499710616,
-        "sfm": 7.483770235392159e-05,
-        "sub_mud_percent": 3.5228924034987745,
-        "fizz_percent": 0.006944265810936929,
-        "clank_band_percent": 52.5831835912132,
-        "post_cab_fizz_percent": 7.966898356018394,
-        "presence_clank_ratio": 0.15151038434557024,
-        "roughness_vassilakis": 0.3970516636313293
+        "spectral_centroid_hz": 1843.1424570816416,
+        "sfm": 7.468683078387921e-05,
+        "sub_mud_percent": 3.5190686413024856,
+        "fizz_percent": 0.006942810486927655,
+        "clank_band_percent": 52.56832388779168,
+        "post_cab_fizz_percent": 7.959973641268661,
+        "presence_clank_ratio": 0.15142148450955772,
+        "roughness_vassilakis": 0.39735070268433087
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.049260401044796995,
-          "dc_offset": 0.006671672408571918,
+          "ultra_hf_percent": 0.043642909887764175,
+          "dc_offset": 0.006570333795531822,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 4.130039304634454,
-          "dc_offset": -0.0005967373759100148,
+          "ultra_hf_percent": 4.12503482025168,
+          "dc_offset": -0.0005834774328766441,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.138309290431884
+          "peak_dbfs": -10.576310269236695
         }
       },
       "telemetry": {
@@ -1909,8 +1963,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.000596737376,
-        "max_abs_out": 0.311232209,
+        "dc_offset": -0.000583477435,
+        "max_abs_out": 0.295926914,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -1936,35 +1990,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.760693846820395,
-        "rms_dbfs": -22.557949283025145,
-        "crest_db": 11.79725543620475,
-        "dc_offset": -9.320590384467634e-07,
+        "peak_dbfs": -10.718077788029765,
+        "rms_dbfs": -22.56322825238973,
+        "crest_db": 11.845150464359966,
+        "dc_offset": -9.250225523971704e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1759.77133456638,
-        "sfm": 7.440766448704696e-05,
-        "sub_mud_percent": 1.4077755511460277,
-        "fizz_percent": 0.007050656111975783,
-        "clank_band_percent": 47.9383300934954,
-        "post_cab_fizz_percent": 7.095853786318679,
-        "presence_clank_ratio": 0.14802046238322122,
-        "roughness_vassilakis": 0.40341021690999584
+        "spectral_centroid_hz": 1755.0050932180513,
+        "sfm": 7.421511698295322e-05,
+        "sub_mud_percent": 1.4147847597289074,
+        "fizz_percent": 0.0070268486150691966,
+        "clank_band_percent": 47.83513794314819,
+        "post_cab_fizz_percent": 7.0848083932179176,
+        "presence_clank_ratio": 0.1481088734736832,
+        "roughness_vassilakis": 0.4033382916501997
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0040368393934586055,
-          "dc_offset": -9.461896133259806e-07,
+          "ultra_hf_percent": 0.002848052981811686,
+          "dc_offset": -9.183694563762579e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.863952214786414
+          "peak_dbfs": -7.039932832680743
         },
         "amp_di": {
-          "ultra_hf_percent": 4.479921041350671,
-          "dc_offset": -0.00018117743229933224,
+          "ultra_hf_percent": 4.4685493753446455,
+          "dc_offset": -0.00017635064464051429,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.040842679771128
+          "peak_dbfs": -10.944157741632063
         }
       },
       "telemetry": {
@@ -1978,9 +2032,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -7.86395221,
-        "dc_offset": -0.000181177432,
-        "max_abs_out": 0.280516145,
+        "peak_in_dbfs": -8.03993283,
+        "dc_offset": -0.000176350646,
+        "max_abs_out": 0.283656085,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2079,35 +2133,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -8.116873815975396,
-        "rms_dbfs": -20.160928822184026,
-        "crest_db": 12.04405500620863,
-        "dc_offset": -5.83631437647412e-06,
+        "peak_dbfs": -8.163588993624682,
+        "rms_dbfs": -20.162713884656004,
+        "crest_db": 11.999124891031322,
+        "dc_offset": -5.749928887081605e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1030.022773319099,
-        "sfm": 5.1906817225698775e-05,
-        "sub_mud_percent": 6.276671282340875,
-        "fizz_percent": 0.00409416647264239,
-        "clank_band_percent": 25.61469193652267,
-        "post_cab_fizz_percent": 3.705378335621396,
-        "presence_clank_ratio": 0.14465832127920647,
-        "roughness_vassilakis": 0.31947204639251753
+        "spectral_centroid_hz": 1024.9558113769876,
+        "sfm": 5.152419207955899e-05,
+        "sub_mud_percent": 6.2768293295040705,
+        "fizz_percent": 0.004062843597579147,
+        "clank_band_percent": 25.472467176895563,
+        "post_cab_fizz_percent": 3.6862404940566926,
+        "presence_clank_ratio": 0.14471470189586677,
+        "roughness_vassilakis": 0.3196025247607571
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.010047902786294787,
-          "dc_offset": 2.7887191622309275e-08,
+          "ultra_hf_percent": 0.007082689985166599,
+          "dc_offset": 2.858918149411934e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -4.325976022358021
+          "peak_dbfs": -4.589567536667083
         },
         "amp_di": {
-          "ultra_hf_percent": 3.6853252445658415,
-          "dc_offset": -0.00012099669847479656,
+          "ultra_hf_percent": 3.656634346081985,
+          "dc_offset": -0.00012373107263219396,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.59074762985695
+          "peak_dbfs": -10.524463659010104
         }
       },
       "telemetry": {
@@ -2124,9 +2178,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -4.32597602,
-        "dc_offset": -0.000120996696,
-        "max_abs_out": 0.295435462,
+        "peak_in_dbfs": -4.58956754,
+        "dc_offset": -0.000123731073,
+        "max_abs_out": 0.297698612,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2152,35 +2206,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -8.096087332087489,
-        "rms_dbfs": -20.19111088415051,
-        "crest_db": 12.095023552063022,
-        "dc_offset": -4.313153149330185e-06,
+        "peak_dbfs": -8.124155749431461,
+        "rms_dbfs": -20.19356084259361,
+        "crest_db": 12.069405093162148,
+        "dc_offset": -4.195046628620678e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1100.0557678595565,
-        "sfm": 6.391596903347426e-05,
-        "sub_mud_percent": 6.8344908746163755,
-        "fizz_percent": 0.005043452255620318,
-        "clank_band_percent": 26.60712192603255,
-        "post_cab_fizz_percent": 4.103450915098657,
-        "presence_clank_ratio": 0.1542237798776657,
-        "roughness_vassilakis": 0.3191884119739327
+        "spectral_centroid_hz": 1095.7839455909348,
+        "sfm": 6.355452544537023e-05,
+        "sub_mud_percent": 6.830349948921302,
+        "fizz_percent": 0.0050163939143731935,
+        "clank_band_percent": 26.519451349618382,
+        "post_cab_fizz_percent": 4.088214172327352,
+        "presence_clank_ratio": 0.1541590781208293,
+        "roughness_vassilakis": 0.3200403278229745
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0693057857037552,
-          "dc_offset": 0.00016803296782402584,
+          "ultra_hf_percent": 0.0553975609727827,
+          "dc_offset": 0.00016822330928472249,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10000198829608566
+          "peak_dbfs": -0.10000513058301831
         },
         "amp_di": {
-          "ultra_hf_percent": 4.627891889779739,
-          "dc_offset": 0.00017218056951036567,
+          "ultra_hf_percent": 4.60353418679024,
+          "dc_offset": 0.00017510289781341417,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -9.895411212899766
+          "peak_dbfs": -9.69769125171675
         }
       },
       "telemetry": {
@@ -2197,9 +2251,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100001988,
-        "dc_offset": 0.00017218057,
-        "max_abs_out": 0.320058544,
+        "peak_in_dbfs": -0.100005131,
+        "dc_offset": 0.000175102897,
+        "max_abs_out": 0.327427709,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2225,35 +2279,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -7.293356278445746,
-        "rms_dbfs": -19.700206700551185,
-        "crest_db": 12.406850422105439,
-        "dc_offset": -5.265699280410395e-06,
+        "peak_dbfs": -7.327466348505239,
+        "rms_dbfs": -19.697821972232436,
+        "crest_db": 12.370355623727196,
+        "dc_offset": -5.187764034292113e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 725.5277330821401,
-        "sfm": 3.3135286224428836e-05,
-        "sub_mud_percent": 9.493305385648377,
-        "fizz_percent": 0.0023540367985952285,
-        "clank_band_percent": 16.872516297617732,
-        "post_cab_fizz_percent": 2.2958560578882445,
-        "presence_clank_ratio": 0.13607075657188142,
-        "roughness_vassilakis": 0.2807713655386475
+        "spectral_centroid_hz": 721.5451875985104,
+        "sfm": 3.295446045472909e-05,
+        "sub_mud_percent": 9.544073171602017,
+        "fizz_percent": 0.002334767108795011,
+        "clank_band_percent": 16.76622086025108,
+        "post_cab_fizz_percent": 2.279370067365669,
+        "presence_clank_ratio": 0.1359501396507033,
+        "roughness_vassilakis": 0.2807205684887131
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.07679250989625583,
-          "dc_offset": 0.00032897033861489664,
+          "ultra_hf_percent": 0.056509262188827514,
+          "dc_offset": 0.0003054764844667254,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.1001742920407263
+          "peak_dbfs": -0.10031255648394445
         },
         "amp_di": {
-          "ultra_hf_percent": 2.368158194348889,
-          "dc_offset": 0.0002278402474772173,
+          "ultra_hf_percent": 2.3502875048080494,
+          "dc_offset": 0.00023413137392396782,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -9.697465147137322
+          "peak_dbfs": -9.713595786887597
         }
       },
       "telemetry": {
@@ -2270,9 +2324,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100174292,
-        "dc_offset": 0.000227840245,
-        "max_abs_out": 0.327436236,
+        "peak_in_dbfs": -0.100312556,
+        "dc_offset": 0.000234131375,
+        "max_abs_out": 0.326828704,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2298,35 +2352,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -7.569882956484135,
-        "rms_dbfs": -20.2334655464537,
-        "crest_db": 12.663582589969565,
-        "dc_offset": 4.686457951386258e-06,
+        "peak_dbfs": -7.599193900391428,
+        "rms_dbfs": -20.237055527464292,
+        "crest_db": 12.637861627072866,
+        "dc_offset": 4.740842804036293e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 982.2067196889664,
-        "sfm": 4.93640652267076e-05,
-        "sub_mud_percent": 11.891660013500793,
-        "fizz_percent": 0.003871768279290685,
-        "clank_band_percent": 23.819854753796356,
-        "post_cab_fizz_percent": 3.55788527202652,
-        "presence_clank_ratio": 0.14936637140742734,
-        "roughness_vassilakis": 0.34243300797463566
+        "spectral_centroid_hz": 977.7893685679712,
+        "sfm": 4.891159480944046e-05,
+        "sub_mud_percent": 11.926568757403166,
+        "fizz_percent": 0.0038405934919897985,
+        "clank_band_percent": 23.711685725411005,
+        "post_cab_fizz_percent": 3.539574077428424,
+        "presence_clank_ratio": 0.149275514124885,
+        "roughness_vassilakis": 0.34237870601915055
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.010438033008570572,
-          "dc_offset": 2.850937995575157e-08,
+          "ultra_hf_percent": 0.007335726151552825,
+          "dc_offset": 3.09290021318113e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.6919238785710435
+          "peak_dbfs": -6.99132101658334
         },
         "amp_di": {
-          "ultra_hf_percent": 2.6505573072173565,
-          "dc_offset": -0.0003343306968259702,
+          "ultra_hf_percent": 2.623439917977015,
+          "dc_offset": -0.00033941361013014286,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.03276511643267
+          "peak_dbfs": -9.723689002738563
         }
       },
       "telemetry": {
@@ -2343,9 +2397,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -6.69192388,
-        "dc_offset": -0.000334330698,
-        "max_abs_out": 0.315037116,
+        "peak_in_dbfs": -6.99132102,
+        "dc_offset": -0.000339413611,
+        "max_abs_out": 0.326449146,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2444,35 +2498,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -3.9610720440635068,
-        "rms_dbfs": -18.423648530749507,
-        "crest_db": 14.462576486686,
-        "dc_offset": -5.897266482841928e-07,
+        "peak_dbfs": -4.0605978747530385,
+        "rms_dbfs": -18.47635376744786,
+        "crest_db": 14.415755892694822,
+        "dc_offset": -5.746140048401595e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2068.0271340270374,
-        "sfm": 6.336042135687314e-05,
-        "sub_mud_percent": 0.6249611927326837,
-        "fizz_percent": 0.0050340863024933985,
-        "clank_band_percent": 52.80783448927748,
-        "post_cab_fizz_percent": 5.801985050626849,
-        "presence_clank_ratio": 0.10986977797404152,
-        "roughness_vassilakis": 0.3539197359010923
+        "spectral_centroid_hz": 2057.3695530205123,
+        "sfm": 6.258054657790058e-05,
+        "sub_mud_percent": 0.6208297408692571,
+        "fizz_percent": 0.0049463096617808,
+        "clank_band_percent": 52.862236057969994,
+        "post_cab_fizz_percent": 5.740942592167019,
+        "presence_clank_ratio": 0.10860196276735937,
+        "roughness_vassilakis": 0.3539556285719389
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.003808603471934887,
-          "dc_offset": -1.3116668412880136e-07,
+          "ultra_hf_percent": 0.002818785339307757,
+          "dc_offset": -1.2701669706177847e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -5.10789905278494
+          "peak_dbfs": -5.406568015837049
         },
         "amp_di": {
-          "ultra_hf_percent": 3.872464608341017,
-          "dc_offset": 0.00013504577413632338,
+          "ultra_hf_percent": 3.8112943141678026,
+          "dc_offset": 0.0001369885082176619,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.415666844398589
+          "peak_dbfs": -2.0763067177279746
         }
       },
       "telemetry": {
@@ -2489,9 +2543,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -5.10789905,
-        "dc_offset": 0.000135045779,
-        "max_abs_out": 0.757210523,
+        "peak_in_dbfs": -5.40656802,
+        "dc_offset": 0.000136988505,
+        "max_abs_out": 0.787380538,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2517,35 +2571,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -2.8512242755693036,
-        "rms_dbfs": -16.959982035463423,
-        "crest_db": 14.108757759894118,
-        "dc_offset": -1.7384257746167432e-06,
+        "peak_dbfs": -2.8785342969040406,
+        "rms_dbfs": -16.995434086007755,
+        "crest_db": 14.116899789103714,
+        "dc_offset": -1.6814880773455754e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2191.7239102148105,
-        "sfm": 8.810217409408528e-05,
-        "sub_mud_percent": 0.8938351289079792,
-        "fizz_percent": 0.0076725485734031465,
-        "clank_band_percent": 50.67641770794455,
-        "post_cab_fizz_percent": 7.291220433639771,
-        "presence_clank_ratio": 0.14387797645169234,
-        "roughness_vassilakis": 0.3521563693001427
+        "spectral_centroid_hz": 2182.6005081723392,
+        "sfm": 8.7255467292766e-05,
+        "sub_mud_percent": 0.8884839800145846,
+        "fizz_percent": 0.007580211051660853,
+        "clank_band_percent": 50.78481168511132,
+        "post_cab_fizz_percent": 7.229805587183195,
+        "presence_clank_ratio": 0.1423615712510906,
+        "roughness_vassilakis": 0.3519337163045309
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.06410272605167772,
-          "dc_offset": 0.00012697600432302043,
+          "ultra_hf_percent": 0.05026906377922917,
+          "dc_offset": 0.0001302901416774039,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10000879658587648
+          "peak_dbfs": -0.10002084203473328
         },
         "amp_di": {
-          "ultra_hf_percent": 5.774413768277978,
-          "dc_offset": -0.00020615780399123215,
+          "ultra_hf_percent": 5.701088254048616,
+          "dc_offset": -0.0001809917802269134,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -1.5985986674450958
+          "peak_dbfs": -1.504404915002679
         }
       },
       "telemetry": {
@@ -2562,9 +2616,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100008797,
-        "dc_offset": -0.000206157808,
-        "max_abs_out": 0.831897951,
+        "peak_in_dbfs": -0.100020842,
+        "dc_offset": -0.000180991781,
+        "max_abs_out": 0.840968534,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2590,35 +2644,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -3.603477169227837,
-        "rms_dbfs": -19.25001067729985,
-        "crest_db": 15.646533508072014,
-        "dc_offset": -1.9977353809025936e-06,
+        "peak_dbfs": -3.5337895197031304,
+        "rms_dbfs": -19.29244445972785,
+        "crest_db": 15.75865494002472,
+        "dc_offset": -1.9401308476435566e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2100.797235552771,
-        "sfm": 8.846042607498343e-05,
-        "sub_mud_percent": 1.8947965620522156,
-        "fizz_percent": 0.007372326523771613,
-        "clank_band_percent": 48.58975613300462,
-        "post_cab_fizz_percent": 6.7322672345889805,
-        "presence_clank_ratio": 0.13855322130369951,
-        "roughness_vassilakis": 0.3577170424710575
+        "spectral_centroid_hz": 2087.026856674746,
+        "sfm": 8.841355445988707e-05,
+        "sub_mud_percent": 1.8949282883949738,
+        "fizz_percent": 0.007338502701543299,
+        "clank_band_percent": 48.62105111071413,
+        "post_cab_fizz_percent": 6.651662987231739,
+        "presence_clank_ratio": 0.13680623588505636,
+        "roughness_vassilakis": 0.35876281402445676
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.04750494975965746,
-          "dc_offset": 0.0003975554560260799,
+          "ultra_hf_percent": 0.03757862600941818,
+          "dc_offset": 0.0003613968104705771,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10010935041038738
+          "peak_dbfs": -0.10020362067809928
         },
         "amp_di": {
-          "ultra_hf_percent": 5.673660999052308,
-          "dc_offset": -0.000730297472433826,
+          "ultra_hf_percent": 5.662801193976304,
+          "dc_offset": -0.0007031367928124342,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.2464568510941403
+          "peak_dbfs": -2.198511854727591
         }
       },
       "telemetry": {
@@ -2635,9 +2689,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.10010935,
-        "dc_offset": -0.000730297471,
-        "max_abs_out": 0.77210639,
+        "peak_in_dbfs": -0.100203621,
+        "dc_offset": -0.000703136792,
+        "max_abs_out": 0.776380101,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2663,35 +2717,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -4.106885466299296,
-        "rms_dbfs": -18.759010493275188,
-        "crest_db": 14.652125026975892,
-        "dc_offset": -5.154681345901243e-07,
+        "peak_dbfs": -4.130638659964159,
+        "rms_dbfs": -18.808201997942753,
+        "crest_db": 14.677563337978594,
+        "dc_offset": -5.073653912636551e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1950.3545365159289,
-        "sfm": 6.002813881893842e-05,
-        "sub_mud_percent": 0.5632523854555207,
-        "fizz_percent": 0.004606798514573728,
-        "clank_band_percent": 50.69521755987163,
-        "post_cab_fizz_percent": 5.570756221038325,
-        "presence_clank_ratio": 0.10988721400513171,
-        "roughness_vassilakis": 0.3575062694404632
+        "spectral_centroid_hz": 1939.7053154919156,
+        "sfm": 5.931764558005303e-05,
+        "sub_mud_percent": 0.5621298929098923,
+        "fizz_percent": 0.004529194975800757,
+        "clank_band_percent": 50.68829272143175,
+        "post_cab_fizz_percent": 5.510095043384673,
+        "presence_clank_ratio": 0.10870547709441641,
+        "roughness_vassilakis": 0.35762271071110247
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.010438033008570572,
-          "dc_offset": 2.850937995575157e-08,
+          "ultra_hf_percent": 0.007335726151552825,
+          "dc_offset": 3.09290021318113e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.6919238785710435
+          "peak_dbfs": -6.99132101658334
         },
         "amp_di": {
-          "ultra_hf_percent": 3.590982926419727,
-          "dc_offset": 0.00012025124202368588,
+          "ultra_hf_percent": 3.532583410023508,
+          "dc_offset": 0.00012129281967328612,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.350795022562607
+          "peak_dbfs": -2.4025814328682986
         }
       },
       "telemetry": {
@@ -2708,9 +2762,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -6.69192388,
-        "dc_offset": 0.00012025124,
-        "max_abs_out": 0.762887035,
+        "peak_in_dbfs": -6.99132102,
+        "dc_offset": 0.000121292821,
+        "max_abs_out": 0.758352133,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2806,35 +2860,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.253237395311881,
-        "rms_dbfs": -22.027284308658686,
-        "crest_db": 11.774046913346805,
-        "dc_offset": 6.844436992964151e-07,
+        "peak_dbfs": -10.205689284246095,
+        "rms_dbfs": -22.038901507934394,
+        "crest_db": 11.8332122236883,
+        "dc_offset": 6.327606746826105e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2069.389278554732,
-        "sfm": 8.080756958975782e-05,
-        "sub_mud_percent": 0.6706487574715346,
-        "fizz_percent": 0.007593452938347462,
-        "clank_band_percent": 57.142343653967785,
-        "post_cab_fizz_percent": 7.216545254322364,
-        "presence_clank_ratio": 0.12629067680568032,
-        "roughness_vassilakis": 0.4169342450129609
+        "spectral_centroid_hz": 2063.4278093261573,
+        "sfm": 8.068668720153359e-05,
+        "sub_mud_percent": 0.674273355496395,
+        "fizz_percent": 0.007568500001445616,
+        "clank_band_percent": 57.10384136113935,
+        "post_cab_fizz_percent": 7.217918745585224,
+        "presence_clank_ratio": 0.12639988087556583,
+        "roughness_vassilakis": 0.4169029356859536
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0012344082918477914,
-          "dc_offset": 8.260854072132921e-07,
+          "ultra_hf_percent": 0.0009125665726757556,
+          "dc_offset": 4.824121174027551e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.5198374169457836
+          "peak_dbfs": -0.6271133311441801
         },
         "amp_di": {
-          "ultra_hf_percent": 4.997434877185395,
-          "dc_offset": -0.00011585458719142617,
+          "ultra_hf_percent": 4.976760968161493,
+          "dc_offset": -0.00011227622136252206,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.837949077773455
+          "peak_dbfs": -11.814459664459262
         }
       },
       "telemetry": {
@@ -2848,9 +2902,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -1.51983742,
-        "dc_offset": -0.000115854588,
-        "max_abs_out": 0.255919022,
+        "peak_in_dbfs": -1.62711333,
+        "dc_offset": -0.000112276226,
+        "max_abs_out": 0.256612032,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2876,35 +2930,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.33698723431931,
-        "rms_dbfs": -21.847247128839385,
-        "crest_db": 11.510259894520075,
-        "dc_offset": 1.2002212377751027e-07,
+        "peak_dbfs": -10.355253915276016,
+        "rms_dbfs": -21.862705683626615,
+        "crest_db": 11.507451768350599,
+        "dc_offset": 5.962797955203306e-08,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2125.944767428522,
-        "sfm": 8.114350107540864e-05,
-        "sub_mud_percent": 0.7326780818487911,
-        "fizz_percent": 0.007632082930867056,
-        "clank_band_percent": 56.23475692920318,
-        "post_cab_fizz_percent": 7.147149108958091,
-        "presence_clank_ratio": 0.12709486977877407,
-        "roughness_vassilakis": 0.40793370561646114
+        "spectral_centroid_hz": 2120.4873096567276,
+        "sfm": 8.110347450360126e-05,
+        "sub_mud_percent": 0.7345265048573248,
+        "fizz_percent": 0.0076199899203544825,
+        "clank_band_percent": 56.23818650488007,
+        "post_cab_fizz_percent": 7.145406634472261,
+        "presence_clank_ratio": 0.12705613531567592,
+        "roughness_vassilakis": 0.4087320400726096
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0740321352648618,
-          "dc_offset": 0.0011557553678343776,
+          "ultra_hf_percent": 0.06521778870773144,
+          "dc_offset": 0.0011651489279063153,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 5.106893484842071,
-          "dc_offset": -0.000286459297212012,
+          "ultra_hf_percent": 5.097250236067294,
+          "dc_offset": -0.0002769380116260244,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.739741391797498
+          "peak_dbfs": -11.664812589090152
         }
       },
       "telemetry": {
@@ -2919,8 +2973,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.000286459299,
-        "max_abs_out": 0.258828991,
+        "dc_offset": -0.000276938012,
+        "max_abs_out": 0.261071434,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -2946,35 +3000,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.083598105832765,
-        "rms_dbfs": -21.951192301136114,
-        "crest_db": 11.867594195303349,
-        "dc_offset": 7.853053119375415e-08,
+        "peak_dbfs": -10.205643077867323,
+        "rms_dbfs": -21.96811461808617,
+        "crest_db": 11.762471540218845,
+        "dc_offset": 1.8503004587957763e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2149.7560356146264,
-        "sfm": 7.890617967332962e-05,
-        "sub_mud_percent": 1.3653577265004295,
-        "fizz_percent": 0.007451973174430781,
-        "clank_band_percent": 58.72649621839074,
-        "post_cab_fizz_percent": 7.737559103021359,
-        "presence_clank_ratio": 0.13175584448707958,
-        "roughness_vassilakis": 0.42732791600812264
+        "spectral_centroid_hz": 2144.834966654426,
+        "sfm": 7.878722679080427e-05,
+        "sub_mud_percent": 1.3729123274348554,
+        "fizz_percent": 0.007445028090515029,
+        "clank_band_percent": 58.800991694068664,
+        "post_cab_fizz_percent": 7.730613788454504,
+        "presence_clank_ratio": 0.13147080628632157,
+        "roughness_vassilakis": 0.427130148534891
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.11229714157053154,
-          "dc_offset": 0.0052884447483602225,
+          "ultra_hf_percent": 0.09967765551135911,
+          "dc_offset": 0.005168136063353615,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 4.656736253285933,
-          "dc_offset": -0.0002962713273969108,
+          "ultra_hf_percent": 4.646292255062384,
+          "dc_offset": -0.00028618852080487394,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.068432889796247
+          "peak_dbfs": -11.108965212191908
         }
       },
       "telemetry": {
@@ -2989,8 +3043,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.000296271328,
-        "max_abs_out": 0.279626532,
+        "dc_offset": -0.00028618852,
+        "max_abs_out": 0.27832469,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3016,35 +3070,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -9.091034125209752,
-        "rms_dbfs": -21.807683634120355,
-        "crest_db": 12.716649508910603,
-        "dc_offset": 1.0490533471594316e-06,
+        "peak_dbfs": -9.202234934555506,
+        "rms_dbfs": -21.819963441027088,
+        "crest_db": 12.617728506471583,
+        "dc_offset": 1.095263560191361e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2070.046905044924,
-        "sfm": 7.609227207731497e-05,
-        "sub_mud_percent": 0.7256491142707677,
-        "fizz_percent": 0.0071494176891423915,
-        "clank_band_percent": 55.71837290784385,
-        "post_cab_fizz_percent": 6.779880604019589,
-        "presence_clank_ratio": 0.1216812381659684,
-        "roughness_vassilakis": 0.3899228280286446
+        "spectral_centroid_hz": 2063.40060421611,
+        "sfm": 7.593294169037877e-05,
+        "sub_mud_percent": 0.7282112870933201,
+        "fizz_percent": 0.007127118335335118,
+        "clank_band_percent": 55.6868703906409,
+        "post_cab_fizz_percent": 6.774481492887288,
+        "presence_clank_ratio": 0.12165311940435158,
+        "roughness_vassilakis": 0.38935763051205785
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.010438033008570572,
-          "dc_offset": 2.850937995575157e-08,
+          "ultra_hf_percent": 0.007335726151552825,
+          "dc_offset": 3.09290021318113e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.6919238785710435
+          "peak_dbfs": -6.99132101658334
         },
         "amp_di": {
-          "ultra_hf_percent": 4.910966380295921,
-          "dc_offset": -1.2476037788606634e-05,
+          "ultra_hf_percent": 4.890643334037962,
+          "dc_offset": -8.702916914349667e-06,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -12.068607597682634
+          "peak_dbfs": -11.944004396289472
         }
       },
       "telemetry": {
@@ -3058,9 +3112,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -7.69192388,
-        "dc_offset": -1.24760386e-05,
-        "max_abs_out": 0.249212388,
+        "peak_in_dbfs": -7.99132102,
+        "dc_offset": -8.70291661e-06,
+        "max_abs_out": 0.252813229,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3159,35 +3213,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -9.191403900645017,
-        "rms_dbfs": -21.230635293720113,
-        "crest_db": 12.039231393075095,
-        "dc_offset": 1.549282241473725e-06,
+        "peak_dbfs": -9.193842022310522,
+        "rms_dbfs": -21.22808771619498,
+        "crest_db": 12.03424569388446,
+        "dc_offset": 1.5969233123378763e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 843.6270448527383,
-        "sfm": 4.935759988413947e-05,
-        "sub_mud_percent": 8.891704110560127,
-        "fizz_percent": 0.0038398550018489347,
-        "clank_band_percent": 17.909693096430022,
-        "post_cab_fizz_percent": 3.269731117065275,
-        "presence_clank_ratio": 0.18256767994070416,
-        "roughness_vassilakis": 0.41558415686524247
+        "spectral_centroid_hz": 841.8114823717605,
+        "sfm": 4.9129953647429894e-05,
+        "sub_mud_percent": 8.896675009037585,
+        "fizz_percent": 0.0038175665494639337,
+        "clank_band_percent": 17.858810307874847,
+        "post_cab_fizz_percent": 3.2579347373916003,
+        "presence_clank_ratio": 0.1824273107349717,
+        "roughness_vassilakis": 0.4153402656693193
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.000303551752762364,
-          "dc_offset": -1.20271357261712e-07,
+          "ultra_hf_percent": 0.00020724705151821862,
+          "dc_offset": -1.103102382018865e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -4.923201015787412
+          "peak_dbfs": -5.115871726345157
         },
         "amp_di": {
-          "ultra_hf_percent": 3.552746607039542,
-          "dc_offset": 0.00040373813190737245,
+          "ultra_hf_percent": 3.536660876432936,
+          "dc_offset": 0.0004052654822227325,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.228890746327785
+          "peak_dbfs": -10.963152004799603
         }
       },
       "telemetry": {
@@ -3204,9 +3258,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -4.92320102,
-        "dc_offset": 0.000403738131,
-        "max_abs_out": 0.308003353,
+        "peak_in_dbfs": -5.11587173,
+        "dc_offset": 0.000405265482,
+        "max_abs_out": 0.283036478,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3232,35 +3286,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -9.189659893928264,
-        "rms_dbfs": -21.47692391229186,
-        "crest_db": 12.287264018363595,
-        "dc_offset": 1.5664964005689474e-06,
+        "peak_dbfs": -9.170984207388575,
+        "rms_dbfs": -21.476152459825894,
+        "crest_db": 12.30516825243732,
+        "dc_offset": 1.6845088705291706e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 858.7768660872827,
-        "sfm": 5.482708875950055e-05,
-        "sub_mud_percent": 9.703445618968201,
-        "fizz_percent": 0.004261903051491459,
-        "clank_band_percent": 17.975446010940434,
-        "post_cab_fizz_percent": 3.4041547621900814,
-        "presence_clank_ratio": 0.18937804158618393,
-        "roughness_vassilakis": 0.420934417524738
+        "spectral_centroid_hz": 857.5635160897858,
+        "sfm": 5.463179419557409e-05,
+        "sub_mud_percent": 9.708426615817062,
+        "fizz_percent": 0.004248746676542171,
+        "clank_band_percent": 17.9360646525287,
+        "post_cab_fizz_percent": 3.3991248516602033,
+        "presence_clank_ratio": 0.1895134143141584,
+        "roughness_vassilakis": 0.4217037318759663
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0003550707053855133,
-          "dc_offset": 8.561408768316631e-06,
+          "ultra_hf_percent": 0.00027638328274587505,
+          "dc_offset": 1.3600796610109634e-05,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10075355096577363
+          "peak_dbfs": -0.10119823434354339
         },
         "amp_di": {
-          "ultra_hf_percent": 3.953873507840756,
-          "dc_offset": 0.00011868037449101926,
+          "ultra_hf_percent": 3.942972873860212,
+          "dc_offset": 0.00012386232488642953,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.707954301992507
+          "peak_dbfs": -10.537875297745675
         }
       },
       "telemetry": {
@@ -3277,9 +3331,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100753551,
-        "dc_offset": 0.000118680372,
-        "max_abs_out": 0.291475663,
+        "peak_in_dbfs": -0.101198234,
+        "dc_offset": 0.000123862325,
+        "max_abs_out": 0.297239308,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3305,35 +3359,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -8.343891949380824,
-        "rms_dbfs": -20.20356085934217,
-        "crest_db": 11.859668909961345,
-        "dc_offset": 4.185557711750242e-06,
+        "peak_dbfs": -8.385147248814343,
+        "rms_dbfs": -20.20336907839721,
+        "crest_db": 11.818221829582866,
+        "dc_offset": 4.098006128308553e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 592.3462546307865,
-        "sfm": 3.2612298514583494e-05,
-        "sub_mud_percent": 15.549711019831625,
-        "fizz_percent": 0.002298204941083817,
-        "clank_band_percent": 11.744512138585819,
-        "post_cab_fizz_percent": 2.0490905455658455,
-        "presence_clank_ratio": 0.17447217231218093,
-        "roughness_vassilakis": 0.36908829185257325
+        "spectral_centroid_hz": 591.4442780536132,
+        "sfm": 3.2567185199173314e-05,
+        "sub_mud_percent": 15.598747815523595,
+        "fizz_percent": 0.002292375303122409,
+        "clank_band_percent": 11.720424806994194,
+        "post_cab_fizz_percent": 2.0439855148765185,
+        "presence_clank_ratio": 0.17439517325829051,
+        "roughness_vassilakis": 0.370140643749627
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.006224884169048726,
-          "dc_offset": 7.567444527466284e-05,
+          "ultra_hf_percent": 0.004612488665033666,
+          "dc_offset": 6.860470918459589e-05,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10031150901776753
+          "peak_dbfs": -0.10041154260766237
         },
         "amp_di": {
-          "ultra_hf_percent": 2.444364545614789,
-          "dc_offset": 0.000653822794585013,
+          "ultra_hf_percent": 2.4374259049235745,
+          "dc_offset": 0.0006560302501506893,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -9.981545006231695
+          "peak_dbfs": -10.243829035550228
         }
       },
       "telemetry": {
@@ -3350,9 +3404,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100311509,
-        "dc_offset": 0.000653822794,
-        "max_abs_out": 0.316900377,
+        "peak_in_dbfs": -0.100411543,
+        "dc_offset": 0.00065603025,
+        "max_abs_out": 0.307474102,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3378,35 +3432,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -8.901255488513346,
-        "rms_dbfs": -20.955174721544843,
-        "crest_db": 12.053919233031497,
-        "dc_offset": 1.9170046162019287e-06,
+        "peak_dbfs": -8.906155937383623,
+        "rms_dbfs": -20.952432632177015,
+        "crest_db": 12.046276694793391,
+        "dc_offset": 1.9630728010879955e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 780.3804652402094,
-        "sfm": 4.5233185648140875e-05,
-        "sub_mud_percent": 10.207034765036523,
-        "fizz_percent": 0.00350202252510598,
-        "clank_band_percent": 16.166457050055953,
-        "post_cab_fizz_percent": 3.0234025353565497,
-        "presence_clank_ratio": 0.18701701467397802,
-        "roughness_vassilakis": 0.41310956820010863
+        "spectral_centroid_hz": 779.2240611514578,
+        "sfm": 4.507689711217376e-05,
+        "sub_mud_percent": 10.201823833368385,
+        "fizz_percent": 0.00348516548039017,
+        "clank_band_percent": 16.133355559966116,
+        "post_cab_fizz_percent": 3.015176412442683,
+        "presence_clank_ratio": 0.18689084246829898,
+        "roughness_vassilakis": 0.4135246087092698
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00028892242825220344,
-          "dc_offset": -2.401892940179258e-07,
+          "ultra_hf_percent": 0.00019701338027130837,
+          "dc_offset": -2.193289596580783e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -7.1845389744235035
+          "peak_dbfs": -7.329630278789894
         },
         "amp_di": {
-          "ultra_hf_percent": 3.142402074764811,
-          "dc_offset": 0.00037768909982010185,
+          "ultra_hf_percent": 3.12914351475295,
+          "dc_offset": 0.0003784780164679444,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.749756378637532
+          "peak_dbfs": -10.777268404958447
         }
       },
       "telemetry": {
@@ -3423,9 +3477,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -7.18453897,
-        "dc_offset": 0.0003776891,
-        "max_abs_out": 0.29007626,
+        "peak_in_dbfs": -7.32963028,
+        "dc_offset": 0.000378478017,
+        "max_abs_out": 0.289158924,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3524,35 +3578,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -4.1742274395263586,
-        "rms_dbfs": -19.244935672983242,
-        "crest_db": 15.070708233456884,
-        "dc_offset": -1.7136084537870713e-06,
+        "peak_dbfs": -4.076061936372111,
+        "rms_dbfs": -19.26880049539228,
+        "crest_db": 15.192738559020171,
+        "dc_offset": -1.71134803060302e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1322.3051457265128,
-        "sfm": 4.258906405537466e-05,
-        "sub_mud_percent": 1.258882283538289,
-        "fizz_percent": 0.0031697957696618256,
-        "clank_band_percent": 34.59742250184433,
-        "post_cab_fizz_percent": 4.467744687006547,
-        "presence_clank_ratio": 0.129135188806865,
-        "roughness_vassilakis": 0.439790207266103
+        "spectral_centroid_hz": 1315.1013680515953,
+        "sfm": 4.169604331882857e-05,
+        "sub_mud_percent": 1.250702837198908,
+        "fizz_percent": 0.0030992272097149225,
+        "clank_band_percent": 34.46988735621358,
+        "post_cab_fizz_percent": 4.410517262860733,
+        "presence_clank_ratio": 0.1279527611239985,
+        "roughness_vassilakis": 0.4405900881737112
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00011236754110285224,
-          "dc_offset": -6.213442251428732e-07,
+          "ultra_hf_percent": 7.968419030512201e-05,
+          "dc_offset": -6.242135966236521e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.135430432199746
+          "peak_dbfs": -6.326055219621269
         },
         "amp_di": {
-          "ultra_hf_percent": 2.464417008007314,
-          "dc_offset": 0.00011662738258337399,
+          "ultra_hf_percent": 2.407919607366021,
+          "dc_offset": 0.00012030427711619367,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.5537353841551873
+          "peak_dbfs": -2.7115857129796423
         }
       },
       "telemetry": {
@@ -3569,9 +3623,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -6.13543043,
-        "dc_offset": 0.00011662738,
-        "max_abs_out": 0.745269273,
+        "peak_in_dbfs": -6.32605522,
+        "dc_offset": 0.000120304274,
+        "max_abs_out": 0.731847698,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3597,35 +3651,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -4.051068394108764,
-        "rms_dbfs": -18.66144843268644,
-        "crest_db": 14.610380038577677,
-        "dc_offset": -2.876199829756221e-06,
+        "peak_dbfs": -4.064036284301123,
+        "rms_dbfs": -18.67054694124533,
+        "crest_db": 14.606510656944208,
+        "dc_offset": -2.8351316034206384e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1532.3725364176241,
-        "sfm": 7.398728773507e-05,
-        "sub_mud_percent": 1.7217623083024245,
-        "fizz_percent": 0.005964368596582381,
-        "clank_band_percent": 36.68444569984223,
-        "post_cab_fizz_percent": 6.558400656349791,
-        "presence_clank_ratio": 0.1787787857014832,
-        "roughness_vassilakis": 0.4283280880298875
+        "spectral_centroid_hz": 1528.195496450829,
+        "sfm": 7.346927622419965e-05,
+        "sub_mud_percent": 1.7058187311878126,
+        "fizz_percent": 0.005906500996727561,
+        "clank_band_percent": 36.627079896526595,
+        "post_cab_fizz_percent": 6.517826197514337,
+        "presence_clank_ratio": 0.17795101918928657,
+        "roughness_vassilakis": 0.4295578361222525
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0001793862808662948,
-          "dc_offset": 2.3306883814723515e-05,
+          "ultra_hf_percent": 0.00013556348107297616,
+          "dc_offset": 2.490523837310932e-05,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10174508469126142
+          "peak_dbfs": -0.10294052306039575
         },
         "amp_di": {
-          "ultra_hf_percent": 4.43092760313274,
-          "dc_offset": -0.0005102466021437913,
+          "ultra_hf_percent": 4.393032151966346,
+          "dc_offset": -0.000477270867758659,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.419982184126586
+          "peak_dbfs": -2.0532681680070417
         }
       },
       "telemetry": {
@@ -3642,9 +3696,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.101745085,
-        "dc_offset": -0.000510246605,
-        "max_abs_out": 0.756834432,
+        "peak_in_dbfs": -0.102940523,
+        "dc_offset": -0.000477270866,
+        "max_abs_out": 0.789471769,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3670,35 +3724,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -4.394877979027533,
-        "rms_dbfs": -19.442026056350382,
-        "crest_db": 15.047148077322849,
-        "dc_offset": -4.644811828972329e-06,
+        "peak_dbfs": -4.353395483166015,
+        "rms_dbfs": -19.451619732614567,
+        "crest_db": 15.098224249448553,
+        "dc_offset": -4.5726015224043315e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1441.6954503807958,
-        "sfm": 8.126111926265325e-05,
-        "sub_mud_percent": 2.6665795525761213,
-        "fizz_percent": 0.0063956116717953735,
-        "clank_band_percent": 36.78433365252789,
-        "post_cab_fizz_percent": 5.754473963065579,
-        "presence_clank_ratio": 0.15643817331104815,
-        "roughness_vassilakis": 0.4310695057294004
+        "spectral_centroid_hz": 1436.9859789339866,
+        "sfm": 8.108950517162668e-05,
+        "sub_mud_percent": 2.658171106291438,
+        "fizz_percent": 0.006362565683389295,
+        "clank_band_percent": 36.67671806995181,
+        "post_cab_fizz_percent": 5.732077684318336,
+        "presence_clank_ratio": 0.15628654868698472,
+        "roughness_vassilakis": 0.43161556318686156
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0026556404437316234,
-          "dc_offset": 0.00014047970552466866,
+          "ultra_hf_percent": 0.002002443916152503,
+          "dc_offset": 0.00012507022210385025,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10157641644853549
+          "peak_dbfs": -0.1022065819344481
         },
         "amp_di": {
-          "ultra_hf_percent": 4.9870868836718065,
-          "dc_offset": -0.0013315693917890041,
+          "ultra_hf_percent": 4.975474739123141,
+          "dc_offset": -0.0012993388761379262,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -1.9918693048978326
+          "peak_dbfs": -2.1894449315879343
         }
       },
       "telemetry": {
@@ -3715,9 +3769,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.101576416,
-        "dc_offset": -0.00133156939,
-        "max_abs_out": 0.795072166,
+        "peak_in_dbfs": -0.102206582,
+        "dc_offset": -0.00129933888,
+        "max_abs_out": 0.777190975,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3743,35 +3797,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -4.256872526396541,
-        "rms_dbfs": -19.260769002219128,
-        "crest_db": 15.003896475822586,
-        "dc_offset": -4.7276916872010153e-07,
+        "peak_dbfs": -4.200841775212762,
+        "rms_dbfs": -19.2801004558685,
+        "crest_db": 15.079258680655737,
+        "dc_offset": -4.862784804146606e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1271.4107415717663,
-        "sfm": 4.106607388404961e-05,
-        "sub_mud_percent": 1.2125242747956697,
-        "fizz_percent": 0.00305022566485186,
-        "clank_band_percent": 32.66801540685123,
-        "post_cab_fizz_percent": 4.287639926033564,
-        "presence_clank_ratio": 0.13124886445150713,
-        "roughness_vassilakis": 0.4417488594314423
+        "spectral_centroid_hz": 1265.0456322403174,
+        "sfm": 4.035919499953611e-05,
+        "sub_mud_percent": 1.208375192888103,
+        "fizz_percent": 0.0029954747391976923,
+        "clank_band_percent": 32.546321304832524,
+        "post_cab_fizz_percent": 4.239648576244397,
+        "presence_clank_ratio": 0.13026506241781888,
+        "roughness_vassilakis": 0.4426115898472016
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00028892242825220344,
-          "dc_offset": -2.401892940179258e-07,
+          "ultra_hf_percent": 0.00019701338027130837,
+          "dc_offset": -2.193289596580783e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -7.1845389744235035
+          "peak_dbfs": -7.329630278789894
         },
         "amp_di": {
-          "ultra_hf_percent": 2.3885968484799154,
-          "dc_offset": 9.449411415275145e-05,
+          "ultra_hf_percent": 2.3424854178515284,
+          "dc_offset": 9.715436627265058e-05,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.5796798842394315
+          "peak_dbfs": -2.6826476800009718
         }
       },
       "telemetry": {
@@ -3788,9 +3842,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -7.18453897,
-        "dc_offset": 9.44941148e-05,
-        "max_abs_out": 0.743046546,
+        "peak_in_dbfs": -7.32963028,
+        "dc_offset": 9.71543659e-05,
+        "max_abs_out": 0.734290006,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3886,35 +3940,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.495637773755071,
-        "rms_dbfs": -23.23020053855123,
-        "crest_db": 12.73456276479616,
-        "dc_offset": 8.012905221962688e-07,
+        "peak_dbfs": -10.557341067109816,
+        "rms_dbfs": -23.231884364209115,
+        "crest_db": 12.6745432970993,
+        "dc_offset": 8.841855779625846e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1642.915523596831,
-        "sfm": 7.234968965870813e-05,
-        "sub_mud_percent": 1.341933680824544,
-        "fizz_percent": 0.006618347456067318,
-        "clank_band_percent": 42.76073271561547,
-        "post_cab_fizz_percent": 7.150590731975058,
-        "presence_clank_ratio": 0.16722329758778404,
-        "roughness_vassilakis": 0.45232095116189125
+        "spectral_centroid_hz": 1639.6698493550628,
+        "sfm": 7.213528802189045e-05,
+        "sub_mud_percent": 1.343864807294316,
+        "fizz_percent": 0.0065979255233067375,
+        "clank_band_percent": 42.64116971549284,
+        "post_cab_fizz_percent": 7.134062948977214,
+        "presence_clank_ratio": 0.16730457903890922,
+        "roughness_vassilakis": 0.45280235165142635
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 3.7298006629665364e-05,
-          "dc_offset": -4.050989515969524e-07,
+          "ultra_hf_percent": 2.6407292926777486e-05,
+          "dc_offset": -5.539974122760682e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.6242762996182232
+          "peak_dbfs": -0.7450901773805113
         },
         "amp_di": {
-          "ultra_hf_percent": 4.267977254401602,
-          "dc_offset": -0.00024400562590478454,
+          "ultra_hf_percent": 4.257125112439863,
+          "dc_offset": -0.0002418053579775273,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.873186954825371
+          "peak_dbfs": -11.666390253634354
         }
       },
       "telemetry": {
@@ -3928,9 +3982,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -1.6242763,
-        "dc_offset": -0.000244005625,
-        "max_abs_out": 0.254882859,
+        "peak_in_dbfs": -1.74509018,
+        "dc_offset": -0.00024180536,
+        "max_abs_out": 0.261024032,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -3956,35 +4010,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.515662225505105,
-        "rms_dbfs": -23.082934503391968,
-        "crest_db": 12.567272277886863,
-        "dc_offset": 4.2049015897003014e-07,
+        "peak_dbfs": -10.572881285405089,
+        "rms_dbfs": -23.09358044575971,
+        "crest_db": 12.52069916035462,
+        "dc_offset": 5.513642266766043e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1662.930496134315,
-        "sfm": 6.937200109002369e-05,
-        "sub_mud_percent": 1.6650926805173156,
-        "fizz_percent": 0.006252951518209528,
-        "clank_band_percent": 42.369693583830674,
-        "post_cab_fizz_percent": 7.088997912298746,
-        "presence_clank_ratio": 0.16731293792042157,
-        "roughness_vassilakis": 0.45454844609707246
+        "spectral_centroid_hz": 1661.9434302657137,
+        "sfm": 6.943696770357937e-05,
+        "sub_mud_percent": 1.6589864716626526,
+        "fizz_percent": 0.006260266532043855,
+        "clank_band_percent": 42.333531971507895,
+        "post_cab_fizz_percent": 7.082366463378431,
+        "presence_clank_ratio": 0.16729921018981211,
+        "roughness_vassilakis": 0.4557578284983628
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0014770032311060154,
-          "dc_offset": 0.00020736985280267093,
+          "ultra_hf_percent": 0.0012982966781824702,
+          "dc_offset": 0.0002599841424049887,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 3.999136604398987,
-          "dc_offset": -0.0005705516920558522,
+          "ultra_hf_percent": 4.003814449864696,
+          "dc_offset": -0.0005478107050725074,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.246480969212058
+          "peak_dbfs": -11.572456660025612
         }
       },
       "telemetry": {
@@ -3999,8 +4053,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.000570551693,
-        "max_abs_out": 0.27395292,
+        "dc_offset": -0.000547810704,
+        "max_abs_out": 0.263862185,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4026,35 +4080,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -9.772358184756694,
-        "rms_dbfs": -22.876534352311474,
-        "crest_db": 13.10417616755478,
-        "dc_offset": 7.054805722220462e-07,
+        "peak_dbfs": -9.78616219232961,
+        "rms_dbfs": -22.885231114029366,
+        "crest_db": 13.099068921699757,
+        "dc_offset": 8.564137431717522e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1760.981327623749,
-        "sfm": 7.063388006050902e-05,
-        "sub_mud_percent": 2.8534516638613847,
-        "fizz_percent": 0.006496767884531332,
-        "clank_band_percent": 47.620609298696145,
-        "post_cab_fizz_percent": 7.899797752579382,
-        "presence_clank_ratio": 0.16589031238614746,
-        "roughness_vassilakis": 0.4417025298030613
+        "spectral_centroid_hz": 1759.65109982949,
+        "sfm": 7.06078982671606e-05,
+        "sub_mud_percent": 2.847196507507934,
+        "fizz_percent": 0.006493208214082021,
+        "clank_band_percent": 47.56028241735942,
+        "post_cab_fizz_percent": 7.8896966062743195,
+        "presence_clank_ratio": 0.16588834643661818,
+        "roughness_vassilakis": 0.4423721463992383
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.013762665967281523,
-          "dc_offset": 0.007152072981537484,
+          "ultra_hf_percent": 0.01262777536237849,
+          "dc_offset": 0.007000347362819166,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 3.852742926146089,
-          "dc_offset": -0.0003374808189390079,
+          "ultra_hf_percent": 3.8525559982786644,
+          "dc_offset": -0.0003292382691595127,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.62623943390186
+          "peak_dbfs": -10.751154858420138
         }
       },
       "telemetry": {
@@ -4069,8 +4123,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.000337480819,
-        "max_abs_out": 0.294230731,
+        "dc_offset": -0.00032923827,
+        "max_abs_out": 0.290029568,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4096,35 +4150,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.98037204062663,
-        "rms_dbfs": -23.194378220144817,
-        "crest_db": 12.214006179518186,
-        "dc_offset": -1.4458653581969663e-07,
+        "peak_dbfs": -10.837296808161149,
+        "rms_dbfs": -23.196678550311862,
+        "crest_db": 12.359381742150713,
+        "dc_offset": -1.7577206313544222e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1620.78562988319,
-        "sfm": 6.90572817575007e-05,
-        "sub_mud_percent": 1.4771677215622634,
-        "fizz_percent": 0.006263866195982996,
-        "clank_band_percent": 41.246382880573066,
-        "post_cab_fizz_percent": 6.900464568144884,
-        "presence_clank_ratio": 0.16729865957276424,
-        "roughness_vassilakis": 0.4533350709313875
+        "spectral_centroid_hz": 1617.6541356443759,
+        "sfm": 6.892611832090526e-05,
+        "sub_mud_percent": 1.4834457780380754,
+        "fizz_percent": 0.0062473838379653,
+        "clank_band_percent": 41.13701459997546,
+        "post_cab_fizz_percent": 6.887760427571283,
+        "presence_clank_ratio": 0.16743462048836652,
+        "roughness_vassilakis": 0.453912253578055
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00028892242825220344,
-          "dc_offset": -2.401892940179258e-07,
+          "ultra_hf_percent": 0.00019701338027130837,
+          "dc_offset": -2.193289596580783e-07,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -7.1845389744235035
+          "peak_dbfs": -7.329630278789894
         },
         "amp_di": {
-          "ultra_hf_percent": 4.1273445739213255,
-          "dc_offset": -0.00022100425313053762,
+          "ultra_hf_percent": 4.118694981512497,
+          "dc_offset": -0.00021738810070140715,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.95492006108575
+          "peak_dbfs": -12.064415332619872
         }
       },
       "telemetry": {
@@ -4138,9 +4192,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -8.18453897,
-        "dc_offset": -0.000221004252,
-        "max_abs_out": 0.252495716,
+        "peak_in_dbfs": -8.32963028,
+        "dc_offset": -0.000217388101,
+        "max_abs_out": 0.249332698,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4239,35 +4293,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -11.707162572247963,
-        "rms_dbfs": -24.84863102209995,
-        "crest_db": 13.141468449851988,
-        "dc_offset": 3.940384076967835e-07,
+        "peak_dbfs": -11.733110901006608,
+        "rms_dbfs": -24.855899647511865,
+        "crest_db": 13.122788746505258,
+        "dc_offset": 3.9914273366214135e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1979.6343613833587,
-        "sfm": 8.978670398646855e-05,
-        "sub_mud_percent": 1.253845181987594,
-        "fizz_percent": 0.010950637613401457,
-        "clank_band_percent": 57.498160903464765,
-        "post_cab_fizz_percent": 8.672699487471695,
-        "presence_clank_ratio": 0.1508343806340611,
-        "roughness_vassilakis": 0.3535835548964558
+        "spectral_centroid_hz": 1977.9347648269231,
+        "sfm": 8.948135139644079e-05,
+        "sub_mud_percent": 1.2507483797935472,
+        "fizz_percent": 0.010942158257895261,
+        "clank_band_percent": 57.4383597966624,
+        "post_cab_fizz_percent": 8.645670152157802,
+        "presence_clank_ratio": 0.15052083977962374,
+        "roughness_vassilakis": 0.35325973906188873
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0025583756059840966,
-          "dc_offset": 6.925723578022136e-08,
+          "ultra_hf_percent": 0.0017120208397799737,
+          "dc_offset": 6.925550394107395e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -3.74153326870821
+          "peak_dbfs": -3.9973941050062036
         },
         "amp_di": {
-          "ultra_hf_percent": 5.886600974969518,
-          "dc_offset": 0.0001921009593286773,
+          "ultra_hf_percent": 5.875665741950011,
+          "dc_offset": 0.00019459289784991076,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -9.990025584753068
+          "peak_dbfs": -9.803055043008298
         }
       },
       "telemetry": {
@@ -4284,9 +4338,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -3.74153327,
-        "dc_offset": 0.000192100959,
-        "max_abs_out": 0.316591113,
+        "peak_in_dbfs": -3.99739411,
+        "dc_offset": 0.000194592897,
+        "max_abs_out": 0.32347987,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4312,35 +4366,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -11.294139080666676,
-        "rms_dbfs": -24.90987393980209,
-        "crest_db": 13.615734859135413,
-        "dc_offset": 7.316274563262764e-07,
+        "peak_dbfs": -11.345677433565111,
+        "rms_dbfs": -24.904812225288865,
+        "crest_db": 13.559134791723753,
+        "dc_offset": 7.218547921149888e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1974.6300183702563,
-        "sfm": 9.609830501639415e-05,
-        "sub_mud_percent": 1.3719844397261651,
-        "fizz_percent": 0.011305427668882054,
-        "clank_band_percent": 55.51856753971458,
-        "post_cab_fizz_percent": 8.948490926248697,
-        "presence_clank_ratio": 0.16118014788201254,
-        "roughness_vassilakis": 0.36287416473060163
+        "spectral_centroid_hz": 1974.8282702865945,
+        "sfm": 9.6024674040566e-05,
+        "sub_mud_percent": 1.3663155650866663,
+        "fizz_percent": 0.011347391318828729,
+        "clank_band_percent": 55.518311410361,
+        "post_cab_fizz_percent": 8.917721183350531,
+        "presence_clank_ratio": 0.16062666455100935,
+        "roughness_vassilakis": 0.3628313356695626
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.004118965164453604,
-          "dc_offset": 0.0015869270959471284,
+          "ultra_hf_percent": 0.0036634185520118333,
+          "dc_offset": 0.001440408207320942,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.10000041715304564
         },
         "amp_di": {
-          "ultra_hf_percent": 6.130050845435303,
-          "dc_offset": 0.00035691236838385773,
+          "ultra_hf_percent": 6.144748174543971,
+          "dc_offset": 0.000352141341108475,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.212150948853353
+          "peak_dbfs": -10.015900906334391
         }
       },
       "telemetry": {
@@ -4358,8 +4412,8 @@
         ],
         "ood_fraction": 0,
         "peak_in_dbfs": -0.100000417,
-        "dc_offset": 0.000356912369,
-        "max_abs_out": 0.308597536,
+        "dc_offset": 0.000352141342,
+        "max_abs_out": 0.315649394,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4385,35 +4439,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.089055693863358,
-        "rms_dbfs": -25.04447233780262,
-        "crest_db": 14.955416643939262,
-        "dc_offset": 1.1905557177744018e-06,
+        "peak_dbfs": -10.048089554580518,
+        "rms_dbfs": -25.05080257168215,
+        "crest_db": 15.002713017101634,
+        "dc_offset": 1.181303413550036e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1956.1751453426705,
-        "sfm": 9.59677624940217e-05,
-        "sub_mud_percent": 1.5801222875992949,
-        "fizz_percent": 0.011192306672899065,
-        "clank_band_percent": 56.78769886404944,
-        "post_cab_fizz_percent": 8.71686632960354,
-        "presence_clank_ratio": 0.15349919972055642,
-        "roughness_vassilakis": 0.3348830933878884
+        "spectral_centroid_hz": 1953.6843379776112,
+        "sfm": 9.596416203587005e-05,
+        "sub_mud_percent": 1.607838550855279,
+        "fizz_percent": 0.011174140821822364,
+        "clank_band_percent": 56.73593762137127,
+        "post_cab_fizz_percent": 8.693038547145719,
+        "presence_clank_ratio": 0.15321926298563943,
+        "roughness_vassilakis": 0.3344211244306729
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.035396859804109414,
-          "dc_offset": 0.0031431419563751808,
+          "ultra_hf_percent": 0.02659789129843606,
+          "dc_offset": 0.0029333627559594774,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10002136575027991
+          "peak_dbfs": -0.10003341121656745
         },
         "amp_di": {
-          "ultra_hf_percent": 6.128860737301251,
-          "dc_offset": 0.0005809617376734605,
+          "ultra_hf_percent": 6.1128624475530895,
+          "dc_offset": 0.0005764447508149915,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.067462382967493
+          "peak_dbfs": -10.083342691358947
         }
       },
       "telemetry": {
@@ -4430,9 +4484,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100021366,
-        "dc_offset": 0.000580961737,
-        "max_abs_out": 0.313781176,
+        "peak_in_dbfs": -0.100033411,
+        "dc_offset": 0.00057644475,
+        "max_abs_out": 0.313208,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4458,35 +4512,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.893114890445903,
-        "rms_dbfs": -24.994321248874847,
-        "crest_db": 14.101206358428945,
-        "dc_offset": 4.92696526978506e-07,
+        "peak_dbfs": -10.910472825072294,
+        "rms_dbfs": -24.99662590750158,
+        "crest_db": 14.086153082429288,
+        "dc_offset": 5.060191825425671e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 1948.063674394572,
-        "sfm": 8.699548089880307e-05,
-        "sub_mud_percent": 1.6343067384962786,
-        "fizz_percent": 0.010870964424941072,
-        "clank_band_percent": 55.885671735299155,
-        "post_cab_fizz_percent": 8.72752960814695,
-        "presence_clank_ratio": 0.15616757099180337,
-        "roughness_vassilakis": 0.3473447083525751
+        "spectral_centroid_hz": 1947.6494946583648,
+        "sfm": 8.686458369227802e-05,
+        "sub_mud_percent": 1.621974892472538,
+        "fizz_percent": 0.01085936167803043,
+        "clank_band_percent": 55.87303397092818,
+        "post_cab_fizz_percent": 8.719641601774615,
+        "presence_clank_ratio": 0.1560617167543043,
+        "roughness_vassilakis": 0.3471980593666976
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00280162759655039,
-          "dc_offset": 6.924736789784846e-08,
+          "ultra_hf_percent": 0.0018723994280323087,
+          "dc_offset": 6.9253206422541e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.269590253887919
+          "peak_dbfs": -6.416188671870139
         },
         "amp_di": {
-          "ultra_hf_percent": 5.662528927687407,
-          "dc_offset": 0.00024026598043811668,
+          "ultra_hf_percent": 5.651674951915098,
+          "dc_offset": 0.0002467701180716875,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -9.736787399005202
+          "peak_dbfs": -9.815288032595593
         }
       },
       "telemetry": {
@@ -4503,9 +4557,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -6.26959025,
-        "dc_offset": 0.000240265979,
-        "max_abs_out": 0.32595724,
+        "peak_in_dbfs": -6.41618867,
+        "dc_offset": 0.000246770116,
+        "max_abs_out": 0.323024597,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4604,35 +4658,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -4.3198329910314275,
-        "rms_dbfs": -20.591228977781473,
-        "crest_db": 16.271395986750044,
-        "dc_offset": -1.2713710327274822e-09,
+        "peak_dbfs": -4.340855545736786,
+        "rms_dbfs": -20.61743181567155,
+        "crest_db": 16.276576269934765,
+        "dc_offset": -4.550067488767798e-09,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2255.2490422004103,
-        "sfm": 7.521177632126003e-05,
-        "sub_mud_percent": 0.03734343515133066,
-        "fizz_percent": 0.011031064914574416,
-        "clank_band_percent": 64.5706532462305,
-        "post_cab_fizz_percent": 10.07807807685294,
-        "presence_clank_ratio": 0.15607830446474963,
-        "roughness_vassilakis": 0.30852326300066363
+        "spectral_centroid_hz": 2251.4107120575577,
+        "sfm": 7.37106191421427e-05,
+        "sub_mud_percent": 0.03643456499845604,
+        "fizz_percent": 0.010864847613496058,
+        "clank_band_percent": 64.56730826444195,
+        "post_cab_fizz_percent": 10.020820254407093,
+        "presence_clank_ratio": 0.1551995975016615,
+        "roughness_vassilakis": 0.30844425199088826
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.001003006233893081,
-          "dc_offset": 6.92552820888867e-08,
+          "ultra_hf_percent": 0.0006980656889150061,
+          "dc_offset": 6.925414103529465e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -4.573372720432539
+          "peak_dbfs": -4.844625972508656
         },
         "amp_di": {
-          "ultra_hf_percent": 6.331933592261452,
-          "dc_offset": -7.250173658047033e-07,
+          "ultra_hf_percent": 6.220669694343039,
+          "dc_offset": -2.3256812053931714e-06,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.3142665449772974
+          "peak_dbfs": -2.3343646110555265
         }
       },
       "telemetry": {
@@ -4649,9 +4703,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -4.57337272,
-        "dc_offset": -7.25020555e-07,
-        "max_abs_out": 0.766102161,
+        "peak_in_dbfs": -4.84462597,
+        "dc_offset": -2.32568002e-06,
+        "max_abs_out": 0.764331493,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4677,35 +4731,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -5.00580880339577,
-        "rms_dbfs": -20.120931703908,
-        "crest_db": 15.11512290051223,
-        "dc_offset": -1.3885611676076445e-06,
+        "peak_dbfs": -5.131436594528412,
+        "rms_dbfs": -20.120312158936944,
+        "crest_db": 14.98887556440853,
+        "dc_offset": -1.219284777752159e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2255.409888296486,
-        "sfm": 0.00010215941531643343,
-        "sub_mud_percent": 0.1605031316022856,
-        "fizz_percent": 0.015500196691852448,
-        "clank_band_percent": 61.08787804658874,
-        "post_cab_fizz_percent": 10.723526345042693,
-        "presence_clank_ratio": 0.17554262298756526,
-        "roughness_vassilakis": 0.3322439510362813
+        "spectral_centroid_hz": 2257.7660657461743,
+        "sfm": 0.00010246112706187204,
+        "sub_mud_percent": 0.14957577554380735,
+        "fizz_percent": 0.015489413387109272,
+        "clank_band_percent": 61.07479964763315,
+        "post_cab_fizz_percent": 10.792047771729814,
+        "presence_clank_ratio": 0.17670213957301195,
+        "roughness_vassilakis": 0.3322381652743575
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0026138375174019728,
-          "dc_offset": 0.0009137179763258541,
+          "ultra_hf_percent": 0.0023836297722378517,
+          "dc_offset": 0.0008242846302183637,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10000774915633054
+          "peak_dbfs": -0.10002031831921825
         },
         "amp_di": {
-          "ultra_hf_percent": 8.639300006369183,
-          "dc_offset": -0.0006780016857577791,
+          "ultra_hf_percent": 8.654207179387207,
+          "dc_offset": -0.000595360733851548,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.2551827971577003
+          "peak_dbfs": -2.3140881399020348
         }
       },
       "telemetry": {
@@ -4722,9 +4776,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.100007749,
-        "dc_offset": -0.000678001686,
-        "max_abs_out": 0.771331139,
+        "peak_in_dbfs": -0.100020318,
+        "dc_offset": -0.000595360731,
+        "max_abs_out": 0.76611788,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4750,35 +4804,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -5.4943827780476795,
-        "rms_dbfs": -20.708947053319505,
-        "crest_db": 15.214564275271826,
-        "dc_offset": -2.309085034613995e-06,
+        "peak_dbfs": -5.464293083957505,
+        "rms_dbfs": -20.706210705056055,
+        "crest_db": 15.241917621098551,
+        "dc_offset": -2.2065399530864333e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2341.317884282093,
-        "sfm": 0.00012265059541749436,
-        "sub_mud_percent": 0.1460302749406361,
-        "fizz_percent": 0.01954622507546686,
-        "clank_band_percent": 67.79380480606993,
-        "post_cab_fizz_percent": 11.371346362632313,
-        "presence_clank_ratio": 0.16773429954493685,
-        "roughness_vassilakis": 0.3178462657115873
+        "spectral_centroid_hz": 2342.230049157509,
+        "sfm": 0.0001228371661770098,
+        "sub_mud_percent": 0.1433830677272143,
+        "fizz_percent": 0.019587948237084613,
+        "clank_band_percent": 67.7461355864189,
+        "post_cab_fizz_percent": 11.392617590085472,
+        "presence_clank_ratio": 0.1681663092878962,
+        "roughness_vassilakis": 0.31716702042802053
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.0193498983143612,
-          "dc_offset": 0.0020318630201527892,
+          "ultra_hf_percent": 0.015424312992315184,
+          "dc_offset": 0.0018581121774267377,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.10007687977729746
+          "peak_dbfs": -0.10013501277080268
         },
         "amp_di": {
-          "ultra_hf_percent": 10.66537268056986,
-          "dc_offset": -0.001127402625172572,
+          "ultra_hf_percent": 10.692404010257968,
+          "dc_offset": -0.0010773399840802427,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.497144414320657
+          "peak_dbfs": -2.56888693208881
         }
       },
       "telemetry": {
@@ -4795,9 +4849,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -0.10007688,
-        "dc_offset": -0.00112740263,
-        "max_abs_out": 0.750140799,
+        "peak_in_dbfs": -0.100135013,
+        "dc_offset": -0.00107733998,
+        "max_abs_out": 0.743970424,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4823,35 +4877,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -4.370789651418869,
-        "rms_dbfs": -20.711571059473872,
-        "crest_db": 16.340781408055,
-        "dc_offset": -3.375106307855252e-08,
+        "peak_dbfs": -4.286881710928502,
+        "rms_dbfs": -20.735657449651107,
+        "crest_db": 16.448775738722606,
+        "dc_offset": -3.3551652579543685e-08,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2234.0912685306757,
-        "sfm": 7.788040895903144e-05,
-        "sub_mud_percent": 0.03503145477155415,
-        "fizz_percent": 0.011283425525988903,
-        "clank_band_percent": 63.49199902422811,
-        "post_cab_fizz_percent": 10.056642554718247,
-        "presence_clank_ratio": 0.15839228106333053,
-        "roughness_vassilakis": 0.3105357857788577
+        "spectral_centroid_hz": 2230.6314725301227,
+        "sfm": 7.655137381537613e-05,
+        "sub_mud_percent": 0.03440445414471708,
+        "fizz_percent": 0.011165682923975458,
+        "clank_band_percent": 63.46771560405472,
+        "post_cab_fizz_percent": 10.015561412017393,
+        "presence_clank_ratio": 0.15780560741306301,
+        "roughness_vassilakis": 0.31009376148883927
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00280162759655039,
-          "dc_offset": 6.924736789784846e-08,
+          "ultra_hf_percent": 0.0018723994280323087,
+          "dc_offset": 6.9253206422541e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.269590253887919
+          "peak_dbfs": -6.416188671870139
         },
         "amp_di": {
-          "ultra_hf_percent": 6.451050256776411,
-          "dc_offset": -1.6581644923709278e-05,
+          "ultra_hf_percent": 6.362222816310697,
+          "dc_offset": -1.6484292460840132e-05,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -2.5086425441097497
+          "peak_dbfs": -2.491365532404011
         }
       },
       "telemetry": {
@@ -4868,9 +4922,9 @@
           "input gain left at 0 dB"
         ],
         "ood_fraction": 0,
-        "peak_in_dbfs": -6.26959025,
-        "dc_offset": -1.65816437e-05,
-        "max_abs_out": 0.749148399,
+        "peak_in_dbfs": -6.41618867,
+        "dc_offset": -1.64842919e-05,
+        "max_abs_out": 0.750640064,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -4966,35 +5020,35 @@
       "variant": "A1",
       "status": "OK",
       "post": {
-        "peak_dbfs": -11.793325190893285,
-        "rms_dbfs": -24.841440841205483,
-        "crest_db": 13.048115650312198,
-        "dc_offset": -6.6260860072305e-07,
+        "peak_dbfs": -11.91659369512304,
+        "rms_dbfs": -24.852477476547726,
+        "crest_db": 12.935883781424685,
+        "dc_offset": -6.511394221548597e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2098.665216092829,
-        "sfm": 6.736738992277825e-05,
-        "sub_mud_percent": 0.1280195839873922,
-        "fizz_percent": 0.00859889183823435,
-        "clank_band_percent": 61.25655752661295,
-        "post_cab_fizz_percent": 9.972302808925276,
-        "presence_clank_ratio": 0.16279567790914146,
-        "roughness_vassilakis": 0.3919503257321674
+        "spectral_centroid_hz": 2097.2792381117133,
+        "sfm": 6.731899980393298e-05,
+        "sub_mud_percent": 0.12958603480087225,
+        "fizz_percent": 0.008580559060701393,
+        "clank_band_percent": 61.18114068966034,
+        "post_cab_fizz_percent": 9.989734534449166,
+        "presence_clank_ratio": 0.16328127298446135,
+        "roughness_vassilakis": 0.3920504180393922
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00031974293417590143,
-          "dc_offset": 2.6689915313995277e-05,
+          "ultra_hf_percent": 0.00021746759160924558,
+          "dc_offset": 1.8221449726847468e-05,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -0.2577007847680869
+          "peak_dbfs": -0.3058843168089643
         },
         "amp_di": {
-          "ultra_hf_percent": 4.325160131167439,
-          "dc_offset": -0.00032305292661452745,
+          "ultra_hf_percent": 4.3170070963643825,
+          "dc_offset": -0.00031745365884147203,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -12.353895914216022
+          "peak_dbfs": -12.578162522544684
         }
       },
       "telemetry": {
@@ -5008,9 +5062,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -1.25770078,
-        "dc_offset": -0.000323052926,
-        "max_abs_out": 0.241159964,
+        "peak_in_dbfs": -1.30588432,
+        "dc_offset": -0.000317453658,
+        "max_abs_out": 0.235013,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -5036,35 +5090,35 @@
       "variant": "A2",
       "status": "OK",
       "post": {
-        "peak_dbfs": -11.615726042236442,
-        "rms_dbfs": -24.295045655397804,
-        "crest_db": 12.679319613161361,
-        "dc_offset": -2.7882743084396067e-06,
+        "peak_dbfs": -11.549193387141214,
+        "rms_dbfs": -24.312895636160512,
+        "crest_db": 12.763702249019298,
+        "dc_offset": -2.7156274242209746e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2082.2423235265546,
-        "sfm": 6.247211742873027e-05,
-        "sub_mud_percent": 0.13650749652813396,
-        "fizz_percent": 0.007844386326475364,
-        "clank_band_percent": 61.05721969285831,
-        "post_cab_fizz_percent": 8.785002953049249,
-        "presence_clank_ratio": 0.14388147703484122,
-        "roughness_vassilakis": 0.38938617201879794
+        "spectral_centroid_hz": 2082.0853965727524,
+        "sfm": 6.259948227088379e-05,
+        "sub_mud_percent": 0.13757330898978173,
+        "fizz_percent": 0.00786562116958839,
+        "clank_band_percent": 61.016236674444855,
+        "post_cab_fizz_percent": 8.808341762455886,
+        "presence_clank_ratio": 0.14436062009942088,
+        "roughness_vassilakis": 0.38942429259013317
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.014875374766044145,
-          "dc_offset": 0.010858124843252215,
+          "ultra_hf_percent": 0.013303918567438499,
+          "dc_offset": 0.01074093208742118,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 3.9108432992478734,
-          "dc_offset": -0.0013608056673841237,
+          "ultra_hf_percent": 3.924238817570933,
+          "dc_offset": -0.0013253393647888571,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.337949647047804
+          "peak_dbfs": -11.52924839667348
         }
       },
       "telemetry": {
@@ -5079,8 +5133,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.00136080567,
-        "max_abs_out": 0.271083135,
+        "dc_offset": -0.00132533937,
+        "max_abs_out": 0.26517806,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -5106,35 +5160,35 @@
       "variant": "A3",
       "status": "OK",
       "post": {
-        "peak_dbfs": -10.946533939276566,
-        "rms_dbfs": -24.031620369282145,
-        "crest_db": 13.085086430005578,
-        "dc_offset": -3.030928281964914e-06,
+        "peak_dbfs": -10.920114141422971,
+        "rms_dbfs": -24.04776989278335,
+        "crest_db": 13.127655751360379,
+        "dc_offset": -2.9807915963345788e-06,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2130.747527334625,
-        "sfm": 6.0903385724417775e-05,
-        "sub_mud_percent": 0.1368794494706712,
-        "fizz_percent": 0.007669342517085156,
-        "clank_band_percent": 65.97095040812478,
-        "post_cab_fizz_percent": 10.115936159787648,
-        "presence_clank_ratio": 0.1533392515524803,
-        "roughness_vassilakis": 0.40046342683973335
+        "spectral_centroid_hz": 2129.11615410331,
+        "sfm": 6.08414005067687e-05,
+        "sub_mud_percent": 0.1389285271448514,
+        "fizz_percent": 0.007685225005667837,
+        "clank_band_percent": 65.95326809083598,
+        "post_cab_fizz_percent": 10.107659330027195,
+        "presence_clank_ratio": 0.15325486700835111,
+        "roughness_vassilakis": 0.39974905746896167
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.06514686055717443,
-          "dc_offset": 0.024192642619042977,
+          "ultra_hf_percent": 0.0591922711515467,
+          "dc_offset": 0.02369816254836355,
           "two_tone_asr_db": null,
           "ood_fraction": null,
           "peak_dbfs": -0.09999989343876212
         },
         "amp_di": {
-          "ultra_hf_percent": 3.75188013499711,
-          "dc_offset": -0.00147926965030035,
+          "ultra_hf_percent": 3.755885601369138,
+          "dc_offset": -0.0014547928556956835,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -10.550857619290895
+          "peak_dbfs": -10.6716863876988
         }
       },
       "telemetry": {
@@ -5149,8 +5203,8 @@
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
         "peak_in_dbfs": -1.09999989,
-        "dc_offset": -0.00147926965,
-        "max_abs_out": 0.296795365,
+        "dc_offset": -0.00145479286,
+        "max_abs_out": 0.292695265,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,
@@ -5176,35 +5230,35 @@
       "variant": "A1_flat",
       "status": "OK",
       "post": {
-        "peak_dbfs": -11.725460962431304,
-        "rms_dbfs": -24.934046750491795,
-        "crest_db": 13.20858578806049,
-        "dc_offset": -8.856538734483282e-07,
+        "peak_dbfs": -11.770684128328632,
+        "rms_dbfs": -24.94117710332647,
+        "crest_db": 13.170492974997838,
+        "dc_offset": -8.815867670592846e-07,
         "ood_fraction": 0,
         "non_finite_count": 0,
-        "spectral_centroid_hz": 2090.526534957811,
-        "sfm": 6.354105295001596e-05,
-        "sub_mud_percent": 0.14737084877299353,
-        "fizz_percent": 0.0083825122969821,
-        "clank_band_percent": 62.5360483154354,
-        "post_cab_fizz_percent": 8.938625888804564,
-        "presence_clank_ratio": 0.1429355728350091,
-        "roughness_vassilakis": 0.3860630677935952
+        "spectral_centroid_hz": 2089.5615912013827,
+        "sfm": 6.346312890260116e-05,
+        "sub_mud_percent": 0.14741354095647366,
+        "fizz_percent": 0.008374994564665046,
+        "clank_band_percent": 62.494711816215,
+        "post_cab_fizz_percent": 8.934598939273314,
+        "presence_clank_ratio": 0.1429656794889824,
+        "roughness_vassilakis": 0.38561149264038025
       },
       "pre": {
         "wet_di": {
-          "ultra_hf_percent": 0.00280162759655039,
-          "dc_offset": 6.924736789784846e-08,
+          "ultra_hf_percent": 0.0018723994280323087,
+          "dc_offset": 6.9253206422541e-08,
           "two_tone_asr_db": null,
           "ood_fraction": null,
-          "peak_dbfs": -6.269590253887919
+          "peak_dbfs": -6.416188671870139
         },
         "amp_di": {
-          "ultra_hf_percent": 4.197136304336106,
-          "dc_offset": -0.00043194391650352906,
+          "ultra_hf_percent": 4.189178622134885,
+          "dc_offset": -0.00042995834991753373,
           "two_tone_asr_db": null,
           "ood_fraction": 0,
-          "peak_dbfs": -11.890037917131384
+          "peak_dbfs": -11.98079782060858
         }
       },
       "telemetry": {
@@ -5218,9 +5272,9 @@
         "calibration_fallback": false,
         "calibration_fallback_reasons": [],
         "ood_fraction": 0,
-        "peak_in_dbfs": -7.26959025,
-        "dc_offset": -0.000431943915,
-        "max_abs_out": 0.25438888,
+        "peak_in_dbfs": -7.41618867,
+        "dc_offset": -0.000429958349,
+        "max_abs_out": 0.251744567,
         "non_finite_count": 0,
         "input_sample_rate": 48000,
         "model_sample_rate": 48000,

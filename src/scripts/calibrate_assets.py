@@ -51,6 +51,7 @@ KNOB = KNOB_V2 if KNOB_V2.exists() else PEDAL / "knob_tenebrae_flat.png"
 KNOB_SOURCE = "knob_tenebrae_flat_v2.png" if KNOB_V2.exists() else "knob_tenebrae_flat.png"
 TOGGLE_SHEET = PEDAL / "toggle_register_3pos.png"
 BG = PEDAL / "background_v1.jpeg"
+TRIM_ICON_SRC = PEDAL / "icon_trim.png"
 
 TOP_BAR_H = 48
 SIDE_MARGIN = 16
@@ -395,6 +396,45 @@ def build_background() -> dict:
         "size": [1440, 1080],
         "aspect": round(1440 / 1080, 6),
         "bytes": (ASSETS / "bg_tenebrae.jpg").stat().st_size,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 3b. Top Bar trim toggle icon (14 px glyph in a 22x22 button)
+# --------------------------------------------------------------------------- #
+def build_trim_icon() -> dict:
+    src = clean_alpha(load_rgba(TRIM_ICON_SRC))
+    alpha = src[..., 3]
+    ys, xs = np.where(alpha > 8)
+    if len(xs) == 0:
+        raise RuntimeError("icon_trim.png has no opaque pixels")
+    crop = src[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    ch, cw = crop.shape[:2]
+    scale = min(200.0 / cw, 200.0 / ch)
+    nw, nh = max(1, int(round(cw * scale))), max(1, int(round(ch * scale)))
+    resized = premultiplied_resize(crop, (nw, nh))
+    # Normalise RGB to soft white so the UI can tint the alpha silhouette to
+    # #F0C76E (ON) / #7A6E5C (OFF) without source colour bleed.
+    out = np.zeros((256, 256, 4), dtype=np.float64)
+    ox, oy = (256 - nw) // 2, (256 - nh) // 2
+    out[oy:oy + nh, ox:ox + nw, :3] = 255.0
+    out[oy:oy + nh, ox:ox + nw, 3] = resized[..., 3]
+    out[..., 3][out[..., 3] < 8] = 0.0
+    dst = ASSETS / "icon_trim.png"
+    Image.fromarray(out.clip(0, 255).astype(np.uint8), mode="RGBA").save(
+        dst, optimize=True)
+    check = np.asarray(Image.open(dst).convert("RGBA"))
+    return {
+        "asset": "icon_trim.png",
+        "source": str(TRIM_ICON_SRC.relative_to(ROOT)),
+        "source_size": list(Image.open(TRIM_ICON_SRC).size),
+        "crop_bbox": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+        "size": [int(check.shape[1]), int(check.shape[0])],
+        "glyph_bbox": [ox, oy, nw, nh],
+        "glyph_aspect": round(float(nw) / float(nh), 4),
+        "bytes": dst.stat().st_size,
+        "display_px": 14,
+        "button_px": [22, 22],
     }
 
 
@@ -1088,18 +1128,19 @@ def build_layout(hw: dict, art: dict) -> dict:
             "ab": {"rect": [186, 10, 58, 28], "text": "A > B"},
             "div_history": {"rect": [254, 14, 1, 20]},
             "prev": {"rect": [264, 10, 22, 28], "text": "<"},
-            "preset": {"rect": [294, 10, 186, 28], "text": "Preset"},
-            "next": {"rect": [488, 10, 22, 28], "text": ">"},
-            "save": {"rect": [518, 10, 28, 28], "text": "Save"},
-            "div_preset": {"rect": [556, 14, 1, 20]},
-            "advanced": {"rect": [566, 10, 76, 28], "text": "ADVANCED"},
-            "div_adv": {"rect": [652, 14, 1, 20]},
-            "mix_label": {"rect": [662, 16, 24, 16], "text": "MIX"},
-            "mix_knob": {"rect": [694, 10, 28, 28]},
-            "mix_lock": {"rect": [730, 10, 22, 28], "icon": "icon_lock_closed.png"},
-            "out_label": {"rect": [760, 16, 24, 16], "text": "OUT"},
-            "out_knob": {"rect": [792, 10, 28, 28]},
-            "meter": {"rect": [829, 10, 86, 28]},
+            "preset": {"rect": [294, 10, 158, 28], "text": "Preset"},
+            "next": {"rect": [460, 10, 22, 28], "text": ">"},
+            "save": {"rect": [490, 10, 28, 28], "text": "Save"},
+            "div_preset": {"rect": [528, 14, 1, 20]},
+            "advanced": {"rect": [538, 10, 76, 28], "text": "ADVANCED"},
+            "div_adv": {"rect": [624, 14, 1, 20]},
+            "mix_label": {"rect": [634, 16, 24, 16], "text": "MIX"},
+            "mix_knob": {"rect": [666, 10, 28, 28]},
+            "mix_lock": {"rect": [702, 10, 22, 28], "icon": "icon_lock_closed.png"},
+            "out_label": {"rect": [732, 16, 24, 16], "text": "OUT"},
+            "out_knob": {"rect": [764, 10, 28, 28]},
+            "out_trim": {"rect": [800, 10, 22, 28], "icon": "icon_trim.png"},
+            "meter": {"rect": [831, 10, 86, 28]},
             "menu": {"rect": [934, 10, 20, 28], "text": "..."},
         },
         "preset_slots": {"pad": 6, "name_pad": 8, "star_w": 12, "star_gap": 4,
@@ -1109,8 +1150,10 @@ def build_layout(hw: dict, art: dict) -> dict:
             "control_height": 28,
             "icon_px": 16,
             "lock_icon_px": 14,
+            "trim_icon_px": 14,
+            "trim_button_px": [22, 28],
             "font_floor_px": 11.5,
-            "preset_width": 196,
+            "preset_width": 158,
             "fits_960": True,
         },
         "menu_items": {
@@ -1207,6 +1250,7 @@ def main() -> int:
     body = build_pedal_body()
     art = build_plate_variants()
     background = build_background()
+    trim_icon = build_trim_icon()
     knob = build_knob()
     frame = load_rgba(FRAME)
     hw = measure_hardware(frame)
@@ -1244,7 +1288,16 @@ def main() -> int:
                   for e in elements.values())
     grid_ok = grid_ok and all(elements[k]["rect"][2] == elements[k]["rect"][3]
                               for k in ("undo", "redo", "save"))
-    grid_ok = grid_ok and elements["preset"]["rect"][2] >= 180
+    grid_ok = grid_ok and elements["preset"]["rect"][2] >= 150
+    trim_el = elements.get("out_trim")
+    out_k = elements["out_knob"]["rect"]
+    meter_rect = elements["meter"]["rect"]
+    trim_ok = (trim_el is not None
+               and trim_el["rect"][2:] == elements["mix_lock"]["rect"][2:]
+               and trim_el["rect"][0] == out_k[0] + out_k[2] + 8
+               and trim_el["rect"][1] == out_k[1]
+               and meter_rect[0] >= trim_el["rect"][0] + trim_el["rect"][2] + 8
+               and (ASSETS / "icon_trim.png").exists())
     slots = layout["top_bar"]["preset_slots"]
     p = elements["preset"]["rect"]
     arrow_x = p[0] + p[2] - slots["pad"] - slots["arrow_w"]
@@ -1284,6 +1337,7 @@ def main() -> int:
                                  and abs((word_rects[1][0] + word_rects[1][2] * 0.5) - knob_cx) < 8.0
                                  and word_rects[2][0] >= knob_cx)
     gates = {
+        "trim_button_22x22_right_of_out": bool(trim_ok),
         "pedal_alpha_clean": body["stray_matte_px"] == 0,
         "plate_registration_residual_lt_0p1": art["registration_residual_max_px"] < 0.1,
         "boil_v2_registration_residual_lt_0p1":
@@ -1308,6 +1362,7 @@ def main() -> int:
         "schema": "tenebrae.iter4a.calibration/1",
         "vision_used": False,
         "body": body,
+        "trim_icon": trim_icon,
         "art": art,
         "background": background,
         "knob": knob,

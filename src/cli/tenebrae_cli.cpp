@@ -140,6 +140,7 @@ struct Args
     std::string outDir;
     std::string json;
     std::string preset;
+    bool unityTrim = true;
     int block = 512;
     std::vector<std::pair<int, float>> params;
 };
@@ -251,6 +252,7 @@ int runProcess(const Args& args)
 
     TenebraeEngine engine;
     engine.prepare(input.sampleRate, args.block, input.channels);
+    engine.setPoleBUnityTrimEnabled(args.unityTrim);
     AudioBuffer output;
     processBuffer(engine, snapshot, input, output, args.block);
     if (args.out.empty())
@@ -302,6 +304,7 @@ int runNullTest(const Args& args)
 
     TenebraeEngine engine;
     engine.prepare(input.sampleRate, args.block, input.channels);
+    engine.setPoleBUnityTrimEnabled(args.unityTrim);
     AudioBuffer output;
     processBuffer(engine, snapshot, input, output, args.block);
 
@@ -1884,6 +1887,12 @@ int main(int argc, char** argv)
             next(args.outDir);
         else if (a == "--preset")
             next(args.preset);
+        else if (a == "--trim")
+        {
+            std::string v;
+            if (next(v))
+                args.unityTrim = v != "0";
+        }
         else if (a == "--json")
             next(args.json);
         else if (a == "--block")
@@ -1908,7 +1917,7 @@ int main(int argc, char** argv)
         }
         else if (a == "--help" || a == "-h")
         {
-            std::cout << "tenebrae_cli --dump-params | --in FILE --out FILE [--preset A1|A2|A3] [--param ID=VALUE] | "
+            std::cout << "tenebrae_cli --dump-params | --in FILE --out FILE [--preset A1|A2|A3] [--param ID=VALUE] [--trim 0|1] | "
                          "--null-test --in FILE | --silence-test | --hiir-phase-test | --multi-sr-test | "
                          "--hibernation-test | --zdf-parity-test | --tight-sweep-test | --dead-control-pole-a | "
                          "--aliasing-test --in FILE --out-dir DIR | --bench [--json FILE]"

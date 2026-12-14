@@ -232,6 +232,8 @@ void AdvancedDrawer::timerCallback()
             ensureBrainMonitor();
         }
         notifyOpenState();
+        if (onSlideFinished)
+            onSlideFinished();
     }
     repaint();
 }

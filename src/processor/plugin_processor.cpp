@@ -35,6 +35,7 @@ TenebraeAudioProcessor::TenebraeAudioProcessor()
     tooltips_ = properties_->getBoolValue("tooltips", true);
     reactiveArtwork_ = properties_->getBoolValue("reactiveArtwork", true);
     mixLocked_ = properties_->getBoolValue("mixLocked", false);
+    engine_.setPoleBUnityTrimEnabled(poleBUnityTrim_);
 
     presets_ = std::make_unique<PresetManager>(apvts_, properties_.get());
     slotA_ = apvts_.copyState();
@@ -210,6 +211,7 @@ void TenebraeAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
         state.setProperty("tooltips", tooltips_, nullptr);
         state.setProperty("reactiveArtwork", reactiveArtwork_, nullptr);
         state.setProperty("mixLocked", mixLocked_, nullptr);
+        state.setProperty("poleBUnityTrim", poleBUnityTrim_, nullptr);
         if (slotA_.isValid())
         {
             auto a = slotA_.createCopy();
@@ -244,6 +246,11 @@ void TenebraeAudioProcessor::setStateInformation(const void* data, int sizeInByt
             reactiveArtwork_ = (bool) root.getProperty("reactiveArtwork");
         if (root.hasProperty("mixLocked"))
             mixLocked_ = (bool) root.getProperty("mixLocked");
+        if (root.hasProperty("poleBUnityTrim"))
+        {
+            poleBUnityTrim_ = (bool) root.getProperty("poleBUnityTrim");
+            engine_.setPoleBUnityTrimEnabled(poleBUnityTrim_);
+        }
 
         juce::ValueTree params = root.createCopy();
         juce::ValueTree ccTree;
@@ -271,7 +278,8 @@ void TenebraeAudioProcessor::setStateInformation(const void* data, int sizeInByt
             midiCcRouter_.restoreState(ccTree);
         else
             midiCcRouter_.restoreState({});
-        for (const auto& prop : { "uiScale", "tooltips", "reactiveArtwork", "mixLocked" })
+        for (const auto& prop : { "uiScale", "tooltips", "reactiveArtwork", "mixLocked",
+                                  "poleBUnityTrim" })
             params.removeProperty(prop, nullptr);
 
         apvts_.replaceState(params);

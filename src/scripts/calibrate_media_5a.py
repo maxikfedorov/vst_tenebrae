@@ -658,7 +658,7 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             },
             "divider": {"bounds": [170.0, 411.0, 620.0, 1.0], "colour": "#3A3020"},
             "version": {
-                "text": "Version v0.5.5  ·  Maxim Fedorov (FEDOROV Audio)",
+                "text": "Version v1.0.0  ·  Maxim Fedorov (FEDOROV Audio)",
                 "font": "UISans-Regular", "size": 11.5, "colour": "#C8BCAA",
                 "bounds": [170.0, 421.0, 620.0, 16.0], "align": "center",
             },
@@ -689,8 +689,6 @@ def build_advanced_layout(registry: dict[str, dict]) -> dict:
             "top_y": 304.0,
             "bottom_y": 720.0,
             "top_line": {"y": 304.0, "height": 1.0, "colour": "#8A6D3B"},
-            "top_shadow": {"y": 294.0, "height": 10.0, "alpha_start": 0.55,
-                           "alpha_end": 0.0, "colour": "#0D0B0A"},
             "bg_colour": "#14110D",
             "panel_colour": "#191613",
             "tabs_bounds": [16.0, 305.0, 858.0, 36.0],

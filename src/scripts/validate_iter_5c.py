@@ -162,9 +162,9 @@ def source_gates() -> tuple[dict, dict]:
     about_version = ADV["about"]["elements"]["version"]["text"]
     snapshot_cpp = (ROOT / "src/cli/tenebrae_ui_snapshot.cpp").read_text(encoding="utf-8")
     build_contract = all(s in cmake for s in (
-        "project(Tenebrae VERSION 0.5.5", "assets/advanced_layout.json",
+        "project(Tenebrae VERSION 1.0.0", "assets/advanced_layout.json",
         "NEEDS_MIDI_INPUT TRUE", "-mfpmath=sse -msse2"))
-    build_contract = build_contract and ("v0.5.5" in about_version) and ("v0.5.5" in snapshot_cpp)
+    build_contract = build_contract and ("v1.0.0" in about_version) and ("v1.0.0" in snapshot_cpp)
     no_avx = "-march=x86-64-v3" not in cmake and "-mavx" not in cmake
 
     modal_blocks = re.findall(r"target_compile_definitions\((\S+)(.*?)\)", cmake, re.S)
@@ -221,7 +221,7 @@ def source_gates() -> tuple[dict, dict]:
     metrics = {
         "utf8_violations": utf8_violations,
         "modal_targets": modal_targets,
-        "version_0_5_5": "project(Tenebrae VERSION 0.5.5" in cmake,
+        "version_1_0_0": "project(Tenebrae VERSION 1.0.0" in cmake,
         "about_version_text": about_version,
         "target_sse2_flags": "-mfpmath=sse -msse2" in cmake,
         "accepts_midi": "bool acceptsMidi() const override { return true; }" in
@@ -720,7 +720,7 @@ def renders_gate() -> tuple[dict, dict, dict[str, np.ndarray]]:
                               - renders["base"][158:562, 160:800]).mean())
     gates["about_overlay_visuals"] = bool(
         infos["about"].get("about_visible") is True and about_diff > 5.0
-        and "v0.5.5" in ADV["about"]["elements"]["version"]["text"])
+        and "v1.0.0" in ADV["about"]["elements"]["version"]["text"])
     metrics["about_visual"] = {"card_diff": round(about_diff, 3)}
 
     # Collages.

@@ -1,0 +1,589 @@
+{
+  "generated_by": "src/scripts/validate_iter_6.py",
+  "version": "1.0.0",
+  "gates": {
+    "dsp_null_zero": true,
+    "dsp_silence_lt_minus120": true,
+    "dsp_hiir_phase_lt_0p5": true,
+    "dsp_dead_control_48_48": true,
+    "dsp_multi_sr_25_25": true,
+    "dsp_cpu_rtf_mono_lt_0p032": true,
+    "dsp_cpu_rtf_dual_lt_0p07": true,
+    "dsp_hibernation_ge_3x": true,
+    "dsp_stack_order_spread_le_1db": true,
+    "dsp_presets_14_finite_headroom": true,
+    "dsp_nam_smoke_4_amps": true,
+    "dsp_zdf_tight_parity": true,
+    "dsp_poleB_trim_toggle_removes_attenuation": true,
+    "source_utf8_zero": true,
+    "source_version_1_0_0": true,
+    "source_sse2_no_avx_modal_loops": true,
+    "source_juce_splash_disabled": true,
+    "source_no_drawer_top_shadow": true,
+    "source_boil_static_unity_trim": true,
+    "source_trim_toggle_contract": true,
+    "source_sequenced_spotlight": true,
+    "ui_self_test_36_of_36_all": true,
+    "ui_midi_cc_roundtrip": true,
+    "ui_sequenced_drawer_spotlight": true,
+    "ui_drawer_no_dark_band_294_304": true,
+    "ui_spotlight_changes_tabs": true,
+    "ui_eclipse_reactive_plate": true,
+    "ui_no_juce_splash": true,
+    "ui_version_1_0_0_about_status": true,
+    "ui_trim_toggle_button_render": true,
+    "assets_budget_le_5p0_mib": true,
+    "assets_trim_button_geometry": true,
+    "readme_images_no_broken_links": true,
+    "license_gplv3_full": true,
+    "release_media_pipeline_pass": true,
+    "release_ico_7_dib_layers": true,
+    "release_nsis_bmps_24bit_bi_rgb": true,
+    "release_nsis_script_contract": true,
+    "release_nsis_zero_warnings": true,
+    "release_dist_artifacts_present": true,
+    "release_win_binaries_exports_rsrc": true,
+    "release_win_deploy_md5_match": true,
+    "release_media_graph_banner_valid": true,
+    "release_visual_check_sheet": true
+  },
+  "metrics": {
+    "dsp": {
+      "null_max_abs_diff": 0,
+      "silence_worst_db": -1000,
+      "hiir_comb_db": 0.056242,
+      "dead_control": 48,
+      "multi_sr_cases": 25,
+      "rtf_mono": 0.0287308765,
+      "rtf_dual": 0.0565472565,
+      "hibernation_speedup": 107.898694,
+      "stack_order_rms_dbfs": [
+        -23.2883665,
+        -23.3057429,
+        -23.3027512
+      ],
+      "stack_spread_db": 0.0173763759,
+      "rms_compare_dbfs": {
+        "A1": -26.092,
+        "B1": -27.879,
+        "B3": -18.053
+      },
+      "rms_delta_b1_vs_a1_db": -1.787,
+      "rms_delta_b3_vs_a1_db": 8.039,
+      "poleB_trim_toggle": {
+        "B1": {
+          "on": {
+            "peak_db": -7.21269488,
+            "non_finite": 0,
+            "rms_db": -27.879
+          },
+          "off": {
+            "peak_db": -7.0660454,
+            "non_finite": 0,
+            "rms_db": -24.2545
+          },
+          "rms_gain_off_vs_on_db": 3.6245,
+          "pass": true
+        },
+        "B2": {
+          "on": {
+            "peak_db": -7.13209748,
+            "non_finite": 0,
+            "rms_db": -20.0734
+          },
+          "off": {
+            "peak_db": -6.34400547,
+            "non_finite": 0,
+            "rms_db": -18.5428
+          },
+          "rms_gain_off_vs_on_db": 1.5306,
+          "pass": true
+        },
+        "B3": {
+          "on": {
+            "peak_db": -2.02811822,
+            "non_finite": 0,
+            "rms_db": -18.0533
+          },
+          "off": {
+            "peak_db": -0.150193935,
+            "non_finite": 0,
+            "rms_db": -14.5264
+          },
+          "rms_gain_off_vs_on_db": 3.5269,
+          "pass": true
+        }
+      },
+      "presets": [
+        {
+          "name": "Loathe Clank",
+          "peak_db": -7.36627221,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Loathe Clank Bright",
+          "peak_db": -4.80325758,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Fortin Tight",
+          "peak_db": -0.115910238,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Fortin Tight Extreme",
+          "peak_db": -0.100599574,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Bubbling Synth-Fuzz",
+          "peak_db": -7.10525155,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Bubbling Breakdown",
+          "peak_db": -7.29272783,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Sub-Weight Wall",
+          "peak_db": -7.13209748,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Sub-Weight Doom",
+          "peak_db": -6.8149817,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Metallic Wavefold",
+          "peak_db": -2.02811822,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Metallic Wavefold Lead",
+          "peak_db": -0.263244715,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Shoegaze Chords",
+          "peak_db": -3.95484447,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Shoegaze Cathedral",
+          "peak_db": -6.53146148,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "Singing Lead",
+          "peak_db": -5.13041854,
+          "non_finite": 0,
+          "pass": true
+        },
+        {
+          "name": "JCM800 Crusher",
+          "peak_db": -0.100124013,
+          "non_finite": 0,
+          "pass": true
+        }
+      ],
+      "nam": [
+        {
+          "preset": "B1",
+          "family": "5150_6505",
+          "status": "OK",
+          "centroid_hz": 319.52,
+          "presence_clank": 0.1965,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        },
+        {
+          "preset": "B1",
+          "family": "Diezel",
+          "status": "OK",
+          "centroid_hz": 797.88,
+          "presence_clank": 0.1527,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        },
+        {
+          "preset": "B1",
+          "family": "Marshall",
+          "status": "OK",
+          "centroid_hz": 873.36,
+          "presence_clank": 0.1692,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        },
+        {
+          "preset": "B1",
+          "family": "JCM800",
+          "status": "OK",
+          "centroid_hz": 678.17,
+          "presence_clank": 0.0432,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        },
+        {
+          "preset": "B3",
+          "family": "5150_6505",
+          "status": "OK",
+          "centroid_hz": 814.13,
+          "presence_clank": 0.1936,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        },
+        {
+          "preset": "B3",
+          "family": "Diezel",
+          "status": "OK",
+          "centroid_hz": 1751.9,
+          "presence_clank": 0.2178,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        },
+        {
+          "preset": "B3",
+          "family": "Marshall",
+          "status": "OK",
+          "centroid_hz": 1585.26,
+          "presence_clank": 0.1867,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        },
+        {
+          "preset": "B3",
+          "family": "JCM800",
+          "status": "OK",
+          "centroid_hz": 1175.32,
+          "presence_clank": 0.0906,
+          "non_finite": 0,
+          "ood_fraction": 0,
+          "pass": true
+        }
+      ]
+    },
+    "source": {
+      "utf8_violations": [],
+      "modal_targets": [
+        "tenebrae_ui_snapshot"
+      ],
+      "about_version": "Version v1.0.0  ·  Maxim Fedorov (FEDOROV Audio)",
+      "advanced_layout_bytes": 29548
+    },
+    "ui": {
+      "self_test": {
+        "tool": "tenebrae_ui_snapshot",
+        "mode": "self-test",
+        "undo_redo": true,
+        "ab_round_trip": true,
+        "mix_lock": true,
+        "poleB_trim_default_on": true,
+        "poleB_trim_toggle_off": true,
+        "poleB_trim_survives_preset": true,
+        "poleB_trim_state_roundtrip": true,
+        "poleB_trim_ok": true,
+        "skull_wakeup": true,
+        "init_preset": true,
+        "preset_value_reset": true,
+        "advanced_controls_passed": 36,
+        "advanced_controls_total": 36,
+        "advanced_controls_ok": true,
+        "drawer_controls": 36,
+        "advanced_failure": "",
+        "drawer_timer_sleep": true,
+        "drawer_slide_buffered": true,
+        "drawer_slide_unbuffered_after": true,
+        "drawer_slide_buffer_ok": true,
+        "drawer_sequence_open_slide_then_fade": true,
+        "drawer_sequence_close_fade_then_slide": true,
+        "user_preset_saved": true,
+        "user_preset_in_user_menu": true,
+        "user_preset_loaded": true,
+        "user_preset_factory_intact": true,
+        "user_preset_cleaned": true,
+        "brain_silent_sleep": true,
+        "brain_monitor_woke": true,
+        "brain_monitor_slept": true,
+        "brain_timer_sleep": true,
+        "midi_learn": true,
+        "midi_snapshot": true,
+        "midi_apvts": true,
+        "midi_state_roundtrip": true,
+        "midi_channel_filter": true,
+        "midi_48_params": true,
+        "midi_cc": 20,
+        "midi_snapshot_value": 100,
+        "midi_apvts_value": 100,
+        "timer_slept": true,
+        "timer_woke": true,
+        "reactive_level": 0.625366,
+        "preset_count": 15,
+        "after_set": 73,
+        "after_undo": 50,
+        "after_redo": 73,
+        "default_tight": 50,
+        "pass": true
+      },
+      "midi": {
+        "tool": "tenebrae_ui_snapshot",
+        "mode": "midi-self-test",
+        "learn": true,
+        "snapshot_update": true,
+        "apvts_update": true,
+        "state_roundtrip": true,
+        "channel_filter": true,
+        "params_48": true,
+        "cc_for_tight": 20,
+        "snapshot_value": 100,
+        "apvts_value": 100,
+        "pass": true
+      },
+      "band_error_294_304": 1.42,
+      "band_error_250_290": 1.42,
+      "tab_diffs": {
+        "t1_vs_t3": 2.621,
+        "t3_vs_t4": 2.303
+      },
+      "eclipse_body_diff": 14.363,
+      "splash_green_px": 0,
+      "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
+      "trim_toggle_render": {
+        "rect": [
+          800,
+          10,
+          22,
+          28
+        ],
+        "diff": 23.447,
+        "on_bright_rgb": [
+          152.68,
+          125.37,
+          73.1
+        ],
+        "off_bright_rgb": [
+          99.85,
+          85.27,
+          63.56
+        ],
+        "rect_ok": true
+      }
+    },
+    "assets": {
+      "assets_total_bytes": 5128988,
+      "assets_total_mib": 4.8914,
+      "readme_image_links": [
+        "docs/MANIFEST.md",
+        "docs/PARAMETER_REGISTRY.md",
+        "docs/SPEC.md",
+        "docs/images/brand_crest.png",
+        "docs/images/dsp_benchmarks_v1.webp",
+        "docs/images/hero_banner.webp",
+        "docs/images/pedal_showcase.webp",
+        "docs/images/plate_anatomy_macro.webp",
+        "docs/images/plate_dual_pole.webp",
+        "docs/images/plate_martyr_closeup.webp",
+        "docs/images/promo_poster.webp",
+        "docs/images/studio_rig.webp",
+        "docs/images/ui_advanced_register.webp",
+        "docs/images/ui_front_clank.webp",
+        "docs/images/ui_front_eclipse.webp",
+        "docs/iterations/",
+        "docs/runbooks/"
+      ],
+      "readme_broken_links": [],
+      "license_bytes": 35149,
+      "media_gates": {
+        "installer_assets": true,
+        "showcase_images": true,
+        "ui_screenshots": true,
+        "dsp_benchmark_figure": true,
+        "release_banner": true,
+        "videos_referenced_only": true
+      },
+      "video_metadata": {
+        "vid_knight.mp4": {
+          "bytes": 7307424,
+          "duration_s": 10.027,
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "committed": false
+        },
+        "vid_pedal.mp4": {
+          "bytes": 4343841,
+          "duration_s": 10.027,
+          "width": 1280,
+          "height": 720,
+          "codec": "h264",
+          "committed": false
+        }
+      }
+    },
+    "release": {
+      "ico": {
+        "count": 7,
+        "layers": [
+          {
+            "size": 16,
+            "bits": 32,
+            "compression": 0,
+            "png_inside": false,
+            "pass": true
+          },
+          {
+            "size": 24,
+            "bits": 32,
+            "compression": 0,
+            "png_inside": false,
+            "pass": true
+          },
+          {
+            "size": 32,
+            "bits": 32,
+            "compression": 0,
+            "png_inside": false,
+            "pass": true
+          },
+          {
+            "size": 48,
+            "bits": 32,
+            "compression": 0,
+            "png_inside": false,
+            "pass": true
+          },
+          {
+            "size": 64,
+            "bits": 32,
+            "compression": 0,
+            "png_inside": false,
+            "pass": true
+          },
+          {
+            "size": 128,
+            "bits": 32,
+            "compression": 0,
+            "png_inside": false,
+            "pass": true
+          },
+          {
+            "size": 256,
+            "bits": 32,
+            "compression": 0,
+            "png_inside": false,
+            "pass": true
+          }
+        ],
+        "pass": true,
+        "sizes": [
+          16,
+          24,
+          32,
+          48,
+          64,
+          128,
+          256
+        ]
+      },
+      "bmp_wizard": {
+        "sig": "BM",
+        "size": [
+          164,
+          314
+        ],
+        "bits": 24,
+        "compression": 0,
+        "bytes": 154542,
+        "pass": true
+      },
+      "bmp_header": {
+        "sig": "BM",
+        "size": [
+          150,
+          57
+        ],
+        "bits": 24,
+        "compression": 0,
+        "bytes": 25818,
+        "pass": true
+      },
+      "nsis_warnings": 0,
+      "dist": {
+        "setup": {
+          "path": "dist/Tenebrae_v1.0.0_Windows_x64_Setup.exe",
+          "bytes": 9026819,
+          "sha256": "0e31b9d1892acb373e14c3629f6c2889aafa16fe33858671c2c2f028df62caa7"
+        },
+        "portable": {
+          "path": "dist/Tenebrae_v1.0.0_Windows_x64_Portable.zip",
+          "bytes": 16572253,
+          "sha256": "9b03b301be8fae65f7f69419edaf9ac2bfffc43fd9a9cf21cc9e4406c8c92c11",
+          "entries": [
+            "Tenebrae.vst3/",
+            "Tenebrae.vst3/Contents/",
+            "Tenebrae.vst3/Contents/x86_64-win/",
+            "Tenebrae.vst3/Contents/x86_64-win/Tenebrae.vst3",
+            "README.txt",
+            "Tenebrae.exe",
+            "LICENSE"
+          ]
+        },
+        "sha256sums": [
+          "0e31b9d1892acb373e14c3629f6c2889aafa16fe33858671c2c2f028df62caa7  Tenebrae_v1.0.0_Windows_x64_Setup.exe",
+          "9b03b301be8fae65f7f69419edaf9ac2bfffc43fd9a9cf21cc9e4406c8c92c11  Tenebrae_v1.0.0_Windows_x64_Portable.zip"
+        ]
+      },
+      "windows": {
+        "vst3_bytes": 12053482,
+        "vst3_md5": "105fabe644e9c763f0149ab927ef237d",
+        "exe_bytes": 13630552,
+        "exe_md5": "63bf53b569b29ec99a5bb7e9014a8e4e",
+        "mingw_dll_dependencies": [],
+        "exports": [
+          "ExitDll",
+          "GetPluginFactory",
+          "InitDll"
+        ],
+        "vst_debug_sections": 0,
+        "exe_rsrc_section": true,
+        "deploy_md5": "105fabe644e9c763f0149ab927ef237d",
+        "deploy_match": true,
+        "per_user_duplicates": []
+      }
+    },
+    "visual_check": {
+      "path": "docs/iterations/iter_6/plots/release_v1_0_0_visual_check.png",
+      "size": [
+        2232,
+        1436
+      ],
+      "bytes": 2504544,
+      "pixel_std": 33.002,
+      "unique_colours": 158827,
+      "pass": true
+    }
+  },
+  "gate_count": 44,
+  "gates_passed": 44,
+  "pass": true
+}

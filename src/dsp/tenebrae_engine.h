@@ -67,6 +67,16 @@ public:
     void setTransientDuckingEnabled(bool enabled) noexcept { duckingEnabled_ = enabled; }
     void setGlueEnabled(bool enabled) noexcept { glueEnabled_ = enabled; }
 
+    // Pole B static unity trim (Top System Bar toggle, saved outside APVTS).
+    void setPoleBUnityTrimEnabled(bool enabled) noexcept
+    {
+        poleBUnityTrim_.store(enabled, std::memory_order_relaxed);
+    }
+    bool isPoleBUnityTrimEnabled() const noexcept
+    {
+        return poleBUnityTrim_.load(std::memory_order_relaxed);
+    }
+
     // Isolates the shared OS dry/wet alignment from tone/diSculpt/amp shaping.
     void setPhaseProbe(bool enabled) noexcept { phaseProbe_ = enabled; }
 
@@ -125,6 +135,7 @@ private:
     bool duckingEnabled_ = true;
     bool glueEnabled_ = true;
     bool phaseProbe_ = false;
+    alignas(64) std::atomic<bool> poleBUnityTrim_ { true };
 
     EngineDiagnostics diagnostics_{};
     alignas(64) std::atomic<float> inPeakDb_{-160.0f};

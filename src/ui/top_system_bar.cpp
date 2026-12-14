@@ -336,7 +336,7 @@ private:
 class TopSystemBar::BarButton : public juce::Button
 {
 public:
-    enum class Kind { Undo, Redo, ABA, Copy, ABB, Prev, Next, Save, Advanced, Lock, Menu };
+    enum class Kind { Undo, Redo, ABA, Copy, ABB, Prev, Next, Save, Advanced, Lock, Trim, Menu };
 
     BarButton(Kind k, const juce::String& text) : juce::Button(text), kind(k)
     {
@@ -357,6 +357,7 @@ public:
         const bool bare = kind == Kind::ABA || kind == Kind::ABB || kind == Kind::Copy;
         const auto col = active ? Lnf::cream
                                 : (enabledVisual ? Lnf::gold : Lnf::gold.withAlpha(0.35f));
+        const auto trimCol = active ? juce::Colour(0xFFF0C76E) : juce::Colour(0xFF7A6E5C);
 
         if (bare)
         {
@@ -386,6 +387,9 @@ public:
             case Kind::Lock:
                 drawIcon(g, active ? "icon_lock_closed.png" : "icon_lock_open.png", col,
                          14.0f * s);
+                break;
+            case Kind::Trim:
+                drawTintedIcon(g, "icon_trim.png", trimCol, 14.0f * s);
                 break;
             case Kind::ABA:
             case Kind::ABB:
@@ -482,6 +486,54 @@ private:
         g.setOpacity(1.0f);
     }
 
+    juce::Image croppedIcon(const char* file, float maxPx)
+    {
+        if (cache == nullptr)
+            return {};
+        const float psf = juce::jmax(1.0f, (float) getHeight() / 28.0f);
+        auto img = cache->get(file, maxPx, psf, 2.0f);
+        if (! img.isValid())
+            img = cache->getSource(file);
+        if (! img.isValid())
+            return {};
+        const int iw = img.getWidth(), ih = img.getHeight();
+        juce::Image::BitmapData bd(img, juce::Image::BitmapData::readOnly);
+        int minX = iw, minY = ih, maxX = -1, maxY = -1;
+        for (int y = 0; y < ih; ++y)
+            for (int x = 0; x < iw; ++x)
+                if (bd.getPixelColour(x, y).getAlpha() > 8)
+                {
+                    minX = juce::jmin(minX, x); maxX = juce::jmax(maxX, x);
+                    minY = juce::jmin(minY, y); maxY = juce::jmax(maxY, y);
+                }
+        if (maxX > minX && maxY > minY)
+            return img.getClippedImage({ minX, minY, maxX - minX + 1, maxY - minY + 1 });
+        return img;
+    }
+
+    void drawTintedIcon(juce::Graphics& g, const char* file, juce::Colour colour, float maxPx)
+    {
+        auto img = croppedIcon(file, maxPx);
+        if (! img.isValid())
+            return;
+        juce::Image tinted(juce::Image::ARGB, img.getWidth(), img.getHeight(), true);
+        juce::Image::BitmapData src(img, juce::Image::BitmapData::readOnly);
+        juce::Image::BitmapData dst(tinted, juce::Image::BitmapData::writeOnly);
+        for (int y = 0; y < img.getHeight(); ++y)
+            for (int x = 0; x < img.getWidth(); ++x)
+            {
+                const auto a = src.getPixelColour(x, y).getAlpha();
+                dst.setPixelColour(x, y, colour.withAlpha(a));
+            }
+        const auto r = getLocalBounds().toFloat();
+        juce::Rectangle<float> dstRect(maxPx, maxPx);
+        dstRect.setCentre(r.getCentre());
+        g.setOpacity(enabledVisual ? 1.0f : 0.40f);
+        g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+        g.drawImage(tinted, dstRect, juce::RectanglePlacement::centred);
+        g.setOpacity(1.0f);
+    }
+
     Kind kind;
     SpriteMipCache* cache = nullptr;
     bool active = false;
@@ -512,7 +564,8 @@ TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, Sprit
     auto* save = make(BarButton::Kind::Save, "Save preset");
     advancedBtn = make(BarButton::Kind::Advanced, "Advanced");
     lockBtn = make(BarButton::Kind::Lock, "Mix lock");
-    auto* menu = make(BarButton::Kind::Menu, "Settings");
+    trimBtn = make(BarButton::Kind::Trim, "Pole B unity trim");
+    menuBtn = make(BarButton::Kind::Menu, "Settings");
 
     undoBtn->onClick = [this] { processor.undoManager().undo(); refreshState(); };
     redoBtn->onClick = [this] { processor.undoManager().redo(); refreshState(); };
@@ -559,7 +612,13 @@ TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, Sprit
         refreshState();
         if (onStateChanged) onStateChanged();
     };
-    menu->onClick = [this] { showSettingsMenu(); };
+    trimBtn->onClick = [this]
+    {
+        processor.setPoleBUnityTrimEnabled(! processor.isPoleBUnityTrimEnabled());
+        refreshState();
+        if (onStateChanged) onStateChanged();
+    };
+    menuBtn->onClick = [this] { showSettingsMenu(); };
 
     undoBtn->setTooltip("Undo (Ctrl+Z)");
     redoBtn->setTooltip("Redo (Ctrl+Shift+Z)");
@@ -570,7 +629,8 @@ TopSystemBar::TopSystemBar(TenebraeAudioProcessor& p, const LayoutData& l, Sprit
     next->setTooltip("Next preset");
     save->setTooltip("Save user preset");
     lockBtn->setTooltip("Lock Mix across presets and A/B");
-    menu->setTooltip("Settings");
+    trimBtn->setTooltip("Pole B unity trim ON: BOIL -4.5 / SUB -2.5 / FOLD -7.5 dB at 100% CORE_BOIL");
+    menuBtn->setTooltip("Settings");
 
     presetBox = std::make_unique<PresetBox>(processor, *this);
     addAndMakeVisible(*presetBox);
@@ -644,7 +704,8 @@ void TopSystemBar::resized()
     place(*mixKnob, "mix_knob");
     place(*lockBtn, "mix_lock");
     place(*outKnob, "out_knob");
-    place(*buttons[10], "menu");
+    place(*trimBtn, "out_trim");
+    place(*menuBtn, "menu");
 }
 
 void TopSystemBar::refreshState()
@@ -657,6 +718,14 @@ void TopSystemBar::refreshState()
     abButton->setFlipLeft(processor.isShowingB());
     abButton->setTooltip(processor.isShowingB() ? "Copy B to A" : "Copy A to B");
     lockBtn->setActive(processor.isMixLocked());
+    if (trimBtn != nullptr)
+    {
+        const bool trimOn = processor.isPoleBUnityTrimEnabled();
+        trimBtn->setActive(trimOn);
+        trimBtn->setTooltip(trimOn
+            ? "Pole B unity trim ON: BOIL -4.5 / SUB -2.5 / FOLD -7.5 dB at 100% CORE_BOIL"
+            : "Pole B unity trim OFF: raw Pole B boost into the amp");
+    }
     repaint();
     if (onStateChanged) onStateChanged();
 }

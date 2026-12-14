@@ -26,6 +26,37 @@
     "scale_from_frame": 0.8003037,
     "premultiplied_lanczos": true
   },
+  "trim_icon": {
+    "asset": "icon_trim.png",
+    "source": "user/pedal/icon_trim.png",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "crop_bbox": [
+      255,
+      426,
+      1792,
+      1621
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "glyph_bbox": [
+      28,
+      50,
+      200,
+      156
+    ],
+    "glyph_aspect": 1.2821,
+    "bytes": 3347,
+    "display_px": 14,
+    "button_px": [
+      22,
+      22
+    ]
+  },
   "art": {
     "full_frame": true,
     "clip_to_body_alpha": true,
@@ -593,9 +624,9 @@
     "fuzz_visible_diameter_px": 54.848
   },
   "assets": {
-    "count": 35,
-    "total_bytes": 5125303,
-    "total_mb": 4.888,
+    "count": 36,
+    "total_bytes": 5128988,
+    "total_mb": 4.891,
     "files": [
       {
         "name": ".gitkeep",
@@ -623,7 +654,7 @@
       },
       {
         "name": "advanced_layout.json",
-        "bytes": 29440
+        "bytes": 29548
       },
       {
         "name": "bg_tenebrae.jpg",
@@ -674,6 +705,10 @@
         "bytes": 4181
       },
       {
+        "name": "icon_trim.png",
+        "bytes": 3347
+      },
+      {
         "name": "icon_undo.png",
         "bytes": 4207
       },
@@ -683,7 +718,7 @@
       },
       {
         "name": "layout.json",
-        "bytes": 10069
+        "bytes": 10299
       },
       {
         "name": "pedal_body.png",
@@ -740,6 +775,7 @@
     ]
   },
   "gates": {
+    "trim_button_22x22_right_of_out": true,
     "pedal_alpha_clean": true,
     "plate_registration_residual_lt_0p1": true,
     "boil_v2_registration_residual_lt_0p1": true,

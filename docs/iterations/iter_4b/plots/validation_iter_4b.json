@@ -142,7 +142,7 @@
       "pass": true
     },
     {
-      "id": "assets_budget_le_4p35mb",
+      "id": "assets_budget_le_5p0mb",
       "pass": true
     },
     {
@@ -156,9 +156,9 @@
     "hiir_comb_db": 0.056242,
     "dead_control": 48,
     "multi_sr_cases": 25,
-    "rtf_mono": 0.0279907725,
-    "rtf_dual": 0.0540724775,
-    "hibernation_speedup": 101.052148
+    "rtf_mono": 0.028531025,
+    "rtf_dual": 0.0562492515,
+    "hibernation_speedup": 105.610168
   },
   "presets": {
     "rows": [
@@ -188,49 +188,49 @@
       },
       {
         "name": "Bubbling Synth-Fuzz",
-        "peak_db": -4.03075039,
+        "peak_db": -7.10525155,
         "non_finite": 0,
         "pass": true
       },
       {
         "name": "Bubbling Breakdown",
-        "peak_db": -7.16080129,
+        "peak_db": -7.29272783,
         "non_finite": 0,
         "pass": true
       },
       {
         "name": "Sub-Weight Wall",
-        "peak_db": -6.34400547,
+        "peak_db": -7.13209748,
         "non_finite": 0,
         "pass": true
       },
       {
         "name": "Sub-Weight Doom",
-        "peak_db": -5.21838307,
+        "peak_db": -6.8149817,
         "non_finite": 0,
         "pass": true
       },
       {
         "name": "Metallic Wavefold",
-        "peak_db": -0.150193935,
+        "peak_db": -2.02811822,
         "non_finite": 0,
         "pass": true
       },
       {
         "name": "Metallic Wavefold Lead",
-        "peak_db": -0.100650378,
+        "peak_db": -0.263244715,
         "non_finite": 0,
         "pass": true
       },
       {
         "name": "Shoegaze Chords",
-        "peak_db": -1.30398467,
+        "peak_db": -3.95484447,
         "non_finite": 0,
         "pass": true
       },
       {
         "name": "Shoegaze Cathedral",
-        "peak_db": -3.91103148,
+        "peak_db": -6.53146148,
         "non_finite": 0,
         "pass": true
       },
@@ -242,7 +242,7 @@
       },
       {
         "name": "JCM800 Crusher",
-        "peak_db": -0.0999999046,
+        "peak_db": -0.100124013,
         "non_finite": 0,
         "pass": true
       }
@@ -252,16 +252,16 @@
       -4.80325758,
       -0.115910238,
       -0.100599574,
-      -4.03075039,
-      -7.16080129,
-      -6.34400547,
-      -5.21838307,
-      -0.150193935,
-      -0.100650378,
-      -1.30398467,
-      -3.91103148,
+      -7.10525155,
+      -7.29272783,
+      -7.13209748,
+      -6.8149817,
+      -2.02811822,
+      -0.263244715,
+      -3.95484447,
+      -6.53146148,
       -5.13041854,
-      -0.0999999046
+      -0.100124013
     ]
   },
   "ui": {
@@ -272,12 +272,46 @@
       "undo_redo": true,
       "ab_round_trip": true,
       "mix_lock": true,
+      "poleB_trim_default_on": true,
+      "poleB_trim_toggle_off": true,
+      "poleB_trim_survives_preset": true,
+      "poleB_trim_state_roundtrip": true,
+      "poleB_trim_ok": true,
       "skull_wakeup": true,
       "init_preset": true,
       "preset_value_reset": true,
+      "advanced_controls_passed": 36,
+      "advanced_controls_total": 36,
+      "advanced_controls_ok": true,
+      "drawer_controls": 36,
+      "advanced_failure": "",
+      "drawer_timer_sleep": true,
+      "drawer_slide_buffered": true,
+      "drawer_slide_unbuffered_after": true,
+      "drawer_slide_buffer_ok": true,
+      "drawer_sequence_open_slide_then_fade": true,
+      "drawer_sequence_close_fade_then_slide": true,
+      "user_preset_saved": true,
+      "user_preset_in_user_menu": true,
+      "user_preset_loaded": true,
+      "user_preset_factory_intact": true,
+      "user_preset_cleaned": true,
+      "brain_silent_sleep": true,
+      "brain_monitor_woke": true,
+      "brain_monitor_slept": true,
+      "brain_timer_sleep": true,
+      "midi_learn": true,
+      "midi_snapshot": true,
+      "midi_apvts": true,
+      "midi_state_roundtrip": true,
+      "midi_channel_filter": true,
+      "midi_48_params": true,
+      "midi_cc": 20,
+      "midi_snapshot_value": 100,
+      "midi_apvts_value": 100,
       "timer_slept": true,
       "timer_woke": true,
-      "reactive_level": 0.988553,
+      "reactive_level": 0.625366,
       "preset_count": 15,
       "after_set": 73,
       "after_undo": 50,
@@ -286,13 +320,13 @@
       "pass": true
     },
     "state_diffs_body": [
-      8.8178,
-      5.7594,
-      3.114
+      8.8079,
+      5.7552,
+      3.0683
     ],
     "fuzz_diffs": [
-      0.060602,
-      0.063798
+      0.154157,
+      0.165512
     ],
     "register_diffs": [
       0.113652,
@@ -341,19 +375,19 @@
     ],
     "preset_slots": {
       "star": [
-        440,
+        412,
         10,
         12,
         28
       ],
       "arrow": [
-        456,
+        428,
         10,
         18,
         28
       ],
       "gap": [
-        452,
+        424,
         10,
         4,
         28
@@ -399,12 +433,12 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 36.103247,
-        "pixel_std": 34.703595,
+        "pixel_mean": 36.145804,
+        "pixel_std": 34.664387,
         "min_luminance": 0.0,
         "max_luminance": 254.7874,
         "title": "TENEBRAE",
-        "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
+        "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
         "fonts": [
           "EBGaramond12-Bold",
           "UISans-Regular",
@@ -421,6 +455,14 @@
           ]
         },
         "ab_slot": "",
+        "drawer_tab": -1,
+        "drawer_open": false,
+        "drawer_controls": 36,
+        "drawer_animation_active": false,
+        "brain_monitor_active": false,
+        "about_visible": false,
+        "midi_mapped": 0,
+        "poleB_unity_trim": true,
         "pass": true
       },
       "100": {
@@ -431,12 +473,12 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 35.995641,
-        "pixel_std": 34.644188,
+        "pixel_mean": 36.037358,
+        "pixel_std": 34.607853,
         "min_luminance": 0.0,
         "max_luminance": 254.7112,
         "title": "TENEBRAE",
-        "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
+        "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
         "fonts": [
           "EBGaramond12-Bold",
           "UISans-Regular",
@@ -453,6 +495,14 @@
           ]
         },
         "ab_slot": "",
+        "drawer_tab": -1,
+        "drawer_open": false,
+        "drawer_controls": 36,
+        "drawer_animation_active": false,
+        "brain_monitor_active": false,
+        "about_visible": false,
+        "midi_mapped": 0,
+        "poleB_unity_trim": true,
         "pass": true
       },
       "150": {
@@ -463,12 +513,12 @@
         "state": "eclipse",
         "editor_state": "eclipse",
         "resizable": false,
-        "pixel_mean": 35.882722,
-        "pixel_std": 34.680723,
+        "pixel_mean": 35.922193,
+        "pixel_std": 34.639135,
         "min_luminance": 0.0,
         "max_luminance": 254.7874,
         "title": "TENEBRAE",
-        "status_utf8": "TENEBRAE v0.4.0 · Live UI · 48 APVTS",
+        "status_utf8": "TENEBRAE v1.0.0 · Live UI · 48 APVTS",
         "fonts": [
           "EBGaramond12-Bold",
           "UISans-Regular",
@@ -485,34 +535,42 @@
           ]
         },
         "ab_slot": "",
+        "drawer_tab": -1,
+        "drawer_open": false,
+        "drawer_controls": 36,
+        "drawer_animation_active": false,
+        "brain_monitor_active": false,
+        "about_visible": false,
+        "midi_mapped": 0,
+        "poleB_unity_trim": true,
         "pass": true
       }
     },
-    "assets_bytes": 4376387,
-    "assets_mib": 4.1736
+    "assets_bytes": 5128988,
+    "assets_mib": 4.8914
   },
   "collages": {
     "ui_4b_states_and_topbar.png": {
       "size": [
-        3735825
+        3737229
       ],
       "pixels": [
         1996,
         1840
       ],
-      "pixel_std": 33.82,
-      "unique_colours": 209850
+      "pixel_std": 33.789,
+      "unique_colours": 209852
     },
     "ui_4b_controls_and_scales.png": {
       "size": [
-        1738878
+        1788672
       ],
       "pixels": [
         1466,
         2118
       ],
-      "pixel_std": 33.342,
-      "unique_colours": 111620
+      "pixel_std": 33.073,
+      "unique_colours": 112584
     }
   },
   "artifacts": {

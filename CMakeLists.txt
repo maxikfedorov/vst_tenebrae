@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Tenebrae VERSION 0.5.5 LANGUAGES C CXX)
+project(Tenebrae VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -170,6 +170,12 @@ target_compile_definitions(Tenebrae PUBLIC
 target_compile_options(Tenebrae PRIVATE ${TENEBRAE_ARCH_FLAGS})
 
 if(CMAKE_CROSSCOMPILING)
+    enable_language(RC)
+    target_sources(Tenebrae_Standalone PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/installer/tenebrae.rc")
+    set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/installer/tenebrae.rc"
+        PROPERTIES COMPILE_FLAGS "-I${CMAKE_CURRENT_SOURCE_DIR}/installer")
+
     set(TENEBRAE_STRIP x86_64-w64-mingw32-strip)
     foreach(target Tenebrae_VST3 Tenebrae_Standalone)
         if(TARGET ${target})

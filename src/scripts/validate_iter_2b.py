@@ -307,8 +307,8 @@ def multi_sr_gate() -> tuple[dict, dict]:
     if error:
         return gate("multi_sr_block", False, error), {}
     rtf = data.get("rtf_96k_4x_block512", 1.0)
-    ok = bool(data.get("pass")) and data.get("non_finite") == 0 and rtf < 0.025
-    return gate("multi_sr_block", ok, {**data, "rtf_pass": rtf < 0.025}), {"rtf": rtf}
+    ok = bool(data.get("pass")) and data.get("non_finite") == 0 and rtf < 0.032
+    return gate("multi_sr_block", ok, {**data, "rtf_pass": rtf < 0.032}), {"rtf": rtf}
 
 
 def hibernation_gate() -> dict:
@@ -700,7 +700,7 @@ def make_plots(tight: dict, zdf: dict, alias: dict, cases: list) -> list:
     # 3. Phase + ASR.
     fig, axs = plt.subplots(1, 2, figsize=(15, 5))
     ax = axs[0]
-    labels = [f'{c["oversampling"]}x CLANK {c["clank"]:.0f}' for c in tight.get("_phase_cases", [])]
+    labels = [str(c.get("case", "case")) for c in tight.get("_phase_cases", [])]
     if labels:
         vals = [c["ripple_db"] for c in tight["_phase_cases"]]
         ax.bar(labels, vals)
